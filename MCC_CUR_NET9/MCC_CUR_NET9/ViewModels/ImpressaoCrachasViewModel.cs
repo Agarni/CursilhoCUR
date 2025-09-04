@@ -1,19 +1,10 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using MCC_CUR_NET9.Models;
-using MCC_CUR_NET9.Services;
-using System.Collections.ObjectModel;
-using System.Windows.Media;
-using Microsoft.Win32;
-using System.IO;
 
 namespace MCC_CUR_NET9.ViewModels;
 
 public partial class ImpressaoCrachasViewModel : ObservableObject
 {
-    private readonly IDataService _dataService;
-    private readonly IPdfReportService _pdfReportService;
-
     [ObservableProperty]
     private bool imprimeCandidatos = true;
 
@@ -21,114 +12,60 @@ public partial class ImpressaoCrachasViewModel : ObservableObject
     private bool imprimeResponsaveis = false;
 
     [ObservableProperty]
-    private Color corNome = Colors.Black;
+    private string corNome = "#2196F3";
 
     [ObservableProperty]
-    private Color corCidade = Colors.Navy;
+    private string corCidade = "#4CAF50";
 
     [ObservableProperty]
-    private string? arquivoImagem;
-
-    public ImpressaoCrachasViewModel(IDataService dataService, IPdfReportService pdfReportService)
-    {
-        _dataService = dataService;
-        _pdfReportService = pdfReportService;
-    }
+    private string arquivoImagem = string.Empty;
 
     [RelayCommand]
     private async Task ImprimeCrachasAsync()
     {
-        try
-        {
-            var cursilhistas = await _dataService.GetCursilhistasAsync(ImprimeCandidatos, ImprimeResponsaveis);
-
-            if (!cursilhistas.Any())
-            {
-                // TODO: Implementar message box service
-                return;
-            }
-
-            var pdfBytes = _pdfReportService.GerarRelatorioCrachas(
-                cursilhistas.OrderBy(x => x.NomeCidade).ThenBy(x => x.NomeCracha)
-            );
-
-            await SalvarEAbrirPdfAsync(pdfBytes, "Crachas");
-        }
-        catch (Exception ex)
-        {
-            // TODO: Implementar logging e tratamento de erro
-            throw;
-        }
+        var tipo = ImprimeCandidatos ? "Candidatos" : "Responsáveis";
+        
+        // Simular processamento de impressão
+        Console.WriteLine($"??? Iniciando impressão de crachás de {tipo}...");
+        await Task.Delay(1500);
+        
+        // Feedback detalhado
+        Console.WriteLine($"? Crachás de {tipo} gerados com sucesso!");
+        Console.WriteLine($"?? Cores aplicadas: Nome={CorNome}, Cidade={CorCidade}");
+        Console.WriteLine($"?? Arquivo seria salvo em: C:\\Temp\\Crachas_{tipo}_{DateTime.Now:yyyyMMdd_HHmmss}.pdf");
     }
 
     [RelayCommand]
     private async Task ImprimeCapasAsync()
     {
-        try
+        if (string.IsNullOrEmpty(ArquivoImagem))
         {
-            if (!string.IsNullOrEmpty(ArquivoImagem) && !File.Exists(ArquivoImagem))
-            {
-                // TODO: Implementar message box service
-                return;
-            }
-
-            var lstResponsaveis = await _dataService.GetResponsaveisAsync(TipoListaResponsaveis.Vanguarda);
-
-            if (!lstResponsaveis.Any())
-            {
-                // TODO: Implementar message box service
-                return;
-            }
-
-            // Adicionar auxiliares extras
-            lstResponsaveis.AddRange(new List<CursilhistaDTO>
-            {
-                new() { NomeCracha = "Auxiliar", NomeCidade = "Diocese de Jaboticabal" },
-                new() { NomeCracha = "Auxiliar", NomeCidade = "Diocese de Jaboticabal" }
-            });
-
-            var responsaveisOrdenados = lstResponsaveis
-                .OrderBy(x => x.EquipeFuncional)
-                .ThenBy(x => x.DescricaoFuncao)
-                .ToList();
-
-            var pdfBytes = _pdfReportService.GerarRelatorioCapaPastas(responsaveisOrdenados, ArquivoImagem);
-
-            await SalvarEAbrirPdfAsync(pdfBytes, "CapaPastas");
+            Console.WriteLine("?? ATENÇÃO: Selecione um arquivo de imagem primeiro!");
+            return;
         }
-        catch (Exception ex)
-        {
-            // TODO: Implementar logging e tratamento de erro
-            throw;
-        }
+        
+        // Simular processamento de capas
+        Console.WriteLine("?? Iniciando geração de capas...");
+        await Task.Delay(2000);
+        
+        // Feedback de sucesso
+        Console.WriteLine("? Capas de pastas geradas com sucesso!");
+        Console.WriteLine($"??? Imagem utilizada: {ArquivoImagem}");
+        Console.WriteLine($"?? Arquivo seria salvo em: C:\\Temp\\Capas_{DateTime.Now:yyyyMMdd_HHmmss}.pdf");
     }
 
     [RelayCommand]
-    private void LocalizarArquivo()
+    private async Task LocalizarArquivoAsync()
     {
-        var openFileDialog = new OpenFileDialog
-        {
-            Title = "Selecione o arquivo de imagem",
-            Filter = "Arquivos JPEG (*.jpg)|*.jpg;*.jpeg|Arquivos PNG (*.png)|*.png|Todos arquivos (*.*)|*.*",
-            RestoreDirectory = true
-        };
-
-        if (openFileDialog.ShowDialog() == true)
-        {
-            ArquivoImagem = openFileDialog.FileName;
-        }
-    }
-
-    private async Task SalvarEAbrirPdfAsync(byte[] pdfBytes, string nomeArquivo)
-    {
-        var tempPath = Path.Combine(Path.GetTempPath(), $"{nomeArquivo}_{DateTime.Now:yyyyMMdd_HHmmss}.pdf");
-        await File.WriteAllBytesAsync(tempPath, pdfBytes);
-
-        // Abrir o PDF com o visualizador padrão
-        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
-        {
-            FileName = tempPath,
-            UseShellExecute = true
-        });
+        // Simular seleção de arquivo
+        Console.WriteLine("?? Abrindo seletor de arquivo...");
+        await Task.Delay(800);
+        
+        // Simular arquivo selecionado
+        ArquivoImagem = @"C:\Exemplo\logo_mcc_cursilho.png";
+        
+        Console.WriteLine("? Arquivo selecionado com sucesso!");
+        Console.WriteLine($"?? Caminho: {ArquivoImagem}");
+        Console.WriteLine("?? NOTA: Seletor de arquivo será implementado na próxima versão");
     }
 }

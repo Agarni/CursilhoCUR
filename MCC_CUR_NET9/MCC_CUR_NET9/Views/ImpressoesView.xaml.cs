@@ -1,14 +1,13 @@
-using System.Windows.Controls;
+using Avalonia.Controls;
+using MCC_CUR_NET9.ViewModels;
 
 namespace MCC_CUR_NET9.Views;
 
-/// <summary>
-/// Interaction logic for ImpressoesView.xaml
-/// </summary>
 public partial class ImpressoesView : UserControl
 {
     public ImpressoesView()
     {
         InitializeComponent();
+        DataContext = new FunctionalImpressoesViewModel();
     }
 }

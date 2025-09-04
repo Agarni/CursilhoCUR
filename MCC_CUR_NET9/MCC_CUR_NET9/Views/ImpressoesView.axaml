@@ -1,0 +1,126 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="MCC_CUR_NET9.Views.ImpressoesView"
+             x:Name="ImpressoesViewControl">
+    
+    <StackPanel Margin="24" Spacing="20">
+        <!-- Título da Seção -->
+        <Border Classes="Card" Background="#E3F2FD">
+            <StackPanel>
+                <TextBlock Text="?? Relatórios e Impressões" 
+                           FontSize="24" 
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"
+                           Foreground="#1565C0"
+                           FontFamily="Segoe UI"
+                           Margin="0,0,0,8"/>
+                <TextBlock Text="Selecione o tipo de relatório que deseja gerar" 
+                           FontSize="16" 
+                           HorizontalAlignment="Center"
+                           Foreground="#546E7A"
+                           FontFamily="Segoe UI"/>
+            </StackPanel>
+        </Border>
+                   
+        <!-- Opções de Relatório -->
+        <Border Classes="Card">
+            <StackPanel Spacing="16">
+                <TextBlock Text="?? Tipo de Relatório:" 
+                           FontWeight="Bold" 
+                           FontSize="18"
+                           Foreground="#212529"
+                           FontFamily="Segoe UI"/>
+                
+                <StackPanel Spacing="12">
+                    <!-- Grupo Quadrante -->
+                    <TextBlock Text="?? QUADRANTE" 
+                              FontSize="14" 
+                              FontWeight="Bold" 
+                              Foreground="#6C757D" 
+                              FontFamily="Segoe UI"
+                              Margin="0,0,0,8"/>
+                    
+                    <RadioButton Content="?? Quadrante Normal" 
+                                IsChecked="{Binding QuadranteNormal}" 
+                                Margin="20,0,0,0"
+                                FontSize="14"
+                                FontFamily="Segoe UI"/>
+                    <RadioButton Content="?? Quadrante Paisagem" 
+                                IsChecked="{Binding QuadrantePaisagem}" 
+                                Margin="20,0,0,0"
+                                FontSize="14"
+                                FontFamily="Segoe UI"/>
+                    <RadioButton Content="?? Relatório por Grupos" 
+                                IsChecked="{Binding QuadranteGrupos}" 
+                                Margin="20,0,0,0"
+                                FontSize="14"
+                                FontFamily="Segoe UI"/>
+                    <RadioButton Content="?? Capas de Pastas" 
+                                IsChecked="{Binding QuadranteCapas}" 
+                                Margin="20,0,0,20"
+                                FontSize="14"
+                                FontFamily="Segoe UI"/>
+                    
+                    <!-- Grupo Cursilhistas -->
+                    <TextBlock Text="?? CURSILHISTAS" 
+                              FontSize="14" 
+                              FontWeight="Bold" 
+                              Foreground="#6C757D" 
+                              FontFamily="Segoe UI"
+                              Margin="0,0,0,8"/>
+                    
+                    <RadioButton Content="?? Lista de Cursilhistas" 
+                                IsChecked="{Binding CursilhistasNormal}" 
+                                Margin="20,0,0,0"
+                                FontSize="14"
+                                FontFamily="Segoe UI"/>
+                    <RadioButton Content="??? Lista com Crachás" 
+                                IsChecked="{Binding CursilhistasCracha}" 
+                                Margin="20,0,0,0"
+                                FontSize="14"
+                                FontFamily="Segoe UI"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Descrição do Relatório -->
+        <Border Classes="Card" Background="#F8F9FA" BorderBrush="#DEE2E6">
+            <StackPanel>
+                <TextBlock Text="?? Descrição:" 
+                           FontWeight="Bold" 
+                           FontSize="18"
+                           Foreground="#212529"
+                           FontFamily="Segoe UI"
+                           Margin="0,0,0,12"/>
+                
+                <TextBlock Text="{Binding CurrentDescription}" 
+                           FontSize="15" 
+                           TextWrapping="Wrap"
+                           Foreground="#495057"
+                           FontFamily="Segoe UI"
+                           LineHeight="24"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Botões de Ação -->
+        <StackPanel Orientation="Horizontal" 
+                    HorizontalAlignment="Center" 
+                    Spacing="20">
+            <Button Command="{Binding ImprimirQuadranteCommand}"
+                   Content="?? Gerar Quadrante PDF"
+                   Classes="Primary"
+                   Padding="24,16"
+                   FontSize="16"
+                   FontFamily="Segoe UI"
+                   IsVisible="{Binding !IsAnyCursilhistasSelected}"/>
+
+            <Button Command="{Binding ImprimirCursilhistasCommand}"
+                   Content="?? Gerar Cursilhistas PDF"
+                   Classes="Success"
+                   Padding="24,16"
+                   FontSize="16"
+                   FontFamily="Segoe UI"
+                   IsVisible="{Binding IsAnyCursilhistasSelected}"/>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

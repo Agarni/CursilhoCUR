@@ -1,0 +1,163 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="MCC_CUR_NET9.Views.ImpressaoCrachasView"
+             x:Name="ImpressaoCrachasViewControl">
+    
+    <StackPanel Margin="24" Spacing="20">
+        <!-- Título da Seção -->
+        <Border Classes="Card" Background="#E8F5E8">
+            <StackPanel>
+                <TextBlock Text="??? Impressão de Crachás" 
+                           FontSize="24" 
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"
+                           Foreground="#2E7D32"
+                           FontFamily="Segoe UI"
+                           Margin="0,0,0,8"/>
+                <TextBlock Text="Configure as opções de impressão dos crachás" 
+                           FontSize="16" 
+                           HorizontalAlignment="Center"
+                           Foreground="#546E7A"
+                           FontFamily="Segoe UI"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Opções de Impressão -->
+        <Border Classes="Card">
+            <StackPanel Spacing="12">
+                <TextBlock Text="?? Imprimir crachás de:" 
+                           FontWeight="Bold" 
+                           FontSize="18"
+                           Foreground="#212529"
+                           FontFamily="Segoe UI"/>
+                <StackPanel Orientation="Horizontal" Spacing="40">
+                    <RadioButton Content="?? Candidatos" 
+                                IsChecked="{Binding ImprimeCandidatos}" 
+                                FontSize="16"
+                                FontWeight="SemiBold"
+                                FontFamily="Segoe UI"/>
+                    <RadioButton Content="?? Responsáveis" 
+                                IsChecked="{Binding ImprimeResponsaveis}" 
+                                FontSize="16"
+                                FontWeight="SemiBold"
+                                FontFamily="Segoe UI"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Configurações de Cores -->
+        <Border Classes="Card" Background="#FFF3E0" BorderBrush="#FF9800">
+            <StackPanel>
+                <TextBlock Text="?? Configurações de Cores:" 
+                           FontWeight="Bold" 
+                           FontSize="18"
+                           Foreground="#E65100"
+                           FontFamily="Segoe UI"
+                           Margin="0,0,0,16"/>
+                
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <StackPanel Grid.Column="0" Spacing="12" Margin="0,0,12,0">
+                        <TextBlock Text="?? Cor do Nome:" 
+                                   FontWeight="SemiBold" 
+                                   FontSize="16"
+                                   FontFamily="Segoe UI"/>
+                        <Border Background="#2196F3" 
+                               Height="40" 
+                               CornerRadius="6"
+                               BorderBrush="#1976D2" 
+                               BorderThickness="2">
+                            <TextBlock Text="{Binding CorNome}" 
+                                      HorizontalAlignment="Center" 
+                                      VerticalAlignment="Center"
+                                      Foreground="White"
+                                      FontWeight="Bold"
+                                      FontSize="14"
+                                      FontFamily="Segoe UI"/>
+                        </Border>
+                    </StackPanel>
+                    
+                    <StackPanel Grid.Column="1" Spacing="12" Margin="12,0,0,0">
+                        <TextBlock Text="??? Cor da Cidade:" 
+                                   FontWeight="SemiBold" 
+                                   FontSize="16"
+                                   FontFamily="Segoe UI"/>
+                        <Border Background="#4CAF50" 
+                               Height="40" 
+                               CornerRadius="6"
+                               BorderBrush="#388E3C" 
+                               BorderThickness="2">
+                            <TextBlock Text="{Binding CorCidade}" 
+                                      HorizontalAlignment="Center" 
+                                      VerticalAlignment="Center"
+                                      Foreground="White"
+                                      FontWeight="Bold"
+                                      FontSize="14"
+                                      FontFamily="Segoe UI"/>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- Arquivo de Imagem -->
+        <Border Classes="Card" Background="#F3E5F5" BorderBrush="#9C27B0">
+            <StackPanel>
+                <TextBlock Text="??? Arquivo de imagem para capas:" 
+                           FontWeight="Bold" 
+                           FontSize="18"
+                           Foreground="#7B1FA2"
+                           FontFamily="Segoe UI"
+                           Margin="0,0,0,12"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <TextBox Grid.Column="0"
+                            Text="{Binding ArquivoImagem}"
+                            Margin="0,0,12,0"
+                            Watermark="?? Selecione um arquivo de imagem..."
+                            Height="36"
+                            FontSize="14"
+                            FontFamily="Segoe UI"
+                            Padding="12,8"/>
+                    
+                    <Button Grid.Column="1"
+                           Command="{Binding LocalizarArquivoCommand}"
+                           Content="?? Procurar"
+                           Padding="16,8"
+                           Background="#9C27B0"
+                           Foreground="White"
+                           CornerRadius="6"
+                           FontSize="14"
+                           FontFamily="Segoe UI"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- Botões de Ação -->
+        <StackPanel Orientation="Horizontal" 
+                    HorizontalAlignment="Center" 
+                    Spacing="24">
+            <Button Command="{Binding ImprimeCrachasCommand}"
+                   Content="??? Imprimir Crachás"
+                   Classes="Primary"
+                   Padding="32,16"
+                   FontSize="16"
+                   FontFamily="Segoe UI"/>
+            
+            <Button Command="{Binding ImprimeCapasCommand}"
+                   Content="?? Imprimir Capas"
+                   Classes="Success"
+                   Padding="32,16"
+                   FontSize="16"
+                   FontFamily="Segoe UI"/>
+        </StackPanel>
+    </StackPanel>
+</UserControl>
