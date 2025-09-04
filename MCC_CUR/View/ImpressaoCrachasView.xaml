@@ -1,0 +1,78 @@
+﻿<UserControl
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MCC_CUR.View"
+        xmlns:localVM="clr-namespace:MCC_CUR.ViewModel"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+        xmlns:ppt="http://propertytools.org/wpf"
+        x:Class="MCC_CUR.View.ImpressaoCrachasView"
+        mc:Ignorable="d"
+                 >
+    <UserControl.DataContext>
+        <localVM:ImpressaoCrachasViewModel/>
+    </UserControl.DataContext>
+    
+    <Grid>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <WrapPanel Grid.Row="0" VerticalAlignment="Bottom">
+                <Label Content="Imprimir crachás de:" Margin="3,0" VerticalAlignment="Top"/>
+                <RadioButton Content="Candidatos" Margin="3" Name="rbCandidatos"
+                             IsChecked="{Binding ImprimeCandidatos,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"/>
+                <RadioButton Content="Responsáveis" Margin="3" Name="rbResponsaveis"
+                             IsChecked="{Binding ImprimeResponsaveis,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Loaded="rbResponsaveis_Loaded"/>
+            </WrapPanel>
+            <WrapPanel Grid.Row="1">
+                <Label Content="Cor para Nome:" Margin="3" />
+                <ppt:ColorPicker Name="clrNome" Margin="3" Width="121" 
+                                 SelectedColor="{Binding CorNome,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"/>
+                <Label Content="Cor para Cidade:" Margin="3"/>
+                <ppt:ColorPicker Name="clrCidade" Margin="3" Width="121"
+                                 SelectedColor="{Binding CorCidade,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"/>
+            </WrapPanel>
+            <Grid Grid.Row="2" Background="#FFDDDEE8">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBox Grid.Column="0" Margin="8 0 0 0" 
+                         materialDesign:HintAssist.Hint="Arquivo para impressão das capas" 
+                         materialDesign:TextFieldAssist.DecorationVisibility="Hidden" BorderThickness="0"
+                         MinWidth="200" VerticalAlignment="Center" 
+                         Style="{StaticResource MaterialDesignFloatingHintTextBox}"
+                         Text="{Binding ArquivoImagem,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"
+                         />
+                <Button Grid.Column="1" Style="{DynamicResource MaterialDesignToolButton}" 
+                        Command="{Binding CmdLocalizarArquivo}"
+                        ToolTip="Clique para localizar arquivo">
+                    <materialDesign:PackIcon Kind="Magnify" Opacity=".56" />
+                </Button>
+            </Grid>
+            <WrapPanel Grid.Row="4" Orientation="Horizontal" Margin="0,10,2,2"
+                       HorizontalAlignment="Right">
+                <Button Name="btnImprimir" IsDefault="True" 
+                        Command="{Binding CmdImprimeCrachas}"
+                        Content="Imprimir crachás" Margin="3" />
+                <Button Name="btnImprimirPastas" IsDefault="True" 
+                        Command="{Binding CmdImprimeCapas}" Background="#FF3E89CB"
+                        Content="Imprimir capas" Margin="3" />
+            </WrapPanel>
+        </Grid>
+
+    </Grid>
+</UserControl>

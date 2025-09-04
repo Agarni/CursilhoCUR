@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.26228.9
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MCC_CUR", "MCC_CUR\MCC_CUR.csproj", "{88374F7D-85B1-4EE2-A531-3C0A55151CFB}"
+EndProject
+Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "SetupMCC", "SetupMCC\SetupMCC.vdproj", "{EBF1526D-9FED-4123-8FF9-BA9BA14BAC2E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{88374F7D-85B1-4EE2-A531-3C0A55151CFB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{88374F7D-85B1-4EE2-A531-3C0A55151CFB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{88374F7D-85B1-4EE2-A531-3C0A55151CFB}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{88374F7D-85B1-4EE2-A531-3C0A55151CFB}.Debug|x86.Build.0 = Debug|Any CPU
+		{88374F7D-85B1-4EE2-A531-3C0A55151CFB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{88374F7D-85B1-4EE2-A531-3C0A55151CFB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{88374F7D-85B1-4EE2-A531-3C0A55151CFB}.Release|x86.ActiveCfg = Release|Any CPU
+		{88374F7D-85B1-4EE2-A531-3C0A55151CFB}.Release|x86.Build.0 = Release|Any CPU
+		{EBF1526D-9FED-4123-8FF9-BA9BA14BAC2E}.Debug|Any CPU.ActiveCfg = Debug
+		{EBF1526D-9FED-4123-8FF9-BA9BA14BAC2E}.Debug|x86.ActiveCfg = Debug
+		{EBF1526D-9FED-4123-8FF9-BA9BA14BAC2E}.Release|Any CPU.ActiveCfg = Release
+		{EBF1526D-9FED-4123-8FF9-BA9BA14BAC2E}.Release|x86.ActiveCfg = Release
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {87DA09F7-DEF4-4B4F-9E23-629F94AC2248}
+	EndGlobalSection
+EndGlobal

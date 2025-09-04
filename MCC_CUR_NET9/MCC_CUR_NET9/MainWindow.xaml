@@ -1,0 +1,169 @@
+﻿<Window x:Class="MCC_CUR_NET9.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:views="clr-namespace:MCC_CUR_NET9.Views"
+        mc:Ignorable="d"
+        Title="MCC CUR - Sistema de Gerenciamento de Cursilhos" 
+        Height="600" Width="900"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        TextElement.FontWeight="Regular"
+        TextElement.FontSize="13"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="Auto"
+        Background="{DynamicResource MaterialDesignPaper}"
+        FontFamily="{DynamicResource MaterialDesignFont}"
+        WindowStartupLocation="CenterScreen" WindowState="Maximized">
+    
+    <materialDesign:DialogHost Identifier="RootDialog">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <materialDesign:ColorZone Grid.Row="0" 
+                                     Mode="PrimaryMid" 
+                                     Padding="16">
+                <DockPanel>
+                    <materialDesign:PackIcon Kind="Church" 
+                                           DockPanel.Dock="Left"
+                                           Height="24" Width="24" 
+                                           VerticalAlignment="Center" 
+                                           Margin="0,0,8,0"/>
+                    <TextBlock Text="MCC CUR - Sistema de Gerenciamento de Cursilhos"
+                              VerticalAlignment="Center"
+                              Style="{StaticResource MaterialDesignHeadline6TextBlock}"/>
+                </DockPanel>
+            </materialDesign:ColorZone>
+
+            <!-- Main Content -->
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="250"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Sidebar Navigation -->
+                <materialDesign:Card Grid.Column="0" 
+                                    Margin="8">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock Text="Navegação" 
+                                      Style="{StaticResource MaterialDesignSubtitle1TextBlock}"
+                                      Margin="16,16,16,8"/>
+                            
+                            <ListBox x:Name="NavigationListBox" 
+                                    SelectionChanged="NavigationListBox_SelectionChanged"
+                                    Style="{StaticResource MaterialDesignNavigationListBox}">
+                                <ListBoxItem>
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon Kind="Home" 
+                                                               Width="24" Height="24" 
+                                                               VerticalAlignment="Center" 
+                                                               Margin="0,0,8,0"/>
+                                        <TextBlock Text="Início" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </ListBoxItem>
+                                
+                                <ListBoxItem>
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon Kind="AccountGroup" 
+                                                               Width="24" Height="24" 
+                                                               VerticalAlignment="Center" 
+                                                               Margin="0,0,8,0"/>
+                                        <TextBlock Text="Candidatos" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </ListBoxItem>
+                                
+                                <ListBoxItem>
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon Kind="AccountTie" 
+                                                               Width="24" Height="24" 
+                                                               VerticalAlignment="Center" 
+                                                               Margin="0,0,8,0"/>
+                                        <TextBlock Text="Responsáveis" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </ListBoxItem>
+                                
+                                <ListBoxItem>
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon Kind="AccountMultiple" 
+                                                               Width="24" Height="24" 
+                                                               VerticalAlignment="Center" 
+                                                               Margin="0,0,8,0"/>
+                                        <TextBlock Text="Grupos" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </ListBoxItem>
+                                
+                                <Separator Style="{StaticResource MaterialDesignSeparator}" Margin="16,8"/>
+                                
+                                <ListBoxItem>
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon Kind="Badge" 
+                                                               Width="24" Height="24" 
+                                                               VerticalAlignment="Center" 
+                                                               Margin="0,0,8,0"/>
+                                        <TextBlock Text="Impressão Crachás" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </ListBoxItem>
+                                
+                                <ListBoxItem>
+                                    <StackPanel Orientation="Horizontal">
+                                        <materialDesign:PackIcon Kind="FileDocument" 
+                                                               Width="24" Height="24" 
+                                                               VerticalAlignment="Center" 
+                                                               Margin="0,0,8,0"/>
+                                        <TextBlock Text="Relatórios" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </ListBoxItem>
+                            </ListBox>
+                        </StackPanel>
+                    </ScrollViewer>
+                </materialDesign:Card>
+
+                <!-- Content Area -->
+                <materialDesign:Card Grid.Column="1" 
+                                    Margin="0,8,8,8">
+                    <ContentControl x:Name="ContentArea">
+                        <!-- Conteúdo padrão -->
+                        <StackPanel VerticalAlignment="Center" 
+                                   HorizontalAlignment="Center">
+                            <materialDesign:PackIcon Kind="Church" 
+                                                   Width="64" Height="64" 
+                                                   HorizontalAlignment="Center"
+                                                   Foreground="{DynamicResource MaterialDesignBodyLight}"/>
+                            <TextBlock Text="Bem-vindo ao Sistema MCC CUR" 
+                                      Style="{StaticResource MaterialDesignHeadline5TextBlock}"
+                                      HorizontalAlignment="Center"
+                                      Margin="0,16,0,8"/>
+                            <TextBlock Text="Selecione uma opção no menu lateral para começar" 
+                                      Style="{StaticResource MaterialDesignBody1TextBlock}"
+                                      HorizontalAlignment="Center"
+                                      Foreground="{DynamicResource MaterialDesignBodyLight}"/>
+                        </StackPanel>
+                    </ContentControl>
+                </materialDesign:Card>
+            </Grid>
+
+            <!-- Status Bar -->
+            <materialDesign:ColorZone Grid.Row="2" 
+                                     Mode="PrimaryDark"
+                                     Padding="8,4">
+                <DockPanel>
+                    <TextBlock Text="Pronto" 
+                              VerticalAlignment="Center"
+                              Style="{StaticResource MaterialDesignCaptionTextBlock}"/>
+                    <TextBlock Text=".NET 9.0 | QuestPDF"
+                              DockPanel.Dock="Right"
+                              VerticalAlignment="Center"
+                              Style="{StaticResource MaterialDesignCaptionTextBlock}"/>
+                </DockPanel>
+            </materialDesign:ColorZone>
+        </Grid>
+    </materialDesign:DialogHost>
+</Window>

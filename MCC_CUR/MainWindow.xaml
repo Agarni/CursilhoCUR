@@ -1,0 +1,106 @@
+﻿<controls:MetroWindow x:Class="MCC_CUR.MainWindow" 
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:local="clr-namespace:MCC_CUR"
+        xmlns:domain="clr-namespace:MCC_CUR.Domain"                     
+        xmlns:controls="http://metro.mahapps.com/winfx/xaml/controls"
+        mc:Ignorable="d" 
+        BorderThickness="1"
+        BorderBrush="{DynamicResource AccentColorBrush}"
+        Title="Movimento de Cursilhos de Cristandade - MCC - CUR" Height="800" Width="1000" WindowStartupLocation="CenterScreen"
+                      
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        Background="{DynamicResource MaterialDesignPaper}"
+        TextElement.FontWeight="Medium"
+        TextElement.FontSize="14"
+        FontFamily="{DynamicResource MaterialDesignFont}"
+        Icon="logoMCC.ico" WindowState="Maximized" Closing="MetroWindow_Closing"
+>
+    <!--<Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <HamburgerMenu:HamburgerMenu Background="#FF1E1E1E" MenuIconColor="White" SelectionIndicatorColor="White" Grid.Column="0"
+                                     MenuItemForeground="White" HorizontalAlignment="Left">
+            <HamburgerMenu:HamburgerMenuItem Text="{Binding NomeCursilho,Mode=OneWay,UpdateSourceTrigger=PropertyChanged}"/>
+            <HamburgerMenu:HamburgerMenuItem Text="Cadastros"/>
+        </HamburgerMenu:HamburgerMenu>
+
+        <Controls:TransitioningContentControl Grid.Column="1" Transition="LeftReplace" 
+                                              Content="{Binding Principal}"/>
+    </Grid>-->
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Button.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Shadows.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.ToggleButton.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <materialDesign:DialogHost Identifier="RootDialog" SnackbarMessageQueue="{Binding ElementName=MainSnackbar, Path=MessageQueue}">
+        <materialDesign:DrawerHost IsLeftDrawerOpen="{Binding ElementName=MenuToggleButton, Path=IsChecked}">
+            <materialDesign:DrawerHost.LeftDrawerContent>
+                <DockPanel MinWidth="200">
+                    <ToggleButton Style="{StaticResource MaterialDesignHamburgerToggleButton}" 
+                                    DockPanel.Dock="Top"
+                                    HorizontalAlignment="Right" Margin="16"
+                                    IsChecked="{Binding ElementName=MenuToggleButton, Path=IsChecked, Mode=TwoWay}" />
+                    <ListBox x:Name="OpcoesListBox" Margin="0 16 0 16" SelectedIndex="0"                         
+                             ItemsSource="{Binding Opcoes}" 
+                             SelectedItem="{Binding OpcaoSelecionada, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                             PreviewMouseLeftButtonUp="UIElement_OnPreviewMouseLeftButtonUp">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate DataType="domain:OpcaoItem">
+                                <TextBlock Text="{Binding Opcao}" Margin="32 0 32 0" />
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </materialDesign:DrawerHost.LeftDrawerContent>
+            <DockPanel>
+                <materialDesign:ColorZone Padding="16" materialDesign:ShadowAssist.ShadowDepth="Depth2"
+                                            Mode="PrimaryMid" DockPanel.Dock="Top">
+                    <DockPanel>
+                        <ToggleButton Style="{StaticResource MaterialDesignHamburgerToggleButton}" IsChecked="False"
+                                        x:Name="MenuToggleButton"/>
+                        <materialDesign:PopupBox DockPanel.Dock="Right" PlacementMode="BottomAndAlignRightEdges" StaysOpen="False">
+                            <StackPanel>
+                                <Button Content="Configurações" Command="{Binding ConfiguracoesCommand}"/>
+                                <Button Content="Imprimir grupos" Command="{Binding CmdImprimeGrupos}"/>
+                            </StackPanel>
+                        </materialDesign:PopupBox>
+                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="22" Text="{Binding NomeCUR, Mode=OneWay,
+                            UpdateSourceTrigger=PropertyChanged}"/>
+                    </DockPanel>
+                </materialDesign:ColorZone>
+                <materialDesign:ColorZone Padding="5" Mode="PrimaryDark" DockPanel.Dock="Top" Margin="5,5,5,1">
+                    <DockPanel>
+                        <TextBlock Text="{Binding ElementName=OpcoesListBox, Path=SelectedItem.Opcao}" 
+                                   FontSize="22" FontStyle="Italic"/>
+                    </DockPanel>
+                </materialDesign:ColorZone>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <!--<ScrollViewer Grid.Row="1" 
+                                  HorizontalScrollBarVisibility="{Binding ElementName=DemoItemsListBox, Path=SelectedItem.HorizontalScrollBarVisibilityRequirement}"
+                                  VerticalScrollBarVisibility="{Binding ElementName=DemoItemsListBox, Path=SelectedItem.VerticalScrollBarVisibilityRequirement}" 
+                                  Padding="{Binding ElementName=OpcoesListBox, Path=SelectedItem.MarginRequirement}">-->
+                        <ContentControl Grid.Row="1" Content="{Binding ElementName=OpcoesListBox, Path=SelectedItem.Content}" />
+                    <!--</ScrollViewer>-->
+                </Grid>
+            </DockPanel>
+        </materialDesign:DrawerHost>
+    </materialDesign:DialogHost>
+</controls:MetroWindow>
