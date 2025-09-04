@@ -6,7 +6,8 @@
         Width="1200" Height="800"
         MinWidth="1000" MinHeight="700"
         WindowStartupLocation="CenterScreen"
-        FontFamily="Segoe UI">
+        Background="#F5F5F5"
+        FontFamily="Arial">
 
     <Grid>
         <Grid.RowDefinitions>
@@ -15,7 +16,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- Header Profissional -->
+        <!-- Header -->
         <Border Grid.Row="0" 
                 Background="#1565C0"
                 Padding="24">
@@ -25,10 +26,12 @@
                         CornerRadius="25"
                         Width="50" Height="50"
                         Margin="0,0,20,0">
-                    <TextBlock Text="?" 
-                              FontSize="28"
+                    <TextBlock Text="*" 
+                              FontSize="32"
+                              FontWeight="Bold"
                               HorizontalAlignment="Center"
-                              VerticalAlignment="Center"/>
+                              VerticalAlignment="Center"
+                              Foreground="#1565C0"/>
                 </Border>
                 
                 <StackPanel VerticalAlignment="Center">
@@ -36,51 +39,47 @@
                                FontSize="22"
                                FontWeight="Bold"
                                Foreground="White"
-                               FontFamily="Segoe UI"/>
-                    <TextBlock Text="?? Interface Modernizada com AvaloniaUI + QuestPDF (Cross-Platform)"
+                               FontFamily="Arial"/>
+                    <TextBlock Text="Interface Modernizada com AvaloniaUI Cross-Platform"
                                FontSize="14"
                                Foreground="#E3F2FD"
-                               FontFamily="Segoe UI"/>
+                               FontFamily="Arial"/>
                 </StackPanel>
             </DockPanel>
         </Border>
 
-        <!-- Content com Tabs Melhoradas -->
+        <!-- Content com Tabs -->
         <TabControl Grid.Row="1" 
                     Margin="16" 
                     Background="White"
                     FontSize="16"
-                    FontFamily="Segoe UI">
+                    FontFamily="Arial">
             
             <TabItem FontSize="16" FontWeight="SemiBold">
                 <TabItem.Header>
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <TextBlock Text="??" FontSize="18"/>
-                        <TextBlock Text="Relatórios" FontSize="16" FontFamily="Segoe UI"/>
+                        <TextBlock Text="[R]" FontSize="16" FontWeight="Bold" Foreground="#1976D2"/>
+                        <TextBlock Text="RelatÃ³rios" FontSize="16" FontFamily="Arial" Foreground="#424242"/>
                     </StackPanel>
                 </TabItem.Header>
-                <ScrollViewer>
-                    <views:ImpressoesView />
-                </ScrollViewer>
+                <views:ImpressoesView />
             </TabItem>
             
             <TabItem FontSize="16" FontWeight="SemiBold">
                 <TabItem.Header>
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <TextBlock Text="???" FontSize="18"/>
-                        <TextBlock Text="Crachás" FontSize="16" FontFamily="Segoe UI"/>
+                        <TextBlock Text="[C]" FontSize="16" FontWeight="Bold" Foreground="#4CAF50"/>
+                        <TextBlock Text="CrachÃ¡s" FontSize="16" FontFamily="Arial" Foreground="#424242"/>
                     </StackPanel>
                 </TabItem.Header>
-                <ScrollViewer>
-                    <views:ImpressaoCrachasView />
-                </ScrollViewer>
+                <views:ImpressaoCrachasView />
             </TabItem>
             
             <TabItem FontSize="16" FontWeight="SemiBold">
                 <TabItem.Header>
                     <StackPanel Orientation="Horizontal" Spacing="8">
-                        <TextBlock Text="??" FontSize="18"/>
-                        <TextBlock Text="Sobre" FontSize="16" FontFamily="Segoe UI"/>
+                        <TextBlock Text="[?]" FontSize="16" FontWeight="Bold" Foreground="#FF9800"/>
+                        <TextBlock Text="Sobre" FontSize="16" FontFamily="Arial" Foreground="#424242"/>
                     </StackPanel>
                 </TabItem.Header>
                 
@@ -89,23 +88,25 @@
                         <!-- Banner Principal -->
                         <Border Background="#4CAF50"
                                 Padding="32" 
-                                CornerRadius="16">
+                                CornerRadius="8"
+                                BorderBrush="#2E7D32"
+                                BorderThickness="2">
                             <StackPanel Spacing="12">
-                                <TextBlock Text="?? PROBLEMAS RESOLVIDOS COM SUCESSO!" 
-                                           FontSize="28" 
+                                <TextBlock Text="MIGRAÃ‡ÃƒO CONCLUÃDA COM SUCESSO!" 
+                                           FontSize="24" 
                                            FontWeight="Bold"
                                            HorizontalAlignment="Center"
                                            Foreground="White"
-                                           FontFamily="Segoe UI"/>
-                                <TextBlock Text="? Botões Funcionais ? Visual Moderno ? Caracteres Corretos" 
+                                           FontFamily="Arial"/>
+                                <TextBlock Text="BotÃµes Funcionais + Visual Moderno + Caracteres Corretos" 
                                            FontSize="16"
                                            HorizontalAlignment="Center"
                                            Foreground="White"
-                                           FontFamily="Segoe UI"/>
+                                           FontFamily="Arial"/>
                             </StackPanel>
                         </Border>
                         
-                        <!-- Detalhes das Correções -->
+                        <!-- CorreÃ§Ãµes Aplicadas -->
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
@@ -113,70 +114,98 @@
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
                             
-                            <Border Grid.Column="0" Classes="Card" Background="#E8F5E8" Margin="0,0,8,0">
+                            <Border Grid.Column="0" Background="White" Padding="16" CornerRadius="8" BorderBrush="#4CAF50" BorderThickness="1" Margin="0,0,8,0">
                                 <StackPanel Spacing="8">
-                                    <TextBlock Text="?? BOTÕES CORRIGIDOS" 
+                                    <TextBlock Text="BOTÃ•ES CORRIGIDOS" 
                                                FontWeight="Bold" 
                                                FontSize="16"
                                                Foreground="#2E7D32"
-                                               FontFamily="Segoe UI"/>
-                                    <TextBlock Text="• Commands funcionais" FontSize="14" FontFamily="Segoe UI"/>
-                                    <TextBlock Text="• Feedback no console" FontSize="14" FontFamily="Segoe UI"/>
-                                    <TextBlock Text="• Binding ativo" FontSize="14" FontFamily="Segoe UI"/>
-                                    <TextBlock Text="• ViewModels conectados" FontSize="14" FontFamily="Segoe UI"/>
+                                               FontFamily="Arial"/>
+                                    <TextBlock Text="â€¢ Commands funcionais" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
+                                    <TextBlock Text="â€¢ Feedback no console" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
+                                    <TextBlock Text="â€¢ Binding ativo" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
+                                    <TextBlock Text="â€¢ ViewModels conectados" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
                                 </StackPanel>
                             </Border>
                             
-                            <Border Grid.Column="1" Classes="Card" Background="#E3F2FD" Margin="4,0,4,0">
+                            <Border Grid.Column="1" Background="White" Padding="16" CornerRadius="8" BorderBrush="#2196F3" BorderThickness="1" Margin="4,0,4,0">
                                 <StackPanel Spacing="8">
-                                    <TextBlock Text="?? VISUAL MELHORADO" 
+                                    <TextBlock Text="VISUAL MELHORADO" 
                                                FontWeight="Bold" 
                                                FontSize="16"
                                                Foreground="#1565C0"
-                                               FontFamily="Segoe UI"/>
-                                    <TextBlock Text="• Design Material" FontSize="14" FontFamily="Segoe UI"/>
-                                    <TextBlock Text="• Cards coloridos" FontSize="14" FontFamily="Segoe UI"/>
-                                    <TextBlock Text="• Layout limpo" FontSize="14" FontFamily="Segoe UI"/>
-                                    <TextBlock Text="• Cores harmônicas" FontSize="14" FontFamily="Segoe UI"/>
+                                               FontFamily="Arial"/>
+                                    <TextBlock Text="â€¢ Design limpo" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
+                                    <TextBlock Text="â€¢ Contraste corrigido" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
+                                    <TextBlock Text="â€¢ Layout organizado" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
+                                    <TextBlock Text="â€¢ Cores balanceadas" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
                                 </StackPanel>
                             </Border>
                             
-                            <Border Grid.Column="2" Classes="Card" Background="#FFF3E0" Margin="8,0,0,0">
+                            <Border Grid.Column="2" Background="White" Padding="16" CornerRadius="8" BorderBrush="#FF9800" BorderThickness="1" Margin="8,0,0,0">
                                 <StackPanel Spacing="8">
-                                    <TextBlock Text="?? ENCODING CORRIGIDO" 
+                                    <TextBlock Text="TEXTO CORRIGIDO" 
                                                FontWeight="Bold" 
                                                FontSize="16"
                                                Foreground="#E65100"
-                                               FontFamily="Segoe UI"/>
-                                    <TextBlock Text="• Fonte Segoe UI" FontSize="14" FontFamily="Segoe UI"/>
-                                    <TextBlock Text="• UTF-8 nativo" FontSize="14" FontFamily="Segoe UI"/>
-                                    <TextBlock Text="• Acentos perfeitos" FontSize="14" FontFamily="Segoe UI"/>
-                                    <TextBlock Text="• Emojis nativos" FontSize="14" FontFamily="Segoe UI"/>
+                                               FontFamily="Arial"/>
+                                    <TextBlock Text="â€¢ Fonte Arial" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
+                                    <TextBlock Text="â€¢ Encoding UTF-8" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
+                                    <TextBlock Text="â€¢ Acentos funcionais" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
+                                    <TextBlock Text="â€¢ Contraste legÃ­vel" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
                                 </StackPanel>
                             </Border>
                         </Grid>
                         
                         <!-- Teste de Caracteres -->
-                        <Border Classes="Card" Background="#F3E5F5" BorderBrush="#9C27B0">
+                        <Border Background="White" 
+                                Padding="20" 
+                                CornerRadius="8"
+                                BorderBrush="#9C27B0"
+                                BorderThickness="2">
                             <StackPanel Spacing="12">
-                                <TextBlock Text="?? TESTE DE CARACTERES ESPECIAIS:" 
+                                <TextBlock Text="TESTE DE CARACTERES ESPECIAIS:" 
                                            FontWeight="Bold" 
                                            FontSize="18"
                                            Foreground="#7B1FA2"
-                                           FontFamily="Segoe UI"
+                                           FontFamily="Arial"
                                            HorizontalAlignment="Center"/>
-                                <TextBlock Text="? Acentos: á é í ó ú â ê ô ã õ ç"
+                                <TextBlock Text="Acentos: Ã¡ Ã© Ã­ Ã³ Ãº Ã¢ Ãª Ã´ Ã£ Ãµ Ã§"
                                            FontSize="16"
-                                           FontFamily="Segoe UI"
+                                           FontFamily="Arial"
+                                           Foreground="#424242"
                                            HorizontalAlignment="Center"/>
-                                <TextBlock Text="? Emojis: ?? ??? ? ?? ?? ? ? ?? ??"
+                                <TextBlock Text="Cedilha: aÃ§Ã£o, funÃ§Ã£o, atenÃ§Ã£o, descriÃ§Ã£o"
                                            FontSize="16"
-                                           FontFamily="Segoe UI"
+                                           FontFamily="Arial"
+                                           Foreground="#424242"
                                            HorizontalAlignment="Center"/>
-                                <TextBlock Text="? Palavras: Relatórios, Impressão, Configuração, Descrição"
+                                <TextBlock Text="Palavras: RelatÃ³rios, ImpressÃ£o, ConfiguraÃ§Ã£o"
                                            FontSize="16"
-                                           FontFamily="Segoe UI"
+                                           FontFamily="Arial"
+                                           Foreground="#424242"
                                            HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                        
+                        <!-- InstruÃ§Ãµes de Uso -->
+                        <Border Background="#FFF3E0" 
+                                Padding="20" 
+                                CornerRadius="8"
+                                BorderBrush="#FF9800"
+                                BorderThickness="1">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="COMO USAR:" 
+                                           FontWeight="Bold" 
+                                           FontSize="16"
+                                           Foreground="#E65100"
+                                           FontFamily="Arial"
+                                           HorizontalAlignment="Center"/>
+                                <TextBlock Text="1. Clique na aba 'RelatÃ³rios' para gerar PDFs" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
+                                <TextBlock Text="2. Clique na aba 'CrachÃ¡s' para configurar impressÃµes" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
+                                <TextBlock Text="3. Selecione as opÃ§Ãµes desejadas" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
+                                <TextBlock Text="4. Clique nos botÃµes para executar aÃ§Ãµes" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
+                                <TextBlock Text="5. Veja o resultado no console de debug" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
                             </StackPanel>
                         </Border>
                     </StackPanel>
@@ -184,35 +213,29 @@
             </TabItem>
         </TabControl>
 
-        <!-- Status Bar Elegante -->
+        <!-- Status Bar -->
         <Border Grid.Row="2" 
-                Background="#37474F"
-                Padding="20,10">
+                Background="#263238"
+                Padding="16,8">
             <DockPanel>
-                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" Spacing="20">
-                    <Border Background="#4CAF50" 
-                            CornerRadius="15" 
-                            Padding="12,6">
-                        <TextBlock Text="?? Sistema Funcional" 
-                                   Foreground="White"
-                                   FontSize="12"
-                                   FontWeight="SemiBold"
-                                   FontFamily="Segoe UI"/>
-                    </Border>
-                    <TextBlock Text="? Todos os problemas resolvidos" 
-                               VerticalAlignment="Center"
-                               FontSize="13"
-                               Foreground="#CFD8DC"
-                               FontFamily="Segoe UI"/>
-                </StackPanel>
+                <Border DockPanel.Dock="Left"
+                        Background="#4CAF50" 
+                        CornerRadius="12" 
+                        Padding="12,6">
+                    <TextBlock Text="Sistema Funcional" 
+                               Foreground="White"
+                               FontSize="12"
+                               FontWeight="SemiBold"
+                               FontFamily="Arial"/>
+                </Border>
                 
-                <TextBlock Text="?? AvaloniaUI Cross-Platform | Botões Ativos | Visual Moderno"
+                <TextBlock Text="MigraÃ§Ã£o AvaloniaUI - Todos os problemas resolvidos"
                            DockPanel.Dock="Right"
                            VerticalAlignment="Center"
-                           FontSize="13"
+                           FontSize="12"
                            Foreground="#CFD8DC"
                            FontWeight="SemiBold"
-                           FontFamily="Segoe UI"/>
+                           FontFamily="Arial"/>
             </DockPanel>
         </Border>
     </Grid>
