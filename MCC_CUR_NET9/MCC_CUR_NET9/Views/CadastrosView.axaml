@@ -73,127 +73,190 @@
                     <ItemsControl ItemsSource="{Binding Cidades}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <Button Command="{Binding $parent[UserControl].DataContext.SelecionarCidadeCommand}"
-                                        CommandParameter="{Binding}"
-                                        Background="Transparent"
-                                        BorderThickness="0"
-                                        Padding="16,12"
+                                <Border Name="CidadeBorder"
                                         CornerRadius="8"
                                         Margin="8,4"
-                                        HorizontalAlignment="Stretch"
-                                        HorizontalContentAlignment="Left">
-                                    <Button.Styles>
-                                        <Style Selector="Button:pointerover">
+                                        Padding="16,12"
+                                        BorderThickness="2">
+                                    <Border.Background>
+                                        <MultiBinding Converter="{x:Static converters:GeneralConverters.ItemSelected}" ConverterParameter="Background">
+                                            <Binding />
+                                            <Binding Path="$parent[UserControl].DataContext.CidadeSelecionada" />
+                                        </MultiBinding>
+                                    </Border.Background>
+                                    <Border.BorderBrush>
+                                        <MultiBinding Converter="{x:Static converters:GeneralConverters.ItemSelected}" ConverterParameter="Border">
+                                            <Binding />
+                                            <Binding Path="$parent[UserControl].DataContext.CidadeSelecionada" />
+                                        </MultiBinding>
+                                    </Border.BorderBrush>
+                                    <Border.Styles>
+                                        <Style Selector="Border:pointerover">
                                             <Setter Property="Background" Value="#E3F2FD" />
+                                            <Setter Property="BorderBrush" Value="#90CAF9" />
                                         </Style>
-                                    </Button.Styles>
+                                    </Border.Styles>
                                     
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto" />
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="Auto" />
-                                        </Grid.ColumnDefinitions>
+                                    <Button Command="{Binding $parent[UserControl].DataContext.SelecionarCidadeCommand}"
+                                            CommandParameter="{Binding}"
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            HorizontalAlignment="Stretch"
+                                            HorizontalContentAlignment="Left"
+                                            Padding="0">
                                         
-                                        <TextBlock Grid.Column="0" 
-                                                   Text="🏙️" 
-                                                   FontSize="16" 
-                                                   VerticalAlignment="Center" 
-                                                   Margin="0,0,12,0" />
-                                        
-                                        <TextBlock Grid.Column="1"
-                                                   Text="{Binding NomeCidade}" 
-                                                   FontSize="14" 
-                                                   FontWeight="Medium"
-                                                   VerticalAlignment="Center"
-                                                   FontFamily="Arial"
-                                                   Foreground="#2C3E50" />
-                                        
-                                        <Border Grid.Column="2"
-                                                Background="#E8F5E8"
-                                                CornerRadius="12"
-                                                Padding="6,2">
-                                            <TextBlock Text="●" 
-                                                       FontSize="10" 
-                                                       Foreground="#4CAF50"
-                                                       VerticalAlignment="Center" />
-                                        </Border>
-                                    </Grid>
-                                </Button>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            
+                                            <TextBlock Grid.Column="0" 
+                                                       Text="🌆" 
+                                                       FontSize="16"
+                                                       VerticalAlignment="Center" 
+                                                       Margin="0,0,12,0" />
+                                            
+                                            <TextBlock Grid.Column="1"
+                                                       Text="{Binding NomeCidade}" 
+                                                       FontSize="14" 
+                                                       FontWeight="Medium"
+                                                       VerticalAlignment="Center"
+                                                       FontFamily="Arial"
+                                                       Foreground="#2C3E50" />
+                                            
+                                            <Border Grid.Column="2"
+                                                    Background="#E8F5E8"
+                                                    CornerRadius="12"
+                                                    Padding="6,2">
+                                                <TextBlock Text="✓" 
+                                                           FontSize="12" 
+                                                           FontWeight="Bold"
+                                                           Foreground="#4CAF50"
+                                                           VerticalAlignment="Center" />
+                                            </Border>
+                                        </Grid>
+                                    </Button>
+                                </Border>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
                 </ScrollViewer>
 
-                <!-- Botões de Ação para Cidades -->
+                <!-- Botões de Ação para Cidades - Com Ícones Unicode -->
                 <StackPanel Grid.Row="3" 
                            Orientation="Horizontal" 
                            HorizontalAlignment="Center"
-                           Spacing="12" 
+                           Spacing="16" 
                            Margin="16,20">
                     
-                    <Button Command="{Binding NovaCidadeCommand}"
-                            Width="45" Height="45"
-                            CornerRadius="22"
-                            ToolTip.Tip="Nova Cidade"
+                    <!-- Botão Nova Cidade -->
+                    <Border CornerRadius="25" 
                             Background="#4CAF50"
-                            Foreground="White"
-                            BorderThickness="0">
-                        <Button.Styles>
-                            <Style Selector="Button:pointerover">
-                                <Setter Property="Background" Value="#45A049" />
-                            </Style>
-                        </Button.Styles>
-                        <TextBlock Text="➕" FontSize="20" HorizontalAlignment="Center" />
-                    </Button>
+                            BoxShadow="0 2 8 0.15 #4CAF50">
+                        <Button Command="{Binding NovaCidadeCommand}"
+                                Width="50" Height="50"
+                                CornerRadius="25"
+                                ToolTip.Tip="Nova Cidade"
+                                Background="Transparent"
+                                Foreground="White"
+                                BorderThickness="0">
+                            <Button.Styles>
+                                <Style Selector="Button:pointerover">
+                                    <Setter Property="Background" Value="#40FFFFFF" />
+                                </Style>
+                                <Style Selector="Button:pressed">
+                                    <Setter Property="Background" Value="#20FFFFFF" />
+                                </Style>
+                            </Button.Styles>
+                            <TextBlock Text="✚" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" />
+                        </Button>
+                    </Border>
 
-                    <Button Command="{Binding EditarCidadeCommand}"
-                            CommandParameter="{Binding CidadeSelecionada}"
-                            Width="45" Height="45"
-                            CornerRadius="22"
-                            ToolTip.Tip="Editar Cidade"
+                    <!-- Botão Editar Cidade -->
+                    <Border CornerRadius="25" 
                             Background="#FF9800"
-                            Foreground="White"
-                            BorderThickness="0">
-                        <Button.Styles>
-                            <Style Selector="Button:pointerover">
-                                <Setter Property="Background" Value="#F57C00" />
-                            </Style>
-                        </Button.Styles>
-                        <TextBlock Text="✏️" FontSize="18" HorizontalAlignment="Center" />
-                    </Button>
+                            BoxShadow="0 2 8 0.15 #FF9800">
+                        <Button Command="{Binding EditarCidadeCommand}"
+                                CommandParameter="{Binding CidadeSelecionada}"
+                                Width="50" Height="50"
+                                CornerRadius="25"
+                                ToolTip.Tip="Editar Cidade"
+                                Background="Transparent"
+                                Foreground="White"
+                                BorderThickness="0"
+                                IsEnabled="{Binding CidadeSelecionada, Converter={x:Static converters:GeneralConverters.NotNull}}">
+                            <Button.Styles>
+                                <Style Selector="Button:pointerover">
+                                    <Setter Property="Background" Value="#40FFFFFF" />
+                                </Style>
+                                <Style Selector="Button:pressed">
+                                    <Setter Property="Background" Value="#20FFFFFF" />
+                                </Style>
+                                <Style Selector="Button:disabled">
+                                    <Setter Property="Opacity" Value="0.5" />
+                                </Style>
+                            </Button.Styles>
+                            <TextBlock Text="✏" FontSize="20" HorizontalAlignment="Center" />
+                        </Button>
+                    </Border>
 
-                    <Button Command="{Binding VisualizarCidadeCommand}"
-                            CommandParameter="{Binding CidadeSelecionada}"
-                            Width="45" Height="45"
-                            CornerRadius="22"
-                            ToolTip.Tip="Visualizar Cidade"
+                    <!-- Botão Visualizar Cidade -->
+                    <Border CornerRadius="25" 
                             Background="#2196F3"
-                            Foreground="White"
-                            BorderThickness="0">
-                        <Button.Styles>
-                            <Style Selector="Button:pointerover">
-                                <Setter Property="Background" Value="#1976D2" />
-                            </Style>
-                        </Button.Styles>
-                        <TextBlock Text="👁️" FontSize="18" HorizontalAlignment="Center" />
-                    </Button>
+                            BoxShadow="0 2 8 0.15 #2196F3">
+                        <Button Command="{Binding VisualizarCidadeCommand}"
+                                CommandParameter="{Binding CidadeSelecionada}"
+                                Width="50" Height="50"
+                                CornerRadius="25"
+                                ToolTip.Tip="Visualizar Cidade"
+                                Background="Transparent"
+                                Foreground="White"
+                                BorderThickness="0"
+                                IsEnabled="{Binding CidadeSelecionada, Converter={x:Static converters:GeneralConverters.NotNull}}">
+                            <Button.Styles>
+                                <Style Selector="Button:pointerover">
+                                    <Setter Property="Background" Value="#40FFFFFF" />
+                                </Style>
+                                <Style Selector="Button:pressed">
+                                    <Setter Property="Background" Value="#20FFFFFF" />
+                                </Style>
+                                <Style Selector="Button:disabled">
+                                    <Setter Property="Opacity" Value="0.5" />
+                                </Style>
+                            </Button.Styles>
+                            <TextBlock Text="👁" FontSize="20" HorizontalAlignment="Center" />
+                        </Button>
+                    </Border>
 
-                    <Button Command="{Binding ExcluirCidadeCommand}"
-                            CommandParameter="{Binding CidadeSelecionada}"
-                            Width="45" Height="45"
-                            CornerRadius="22"
-                            ToolTip.Tip="Excluir Cidade"
+                    <!-- Botão Excluir Cidade -->
+                    <Border CornerRadius="25" 
                             Background="#F44336"
-                            Foreground="White"
-                            BorderThickness="0">
-                        <Button.Styles>
-                            <Style Selector="Button:pointerover">
-                                <Setter Property="Background" Value="#D32F2F" />
-                            </Style>
-                        </Button.Styles>
-                        <TextBlock Text="🗑️" FontSize="18" HorizontalAlignment="Center" />
-                    </Button>
+                            BoxShadow="0 2 8 0.15 #F44336">
+                        <Button Command="{Binding ExcluirCidadeCommand}"
+                                CommandParameter="{Binding CidadeSelecionada}"
+                                Width="50" Height="50"
+                                CornerRadius="25"
+                                ToolTip.Tip="Excluir Cidade"
+                                Background="Transparent"
+                                Foreground="White"
+                                BorderThickness="0"
+                                IsEnabled="{Binding CidadeSelecionada, Converter={x:Static converters:GeneralConverters.NotNull}}">
+                            <Button.Styles>
+                                <Style Selector="Button:pointerover">
+                                    <Setter Property="Background" Value="#40FFFFFF" />
+                                </Style>
+                                <Style Selector="Button:pressed">
+                                    <Setter Property="Background" Value="#20FFFFFF" />
+                                </Style>
+                                <Style Selector="Button:disabled">
+                                    <Setter Property="Opacity" Value="0.5" />
+                                </Style>
+                            </Button.Styles>
+                            <TextBlock Text="🗑" FontSize="18" HorizontalAlignment="Center" />
+                        </Button>
+                    </Border>
                 </StackPanel>
             </Grid>
         </Border>
@@ -269,16 +332,34 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         
-                        <TextBox Grid.Column="0"
-                                 Text="{Binding FiltroTexto}"
-                                 Watermark="🔍 Buscar por nome ou telefone..."
-                                 Background="White"
-                                 BorderThickness="2"
-                                 BorderBrush="#DDD"
-                                 CornerRadius="10"
-                                 Padding="16,12"
-                                 FontSize="14"
-                                 FontFamily="Arial" />
+                        <Border Grid.Column="0" 
+                                Background="White"
+                                BorderThickness="2"
+                                BorderBrush="#DDD"
+                                CornerRadius="10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                
+                                <TextBlock Grid.Column="0" 
+                                           Text="🔍" 
+                                           FontSize="16" 
+                                           Foreground="#666"
+                                           Margin="16,0,8,0"
+                                           VerticalAlignment="Center" />
+                                
+                                <TextBox Grid.Column="1"
+                                         Text="{Binding FiltroTexto}"
+                                         Watermark="Buscar por nome ou telefone..."
+                                         Background="Transparent"
+                                         BorderThickness="0"
+                                         Padding="8,12"
+                                         FontSize="14"
+                                         FontFamily="Arial" />
+                            </Grid>
+                        </Border>
                         
                         <TextBlock Grid.Column="1"
                                    Text="{Binding CidadeSelecionada.NomeCidade}"
@@ -295,27 +376,37 @@
                     <ItemsControl ItemsSource="{Binding CursilhistasFiltrados}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <Button Command="{Binding $parent[UserControl].DataContext.SelecionarCursilhistaCommand}"
-                                        CommandParameter="{Binding}"
-                                        Background="Transparent"
-                                        BorderThickness="0"
-                                        Padding="20,16"
-                                        HorizontalAlignment="Stretch"
-                                        HorizontalContentAlignment="Stretch">
-                                    <Button.Styles>
-                                        <Style Selector="Button:pointerover">
-                                            <Setter Property="Background" Value="#F5F5F5" />
+                                <Border Name="CursilhistaBorder"
+                                        BorderThickness="0,0,0,1"
+                                        BorderBrush="#F0F0F0"
+                                        Padding="20,16">
+                                    <Border.Background>
+                                        <MultiBinding Converter="{x:Static converters:GeneralConverters.ItemSelected}" ConverterParameter="CursilhistaBackground">
+                                            <Binding />
+                                            <Binding Path="$parent[UserControl].DataContext.CursilhistaSelecionado" />
+                                        </MultiBinding>
+                                    </Border.Background>
+                                    <Border.Styles>
+                                        <Style Selector="Border:pointerover">
+                                            <Setter Property="Background" Value="#F8FFF8" />
                                         </Style>
-                                    </Button.Styles>
+                                    </Border.Styles>
 
-                                    <Border BorderThickness="0,0,0,1"
-                                            BorderBrush="#F0F0F0">
+                                    <Button Command="{Binding $parent[UserControl].DataContext.SelecionarCursilhistaCommand}"
+                                            CommandParameter="{Binding}"
+                                            Background="Transparent"
+                                            BorderThickness="0"
+                                            Padding="0"
+                                            HorizontalAlignment="Stretch"
+                                            HorizontalContentAlignment="Stretch">
+
                                         <Grid>
                                             <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="*" MinWidth="200" />
-                                                <ColumnDefinition Width="140" />
+                                                <ColumnDefinition Width="*" MinWidth="180" />
                                                 <ColumnDefinition Width="120" />
-                                                <ColumnDefinition Width="80" />
+                                                <ColumnDefinition Width="100" />
+                                                <ColumnDefinition Width="60" />
+                                                <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
                                             
                                             <StackPanel Grid.Column="0" Spacing="4">
@@ -330,19 +421,29 @@
                                                            FontFamily="Arial" />
                                             </StackPanel>
                                             
-                                            <TextBlock Grid.Column="1"
-                                                       Text="{Binding Telefones}" 
-                                                       FontSize="13" 
-                                                       FontFamily="Consolas"
-                                                       Foreground="#5D4037"
-                                                       VerticalAlignment="Center" />
+                                            <StackPanel Grid.Column="1" 
+                                                       Orientation="Horizontal" 
+                                                       Spacing="4"
+                                                       VerticalAlignment="Center">
+                                                <TextBlock Text="📞" FontSize="12" />
+                                                <TextBlock Text="{Binding Telefones}" 
+                                                           FontSize="13" 
+                                                           FontFamily="Consolas"
+                                                           Foreground="#5D4037"
+                                                           VerticalAlignment="Center" />
+                                            </StackPanel>
                                             
-                                            <TextBlock Grid.Column="2"
-                                                       Text="{Binding CandidatoCidade.NomeCidade}" 
-                                                       FontSize="13" 
-                                                       FontFamily="Arial"
-                                                       Foreground="#1976D2"
-                                                       VerticalAlignment="Center" />
+                                            <StackPanel Grid.Column="2" 
+                                                       Orientation="Horizontal" 
+                                                       Spacing="0"
+                                                       VerticalAlignment="Center">
+                                                <TextBlock Text="📍" FontSize="12" Margin="10,0,0,0"/>
+                                                <TextBlock Text="{Binding CandidatoCidade.NomeCidade}" 
+                                                           FontSize="13" 
+                                                           FontFamily="Arial"
+                                                           Foreground="#1976D2"
+                                                           VerticalAlignment="Center" />
+                                            </StackPanel>
                                             
                                             <Border Grid.Column="3"
                                                     Background="#E8F5E8"
@@ -357,110 +458,76 @@
                                                            FontFamily="Arial"
                                                            HorizontalAlignment="Center" />
                                             </Border>
+
+                                            <!-- Botões de Ação Inline - Com Ícones Unicode -->
+                                            <StackPanel Grid.Column="4" 
+                                                       Orientation="Horizontal" 
+                                                       Spacing="6"
+                                                       VerticalAlignment="Center"
+                                                       Margin="12,0,0,0">
+                                                
+                                                <!-- Botão Editar -->
+												<Button Command="{Binding $parent[UserControl].DataContext.EditarCursilhistaCommand}"
+                                                        CommandParameter="{Binding}"
+                                                        Width="80" Height="32"
+														Classes="liquidglass"
+                                                        ToolTip.Tip="Editar Cursilhista"
+														Background="#40002BF3">
+													Editar
+												</Button>
+
+                                                <!-- Botão Excluir -->
+                                                <Button Command="{Binding $parent[UserControl].DataContext.ExcluirCursilhistaCommand}"
+                                                        CommandParameter="{Binding}"
+                                                        Width="32" Height="32"
+                                                        ToolTip.Tip="Excluir Cursilhista"
+                                                        Classes="liquidglass">
+                                                    <Button.Styles>
+                                                        <Style Selector="Button:pointerover">
+                                                            <Setter Property="Background" Value="#40FFFFFF" />
+                                                        </Style>
+                                                    </Button.Styles>
+                                                    <TextBlock Text="🗑" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                </Button>
+                                            </StackPanel>
                                         </Grid>
-                                    </Border>
-                                </Button>
+                                    </Button>
+                                </Border>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
                 </ScrollViewer>
 
-                <!-- Botões de Ação para Cursilhistas -->
+                <!-- Botão Novo Cursilhista -->
                 <Border Grid.Row="3" 
                         Background="#F8F9FA"
                         CornerRadius="0,0,12,12"
                         Padding="24,20">
-                    <StackPanel Orientation="Horizontal" 
-                               HorizontalAlignment="Center"
-                               Spacing="16">
-                        
+                    <Border CornerRadius="25" 
+                            Background="#4CAF50"
+                            BoxShadow="0 3 12 0.2 #4CAF50" 
+                            HorizontalAlignment="Center">
                         <Button Command="{Binding NovoCursilhistaCommand}"
-                                Padding="20,14"
-                                CornerRadius="10"
-                                FontSize="14"
+                                Padding="32,18"
+                                CornerRadius="25"
+                                FontSize="16"
                                 FontWeight="SemiBold"
                                 FontFamily="Arial"
-                                Background="#4CAF50"
+                                Background="Transparent"
                                 Foreground="White"
                                 BorderThickness="0">
                             <Button.Styles>
                                 <Style Selector="Button:pointerover">
-                                    <Setter Property="Background" Value="#45A049" />
+                                    <Setter Property="Background" Value="#40FFFFFF" />
                                 </Style>
                             </Button.Styles>
                             
-                            <StackPanel Orientation="Horizontal" Spacing="10">
-                                <TextBlock Text="➕" FontSize="16" VerticalAlignment="Center" />
-                                <TextBlock Text="Novo" VerticalAlignment="Center" />
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <TextBlock Text="➕" FontSize="20" FontWeight="Bold" VerticalAlignment="Center" />
+                                <TextBlock Text="NOVO CURSILHISTA" VerticalAlignment="Center" />
                             </StackPanel>
                         </Button>
-
-                        <Button Command="{Binding EditarCursilhistaCommand}"
-                                CommandParameter="{Binding CursilhistaSelecionado}"
-                                Padding="20,14"
-                                CornerRadius="10"
-                                FontSize="14"
-                                FontWeight="SemiBold"
-                                FontFamily="Arial"
-                                Background="#FF9800"
-                                Foreground="White"
-                                BorderThickness="0">
-                            <Button.Styles>
-                                <Style Selector="Button:pointerover">
-                                    <Setter Property="Background" Value="#F57C00" />
-                                </Style>
-                            </Button.Styles>
-                            
-                            <StackPanel Orientation="Horizontal" Spacing="10">
-                                <TextBlock Text="✏️" FontSize="16" VerticalAlignment="Center" />
-                                <TextBlock Text="Editar" VerticalAlignment="Center" />
-                            </StackPanel>
-                        </Button>
-
-                        <Button Command="{Binding VisualizarCursilhistaCommand}"
-                                CommandParameter="{Binding CursilhistaSelecionado}"
-                                Padding="20,14"
-                                CornerRadius="10"
-                                FontSize="14"
-                                FontWeight="SemiBold"
-                                FontFamily="Arial"
-                                Background="#2196F3"
-                                Foreground="White"
-                                BorderThickness="0">
-                            <Button.Styles>
-                                <Style Selector="Button:pointerover">
-                                    <Setter Property="Background" Value="#1976D2" />
-                                </Style>
-                            </Button.Styles>
-                            
-                            <StackPanel Orientation="Horizontal" Spacing="10">
-                                <TextBlock Text="👁️" FontSize="16" VerticalAlignment="Center" />
-                                <TextBlock Text="Ver" VerticalAlignment="Center" />
-                            </StackPanel>
-                        </Button>
-
-                        <Button Command="{Binding ExcluirCursilhistaCommand}"
-                                CommandParameter="{Binding CursilhistaSelecionado}"
-                                Padding="20,14"
-                                CornerRadius="10"
-                                FontSize="14"
-                                FontWeight="SemiBold"
-                                FontFamily="Arial"
-                                Background="#F44336"
-                                Foreground="White"
-                                BorderThickness="0">
-                            <Button.Styles>
-                                <Style Selector="Button:pointerover">
-                                    <Setter Property="Background" Value="#D32F2F" />
-                                </Style>
-                            </Button.Styles>
-                            
-                            <StackPanel Orientation="Horizontal" Spacing="10">
-                                <TextBlock Text="🗑️" FontSize="16" VerticalAlignment="Center" />
-                                <TextBlock Text="Excluir" VerticalAlignment="Center" />
-                            </StackPanel>
-                        </Button>
-                    </StackPanel>
+                    </Border>
                 </Border>
             </Grid>
         </Border>
@@ -583,7 +650,10 @@
                                             <Setter Property="Background" Value="#757575" />
                                         </Style>
                                     </Button.Styles>
-                                    <TextBlock Text="Cancelar" />
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="❌" FontSize="16" />
+                                        <TextBlock Text="Cancelar" />
+                                    </StackPanel>
                                 </Button>
 
                                 <Button Command="{Binding SalvarCidadeCommand}"
@@ -601,7 +671,10 @@
                                             <Setter Property="Background" Value="#45A049" />
                                         </Style>
                                     </Button.Styles>
-                                    <TextBlock Text="Salvar" />
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="✅" FontSize="16" />
+                                        <TextBlock Text="Salvar" />
+                                    </StackPanel>
                                 </Button>
                             </StackPanel>
                         </Border>
@@ -644,7 +717,7 @@
                                 </Grid.ColumnDefinitions>
                                 
                                 <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12">
-                                    <TextBlock Text="👥" FontSize="24" VerticalAlignment="Center" />
+                                    <TextBlock Text="👤" FontSize="24" VerticalAlignment="Center" />
                                     <TextBlock Text="{Binding TituloPopupCursilhista}" 
                                                FontSize="20" 
                                                FontWeight="Bold" 
@@ -678,11 +751,14 @@
                                 <StackPanel Spacing="20">
                                     <!-- Dados Básicos -->
                                     <StackPanel Spacing="16">
-                                        <TextBlock Text="📋 Dados Pessoais" 
-                                                   FontWeight="Bold" 
-                                                   FontSize="18"
-                                                   Foreground="#4CAF50"
-                                                   FontFamily="Arial" />
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <TextBlock Text="📋" FontSize="18" />
+                                            <TextBlock Text="Dados Pessoais" 
+                                                       FontWeight="Bold" 
+                                                       FontSize="18"
+                                                       Foreground="#4CAF50"
+                                                       FontFamily="Arial" />
+                                        </StackPanel>
                                         
                                         <Grid>
                                             <Grid.ColumnDefinitions>
@@ -739,11 +815,14 @@
 
                                     <!-- Dados Complementares -->
                                     <StackPanel Spacing="16">
-                                        <TextBlock Text="🏙️ Localização" 
-                                                   FontWeight="Bold" 
-                                                   FontSize="18"
-                                                   Foreground="#4CAF50"
-                                                   FontFamily="Arial" />
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <TextBlock Text="📍" FontSize="18" />
+                                            <TextBlock Text="Localização" 
+                                                       FontWeight="Bold" 
+                                                       FontSize="18"
+                                                       Foreground="#4CAF50"
+                                                       FontFamily="Arial" />
+                                        </StackPanel>
                                         
                                         <Grid>
                                             <Grid.ColumnDefinitions>
@@ -799,7 +878,10 @@
                                             <Setter Property="Background" Value="#757575" />
                                         </Style>
                                     </Button.Styles>
-                                    <TextBlock Text="Cancelar" />
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="❌" FontSize="16" />
+                                        <TextBlock Text="Cancelar" />
+                                    </StackPanel>
                                 </Button>
 
                                 <Button Command="{Binding SalvarCursilhistaCommand}"
@@ -817,7 +899,10 @@
                                             <Setter Property="Background" Value="#45A049" />
                                         </Style>
                                     </Button.Styles>
-                                    <TextBlock Text="Salvar" />
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="✅" FontSize="16" />
+                                        <TextBlock Text="Salvar" />
+                                    </StackPanel>
                                 </Button>
                             </StackPanel>
                         </Border>

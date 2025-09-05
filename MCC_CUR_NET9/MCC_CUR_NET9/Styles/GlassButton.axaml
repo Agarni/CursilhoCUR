@@ -1,0 +1,73 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Botão no estilo "Liquid Glass" -->
+  <Style Selector="Button.liquidglass">
+    <Setter Property="Foreground" Value="{DynamicResource ThemeForegroundBrush}"/>
+    <Setter Property="CornerRadius" Value="16"/>
+    <Setter Property="Padding" Value="14,8"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="BorderBrush">
+      <Setter.Value>
+        <SolidColorBrush Color="#80FFFFFF"/>
+      </Setter.Value>
+    </Setter>
+
+    <!-- Vidro translúcido com leve gradiente -->
+    <Setter Property="Background">
+      <Setter.Value>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1" Opacity="0.85">
+          <GradientStop Offset="0" Color="#80FFFFFF"/>
+          <GradientStop Offset="1" Color="#40FFFFFF"/>
+        </LinearGradientBrush>
+      </Setter.Value>
+    </Setter>
+
+    <Setter Property="Template">
+		<ControlTemplate>
+			<Border Background="{TemplateBinding Background}"
+					BorderBrush="{TemplateBinding BorderBrush}"
+					BorderThickness="{TemplateBinding BorderThickness}"
+					CornerRadius="{TemplateBinding CornerRadius}">
+				<ContentPresenter
+					Content="{TemplateBinding Content}"
+					ContentTemplate="{TemplateBinding ContentTemplate}"
+					Foreground="{TemplateBinding Foreground}"
+				HorizontalAlignment="Center"
+				VerticalAlignment="Center"
+				RecognizesAccessKey="True"/>
+			</Border>
+		</ControlTemplate>
+    </Setter>
+  </Style>
+
+  <!-- Estados -->
+  <Style Selector="Button.liquidglass:pointerover">
+    <Setter Property="Background">
+      <Setter.Value>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1" Opacity="0.95">
+          <GradientStop Offset="0" Color="#A0FFFFFF"/>
+          <GradientStop Offset="1" Color="#60FFFFFF"/>
+        </LinearGradientBrush>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="BorderBrush" Value="#B0F2F2F2"/>
+  </Style>
+
+  <Style Selector="Button.liquidglass:pressed">
+    <Setter Property="Background">
+      <Setter.Value>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1" Opacity="1">
+          <GradientStop Offset="0" Color="#E0FFFFFF"/>
+          <GradientStop Offset="1" Color="#90FFFFFF"/>
+        </LinearGradientBrush>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="BorderBrush" Value="#FFFFFFFF"/>
+  </Style>
+
+  <Style Selector="Button.liquidglass:disabled">
+    <Setter Property="Opacity" Value="0.6"/>
+  </Style>
+
+</Styles>

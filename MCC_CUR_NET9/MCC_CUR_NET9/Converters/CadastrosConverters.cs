@@ -81,9 +81,78 @@ public class IntToBoolConverter : IValueConverter
     }
 }
 
+// Converter simples para destaque de seleção - usando item comparado com selecionado
+public class ItemSelectedConverter : IMultiValueConverter
+{
+    public object? Convert(IList<object?> values, Type targetType, object? parameter, CultureInfo culture)
+    {
+        if (values.Count >= 2 && values[0] != null && values[1] != null)
+        {
+            // Compara se o item atual é igual ao item selecionado
+            bool isSelected = ReferenceEquals(values[0], values[1]) || values[0].Equals(values[1]);
+            
+            if (parameter?.ToString() == "Background")
+            {
+                return isSelected ? Brush.Parse("#E3F2FD") : Brush.Parse("Transparent");
+            }
+            else if (parameter?.ToString() == "Border")
+            {
+                return isSelected ? Brush.Parse("#2196F3") : Brush.Parse("Transparent");
+            }
+            else if (parameter?.ToString() == "CursilhistaBackground")
+            {
+                return isSelected ? Brush.Parse("#E8F5E8") : Brush.Parse("Transparent");
+            }
+        }
+        return Brush.Parse("Transparent");
+    }
+}
+
+// Converter para indicar se uma cidade tem cursilhistas
+public class CidadeComCursilhistasConverter : IValueConverter
+{
+    public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        if (value is int count)
+        {
+            return count > 0 ? Brush.Parse("#4CAF50") : Brush.Parse("#9E9E9E");
+        }
+        return Brush.Parse("#9E9E9E");
+    }
+
+    public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        throw new NotImplementedException();
+    }
+}
+
+// Converter para status de ativo/inativo
+public class StatusAtivoConverter : IValueConverter
+{
+    public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        if (value is bool isAtivo && isAtivo)
+        {
+            return "Ativo";
+        }
+        else if (value is int intValue && intValue != 0)
+        {
+            return "Ativo";
+        }
+        return "Inativo";
+    }
+
+    public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        return value?.ToString()?.ToLower() == "ativo";
+    }
+}
+
+// Converters estáticos para uso fácil
 public static class BooleanConverters
 {
     public static readonly IntToBoolConverter IntToBool = new();
+    public static readonly StatusAtivoConverter StatusAtivo = new();
 }
 
 public static class GeneralConverters
@@ -92,4 +161,6 @@ public static class GeneralConverters
     public static readonly BoolToFontWeightConverter BoolToFontWeight = new();
     public static readonly NotNullConverter NotNull = new();
     public static readonly TituloConverter Titulo = new();
+    public static readonly CidadeComCursilhistasConverter CidadeComCursilhistas = new();
+    public static readonly ItemSelectedConverter ItemSelected = new();
 }

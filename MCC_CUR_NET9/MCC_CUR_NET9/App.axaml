@@ -4,6 +4,8 @@
   
   <Application.Styles>
     <FluentTheme />
+	<StyleInclude Source="Styles/GlassButton.axaml"/>
+	<StyleInclude Source="Styles/Estilos.axaml"/>
     
     <!-- Estilos para corrigir problemas visuais -->
     <Style Selector="Window">
@@ -17,13 +19,13 @@
       <Setter Property="Foreground" Value="#212529" />
     </Style>
     
-    <Style Selector="Button">
+    <!--<Style Selector="Button">
       <Setter Property="FontFamily" Value="Arial, sans-serif" />
       <Setter Property="FontWeight" Value="SemiBold" />
       <Setter Property="CornerRadius" Value="6" />
       <Setter Property="Foreground" Value="White" />
       <Setter Property="BorderThickness" Value="0" />
-    </Style>
+    </Style>-->
     
     <Style Selector="RadioButton">
       <Setter Property="FontFamily" Value="Arial, sans-serif" />
@@ -44,7 +46,7 @@
       <Setter Property="Padding" Value="20" />
     </Style>
     
-    <!-- Botão primário -->
+    <!-- BotÃ£o primÃ¡rio -->
     <Style Selector="Button.Primary">
       <Setter Property="Background" Value="#0D6EFD" />
       <Setter Property="Foreground" Value="White" />
@@ -54,7 +56,7 @@
       <Setter Property="Background" Value="#0B5ED7" />
     </Style>
     
-    <!-- Botão success -->
+    <!-- BotÃ£o success -->
     <Style Selector="Button.Success">
       <Setter Property="Background" Value="#198754" />
       <Setter Property="Foreground" Value="White" />

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Botão no estilo "Liquid Glass Deluxe" -->
+    <Style Selector="Button.liquidglass">
+        <Setter Property="Foreground" Value="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+        <Setter Property="CornerRadius" Value="18"/>
+        <Setter Property="Padding" Value="16,10"/>
+        <Setter Property="BorderThickness" Value="1.5"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+        
+        <!-- Transições globais -->
+        <Setter Property="Transitions">
+            <Transitions>
+                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.25"/>
+                <DoubleTransition Property="Opacity" Duration="0:0:0.2"/>
+            </Transitions>
+        </Setter>
+
+        <!-- Fundo translúcido com gradiente -->
+        <Setter Property="Background">
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1" Opacity="0.9">
+                <GradientStop Offset="0" Color="#88FFFFFF"/>
+                <GradientStop Offset="1" Color="#44FFFFFF"/>
+            </LinearGradientBrush>
+        </Setter>
+
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid>
+                    <!-- Camada principal -->
+                    <Border CornerRadius="{TemplateBinding CornerRadius}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            BorderBrush="#70FFFFFF"
+                            Background="{TemplateBinding Background}">
+                        <Border.Effect>
+                            <DropShadowEffect Color="Black"
+                                              BlurRadius="18"
+                                              OffsetX="0"
+                                              OffsetY="4"
+                                              Opacity="0.25"/>
+                        </Border.Effect>
+
+                        <!-- Borda interna suave -->
+                        <Border CornerRadius="{TemplateBinding CornerRadius}"
+                                BorderThickness="1"
+                                BorderBrush="#40FFFFFF"/>
+                    </Border>
+
+                    <!-- Brilho dinâmico -->
+                    <Border CornerRadius="{TemplateBinding CornerRadius}"
+                            IsHitTestVisible="False">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="-1,0" EndPoint="2,0">
+                                <GradientStop Offset="0" Color="#00FFFFFF"/>
+                                <GradientStop Offset="0.5" Color="#80FFFFFF"/>
+                                <GradientStop Offset="1" Color="#00FFFFFF"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+
+                    <!-- Conteúdo (ícone + texto) -->
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="8"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Margin="{TemplateBinding Padding}">
+                        <!-- Slot para ícone -->
+                        <ContentPresenter x:Name="PART_Icon"
+                                          Content="{TemplateBinding Tag}"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"
+                                          IsVisible="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+                        <!-- Texto -->
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"
+                                          RecognizesAccessKey="True"
+                                          TextElement.Foreground="{TemplateBinding Foreground}"/>
+                    </StackPanel>
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+
+    <!-- Hover -->
+    <Style Selector="Button.liquidglass:pointerover">
+        <Setter Property="RenderTransform" Value="scale(1.05)"/>
+        <Setter Property="Background">
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1" Opacity="1.0">
+                <GradientStop Offset="0" Color="#AAFFFFFF"/>
+                <GradientStop Offset="1" Color="#66FFFFFF"/>
+            </LinearGradientBrush>
+        </Setter>
+    </Style>
+
+    <!-- Pressionado -->
+    <Style Selector="Button.liquidglass:pressed">
+        <Setter Property="RenderTransform" Value="scale(0.97)"/>
+        <Setter Property="Background">
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1" Opacity="1.0">
+                <GradientStop Offset="0" Color="#CCFFFFFF"/>
+                <GradientStop Offset="1" Color="#88FFFFFF"/>
+            </LinearGradientBrush>
+        </Setter>
+    </Style>
+
+    <!-- Desabilitado -->
+    <Style Selector="Button.liquidglass:disabled">
+        <Setter Property="Opacity" Value="0.4"/>
+        <Setter Property="RenderTransform" Value="scale(1.0)"/>
+    </Style>
+
+</Styles>
