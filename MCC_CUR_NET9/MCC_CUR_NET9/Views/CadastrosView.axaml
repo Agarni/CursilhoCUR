@@ -1,0 +1,144 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="MCC_CUR_NET9.Views.CadastrosView"
+             Background="#F8F9FA">
+
+    <Grid>
+        <Border Background="White" 
+                CornerRadius="8" 
+                Margin="20" 
+                Padding="30">
+            <StackPanel Spacing="25">
+                <TextBlock Text="?? SISTEMA DE CADASTROS" 
+                           FontSize="28" 
+                           FontWeight="Bold" 
+                           HorizontalAlignment="Center"
+                           Foreground="#2196F3" 
+                           FontFamily="Arial" />
+                
+                <TextBlock Text="Módulo em desenvolvimento para gestão completa de cidades e cursilhistas" 
+                           FontSize="16" 
+                           HorizontalAlignment="Center"
+                           Foreground="#666" 
+                           FontFamily="Arial"
+                           TextWrapping="Wrap" />
+                
+                <!-- Status Cards -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <!-- Funcionalidades Planejadas -->
+                    <Border Grid.Column="0" 
+                            Background="#E3F2FD" 
+                            CornerRadius="8" 
+                            Padding="20"
+                            Margin="0,0,10,0">
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="?? Funcionalidades Planejadas:" 
+                                       FontSize="18" 
+                                       FontWeight="Bold"
+                                       Foreground="#1976D2" 
+                                       FontFamily="Arial" />
+                            
+                            <TextBlock Text="• Interface master-detail moderna" 
+                                       FontSize="14" 
+                                       Foreground="#424242" 
+                                       FontFamily="Arial" />
+                            
+                            <TextBlock Text="• Gestão completa de cidades" 
+                                       FontSize="14" 
+                                       Foreground="#424242" 
+                                       FontFamily="Arial" />
+                            
+                            <TextBlock Text="• CRUD de cursilhistas com filtros" 
+                                       FontSize="14" 
+                                       Foreground="#424242" 
+                                       FontFamily="Arial" />
+                            
+                            <TextBlock Text="• Popups modais para edição" 
+                                       FontSize="14" 
+                                       Foreground="#424242" 
+                                       FontFamily="Arial" />
+                            
+                            <TextBlock Text="• Busca em tempo real" 
+                                       FontSize="14" 
+                                       Foreground="#424242" 
+                                       FontFamily="Arial" />
+                        </StackPanel>
+                    </Border>
+                    
+                    <!-- Status Atual -->
+                    <Border Grid.Column="1" 
+                            Background="#C8E6C9" 
+                            CornerRadius="8" 
+                            Padding="20"
+                            Margin="10,0,0,0">
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="? Status Atual:" 
+                                       FontSize="18" 
+                                       FontWeight="Bold"
+                                       Foreground="#388E3C" 
+                                       FontFamily="Arial" />
+                            
+                            <TextBlock Text="?? ViewModels: Implementados" 
+                                       FontSize="14" 
+                                       Foreground="#2E7D32" 
+                                       FontFamily="Arial" />
+                            
+                            <TextBlock Text="?? Interface: Em ajustes finais" 
+                                       FontSize="14" 
+                                       Foreground="#FF8F00" 
+                                       FontFamily="Arial" />
+                            
+                            <TextBlock Text="?? Binding: Sendo otimizado" 
+                                       FontSize="14" 
+                                       Foreground="#FF8F00" 
+                                       FontFamily="Arial" />
+                            
+                            <TextBlock Text="?? Dados: Estrutura pronta" 
+                                       FontSize="14" 
+                                       Foreground="#2E7D32" 
+                                       FontFamily="Arial" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+                
+                <!-- Informação -->
+                <Border Background="#FFF3E0" 
+                        CornerRadius="8" 
+                        Padding="25"
+                        BorderBrush="#FF9800"
+                        BorderThickness="2">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="?? Informação Importante" 
+                                   FontSize="18" 
+                                   FontWeight="Bold"
+                                   Foreground="#F57C00" 
+                                   FontFamily="Arial" />
+                        
+                        <TextBlock FontSize="15" 
+                                   Foreground="#424242" 
+                                   FontFamily="Arial"
+                                   TextWrapping="Wrap">
+                            <Run Text="Enquanto este módulo está sendo finalizado, você pode utilizar as abas " />
+                            <Run Text="'Relatórios'" FontWeight="Bold" Foreground="#4CAF50" />
+                            <Run Text=" e " />
+                            <Run Text="'Crachás'" FontWeight="Bold" Foreground="#2196F3" />
+                            <Run Text=" que já estão 100% funcionais e geram PDFs de alta qualidade." />
+                        </TextBlock>
+                        
+                        <TextBlock Text="?? Próxima versão: Sistema completo de cadastros estará disponível!" 
+                                   FontSize="14" 
+                                   FontWeight="SemiBold"
+                                   Foreground="#E65100" 
+                                   FontFamily="Arial" 
+                                   HorizontalAlignment="Center" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>
