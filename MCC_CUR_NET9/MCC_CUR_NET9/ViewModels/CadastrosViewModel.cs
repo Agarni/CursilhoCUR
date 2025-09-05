@@ -412,4 +412,22 @@ public partial class CadastrosViewModel : ObservableObject
 
         Debug.WriteLine($"? Carregados {Cidades.Count} cidades e {Cursilhistas.Count} cursilhistas");
     }
+
+    [RelayCommand]
+    private void SelecionarCursilhista(Candidato? cursilhista)
+    {
+        if (cursilhista == null) return;
+        
+        CursilhistaSelecionado = cursilhista;
+        Debug.WriteLine($"?? Cursilhista selecionado: {cursilhista.Nome}");
+    }
+
+    [RelayCommand]
+    private void SelecionarCidade(Cidade? cidade)
+    {
+        if (cidade == null) return;
+        
+        CidadeSelecionada = cidade;
+        Debug.WriteLine($"??? Cidade selecionada: {cidade.NomeCidade}");
+    }
 }

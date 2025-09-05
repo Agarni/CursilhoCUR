@@ -80,3 +80,16 @@ public class IntToBoolConverter : IValueConverter
         return value is bool boolValue && boolValue ? 1 : 0;
     }
 }
+
+public static class BooleanConverters
+{
+    public static readonly IntToBoolConverter IntToBool = new();
+}
+
+public static class GeneralConverters
+{
+    public static readonly BoolToColorConverter BoolToColor = new();
+    public static readonly BoolToFontWeightConverter BoolToFontWeight = new();
+    public static readonly NotNullConverter NotNull = new();
+    public static readonly TituloConverter Titulo = new();
+}
