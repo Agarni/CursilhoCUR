@@ -70,79 +70,63 @@
                 <ScrollViewer Grid.Row="2" 
                               Margin="8,0"
                               VerticalScrollBarVisibility="Auto">
-                    <ItemsControl ItemsSource="{Binding Cidades}">
-                        <ItemsControl.ItemTemplate>
+                    <ListBox ItemsSource="{Binding Cidades}"
+                             SelectedItem="{Binding CidadeSelecionada, Mode=TwoWay}"
+                             BorderThickness="0"
+                             Background="Transparent">
+                        <ListBox.ItemTemplate>
                             <DataTemplate>
-                                <Border Name="CidadeBorder"
-                                        CornerRadius="8"
-                                        Margin="8,4"
-                                        Padding="16,12"
-                                        BorderThickness="2">
-                                    <Border.Background>
-                                        <MultiBinding Converter="{x:Static converters:GeneralConverters.ItemSelected}" ConverterParameter="Background">
-                                            <Binding />
-                                            <Binding Path="$parent[UserControl].DataContext.CidadeSelecionada" />
-                                        </MultiBinding>
-                                    </Border.Background>
-                                    <Border.BorderBrush>
-                                        <MultiBinding Converter="{x:Static converters:GeneralConverters.ItemSelected}" ConverterParameter="Border">
-                                            <Binding />
-                                            <Binding Path="$parent[UserControl].DataContext.CidadeSelecionada" />
-                                        </MultiBinding>
-                                    </Border.BorderBrush>
-                                    <Border.Styles>
-                                        <Style Selector="Border:pointerover">
-                                            <Setter Property="Background" Value="#E3F2FD" />
-                                            <Setter Property="BorderBrush" Value="#424242" />
-                                            <Setter Property="BorderThickness" Value="2" />
-                                        </Style>
-                                    </Border.Styles>
-                                    
-                                    <Button Command="{Binding $parent[UserControl].DataContext.SelecionarCidadeCommand}"
-                                            CommandParameter="{Binding}"
-                                            Background="Transparent"
-                                            BorderThickness="0"
-                                            HorizontalAlignment="Stretch"
-                                            HorizontalContentAlignment="Left"
-                                            Padding="0">
-                                        
-                                        <Grid>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="Auto" />
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="Auto" />
-                                            </Grid.ColumnDefinitions>
-                                            
-                                            <TextBlock Grid.Column="0" 
-                                                       Text="🌆" 
-                                                       FontSize="16"
-                                                       VerticalAlignment="Center" 
-                                                       Margin="0,0,12,0" />
-                                            
-                                            <TextBlock Grid.Column="1"
-                                                       Text="{Binding NomeCidade}" 
-                                                       FontSize="14" 
-                                                       FontWeight="Medium"
-                                                       VerticalAlignment="Center"
-                                                       FontFamily="Arial"
-                                                       Foreground="#2C3E50" />
-                                            
-                                            <Border Grid.Column="2"
-                                                    Background="#E8F5E8"
-                                                    CornerRadius="12"
-                                                    Padding="6,2">
-                                                <TextBlock Text="✓" 
-                                                           FontSize="12" 
-                                                           FontWeight="Bold"
-                                                           Foreground="#4CAF50"
-                                                           VerticalAlignment="Center" />
-                                            </Border>
-                                        </Grid>
-                                    </Button>
-                                </Border>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" 
+                                               Text="🌆" 
+                                               FontSize="16"
+                                               VerticalAlignment="Center" 
+                                               Margin="0,0,8,0" />
+                                    <TextBlock Grid.Column="1"
+                                               Text="{Binding NomeCidade}" 
+                                               FontSize="14" 
+                                               FontWeight="Medium"
+                                               VerticalAlignment="Center"
+                                               FontFamily="Arial"
+                                               Foreground="#2C3E50" />
+                                    <Border Grid.Column="2"
+                                            Background="#E8F5E8"
+                                            CornerRadius="12"
+                                            Padding="6,2">
+                                        <TextBlock Text="✓" 
+                                                   FontSize="12" 
+                                                   FontWeight="Bold"
+                                                   Foreground="#4CAF50"
+                                                   VerticalAlignment="Center" />
+                                    </Border>
+                                </Grid>
                             </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
+                        </ListBox.ItemTemplate>
+                        <ListBox.Styles>
+                            <Style Selector="ListBoxItem">
+                                <Setter Property="CornerRadius" Value="8" />
+                                <Setter Property="Padding" Value="12,8" />
+                                <Setter Property="Margin" Value="4,2" />
+                                <Setter Property="BorderThickness" Value="1" />
+                                <Setter Property="BorderBrush" Value="#E0E0E0" />
+                            </Style>
+                            <Style Selector="ListBoxItem:selected">
+                                <Setter Property="Background" Value="#D0F0E0" /> <!-- verde claro, contraste bom -->
+                                <Setter Property="BorderBrush" Value="#4CAF50" />
+                                <Setter Property="BorderThickness" Value="1" />
+                            </Style>
+                            <Style Selector="ListBoxItem:pointerover">
+                                <Setter Property="Background" Value="#B3E5FC" /> <!-- azul claro, contraste bom -->
+                                <Setter Property="BorderBrush" Value="#2196F3" />
+                                <Setter Property="BorderThickness" Value="1" />
+                            </Style>
+                        </ListBox.Styles>
+                    </ListBox>
                 </ScrollViewer>
 
                 <!-- Botões de Ação para Cidades - Com Ícones Unicode -->
@@ -374,131 +358,109 @@
 
                 <!-- Lista de Cursilhistas -->
                 <ScrollViewer Grid.Row="2" Margin="1">
-                    <ItemsControl ItemsSource="{Binding CursilhistasFiltrados}">
-                        <ItemsControl.ItemTemplate>
+                    <ListBox ItemsSource="{Binding CursilhistasFiltrados}"
+                             SelectedItem="{Binding CursilhistaSelecionado, Mode=TwoWay}"
+                             BorderThickness="0"
+                             Background="Transparent">
+                        <ListBox.ItemTemplate>
                             <DataTemplate>
-                                <Border Name="CursilhistaBorder"
-                                        BorderThickness="0,0,0,1"
-                                        BorderBrush="#F0F0F0"
-                                        Padding="20,16">
-                                    <Border.Background>
-                                        <MultiBinding Converter="{x:Static converters:GeneralConverters.ItemSelected}" ConverterParameter="CursilhistaBackground">
-                                            <Binding />
-                                            <Binding Path="$parent[UserControl].DataContext.CursilhistaSelecionado" />
-                                        </MultiBinding>
-                                    </Border.Background>
-                                    <Border.Styles>
-                                        <Style Selector="Border:pointerover">
-                                            <Setter Property="Background" Value="#F8FFF8" />
-                                            <Setter Property="BorderBrush" Value="#424242" />
-                                            <Setter Property="BorderThickness" Value="0,0,0,2" />
-                                        </Style>
-                                    </Border.Styles>
-
-                                    <Button Command="{Binding $parent[UserControl].DataContext.SelecionarCursilhistaCommand}"
-                                            CommandParameter="{Binding}"
-                                            Background="Transparent"
-                                            BorderThickness="0"
-                                            Padding="0"
-                                            HorizontalAlignment="Stretch"
-                                            HorizontalContentAlignment="Stretch">
-
-                                        <Grid>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="*" MinWidth="180" />
-                                                <ColumnDefinition Width="120" />
-                                                <ColumnDefinition Width="100" />
-                                                <ColumnDefinition Width="60" />
-                                                <ColumnDefinition Width="Auto" />
-                                            </Grid.ColumnDefinitions>
-                                            
-                                            <StackPanel Grid.Column="0" Spacing="4">
-                                                <TextBlock Text="{Binding Nome}" 
-                                                           FontSize="15" 
-                                                           FontWeight="SemiBold"
-                                                           FontFamily="Arial"
-                                                           Foreground="#2C3E50" />
-                                                <TextBlock Text="{Binding Email}" 
-                                                           FontSize="12" 
-                                                           Foreground="#7B8794"
-                                                           FontFamily="Arial" />
-                                            </StackPanel>
-                                            
-                                            <StackPanel Grid.Column="1" 
-                                                       Orientation="Horizontal" 
-                                                       Spacing="4"
-                                                       VerticalAlignment="Center">
-                                                <TextBlock Text="📞" FontSize="12" />
-                                                <TextBlock Text="{Binding Telefones}" 
-                                                           FontSize="13" 
-                                                           FontFamily="Consolas"
-                                                           Foreground="#5D4037"
-                                                           VerticalAlignment="Center" />
-                                            </StackPanel>
-                                            
-                                            <StackPanel Grid.Column="2" 
-                                                       Orientation="Horizontal" 
-                                                       Spacing="0"
-                                                       VerticalAlignment="Center">
-                                                <TextBlock Text="📍" FontSize="12" Margin="10,0,0,0"/>
-                                                <TextBlock Text="{Binding CandidatoCidade.NomeCidade}" 
-                                                           FontSize="13" 
-                                                           FontFamily="Arial"
-                                                           Foreground="#1976D2"
-                                                           VerticalAlignment="Center" />
-                                            </StackPanel>
-                                            
-                                            <Border Grid.Column="3"
-                                                    Background="#E8F5E8"
-                                                    CornerRadius="16"
-                                                    Padding="8,4"
-                                                    HorizontalAlignment="Center"
-                                                    VerticalAlignment="Center">
-                                                <TextBlock Text="{Binding Idade}" 
-                                                           FontSize="12" 
-                                                           FontWeight="SemiBold"
-                                                           Foreground="#2E7D32"
-                                                           FontFamily="Arial"
-                                                           HorizontalAlignment="Center" />
-                                            </Border>
-
-                                            <!-- Botões de Ação Inline - Com Ícones Unicode -->
-                                            <StackPanel Grid.Column="4" 
-                                                       Orientation="Horizontal" 
-                                                       Spacing="6"
-                                                       VerticalAlignment="Center"
-                                                       Margin="12,0,0,0">
-                                                
-                                                <!-- Botão Editar -->
-												<Button Command="{Binding $parent[UserControl].DataContext.EditarCursilhistaCommand}"
-                                                        CommandParameter="{Binding}"
-                                                        Width="80" Height="32"
-														Classes="liquidglass"
-                                                        ToolTip.Tip="Editar Cursilhista"
-														Background="#40002BF3">
-													Editar
-												</Button>
-
-                                                <!-- Botão Excluir -->
-                                                <Button Command="{Binding $parent[UserControl].DataContext.ExcluirCursilhistaCommand}"
-                                                        CommandParameter="{Binding}"
-                                                        Width="32" Height="32"
-                                                        ToolTip.Tip="Excluir Cursilhista"
-                                                        Classes="liquidglass">
-                                                    <Button.Styles>
-                                                        <Style Selector="Button:pointerover">
-                                                            <Setter Property="Background" Value="#40FFFFFF" />
-                                                        </Style>
-                                                    </Button.Styles>
-                                                    <TextBlock Text="🗑" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                                </Button>
-                                            </StackPanel>
-                                        </Grid>
-                                    </Button>
-                                </Border>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" MinWidth="180" />
+                                        <ColumnDefinition Width="120" />
+                                        <ColumnDefinition Width="100" />
+                                        <ColumnDefinition Width="60" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0" Spacing="2">
+                                        <TextBlock Text="{Binding Nome}" 
+                                                   FontSize="15" 
+                                                   FontWeight="SemiBold"
+                                                   FontFamily="Arial"
+                                                   Foreground="#2C3E50" />
+                                        <TextBlock Text="{Binding Email}" 
+                                                   FontSize="12" 
+                                                   Foreground="#7B8794"
+                                                   FontFamily="Arial" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" 
+                                               Orientation="Horizontal" 
+                                               Spacing="4"
+                                               VerticalAlignment="Center">
+                                        <TextBlock Text="📞" FontSize="12" />
+                                        <TextBlock Text="{Binding Telefones}" 
+                                                   FontSize="13" 
+                                                   FontFamily="Consolas"
+                                                   Foreground="#5D4037"
+                                                   VerticalAlignment="Center" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" 
+                                               Orientation="Horizontal" 
+                                               Spacing="0"
+                                               VerticalAlignment="Center">
+                                        <TextBlock Text="📍" FontSize="12" Margin="10,0,0,0"/>
+                                        <TextBlock Text="{Binding CandidatoCidade.NomeCidade}" 
+                                                   FontSize="13" 
+                                                   FontFamily="Arial"
+                                                   Foreground="#1976D2"
+                                                   VerticalAlignment="Center" />
+                                    </StackPanel>
+                                    <Border Grid.Column="3"
+                                            Background="#E8F5E8"
+                                            CornerRadius="16"
+                                            Padding="8,4"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Idade}" 
+                                                   FontSize="12" 
+                                                   FontWeight="SemiBold"
+                                                   Foreground="#2E7D32"
+                                                   FontFamily="Arial"
+                                                   HorizontalAlignment="Center" />
+                                    </Border>
+                                    <!-- Botões de Ação Inline -->
+                                    <StackPanel Grid.Column="4" 
+                                               Orientation="Horizontal" 
+                                               Spacing="6"
+                                               VerticalAlignment="Center"
+                                               Margin="12,0,0,0">
+                                        <Button Command="{Binding $parent[UserControl].DataContext.EditarCursilhistaCommand}"
+                                                CommandParameter="{Binding}"
+                                                Width="80" Height="32"
+                                                Classes="liquidglass"
+                                                ToolTip.Tip="Editar Cursilhista"
+                                                Background="#40002BF3">
+                                            Editar
+                                        </Button>
+                                        <Button Command="{Binding $parent[UserControl].DataContext.ExcluirCursilhistaCommand}"
+                                                CommandParameter="{Binding}"
+                                                Width="32" Height="32"
+                                                ToolTip.Tip="Excluir Cursilhista"
+                                                Classes="liquidglass">
+                                            <TextBlock Text="🗑" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Button>
+                                    </StackPanel>
+                                </Grid>
                             </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
+                        </ListBox.ItemTemplate>
+                        <ListBox.Styles>
+                            <Style Selector="ListBoxItem">
+                                <Setter Property="CornerRadius" Value="8" />
+                                <Setter Property="Padding" Value="12,8" />
+                                <Setter Property="Margin" Value="4,2" />
+                            </Style>
+                            <Style Selector="ListBoxItem:selected">
+                                <Setter Property="Background" Value="#D0F0E0" /> <!-- verde claro, contraste bom -->
+                                <Setter Property="BorderBrush" Value="#4CAF50" />
+                                <Setter Property="BorderThickness" Value="1" />
+                            </Style>
+                            <Style Selector="ListBoxItem:pointerover">
+                                <Setter Property="Background" Value="#B3E5FC" /> <!-- azul claro, contraste bom -->
+                                <Setter Property="BorderBrush" Value="#D0F0E0" />
+                                <Setter Property="BorderThickness" Value="1" />
+                            </Style>
+                        </ListBox.Styles>
+                    </ListBox>
                 </ScrollViewer>
 
                 <!-- Botão Novo Cursilhista -->

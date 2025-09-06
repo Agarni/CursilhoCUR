@@ -4,6 +4,32 @@
   
   <Application.Styles>
     <FluentTheme />
+    <!-- Estilo customizado para botões com efeito hover moderno -->
+    <Style Selector="Button">
+      <Setter Property="Background" Value="#2563eb"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Padding" Value="12,6"/>
+      <Setter Property="Transitions">
+        <Transitions>
+          <CrossFade TransitionProperty="Background" Duration="0:0:0.2"/>
+        </Transitions>
+      </Setter>
+      <Style.Triggers>
+        <SelectorMatch Property="IsPointerOver" Value="True">
+          <Setter Property="Background" Value="#1e40af"/>
+          <Setter Property="Foreground" Value="#fffde7"/>
+        </SelectorMatch>
+        <SelectorMatch Property="IsPressed" Value="True">
+          <Setter Property="Background" Value="#0f172a"/>
+        </SelectorMatch>
+        <SelectorMatch Property="IsEnabled" Value="False">
+          <Setter Property="Background" Value="#cbd5e1"/>
+          <Setter Property="Foreground" Value="#64748b"/>
+        </SelectorMatch>
+      </Style.Triggers>
+    </Style>
   </Application.Styles>
 
 </Application>
