@@ -1,0 +1,12 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:MCC_CUR_NET9.Views"
+             xmlns:comp="clr-namespace:MCC_CUR.Componentes;assembly=MCC_CUR.Componentes"
+             x:Class="MCC_CUR_NET9.Views.ExemploDatePickerComboCalendarView">
+    <StackPanel Margin="40" Spacing="16">
+        <TextBlock Text="Exemplo de uso do DatePickerComboCalendar personalizado:" FontWeight="Bold" FontSize="18" />
+        <comp:DatePickerComboCalendar SelectedDate="{Binding DataSelecionada, Mode=TwoWay}" Width="220" />
+        <TextBlock Text="Data selecionada:" FontWeight="SemiBold" />
+        <TextBlock Text="{Binding DataSelecionada, StringFormat='dd/MM/yyyy'}" FontSize="16" />
+    </StackPanel>
+</UserControl>
