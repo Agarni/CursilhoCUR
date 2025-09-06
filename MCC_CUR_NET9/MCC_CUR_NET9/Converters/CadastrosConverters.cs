@@ -213,6 +213,11 @@ public static class EnumHelper
         }
         return values;
     }
+
+    public static Array GetValues<T>() where T : Enum
+    {
+        return Enum.GetValues(typeof(T));
+    }
 }
 
 public class EnumValueDescription

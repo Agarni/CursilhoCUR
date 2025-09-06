@@ -48,52 +48,14 @@ public partial class CadastrosViewModel : ObservableObject
     [ObservableProperty] private string? mensagemErroExclusaoCidade;
 
     // Propriedades para enums
-    public List<EnumValueDescription> SexoValues { get; } = EnumHelper.GetEnumValues<Sexo>();
-    public List<EnumValueDescription> EstadoCivilValues { get; } = EnumHelper.GetEnumValues<EstadoCivil>();
-    public List<EnumValueDescription> NivelEscolaridadeValues { get; } = EnumHelper.GetEnumValues<NivelEscolaridade>();
-
-    // Propriedades auxiliares para seleção de enum
-    public EnumValueDescription? SexoSelecionado
-    {
-        get => SexoValues.FirstOrDefault(x => x.Value != null && x.Value.Equals(CursilhistaParaEdicao.SexoPessoa));
-        set
-        {
-            if (value?.Value is Sexo sexo)
-            {
-                CursilhistaParaEdicao.SexoPessoa = sexo;
-                OnPropertyChanged();
-            }
-        }
-    }
-
-    public EnumValueDescription? EstadoCivilSelecionado
-    {
-        get => EstadoCivilValues.FirstOrDefault(x => x.Value != null && x.Value.Equals(CursilhistaParaEdicao.EstadoCivil));
-        set
-        {
-            if (value?.Value is EstadoCivil estadoCivil)
-            {
-                CursilhistaParaEdicao.EstadoCivil = estadoCivil;
-                OnPropertyChanged();
-            }
-        }
-    }
-
-    public EnumValueDescription? EscolaridadeSelecionada
-    {
-        get => NivelEscolaridadeValues.FirstOrDefault(x => x.Value != null && x.Value.Equals(CursilhistaParaEdicao.Escolaridade));
-        set
-        {
-            if (value?.Value is NivelEscolaridade escolaridade)
-            {
-                CursilhistaParaEdicao.Escolaridade = escolaridade;
-                OnPropertyChanged();
-            }
-        }
-    }
+    public Array SexoValues { get; }
+    public Array EstadoCivilValues { get; } = EnumHelper.GetValues<EstadoCivil>();
+    public Array NivelEscolaridadeValues { get; } = EnumHelper.GetValues<NivelEscolaridade>();
 
     public CadastrosViewModel()
     {
+        SexoValues = Enum.GetValues(typeof(Sexo));
+
         CarregarDadosExemplo();
         AtualizarCursilhistasFiltrados();
     }
@@ -196,28 +158,8 @@ public partial class CadastrosViewModel : ObservableObject
     {
         if (cursilhista == null) return;
 
-        // Clonar objeto para edição
-        CursilhistaParaEdicao = new Candidato
-        {
-            Id = cursilhista.Id,
-            Nome = cursilhista.Nome,
-            NomeCracha = cursilhista.NomeCracha,
-            DataNascimento = cursilhista.DataNascimento,
-            SexoPessoa = cursilhista.SexoPessoa,
-            Email = cursilhista.Email,
-            Telefones = cursilhista.Telefones,
-            EstadoCivil = cursilhista.EstadoCivil,
-            Profissao = cursilhista.Profissao,
-            Escolaridade = cursilhista.Escolaridade,
-            Paroquia = cursilhista.Paroquia,
-            RestricaoAlimentar = cursilhista.RestricaoAlimentar,
-            NomePadrinho = cursilhista.NomePadrinho,
-            CURPadrinho = cursilhista.CURPadrinho,
-            PadrinhoTelefones = cursilhista.PadrinhoTelefones,
-            PadrinhoParoquia = cursilhista.PadrinhoParoquia,
-            CandidatoCidade = cursilhista.CandidatoCidade,
-            PadrinhoCidade = cursilhista.PadrinhoCidade
-        };
+    // Clonar objeto para edição (incluindo todos os campos)
+    CursilhistaParaEdicao = cursilhista.Clone();
 
         TituloPopupCursilhista = $"Editar Cursilhista - {cursilhista.Nome}";
         IsVisualizandoCursilhista = false;
@@ -331,6 +273,11 @@ public partial class CadastrosViewModel : ObservableObject
                     cursilhistaExistente.PadrinhoParoquia = CursilhistaParaEdicao.PadrinhoParoquia;
                     cursilhistaExistente.CandidatoCidade = CursilhistaParaEdicao.CandidatoCidade;
                     cursilhistaExistente.PadrinhoCidade = CursilhistaParaEdicao.PadrinhoCidade;
+                    cursilhistaExistente.SacramentoBatismo = CursilhistaParaEdicao.SacramentoBatismo;
+                    cursilhistaExistente.SacramentoEucaristia = CursilhistaParaEdicao.SacramentoEucaristia;
+                    cursilhistaExistente.SacramentoCrisma = CursilhistaParaEdicao.SacramentoCrisma;
+                    cursilhistaExistente.SacramentoOrdemMatrimonio = CursilhistaParaEdicao.SacramentoOrdemMatrimonio;
+                    cursilhistaExistente.Observacoes = CursilhistaParaEdicao.Observacoes;
 
                     Debug.WriteLine($"? Cursilhista atualizado: {CursilhistaParaEdicao.Nome}");
                 }

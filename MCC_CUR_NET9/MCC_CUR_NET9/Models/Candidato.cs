@@ -1,3 +1,5 @@
+    // ...existing code...
+
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -99,4 +101,38 @@ public class Candidato
 
     [NotMapped]
     public string? Observacoes { get; set; }
+    public Candidato Clone()
+    {
+        return new Candidato
+        {
+            Id = this.Id,
+            CursilhoId = this.CursilhoId,
+            Nome = this.Nome,
+            DataNascimento = this.DataNascimento,
+            SexoPessoa = this.SexoPessoa,
+            Email = this.Email,
+            Telefones = this.Telefones,
+            EstadoCivil = this.EstadoCivil,
+            Profissao = this.Profissao,
+            Escolaridade = this.Escolaridade,
+            NomeCracha = this.NomeCracha,
+            Paroquia = this.Paroquia,
+            SacramentoBatismo = this.SacramentoBatismo,
+            SacramentoEucaristia = this.SacramentoEucaristia,
+            SacramentoCrisma = this.SacramentoCrisma,
+            SacramentoOrdemMatrimonio = this.SacramentoOrdemMatrimonio,
+            PastoralQueParticipa = this.PastoralQueParticipa,
+            RestricaoAlimentar = this.RestricaoAlimentar,
+            NomePadrinho = this.NomePadrinho,
+            CURPadrinho = this.CURPadrinho,
+            PadrinhoTelefones = this.PadrinhoTelefones,
+            PadrinhoParoquia = this.PadrinhoParoquia,
+            GrupoId = this.GrupoId,
+            CandidatoCidadeId = this.CandidatoCidadeId,
+            PadrinhoCidadeId = this.PadrinhoCidadeId,
+            CandidatoCidade = this.CandidatoCidade,
+            PadrinhoCidade = this.PadrinhoCidade,
+            Observacoes = this.Observacoes
+        };
+    }
 }
