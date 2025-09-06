@@ -20,52 +20,52 @@ public enum EstadoCivil
     Casado,
     Separado,
     Divorciado,
-    [Description("Vi˙vo")]
+    [Description("Vi√∫vo")]
     Viuvo,
-    [Description("2™ uni„o")]
+    [Description("2¬™ uni√£o")]
     SegundaUniao
 }
 
 public enum NivelEscolaridade
 {
-    [Description("N„o informado")]
+    [Description("N√£o informado")]
     NaoInformado,
     [Description("Fundamental incompleto")]
     FundamentalIncompleto,
     [Description("Fundamental completo")]
     FundamentalCompleto,
-    [Description("MÈdio incompleto")]
+    [Description("M√©dio incompleto")]
     MedioIncompleto,
-    [Description("MÈdio completo")]
+    [Description("M√©dio completo")]
     MedioCompleto,
     [Description("Superior incompleto")]
     SuperiorIncompleto,
     [Description("Superior completo")]
     SuperiorCompleto,
-    [Description("PÛs-graduaÁ„o")]
+    [Description("P√≥s-gradua√ß√£o")]
     PosGraduacao
 }
 
 public enum TipoFuncao
 {
-    [Description("Respons·vel")]
+    [Description("Respons√°vel")]
     Responsavel,
-    [Description("Respons·vel de grupo")]
+    [Description("Respons√°vel de grupo")]
     ResponsavelGrupo,
     Coordenador,
     Base,
-    [Description("Assessor Eclesi·stico")]
+    [Description("Assessor Eclesi√°stico")]
     AssessorEclesiastico,
-    [Description("LigaÁ„o")]
+    [Description("Liga√ß√£o")]
     Ligacao,
-    [Description("Secret·rio(a)")]
+    [Description("Secret√°rio(a)")]
     Secretario,
-    [Description("Respons·vel Fog„o")]
+    [Description("Respons√°vel Fog√£o")]
     Fogao,
     [Description("Diretor Espiritual")]
     DiretorEspiritual,
     Copa,
     Auxiliar,
-    [Description("AtualizaÁ„o")]
+    [Description("Atualiza√ß√£o")]
     Atualizacao
 }

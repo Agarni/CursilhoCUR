@@ -11,11 +11,12 @@ public class Candidato
     public int CursilhoId { get; set; }
     
     [Required(ErrorMessage = "O nome deve ser preenchido")]
-    [MaxLength(100, ErrorMessage = "Nome não pode ser superior a 100 caracteres")]
+    [MaxLength(100, ErrorMessage = "Nome nÃ£o pode ser superior a 100 caracteres")]
     public string Nome { get; set; } = string.Empty;
 
+    [Required(ErrorMessage = "A data de nascimento deve ser preenchida")]
     [Display(Name = "Data de nascimento")]
-    public DateTime? DataNascimento { get; set; }
+    public DateTime DataNascimento { get; set; } = DateTime.Today.AddYears(-18);
 
     public Sexo SexoPessoa { get; set; }
     
@@ -30,20 +31,28 @@ public class Candidato
     public EstadoCivil EstadoCivil { get; set; }
     
     [MaxLength(50)]
-    [Display(Name = "Profissão")]
+    [Display(Name = "ProfissÃ£o (Aposentado ou FuncionÃ¡rio PÃºblico: informar atividade atual ou Ãºltima exercida)")]
     public string? Profissao { get; set; }
     
     public NivelEscolaridade Escolaridade { get; set; }
 
-    // Candidato específico
+    // Candidato especÃ­fico
     [MaxLength(20)]
     public string? NomeCracha { get; set; }
     
     [MaxLength(50)]
     public string? Paroquia { get; set; }
-    
+
+    public bool SacramentoBatismo { get; set; }
+    public bool SacramentoEucaristia { get; set; }
+    public bool SacramentoCrisma { get; set; }
+    public bool SacramentoOrdemMatrimonio { get; set; }
+
+    [Display(Name = "Participa de pastoral?")]
+    public string? PastoralQueParticipa { get; set; }
+
     [MaxLength(100)]
-    [Display(Name = "Restrição alimentar")]
+    [Display(Name = "RestriÃ§Ã£o alimentar")]
     public string? RestricaoAlimentar { get; set; }
     
     [MaxLength(50)]
@@ -58,7 +67,7 @@ public class Candidato
     
     [MaxLength(50)]
     public string? PadrinhoParoquia { get; set; }
-    
+
     public int GrupoId { get; set; }
     public int CandidatoCidadeId { get; set; }
     public int PadrinhoCidadeId { get; set; }
@@ -79,17 +88,12 @@ public class Candidato
     {
         get
         {
-            if (DataNascimento != null)
-            {
-                var hoje = DateTime.Today;
-                var idade = (hoje.Year - DataNascimento.Value.Year);
-                if (DataNascimento.Value > hoje)
-                    idade--;
+            var hoje = DateTime.Today;
+            var idade = (hoje.Year - DataNascimento.Year);
+            if (DataNascimento > hoje)
+                idade--;
 
-                return idade;
-            }
-
-            return null;
+            return idade;
         }
     }
 

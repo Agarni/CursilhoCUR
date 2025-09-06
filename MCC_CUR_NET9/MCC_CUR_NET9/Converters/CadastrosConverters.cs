@@ -1,6 +1,9 @@
 using Avalonia.Data.Converters;
 using Avalonia.Media;
+using System.ComponentModel;
 using System.Globalization;
+using System.Reflection;
+using MCC_CUR_NET9.Models;
 
 namespace MCC_CUR_NET9.Converters;
 
@@ -81,14 +84,14 @@ public class IntToBoolConverter : IValueConverter
     }
 }
 
-// Converter simples para destaque de seleção - usando item comparado com selecionado
+// Converter simples para destaque de seleï¿½ï¿½o - usando item comparado com selecionado
 public class ItemSelectedConverter : IMultiValueConverter
 {
     public object? Convert(IList<object?> values, Type targetType, object? parameter, CultureInfo culture)
     {
         if (values.Count >= 2 && values[0] != null && values[1] != null)
         {
-            // Compara se o item atual é igual ao item selecionado
+            // Compara se o item atual ï¿½ igual ao item selecionado
             bool isSelected = ReferenceEquals(values[0], values[1]) || values[0].Equals(values[1]);
             
             if (parameter?.ToString() == "Background")
@@ -148,7 +151,7 @@ public class StatusAtivoConverter : IValueConverter
     }
 }
 
-// Converters estáticos para uso fácil
+// Converters estï¿½ticos para uso fï¿½cil
 public static class BooleanConverters
 {
     public static readonly IntToBoolConverter IntToBool = new();
@@ -163,4 +166,57 @@ public static class GeneralConverters
     public static readonly TituloConverter Titulo = new();
     public static readonly CidadeComCursilhistasConverter CidadeComCursilhistas = new();
     public static readonly ItemSelectedConverter ItemSelected = new();
+    public static readonly EnumToDescriptionConverter EnumToDescription = new();
+}
+
+// Converter para enums com descriÃ§Ã£o
+public class EnumToDescriptionConverter : IValueConverter
+{
+    public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        if (value == null)
+            return null;
+
+        if (value.GetType().IsEnum)
+        {
+            var fieldInfo = value.GetType().GetField(value.ToString() ?? "");
+            if (fieldInfo != null)
+            {
+                var descriptionAttribute = fieldInfo.GetCustomAttribute<DescriptionAttribute>();
+                return descriptionAttribute?.Description ?? value.ToString();
+            }
+        }
+        return value.ToString();
+    }
+
+    public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        throw new NotImplementedException();
+    }
+}
+
+// Helper para obter valores de enum com suas descriÃ§Ãµes
+public static class EnumHelper
+{
+    public static List<EnumValueDescription> GetEnumValues<T>() where T : Enum
+    {
+        var values = new List<EnumValueDescription>();
+        foreach (T enumValue in Enum.GetValues(typeof(T)))
+        {
+            var fieldInfo = typeof(T).GetField(enumValue.ToString());
+            var descriptionAttribute = fieldInfo?.GetCustomAttribute<DescriptionAttribute>();
+            values.Add(new EnumValueDescription
+            {
+                Value = enumValue,
+                Description = descriptionAttribute?.Description ?? enumValue.ToString()
+            });
+        }
+        return values;
+    }
+}
+
+public class EnumValueDescription
+{
+    public object? Value { get; set; }
+    public string Description { get; set; } = string.Empty;
 }
