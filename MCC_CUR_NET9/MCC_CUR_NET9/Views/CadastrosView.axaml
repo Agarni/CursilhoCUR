@@ -498,7 +498,7 @@
                                                Spacing="6"
                                                VerticalAlignment="Center"
                                                Margin="12,0,0,0">
-                                        <Button Command="{Binding $parent[UserControl].DataContext.EditarCursilhistaCommand}"
+                                        <Button Command="{Binding DataContext.EditarCursilhistaCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                 CommandParameter="{Binding}"
                                                 Width="80" Height="32"
                                                 Classes="liquidglass"
@@ -506,7 +506,7 @@
                                                 Background="#40002BF3">
                                             Editar
                                         </Button>
-                                        <Button Command="{Binding $parent[UserControl].DataContext.SolicitarExclusaoCursilhistaCommand}"
+                                        <Button Command="{Binding DataContext.SolicitarExclusaoCursilhistaCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                 CommandParameter="{Binding}"
                                                 Width="32" Height="32"
                                                 ToolTip.Tip="Excluir Cursilhista"

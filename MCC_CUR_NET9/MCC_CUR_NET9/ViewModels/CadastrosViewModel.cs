@@ -8,59 +8,43 @@ namespace MCC_CUR_NET9.ViewModels;
 
 public partial class CadastrosViewModel : ObservableObject
 {
-    [ObservableProperty]
-    private ObservableCollection<Cidade> cidades = new();
+    [ObservableProperty] private ObservableCollection<Cidade> cidades = new();
 
-    [ObservableProperty]
-    private ObservableCollection<Candidato> cursilhistas = new();
+    [ObservableProperty] private ObservableCollection<Candidato> cursilhistas = new();
 
-    [ObservableProperty]
-    private ObservableCollection<Candidato> cursilhistasFiltrados = new();
+    [ObservableProperty] private ObservableCollection<Candidato> cursilhistasFiltrados = new();
 
-    [ObservableProperty]
-    private Cidade? cidadeSelecionada;
+    [ObservableProperty] private Cidade? cidadeSelecionada;
 
-    [ObservableProperty]
-    private Candidato? cursilhistaSelecionado;
+    [ObservableProperty] private Candidato? cursilhistaSelecionado;
 
-    [ObservableProperty]
-    private bool mostrandoTodos = true;
+    [ObservableProperty] private bool mostrandoTodos = true;
 
-    [ObservableProperty]
-    private string filtroTexto = string.Empty;
+    [ObservableProperty] private string filtroTexto = string.Empty;
 
-    [ObservableProperty]
-    private bool isPopupCidadeVisible = false;
+    [ObservableProperty] private bool isPopupCidadeVisible = false;
 
-    [ObservableProperty]
-    private bool isPopupCursilhistaVisible = false;
+    [ObservableProperty] private bool isPopupCursilhistaVisible = false;
 
-    [ObservableProperty]
-    private bool isVisualizandoCidade = false;
+    [ObservableProperty] private bool isVisualizandoCidade = false;
 
-    [ObservableProperty]
-    private bool isVisualizandoCursilhista = false;
+    [ObservableProperty] private bool isVisualizandoCursilhista = false;
 
-    [ObservableProperty]
-    private Cidade cidadeParaEdicao = new();
+    [ObservableProperty] private Cidade cidadeParaEdicao = new();
 
-    [ObservableProperty]
-    private Candidato cursilhistaParaEdicao = new();
+    [ObservableProperty] private Candidato cursilhistaParaEdicao = new();
 
-    [ObservableProperty]
-    private string tituloPopupCidade = "Nova Cidade";
+    [ObservableProperty] private string tituloPopupCidade = "Nova Cidade";
 
-    [ObservableProperty]
-    private string tituloPopupCursilhista = "Novo Cursilhista";
+    [ObservableProperty] private string tituloPopupCursilhista = "Novo Cursilhista";
 
-    [ObservableProperty]
-    private bool isConfirmandoExclusaoCidade = false;
-    [ObservableProperty]
-    private Cidade? cidadeParaExcluir;
-    [ObservableProperty]
-    private bool isConfirmandoExclusaoCursilhista = false;
-    [ObservableProperty]
-    private Candidato? cursilhistaParaExcluir;
+    [ObservableProperty] private bool isConfirmandoExclusaoCidade = false;
+    [ObservableProperty] private Cidade? cidadeParaExcluir;
+    [ObservableProperty] private bool isConfirmandoExclusaoCursilhista = false;
+    [ObservableProperty] private Candidato? cursilhistaParaExcluir;
+
+    [ObservableProperty] private ObservableCollection<Responsavel> responsaveis = new();
+    [ObservableProperty] private string? mensagemErroExclusaoCidade;
 
     public CadastrosViewModel()
     {
@@ -106,9 +90,8 @@ public partial class CadastrosViewModel : ObservableObject
     private void EditarCidade(Cidade? cidade)
     {
         if (cidade == null) return;
-
-        CidadeParaEdicao = new Cidade 
-        { 
+        CidadeParaEdicao = new Cidade
+        {
             CidadeId = cidade.CidadeId,
             NomeCidade = cidade.NomeCidade,
             CidadeAtiva = cidade.CidadeAtiva
@@ -117,6 +100,8 @@ public partial class CadastrosViewModel : ObservableObject
         IsVisualizandoCidade = false;
         IsPopupCidadeVisible = true;
         Debug.WriteLine($"?? Editando cidade: {cidade.NomeCidade}");
+        // Garante que a lista está ordenada após editar
+        AtualizarCidadesOrdenadas();
     }
 
     [RelayCommand]
@@ -135,21 +120,18 @@ public partial class CadastrosViewModel : ObservableObject
     private async Task ExcluirCidadeAsync(Cidade? cidade)
     {
         if (cidade == null) return;
-
         Debug.WriteLine($"??? Solicitada exclus�o da cidade: {cidade.NomeCidade}");
-        
-        // Simular exclus�o
         Cidades.Remove(cidade);
+        AtualizarCidadesOrdenadas();
         AtualizarCursilhistasFiltrados();
-        
         Debug.WriteLine($"? Cidade {cidade.NomeCidade} removida");
     }
 
     [RelayCommand]
     private void NovoCursilhista()
     {
-        CursilhistaParaEdicao = new Candidato 
-        { 
+        CursilhistaParaEdicao = new Candidato
+        {
             SexoPessoa = Sexo.Masculino,
             EstadoCivil = EstadoCivil.Solteiro,
             Escolaridade = NivelEscolaridade.NaoInformado,
@@ -190,7 +172,7 @@ public partial class CadastrosViewModel : ObservableObject
             CandidatoCidade = cursilhista.CandidatoCidade,
             PadrinhoCidade = cursilhista.PadrinhoCidade
         };
-        
+
         TituloPopupCursilhista = $"Editar Cursilhista - {cursilhista.Nome}";
         IsVisualizandoCursilhista = false;
         IsPopupCursilhistaVisible = true;
@@ -215,11 +197,11 @@ public partial class CadastrosViewModel : ObservableObject
         if (cursilhista == null) return;
 
         Debug.WriteLine($"??? Solicitada exclus�o do cursilhista: {cursilhista.Nome}");
-        
+
         // Simular exclus�o
         Cursilhistas.Remove(cursilhista);
         AtualizarCursilhistasFiltrados();
-        
+
         Debug.WriteLine($"? Cursilhista {cursilhista.Nome} removido");
     }
 
@@ -236,14 +218,12 @@ public partial class CadastrosViewModel : ObservableObject
 
             if (CidadeParaEdicao.CidadeId == 0)
             {
-                // Nova cidade
                 CidadeParaEdicao.CidadeId = Cidades.Count > 0 ? Cidades.Max(c => c.CidadeId) + 1 : 1;
                 Cidades.Add(CidadeParaEdicao);
                 Debug.WriteLine($"? Nova cidade salva: {CidadeParaEdicao.NomeCidade}");
             }
             else
             {
-                // Editar cidade existente
                 var cidadeExistente = Cidades.FirstOrDefault(c => c.CidadeId == CidadeParaEdicao.CidadeId);
                 if (cidadeExistente != null)
                 {
@@ -253,6 +233,7 @@ public partial class CadastrosViewModel : ObservableObject
                 }
             }
 
+            AtualizarCidadesOrdenadas();
             IsPopupCidadeVisible = false;
             AtualizarCursilhistasFiltrados();
         }
@@ -304,7 +285,7 @@ public partial class CadastrosViewModel : ObservableObject
                     cursilhistaExistente.PadrinhoParoquia = CursilhistaParaEdicao.PadrinhoParoquia;
                     cursilhistaExistente.CandidatoCidade = CursilhistaParaEdicao.CandidatoCidade;
                     cursilhistaExistente.PadrinhoCidade = CursilhistaParaEdicao.PadrinhoCidade;
-                    
+
                     Debug.WriteLine($"? Cursilhista atualizado: {CursilhistaParaEdicao.Nome}");
                 }
             }
@@ -342,7 +323,7 @@ public partial class CadastrosViewModel : ObservableObject
         {
             filtrados = filtrados
                 .Where(c => c.Nome.Contains(FiltroTexto, StringComparison.OrdinalIgnoreCase) ||
-                           c.Telefones?.Contains(FiltroTexto, StringComparison.OrdinalIgnoreCase) == true)
+                            c.Telefones?.Contains(FiltroTexto, StringComparison.OrdinalIgnoreCase) == true)
                 .ToList();
         }
 
@@ -367,7 +348,7 @@ public partial class CadastrosViewModel : ObservableObject
         if (!string.IsNullOrWhiteSpace(FiltroTexto))
         {
             query = query.Where(c => c.Nome.Contains(FiltroTexto, StringComparison.OrdinalIgnoreCase) ||
-                                   c.Telefones?.Contains(FiltroTexto, StringComparison.OrdinalIgnoreCase) == true);
+                                     c.Telefones?.Contains(FiltroTexto, StringComparison.OrdinalIgnoreCase) == true);
         }
 
         var resultado = query.OrderBy(c => c.Nome).ToList();
@@ -379,6 +360,14 @@ public partial class CadastrosViewModel : ObservableObject
         }
 
         Debug.WriteLine($"?? {CursilhistasFiltrados.Count} cursilhistas filtrados");
+    }
+
+    private void AtualizarCidadesOrdenadas()
+    {
+        var ordenadas = Cidades.OrderBy(c => c.NomeCidade).ToList();
+        Cidades.Clear();
+        foreach (var cidade in ordenadas)
+            Cidades.Add(cidade);
     }
 
     private void CarregarDadosExemplo()
@@ -394,7 +383,7 @@ public partial class CadastrosViewModel : ObservableObject
             new Cidade { CidadeId = 6, NomeCidade = "Mat�o", CidadeAtiva = 1 }
         };
 
-        foreach (var cidade in cidades)
+        foreach (var cidade in cidades.OrderBy(c => c.NomeCidade))
         {
             Cidades.Add(cidade);
         }
@@ -402,16 +391,56 @@ public partial class CadastrosViewModel : ObservableObject
         // Cursilhistas de exemplo
         var cursilhistas = new[]
         {
-            new Candidato { Id = 1, Nome = "Jo�o Silva Santos", NomeCracha = "Jo�o", CandidatoCidade = cidades[0], Telefones = "(16) 99999-1111", Email = "joao@email.com", SexoPessoa = Sexo.Masculino, DataNascimento = DateTime.Now.AddYears(-30), PadrinhoCidade = cidades[0] },
-            new Candidato { Id = 2, Nome = "Pedro Santos Oliveira", NomeCracha = "Pedro", CandidatoCidade = cidades[1], Telefones = "(16) 99999-2222", Email = "pedro@email.com", SexoPessoa = Sexo.Masculino, DataNascimento = DateTime.Now.AddYears(-35), PadrinhoCidade = cidades[1] },
-            new Candidato { Id = 3, Nome = "Paulo Oliveira Costa", NomeCracha = "Paulo", CandidatoCidade = cidades[0], Telefones = "(16) 99999-3333", Email = "paulo@email.com", SexoPessoa = Sexo.Masculino, DataNascimento = DateTime.Now.AddYears(-28), PadrinhoCidade = cidades[0] },
-            new Candidato { Id = 4, Nome = "Lucas Costa Silva", NomeCracha = "Lucas", CandidatoCidade = cidades[1], Telefones = "(16) 99999-4444", Email = "lucas@email.com", SexoPessoa = Sexo.Masculino, DataNascimento = DateTime.Now.AddYears(-32), PadrinhoCidade = cidades[1] },
-            new Candidato { Id = 5, Nome = "Marcos Ferreira Lima", NomeCracha = "Marcos", CandidatoCidade = cidades[2], Telefones = "(16) 99999-5555", Email = "marcos@email.com", SexoPessoa = Sexo.Masculino, DataNascimento = DateTime.Now.AddYears(-29), PadrinhoCidade = cidades[2] },
-            new Candidato { Id = 6, Nome = "Andr� Rodrigues Alves", NomeCracha = "Andr�", CandidatoCidade = cidades[3], Telefones = "(16) 99999-6666", Email = "andre@email.com", SexoPessoa = Sexo.Masculino, DataNascimento = DateTime.Now.AddYears(-33), PadrinhoCidade = cidades[3] },
-            new Candidato { Id = 7, Nome = "Felipe Nascimento Pereira", NomeCracha = "Felipe", CandidatoCidade = cidades[0], Telefones = "(16) 99999-7777", Email = "felipe@email.com", SexoPessoa = Sexo.Masculino, DataNascimento = DateTime.Now.AddYears(-26), PadrinhoCidade = cidades[0] },
-            new Candidato { Id = 8, Nome = "Rafael Martins Souza", NomeCracha = "Rafael", CandidatoCidade = cidades[2], Telefones = "(16) 99999-8888", Email = "rafael@email.com", SexoPessoa = Sexo.Masculino, DataNascimento = DateTime.Now.AddYears(-31), PadrinhoCidade = cidades[2] },
-            new Candidato { Id = 9, Nome = "Carlos Ribeiro Santos", NomeCracha = "Carlos", CandidatoCidade = cidades[4], Telefones = "(16) 99999-9999", Email = "carlos@email.com", SexoPessoa = Sexo.Masculino, DataNascimento = DateTime.Now.AddYears(-27), PadrinhoCidade = cidades[4] },
-            new Candidato { Id = 10, Nome = "Daniel Souza Lima", NomeCracha = "Daniel", CandidatoCidade = cidades[5], Telefones = "(16) 99999-0000", Email = "daniel@email.com", SexoPessoa = Sexo.Masculino, DataNascimento = DateTime.Now.AddYears(-34), PadrinhoCidade = cidades[5] }
+            new Candidato
+            {
+                Id = 1, Nome = "Jo�o Silva Santos", NomeCracha = "Jo�o", CandidatoCidade = cidades[0], Telefones = "(16) 99999-1111", Email = "joao@email.com",
+                SexoPessoa = Sexo.Masculino, DataNascimento = DateTime.Now.AddYears(-30), PadrinhoCidade = cidades[0]
+            },
+            new Candidato
+            {
+                Id = 2, Nome = "Pedro Santos Oliveira", NomeCracha = "Pedro", CandidatoCidade = cidades[1], Telefones = "(16) 99999-2222", Email = "pedro@email.com",
+                SexoPessoa = Sexo.Masculino, DataNascimento = DateTime.Now.AddYears(-35), PadrinhoCidade = cidades[1]
+            },
+            new Candidato
+            {
+                Id = 3, Nome = "Paulo Oliveira Costa", NomeCracha = "Paulo", CandidatoCidade = cidades[0], Telefones = "(16) 99999-3333", Email = "paulo@email.com",
+                SexoPessoa = Sexo.Masculino, DataNascimento = DateTime.Now.AddYears(-28), PadrinhoCidade = cidades[0]
+            },
+            new Candidato
+            {
+                Id = 4, Nome = "Lucas Costa Silva", NomeCracha = "Lucas", CandidatoCidade = cidades[1], Telefones = "(16) 99999-4444", Email = "lucas@email.com",
+                SexoPessoa = Sexo.Masculino, DataNascimento = DateTime.Now.AddYears(-32), PadrinhoCidade = cidades[1]
+            },
+            new Candidato
+            {
+                Id = 5, Nome = "Marcos Ferreira Lima", NomeCracha = "Marcos", CandidatoCidade = cidades[2], Telefones = "(16) 99999-5555", Email = "marcos@email.com",
+                SexoPessoa = Sexo.Masculino, DataNascimento = DateTime.Now.AddYears(-29), PadrinhoCidade = cidades[2]
+            },
+            new Candidato
+            {
+                Id = 6, Nome = "Andr� Rodrigues Alves", NomeCracha = "Andr�", CandidatoCidade = cidades[3], Telefones = "(16) 99999-6666", Email = "andre@email.com",
+                SexoPessoa = Sexo.Masculino, DataNascimento = DateTime.Now.AddYears(-33), PadrinhoCidade = cidades[3]
+            },
+            new Candidato
+            {
+                Id = 7, Nome = "Felipe Nascimento Pereira", NomeCracha = "Felipe", CandidatoCidade = cidades[0], Telefones = "(16) 99999-7777",
+                Email = "felipe@email.com", SexoPessoa = Sexo.Masculino, DataNascimento = DateTime.Now.AddYears(-26), PadrinhoCidade = cidades[0]
+            },
+            new Candidato
+            {
+                Id = 8, Nome = "Rafael Martins Souza", NomeCracha = "Rafael", CandidatoCidade = cidades[2], Telefones = "(16) 99999-8888", Email = "rafael@email.com",
+                SexoPessoa = Sexo.Masculino, DataNascimento = DateTime.Now.AddYears(-31), PadrinhoCidade = cidades[2]
+            },
+            new Candidato
+            {
+                Id = 9, Nome = "Carlos Ribeiro Santos", NomeCracha = "Carlos", CandidatoCidade = cidades[4], Telefones = "(16) 99999-9999", Email = "carlos@email.com",
+                SexoPessoa = Sexo.Masculino, DataNascimento = DateTime.Now.AddYears(-27), PadrinhoCidade = cidades[4]
+            },
+            new Candidato
+            {
+                Id = 10, Nome = "Daniel Souza Lima", NomeCracha = "Daniel", CandidatoCidade = cidades[5], Telefones = "(16) 99999-0000", Email = "daniel@email.com",
+                SexoPessoa = Sexo.Masculino, DataNascimento = DateTime.Now.AddYears(-34), PadrinhoCidade = cidades[5]
+            }
         };
 
         foreach (var cursilhista in cursilhistas)
@@ -426,7 +455,7 @@ public partial class CadastrosViewModel : ObservableObject
     private void SelecionarCursilhista(Candidato? cursilhista)
     {
         if (cursilhista == null) return;
-        
+
         CursilhistaSelecionado = cursilhista;
         Debug.WriteLine($"?? Cursilhista selecionado: {cursilhista.Nome}");
     }
@@ -435,7 +464,7 @@ public partial class CadastrosViewModel : ObservableObject
     private void SelecionarCidade(Cidade? cidade)
     {
         if (cidade == null) return;
-        
+
         CidadeSelecionada = cidade;
         Debug.WriteLine($"??? Cidade selecionada: {cidade.NomeCidade}");
     }
@@ -444,6 +473,22 @@ public partial class CadastrosViewModel : ObservableObject
     private void SolicitarExclusaoCidade(Cidade? cidade)
     {
         if (cidade == null) return;
+        // Verifica dependências de cursilhistas
+        bool temCursilhista = Cursilhistas.Any(c => c.CandidatoCidade?.CidadeId == cidade.CidadeId);
+        // Verifica dependências de responsáveis
+        bool temResponsavel = Responsaveis.Any(r => r.CidadeId == cidade.CidadeId);
+        if (temCursilhista || temResponsavel)
+        {
+            MensagemErroExclusaoCidade = "Não é possível excluir a cidade, pois existem " +
+                                         (temCursilhista ? "cursilhistas" : "") +
+                                         (temCursilhista && temResponsavel ? " e " : "") +
+                                         (temResponsavel ? "responsáveis" : "") +
+                                         " vinculados a ela.";
+            IsConfirmandoExclusaoCidade = false;
+            CidadeParaExcluir = null;
+            return;
+        }
+        MensagemErroExclusaoCidade = null;
         CidadeParaExcluir = cidade;
         IsConfirmandoExclusaoCidade = true;
     }
@@ -455,6 +500,7 @@ public partial class CadastrosViewModel : ObservableObject
         {
             await ExcluirCidadeAsync(CidadeParaExcluir);
         }
+
         IsConfirmandoExclusaoCidade = false;
         CidadeParaExcluir = null;
     }

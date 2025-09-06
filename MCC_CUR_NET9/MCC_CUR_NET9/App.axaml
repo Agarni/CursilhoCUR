@@ -2,92 +2,82 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="MCC_CUR_NET9.App"
              RequestedThemeVariant="Light">
-  
-  <Application.Styles>
-    <FluentTheme>
-      <FluentTheme.Palettes>
-        <!-- Palette for Light theme variant -->
-        <ColorPaletteResources x:Key="Light" Accent="#D0F0E0" RegionColor="White" ErrorText="Red" />
-        <!-- Palette for Dark theme variant -->
-        <ColorPaletteResources x:Key="Dark" Accent="#D0F0E0" RegionColor="Black" ErrorText="Yellow" />
-      </FluentTheme.Palettes>
-    </FluentTheme>
-	<StyleInclude Source="Styles/GlassButton.axaml"/>
-	<StyleInclude Source="Styles/Estilos.axaml"/>
-    
-    <!-- Estilos para corrigir problemas visuais -->
-    <Style Selector="Window">
-      <Setter Property="FontFamily" Value="Arial, sans-serif" />
-      <Setter Property="FontSize" Value="14" />
-      <Setter Property="Background" Value="#F5F5F5" />
-    </Style>
-    
-    <Style Selector="TextBlock">
-      <Setter Property="FontFamily" Value="Arial, sans-serif" />
-      <Setter Property="Foreground" Value="#212529" />
-    </Style>
-    
-    <!--<Style Selector="Button">
-      <Setter Property="FontFamily" Value="Arial, sans-serif" />
-      <Setter Property="FontWeight" Value="SemiBold" />
-      <Setter Property="CornerRadius" Value="6" />
-      <Setter Property="Foreground" Value="White" />
-      <Setter Property="BorderThickness" Value="0" />
-    </Style>-->
-    
-    <Style Selector="RadioButton">
-      <Setter Property="FontFamily" Value="Arial, sans-serif" />
-      <Setter Property="Foreground" Value="#212529" />
-    </Style>
-    
-    <Style Selector="TabItem">
-      <Setter Property="FontFamily" Value="Arial, sans-serif" />
-      <Setter Property="Foreground" Value="#495057" />
-    </Style>
-    
-    <!-- Card style com melhor contraste -->
-    <Style Selector="Border.Card">
-      <Setter Property="Background" Value="White" />
-      <Setter Property="BorderBrush" Value="#DEE2E6" />
-      <Setter Property="BorderThickness" Value="1" />
-      <Setter Property="CornerRadius" Value="8" />
-      <Setter Property="Padding" Value="20" />
-    </Style>
-    
-    <!-- Botão primário -->
-    <Style Selector="Button.Primary">
-      <Setter Property="Background" Value="#0D6EFD" />
-      <Setter Property="Foreground" Value="White" />
-    </Style>
-    
-    <Style Selector="Button.Primary:pointerover">
-      <Setter Property="Background" Value="#0B5ED7" />
-    </Style>
-    
-    <!-- Botão success -->
-    <Style Selector="Button.Success">
-      <Setter Property="Background" Value="#198754" />
-      <Setter Property="Foreground" Value="White" />
-    </Style>
-    
-    <Style Selector="Button.Success:pointerover">
-      <Setter Property="Background" Value="#146C43" />
-    </Style>
-    
-    <!-- Garantir texto escuro em todos os controles -->
-    <Style Selector="TextBox">
-      <Setter Property="FontFamily" Value="Arial, sans-serif" />
-      <Setter Property="Foreground" Value="#212529" />
-      <Setter Property="Background" Value="White" />
-    </Style>
-    
-    <Style Selector="UserControl">
-      <Setter Property="Background" Value="#F8F9FA" />
-    </Style>
-    
-    <Style Selector="TabControl">
-      <Setter Property="Background" Value="#F8F9FA" />
-    </Style>
-  </Application.Styles>
 
+    <Application.Styles>
+        <FluentTheme>
+            <FluentTheme.Palettes>
+                <!-- Palette for Light theme variant -->
+                <ColorPaletteResources x:Key="Light" Accent="#D0F0E0" RegionColor="White" ErrorText="Red" />
+                <!-- Palette for Dark theme variant -->
+                <ColorPaletteResources x:Key="Dark" Accent="#D0F0E0" RegionColor="Black" ErrorText="Yellow" />
+            </FluentTheme.Palettes>
+        </FluentTheme>
+        <StyleInclude Source="Styles/GlassButton.axaml" />
+        <StyleInclude Source="Styles/Estilos.axaml" />
+
+        <!-- Estilos para corrigir problemas visuais -->
+        <Style Selector="Window">
+            <Setter Property="FontFamily" Value="Arial, sans-serif" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Background" Value="#F5F5F5" />
+        </Style>
+
+        <Style Selector="TextBlock">
+            <Setter Property="FontFamily" Value="Arial, sans-serif" />
+            <Setter Property="Foreground" Value="#212529" />
+        </Style>
+        <Style Selector="RadioButton">
+            <Setter Property="FontFamily" Value="Arial, sans-serif" />
+            <Setter Property="Foreground" Value="#212529" />
+        </Style>
+
+        <Style Selector="TabItem">
+            <Setter Property="FontFamily" Value="Arial, sans-serif" />
+            <Setter Property="Foreground" Value="#495057" />
+        </Style>
+
+        <!-- Card style com melhor contraste -->
+        <Style Selector="Border.Card">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="#DEE2E6" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="20" />
+        </Style>
+
+        <!-- Botão primário -->
+        <Style Selector="Button.Primary">
+            <Setter Property="Background" Value="#0D6EFD" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+
+        <Style Selector="Button.Primary:pointerover">
+            <Setter Property="Background" Value="#0B5ED7" />
+        </Style>
+
+        <!-- Botão success -->
+        <Style Selector="Button.Success">
+            <Setter Property="Background" Value="#198754" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+
+        <Style Selector="Button.Success:pointerover">
+            <Setter Property="Background" Value="#146C43" />
+        </Style>
+
+        <!-- Garantir texto escuro em todos os controles -->
+        <Style Selector="TextBox">
+            <Setter Property="FontFamily" Value="Arial, sans-serif" />
+            <Setter Property="Foreground" Value="#212529" />
+            <Setter Property="Background" Value="White" />
+        </Style>
+
+        <Style Selector="UserControl">
+            <Setter Property="Background" Value="#F8F9FA" />
+        </Style>
+
+        <Style Selector="TabControl">
+            <Setter Property="Background" Value="#F8F9FA" />
+        </Style>
+    </Application.Styles>
 </Application>
