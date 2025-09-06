@@ -12,6 +12,80 @@
             <ColumnDefinition Width="*" MinWidth="600" />
         </Grid.ColumnDefinitions>
 
+        <!-- Painel de confirmação de exclusão de cidade -->
+        <Border IsVisible="{Binding IsConfirmandoExclusaoCidade}"
+                Background="#80000000"
+                ZIndex="2000"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                Grid.ColumnSpan="3">
+            <Border Background="White"
+                    CornerRadius="12"
+                    Padding="32"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    MaxWidth="350">
+                <StackPanel Spacing="18">
+                    <TextBlock Text="Confirma a exclusão da cidade?"
+                               FontWeight="Bold"
+                               FontSize="18"
+                               Foreground="#B71C1C"
+                               HorizontalAlignment="Center" />
+                    <TextBlock Text="{Binding CidadeParaExcluir.NomeCidade}"
+                               FontSize="16"
+                               HorizontalAlignment="Center"
+                               Foreground="#333" />
+                    <StackPanel Orientation="Horizontal" Spacing="16" HorizontalAlignment="Center">
+                        <Button Command="{Binding ConfirmarExclusaoCidadeCommand}"
+                                Background="#D32F2F" Foreground="White" Padding="24,10" CornerRadius="8">
+                            Confirmar
+                        </Button>
+                        <Button Command="{Binding CancelarExclusaoCidadeCommand}"
+                                Background="#BDBDBD" Foreground="#222" Padding="24,10" CornerRadius="8">
+                            Cancelar
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Border>
+
+        <!-- Painel de confirmação de exclusão de cursilhista -->
+        <Border IsVisible="{Binding IsConfirmandoExclusaoCursilhista}"
+                Background="#80000000"
+                ZIndex="2000"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                Grid.ColumnSpan="3">
+            <Border Background="White"
+                    CornerRadius="12"
+                    Padding="32"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    MaxWidth="390">
+                <StackPanel Spacing="18">
+                    <TextBlock Text="Confirma a exclusão do cursilhista?"
+                               FontWeight="Bold"
+                               FontSize="18"
+                               Foreground="#B71C1C"
+                               HorizontalAlignment="Center" />
+                    <TextBlock Text="{Binding CursilhistaParaExcluir.Nome}"
+                               FontSize="16"
+                               HorizontalAlignment="Center"
+                               Foreground="#333" />
+                    <StackPanel Orientation="Horizontal" Spacing="16" HorizontalAlignment="Center">
+                        <Button Command="{Binding ConfirmarExclusaoCursilhistaCommand}"
+                                Background="#D32F2F" Foreground="White" Padding="24,10" CornerRadius="8">
+                            Confirmar
+                        </Button>
+                        <Button Command="{Binding CancelarExclusaoCursilhistaCommand}"
+                                Background="#BDBDBD" Foreground="#222" Padding="24,10" CornerRadius="8">
+                            Cancelar
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Border>
+
         <!-- COLUNA ESQUERDA - Lista de Cidades -->
         <Border Grid.Column="0" 
                 Background="White" 
@@ -219,7 +293,7 @@
                     <Border CornerRadius="25" 
                             Background="#F44336"
                             BoxShadow="0 2 8 0.15 #F44336">
-                        <Button Command="{Binding ExcluirCidadeCommand}"
+                        <Button Command="{Binding SolicitarExclusaoCidadeCommand}"
                                 CommandParameter="{Binding CidadeSelecionada}"
                                 Width="50" Height="50"
                                 CornerRadius="25"
@@ -380,7 +454,7 @@
                                                    Foreground="#2C3E50" />
                                         <TextBlock Text="{Binding Email}" 
                                                    FontSize="12" 
-                                                   Foreground="#7B8794"
+                                                   Foreground="#0C0C0C"
                                                    FontFamily="Arial" />
                                     </StackPanel>
                                     <StackPanel Grid.Column="1" 
@@ -432,7 +506,7 @@
                                                 Background="#40002BF3">
                                             Editar
                                         </Button>
-                                        <Button Command="{Binding $parent[UserControl].DataContext.ExcluirCursilhistaCommand}"
+                                        <Button Command="{Binding $parent[UserControl].DataContext.SolicitarExclusaoCursilhistaCommand}"
                                                 CommandParameter="{Binding}"
                                                 Width="32" Height="32"
                                                 ToolTip.Tip="Excluir Cursilhista"
