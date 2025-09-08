@@ -10,12 +10,12 @@
 
   <ItemGroup>
   <AvaloniaResource Include="Assets\**" />
-  <AvaloniaResource Include="Styles/*.axaml" />
   </ItemGroup>
 
   <ItemGroup>
     <!-- Core AvaloniaUI -->
     <PackageReference Include="Avalonia" Version="11.3.5" />
+    <PackageReference Include="Avalonia.Controls.DataGrid" Version="11.3.5" />
     <PackageReference Include="Avalonia.Desktop" Version="11.3.5" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.5" />
     
@@ -28,10 +28,6 @@
     
     <!-- QuestPDF para geração de relatórios -->
     <PackageReference Include="QuestPDF" Version="2025.7.1" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="../MCC_CUR.Componentes/MCC_CUR.Componentes/MCC_CUR.Componentes.csproj" />
   </ItemGroup>
 
   <ItemGroup>
