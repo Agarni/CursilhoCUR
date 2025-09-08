@@ -9,7 +9,7 @@
     <Setter Property="BorderThickness" Value="1"/>
     <Setter Property="BorderBrush">
       <Setter.Value>
-        <SolidColorBrush Color="#80FFFFFF"/>
+        <SolidColorBrush Color="#c2dadaff"/>
       </Setter.Value>
     </Setter>
 
@@ -24,20 +24,20 @@
     </Setter>
 
     <Setter Property="Template">
-		<ControlTemplate>
-			<Border Background="{TemplateBinding Background}"
-					BorderBrush="{TemplateBinding BorderBrush}"
-					BorderThickness="{TemplateBinding BorderThickness}"
-					CornerRadius="{TemplateBinding CornerRadius}">
-				<ContentPresenter
-					Content="{TemplateBinding Content}"
-					ContentTemplate="{TemplateBinding ContentTemplate}"
-					Foreground="{TemplateBinding Foreground}"
-				HorizontalAlignment="Center"
-				VerticalAlignment="Center"
-				RecognizesAccessKey="True"/>
-			</Border>
-		</ControlTemplate>
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}"
+            BorderBrush="{TemplateBinding BorderBrush}"
+            BorderThickness="{TemplateBinding BorderThickness}"
+            CornerRadius="{TemplateBinding CornerRadius}">
+          <ContentPresenter
+            Content="{TemplateBinding Content}"
+            ContentTemplate="{TemplateBinding ContentTemplate}"
+            Foreground="{TemplateBinding Foreground}"
+          HorizontalAlignment="Center"
+          VerticalAlignment="Center"
+          RecognizesAccessKey="True"/>
+        </Border>
+      </ControlTemplate>
     </Setter>
   </Style>
 

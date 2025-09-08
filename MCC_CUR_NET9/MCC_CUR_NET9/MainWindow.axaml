@@ -7,7 +7,8 @@
         MinWidth="1200" MinHeight="800"
         WindowStartupLocation="CenterScreen"
         Background="#F5F5F5"
-        FontFamily="Arial">
+        FontFamily="Arial"
+        ExtendClientAreaToDecorationsHint="True">
 
     <Grid>
         <Grid.RowDefinitions>
@@ -34,7 +35,7 @@
                               Foreground="#1565C0"/>
                 </Border>
                 
-                <StackPanel VerticalAlignment="Center">
+                <StackPanel VerticalAlignment="Center" Margin="3,15,0,15">
                     <TextBlock Text="MCC CUR - Sistema de Gerenciamento de Cursilhos"
                                FontSize="22"
                                FontWeight="Bold"

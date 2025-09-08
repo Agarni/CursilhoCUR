@@ -12,8 +12,8 @@
                 <ColorPaletteResources x:Key="Dark" Accent="#D0F0E0" RegionColor="Black" ErrorText="Yellow" />
             </FluentTheme.Palettes>
         </FluentTheme>
-        <StyleInclude Source="Styles/GlassButton.axaml" />
-        <StyleInclude Source="Styles/Estilos.axaml" />
+    <StyleInclude Source="Styles/GlassButton.axaml" />
+    <StyleInclude Source="Styles/EstilosAcrilico.axaml" />
 
         <!-- Estilos para corrigir problemas visuais -->
         <Style Selector="Window">

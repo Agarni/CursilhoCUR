@@ -34,6 +34,7 @@ public partial class CadastrosViewModel : ObservableObject
     [ObservableProperty] private Cidade cidadeParaEdicao = new();
 
     [ObservableProperty] private Candidato cursilhistaParaEdicao = new();
+    [ObservableProperty] private DateTimeOffset dataNascimentoParaEdicao = DateTimeOffset.Now;
 
     [ObservableProperty] private string tituloPopupCidade = "Nova Cidade";
 
@@ -147,6 +148,7 @@ public partial class CadastrosViewModel : ObservableObject
             CandidatoCidade = Cidades.FirstOrDefault() ?? new Cidade(),
             PadrinhoCidade = Cidades.FirstOrDefault() ?? new Cidade()
         };
+        DataNascimentoParaEdicao = new DateTimeOffset(CursilhistaParaEdicao.DataNascimento);
         TituloPopupCursilhista = "Novo Cursilhista";
         IsVisualizandoCursilhista = false;
         IsPopupCursilhistaVisible = true;
@@ -253,12 +255,12 @@ public partial class CadastrosViewModel : ObservableObject
             {
                 // Editar cursilhista existente
                 var cursilhistaExistente = Cursilhistas.FirstOrDefault(c => c.Id == CursilhistaParaEdicao.Id);
-                if (cursilhistaExistente != null)
+                if (cursilhistaExistente is not null)
                 {
                     // Atualizar propriedades
                     cursilhistaExistente.Nome = CursilhistaParaEdicao.Nome;
                     cursilhistaExistente.NomeCracha = CursilhistaParaEdicao.NomeCracha;
-                    cursilhistaExistente.DataNascimento = CursilhistaParaEdicao.DataNascimento;
+                    cursilhistaExistente.DataNascimento = DataNascimentoParaEdicao.DateTime;
                     cursilhistaExistente.SexoPessoa = CursilhistaParaEdicao.SexoPessoa;
                     cursilhistaExistente.Email = CursilhistaParaEdicao.Email;
                     cursilhistaExistente.Telefones = CursilhistaParaEdicao.Telefones;
@@ -266,6 +268,7 @@ public partial class CadastrosViewModel : ObservableObject
                     cursilhistaExistente.Profissao = CursilhistaParaEdicao.Profissao;
                     cursilhistaExistente.Escolaridade = CursilhistaParaEdicao.Escolaridade;
                     cursilhistaExistente.Paroquia = CursilhistaParaEdicao.Paroquia;
+                    cursilhistaExistente.PastoralQueParticipa = CursilhistaParaEdicao.PastoralQueParticipa;
                     cursilhistaExistente.RestricaoAlimentar = CursilhistaParaEdicao.RestricaoAlimentar;
                     cursilhistaExistente.NomePadrinho = CursilhistaParaEdicao.NomePadrinho;
                     cursilhistaExistente.CURPadrinho = CursilhistaParaEdicao.CURPadrinho;
@@ -278,8 +281,6 @@ public partial class CadastrosViewModel : ObservableObject
                     cursilhistaExistente.SacramentoCrisma = CursilhistaParaEdicao.SacramentoCrisma;
                     cursilhistaExistente.SacramentoOrdemMatrimonio = CursilhistaParaEdicao.SacramentoOrdemMatrimonio;
                     cursilhistaExistente.Observacoes = CursilhistaParaEdicao.Observacoes;
-
-                    Debug.WriteLine($"? Cursilhista atualizado: {CursilhistaParaEdicao.Nome}");
                 }
             }
 

@@ -1,0 +1,68 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        
+
+    <Style Selector="HeaderedContentControl">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+            
+                    <!-- Header -->
+                    <Border 
+                        ZIndex="1" 
+                        Background="{DynamicResource SystemControlBackgroundAltHighBrush}" 
+                        Padding="5,0,5,0" 
+                        Margin="5,0,0,0">
+                        <TextBlock 
+                            Text="{TemplateBinding Header}" 
+                            FontWeight="Bold"/>
+                    </Border>
+            
+                    <!-- Content Area -->
+                    <Border 
+                        Grid.RowSpan="2" 
+                        Padding="0,5,0,0"
+                        Grid.ColumnSpan="2"
+                        CornerRadius="4"
+                        Margin="0,10,0,0"
+                        BorderBrush="{DynamicResource SystemControlForegroundBaseMediumBrush}"
+                        BorderThickness="1">
+                        <ContentPresenter 
+                            Name="PART_ContentPresenter"
+                            Padding="8"
+                            Content="{TemplateBinding Content}"/>
+                    </Border>
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+
+    <!-- Inclua temas Fluent se necessário no App.axaml, não aqui -->
+
+    <!-- Recursos e estilos do Estilos.axaml -->
+    <Styles.Resources>
+        <!-- Geometrias simplificadas para ícones -->
+        <Geometry x:Key="EditarUserIcon">
+            M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512l293.1 0c-3.1-8.8-3.7-18.4-1.4-27.8l15-60.1c2.8-11.3 8.6-21.5 16.8-29.7l40.3-40.3c-32.1-31-75.7-50.1-123.9-50.1l-91.4 0zm435.5-68.3c-15.6-15.6-40.9-15.6-56.6 0l-29.4 29.4 71 71 29.4-29.4c15.6-15.6 15.6-40.9 0-56.6l-14.4-14.4zM375.9 417c-4.1 4.1-7 9.2-8.4 14.9l-15 60.1c-1.4 5.5 .2 11.2 4.2 15.2s9.7 5.6 15.2 4.2l60.1-15c5.6-1.4 10.8-4.3 14.9-8.4L576.1 358.7l-71-71L375.9 417z
+        </Geometry>
+
+        <Geometry x:Key="DeleteIcon">
+            M170.5,51.75 L151.5,51.75 L151.5,17 C151.5,7.611 144.389,0 135,0 L69,0 C59.611,0 52.5,7.611 52.5,17 L52.5,51.75 L33.5,51.75 C28.806,51.75 25,55.556 25,60.25 C25,64.944 28.806,68.75 33.5,68.75 L42.5,68.75 L42.5,187 C42.5,199.426 52.574,209.5 65,209.5 L139,209.5 C151.426,209.5 161.5,199.426 161.5,187 L161.5,68.75 L170.5,68.75 C175.194,68.75 179,64.944 179,60.25 C179,55.556 175.194,51.75 170.5,51.75 Z M69.5,17 L134.5,17 L134.5,51.75 L69.5,51.75 L69.5,17 Z M144.5,187 C144.5,190.314 141.814,193 138.5,193 L65.5,193 C62.186,193 59.5,190.314 59.5,187 L59.5,68.75 L144.5,68.75 L144.5,187 Z
+        </Geometry>
+    </Styles.Resources>
+
+    <!-- Estilos do Estilos.axaml (Path.icon, Button.iconButton, etc.) -->
+    <!-- ...cole todos os estilos do Estilos.axaml aqui... -->
+
+
+    <!-- Se houver outros estilos exclusivos do AcrilicoTheme, cole aqui -->
+
+</Styles>

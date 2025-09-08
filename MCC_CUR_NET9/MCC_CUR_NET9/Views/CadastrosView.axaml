@@ -5,7 +5,7 @@
              xmlns:comp="clr-namespace:MCC_CUR.Componentes;assembly=MCC_CUR.Componentes"
              xmlns:cnv="clr-namespace:MCC_CUR_NET9.Converters"
              x:Class="MCC_CUR_NET9.Views.CadastrosView"
-             Background="#F8F9FA">
+             Background="Transparent">
     <UserControl.Resources>
         <cnv:EnumDescriptionConverter x:Key="EnumDescriptionConverter"/>
 
@@ -17,7 +17,7 @@
     <Grid>
         <!-- Layout principal com duas colunas -->
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="320" MinWidth="300" MaxWidth="400" />
+            <ColumnDefinition Width="340" MinWidth="300" MaxWidth="400" />
             <ColumnDefinition Width="5" />
             <ColumnDefinition Width="*" MinWidth="600" />
         </Grid.ColumnDefinitions>
@@ -512,8 +512,8 @@
                                                 CommandParameter="{Binding}"
                                                 Width="80" Height="32"
                                                 Classes="liquidglass"
-                                                ToolTip.Tip="Editar Cursilhista"
-                                                Background="#40002BF3">
+                                                
+                                                ToolTip.Tip="Editar Cursilhista">
                                             Editar
                                         </Button>
                                         <Button Command="{Binding DataContext.SolicitarExclusaoCursilhistaCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
@@ -802,24 +802,33 @@
                                     <Grid ColumnSpacing="16">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="2*" />
-                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="1*" />
                                             <ColumnDefinition Width="*" />
                                         </Grid.ColumnDefinitions>
                                         <StackPanel Grid.Column="0" Spacing="8">
                                             <TextBlock Text="Nome completo*" FontWeight="SemiBold" />
                                             <TextBox Text="{Binding CursilhistaParaEdicao.Nome}" />
-                                            <TextBlock Text="Nome para crachá" FontWeight="SemiBold" Margin="0,12,0,0" />
-                                            <TextBox Text="{Binding CursilhistaParaEdicao.NomeCracha}" />
                                         </StackPanel>
                                         <StackPanel Grid.Column="1" Spacing="8">
-                                            <TextBlock Text="Data de nascimento*" FontWeight="SemiBold" />
-                                            <comp:DatePickerComboCalendar SelectedDate="{Binding CursilhistaParaEdicao.DataNascimento, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                            <TextBlock Text="Nome para crachá" FontWeight="SemiBold" />
+                                            <TextBox Text="{Binding CursilhistaParaEdicao.NomeCracha}" />
                                         </StackPanel>
                                         <StackPanel Grid.Column="2" Spacing="8">
                                             <TextBlock Text="Sexo" FontWeight="SemiBold" />
                                             <ComboBox ItemsSource="{Binding SexoValues}"
-                                                SelectedItem="{Binding CursilhistaEdicao.SexoPessoa}"
+                                                SelectedItem="{Binding CursilhistaParaEdicao.SexoPessoa, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                                 ItemTemplate="{DynamicResource EnumTemplate}"/>
+                                        </StackPanel>
+                                    </Grid>
+                                    <Grid ColumnSpacing="16">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="2*" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Spacing="8">
+                                            <TextBlock Text="Data de nascimento*" FontWeight="SemiBold" />
+                                            <DatePicker SelectedDate="{Binding DataNascimentoParaEdicao, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                                         </StackPanel>
                                     </Grid>
                                     <!-- Email, Telefones, Estado Civil -->
@@ -852,25 +861,14 @@
                                         <StackPanel Grid.Column="1" Spacing="8">
                                             <TextBlock Text="Escolaridade" FontWeight="SemiBold" />
                                             <ComboBox ItemsSource="{Binding NivelEscolaridadeValues}"
-                                                SelectedItem="{Binding CursilhistaEdicao.Escolaridade}"
+                                                SelectedItem="{Binding CursilhistaParaEdicao.Escolaridade, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                                 ItemTemplate="{DynamicResource EnumTemplate}"/>
                                         </StackPanel>
                                         <StackPanel Grid.Column="2" Spacing="8">
                                             <TextBlock Text="Estado civil" FontWeight="SemiBold" />
                                             <ComboBox ItemsSource="{Binding EstadoCivilValues}"
-                                                SelectedItem="{Binding CursilhistaEdicao.EstadoCivil}"
+                                                SelectedItem="{Binding CursilhistaParaEdicao.EstadoCivil, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                                 ItemTemplate="{DynamicResource EnumTemplate}"/>
-                                        </StackPanel>
-                                    </Grid>
-                                    <!-- Paróquia, Pastoral -->
-                                    <Grid ColumnSpacing="16">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="*" />
-                                        </Grid.ColumnDefinitions>
-                                        <StackPanel Grid.Column="0" Spacing="8">
-                                            <TextBlock Text="Paróquia" FontWeight="SemiBold" />
-                                            <TextBox Text="{Binding CursilhistaParaEdicao.Paroquia}" />
                                         </StackPanel>
                                     </Grid>
                                     <!-- Paróquia, Pastoral -->
@@ -909,9 +907,8 @@
                                             </ComboBox>
                                         </StackPanel>
                                     </Grid>
-                                    <Border BorderBrush="#4CAF50" BorderThickness="2" CornerRadius="8" Padding="12" Margin="0,12,0,0">
+                                    <HeaderedContentControl Header="Sacramentos" BorderBrush="#4CAF50">
                                         <StackPanel>
-                                            <TextBlock Text="Sacramentos" FontWeight="SemiBold" FontSize="16" Foreground="#4CAF50" Margin="0,0,0,8" />
                                             <StackPanel Orientation="Horizontal" Spacing="24">
                                                 <CheckBox Content="Batismo" IsChecked="{Binding CursilhistaParaEdicao.SacramentoBatismo, Mode=TwoWay}" />
                                                 <CheckBox Content="Eucaristia" IsChecked="{Binding CursilhistaParaEdicao.SacramentoEucaristia, Mode=TwoWay}" />
@@ -919,7 +916,7 @@
                                                 <CheckBox Content="Matrimônio/Ordem" IsChecked="{Binding CursilhistaParaEdicao.SacramentoOrdemMatrimonio, Mode=TwoWay}" />
                                             </StackPanel>
                                         </StackPanel>
-                                    </Border>
+                                    </HeaderedContentControl>
                                     <StackPanel Spacing="8">
                                         <TextBlock Text="Observações" FontWeight="SemiBold" />
                                         <TextBox Text="{Binding CursilhistaParaEdicao.Observacoes}" AcceptsReturn="True" Height="60" />

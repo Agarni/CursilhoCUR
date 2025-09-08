@@ -13,22 +13,20 @@
       <Setter Property="Padding" Value="12,6"/>
       <Setter Property="Transitions">
         <Transitions>
-          <CrossFade TransitionProperty="Background" Duration="0:0:0.2"/>
+          <ColorTransition Property="Background" Duration="0:0:0.2"/>
         </Transitions>
       </Setter>
-      <Style.Triggers>
-        <SelectorMatch Property="IsPointerOver" Value="True">
-          <Setter Property="Background" Value="#1e40af"/>
-          <Setter Property="Foreground" Value="#fffde7"/>
-        </SelectorMatch>
-        <SelectorMatch Property="IsPressed" Value="True">
-          <Setter Property="Background" Value="#0f172a"/>
-        </SelectorMatch>
-        <SelectorMatch Property="IsEnabled" Value="False">
-          <Setter Property="Background" Value="#cbd5e1"/>
-          <Setter Property="Foreground" Value="#64748b"/>
-        </SelectorMatch>
-      </Style.Triggers>
+    </Style>
+    <Style Selector="Button:pointerover">
+      <Setter Property="Background" Value="#1e40af"/>
+      <Setter Property="Foreground" Value="#fffde7"/>
+    </Style>
+    <Style Selector="Button:pressed">
+      <Setter Property="Background" Value="#0f172a"/>
+    </Style>
+    <Style Selector="Button:disabled">
+      <Setter Property="Background" Value="#cbd5e1"/>
+      <Setter Property="Foreground" Value="#64748b"/>
     </Style>
   </Application.Styles>
 
