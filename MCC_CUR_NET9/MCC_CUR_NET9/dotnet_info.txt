@@ -1,0 +1,67 @@
+.NET SDK:
+ Version:           9.0.202
+ Commit:            3a53853c30
+ Workload version:  9.0.200-manifests.407ced12
+ MSBuild version:   17.13.13+1c2026462
+
+Ambiente de runtime:
+ OS Name:     Mac OS X
+ OS Version:  15.6
+ OS Platform: Darwin
+ RID:         osx-arm64
+ Base Path:   /usr/local/share/dotnet/sdk/9.0.202/
+
+Cargas de trabalho do .NET instaladas:
+ [wasm-tools]
+   Origem da Instalação: SDK 9.0.200
+   Versão do Manifesto:    9.0.8/9.0.100
+   Caminho do Manifesto:       /usr/local/share/dotnet/sdk-manifests/9.0.100/microsoft.net.workload.mono.toolchain.current/9.0.8/WorkloadManifest.json
+   Tipo de Instalação:        FileBased
+
+Configurado para usar loose manifests ao instalar novos manifestos.
+
+Host:
+  Version:      9.0.3
+  Architecture: arm64
+  Commit:       831d23e561
+
+.NET SDKs installed:
+  7.0.406 [/usr/local/share/dotnet/sdk]
+  8.0.100 [/usr/local/share/dotnet/sdk]
+  8.0.201 [/usr/local/share/dotnet/sdk]
+  8.0.204 [/usr/local/share/dotnet/sdk]
+  9.0.100 [/usr/local/share/dotnet/sdk]
+  9.0.200 [/usr/local/share/dotnet/sdk]
+  9.0.202 [/usr/local/share/dotnet/sdk]
+
+.NET runtimes installed:
+  Microsoft.AspNetCore.App 7.0.16 [/usr/local/share/dotnet/shared/Microsoft.AspNetCore.App]
+  Microsoft.AspNetCore.App 8.0.0 [/usr/local/share/dotnet/shared/Microsoft.AspNetCore.App]
+  Microsoft.AspNetCore.App 8.0.2 [/usr/local/share/dotnet/shared/Microsoft.AspNetCore.App]
+  Microsoft.AspNetCore.App 8.0.4 [/usr/local/share/dotnet/shared/Microsoft.AspNetCore.App]
+  Microsoft.AspNetCore.App 9.0.0 [/usr/local/share/dotnet/shared/Microsoft.AspNetCore.App]
+  Microsoft.AspNetCore.App 9.0.2 [/usr/local/share/dotnet/shared/Microsoft.AspNetCore.App]
+  Microsoft.AspNetCore.App 9.0.3 [/usr/local/share/dotnet/shared/Microsoft.AspNetCore.App]
+  Microsoft.NETCore.App 7.0.16 [/usr/local/share/dotnet/shared/Microsoft.NETCore.App]
+  Microsoft.NETCore.App 8.0.0 [/usr/local/share/dotnet/shared/Microsoft.NETCore.App]
+  Microsoft.NETCore.App 8.0.2 [/usr/local/share/dotnet/shared/Microsoft.NETCore.App]
+  Microsoft.NETCore.App 8.0.4 [/usr/local/share/dotnet/shared/Microsoft.NETCore.App]
+  Microsoft.NETCore.App 8.0.14 [/usr/local/share/dotnet/shared/Microsoft.NETCore.App]
+  Microsoft.NETCore.App 9.0.0 [/usr/local/share/dotnet/shared/Microsoft.NETCore.App]
+  Microsoft.NETCore.App 9.0.2 [/usr/local/share/dotnet/shared/Microsoft.NETCore.App]
+  Microsoft.NETCore.App 9.0.3 [/usr/local/share/dotnet/shared/Microsoft.NETCore.App]
+
+Other architectures found:
+  x64   [/usr/local/share/dotnet/x64]
+
+Environment variables:
+  Not set
+
+global.json file:
+  Not found
+
+Learn more:
+  https://aka.ms/dotnet/info
+
+Download .NET:
+  https://aka.ms/dotnet/download

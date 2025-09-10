@@ -1,4 +1,7 @@
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Linq;
+using System.Windows.Input;
 using MCC_CUR_NET9.Models;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -13,37 +16,161 @@ namespace MCC_CUR_NET9.ViewModels.GED
         [ObservableProperty]
         private Responsavel? responsavelSelecionado;
 
+        [ObservableProperty]
+        private Responsavel? selectedListItem;
+
+        [ObservableProperty]
+        private bool showDeleteConfirm;
+
+        [ObservableProperty]
+        private bool showDeleteBlocked;
+
+        [ObservableProperty]
+        private string deleteBlockedMessage = string.Empty;
+
+        [ObservableProperty]
+        private string pendingDeleteName = string.Empty;
+
+        private Responsavel? _pendingDelete;
+
+        // Explicit ICommand properties to avoid designer/source-generator warnings
+        public ICommand NovoCommand { get; }
+        public ICommand EditarCommand { get; }
+        public ICommand SalvarCommand { get; }
+        public ICommand CancelarCommand { get; }
+        public ICommand ExcluirCommand { get; }
+        public ICommand ConfirmDeleteCommand { get; }
+
         public ResponsaveisViewModel()
         {
             // Dados de exemplo para teste visual
-            Responsaveis.Add(new Responsavel { Nome = "Maria Silva", Email = "maria@email.com", Telefones = "(11) 99999-0000", Profissao = "Professora" });
-            Responsaveis.Add(new Responsavel { Nome = "João Souza", Email = "joao@email.com", Telefones = "(21) 98888-1111", Profissao = "Engenheiro" });
+            responsaveis.Add(new Responsavel { Id = 1, Nome = "Maria Silva", Email = "maria@email.com", Telefones = "(11) 99999-0000", Profissao = "Professora", CursilhoId = 0 });
+            responsaveis.Add(new Responsavel { Id = 2, Nome = "João Souza", Email = "joao@email.com", Telefones = "(21) 98888-1111", Profissao = "Engenheiro", CursilhoId = 1 });
+
+            // Inicializa comandos explicitamente
+            NovoCommand = new RelayCommand(ExecuteNovo);
+            EditarCommand = new RelayCommand<Responsavel?>(ExecuteEditar);
+            SalvarCommand = new RelayCommand(ExecuteSalvar);
+            CancelarCommand = new RelayCommand(ExecuteCancelar);
+            ExcluirCommand = new RelayCommand<Responsavel?>(ExecuteExcluir);
+            ConfirmDeleteCommand = new RelayCommand(ExecuteConfirmDelete);
         }
 
-        [RelayCommand]
-        private void Novo()
+        // Métodos chamados pelos comandos
+        private void ExecuteNovo()
         {
+            SelectedListItem = null; // Indica que é um novo responsável
             ResponsavelSelecionado = new Responsavel();
         }
 
-        [RelayCommand]
-        private void Editar(Responsavel responsavel)
+        private void ExecuteEditar(Responsavel? responsavel)
         {
-            ResponsavelSelecionado = responsavel;
+            if (responsavel == null) return;
+
+            SelectedListItem = responsavel; // Guarda referência do item original
+
+            // Copiar campos para edição (evitar editar por referência)
+            ResponsavelSelecionado = new Responsavel
+            {
+                Id = responsavel.Id,
+                CursilhoId = responsavel.CursilhoId,
+                Nome = responsavel.Nome,
+                DataNascimento = responsavel.DataNascimento,
+                SexoPessoa = responsavel.SexoPessoa,
+                Email = responsavel.Email,
+                Telefones = responsavel.Telefones,
+                EstadoCivil = responsavel.EstadoCivil,
+                Profissao = responsavel.Profissao,
+                Escolaridade = responsavel.Escolaridade,
+                NomeCracha = responsavel.NomeCracha,
+                TipoFuncao = responsavel.TipoFuncao,
+                Funcao = responsavel.Funcao,
+                Equipe = responsavel.Equipe,
+                EquipeFuncional = responsavel.EquipeFuncional,
+                NomeCUR = responsavel.NomeCUR,
+                MensagemId = responsavel.MensagemId,
+                GrupoId = responsavel.GrupoId,
+                CidadeId = responsavel.CidadeId,
+                EhResponsavelGrupo = responsavel.EhResponsavelGrupo
+            };
         }
 
-        [RelayCommand]
-        private void Salvar()
+        private void ExecuteSalvar()
         {
-            if (ResponsavelSelecionado != null && !Responsaveis.Contains(ResponsavelSelecionado))
+            if (ResponsavelSelecionado == null)
+                return;
+
+            // Verifica se é edição (SelectedListItem não é null) ou novo registro
+            if (SelectedListItem != null)
+            {
+                // Editando existente -> substituir na coleção para notificar UI
+                var idx = Responsaveis.IndexOf(SelectedListItem);
+                if (idx >= 0)
+                {
+                    ResponsavelSelecionado.Id = SelectedListItem.Id; // manter Id original
+                    Responsaveis[idx] = ResponsavelSelecionado;
+                }
+            }
+            else
+            {
+                // Novo responsável -> gerar novo ID e adicionar à coleção
+                var novoId = Responsaveis.Count > 0 ? Responsaveis.Max(r => r.Id) + 1 : 1;
+                ResponsavelSelecionado.Id = novoId;
                 Responsaveis.Add(ResponsavelSelecionado);
+            }
+
+            // Fecha popup e limpa seleção
             ResponsavelSelecionado = null;
+            SelectedListItem = null;
         }
 
-        [RelayCommand]
-        private void Cancelar()
+        private void ExecuteCancelar()
         {
+            // Fecha popups/overlays e limpa estado
             ResponsavelSelecionado = null;
+            SelectedListItem = null;
+            ShowDeleteConfirm = false;
+            ShowDeleteBlocked = false;
+            _pendingDelete = null;
+            PendingDeleteName = string.Empty;
+            DeleteBlockedMessage = string.Empty;
+        }
+
+        private void ExecuteExcluir(Responsavel? responsavel)
+        {
+            if (responsavel == null)
+                return;
+
+            // Verifica vínculos que impedem exclusão (ajuste conforme regras do domínio)
+            var vinculos = new List<string>();
+            if (responsavel.CursilhoId != 0)
+                vinculos.Add("cursilo associado");
+            if (responsavel.MensagemId.HasValue)
+                vinculos.Add("mensagem associada");
+
+            if (vinculos.Count > 0)
+            {
+                DeleteBlockedMessage = "Não é possível excluir: " + string.Join(", ", vinculos) + ".";
+                ShowDeleteBlocked = true;
+                return;
+            }
+
+            // Confirma exclusão
+            _pendingDelete = responsavel;
+            PendingDeleteName = responsavel.Nome ?? "Responsável";
+            ShowDeleteConfirm = true;
+        }
+
+        private void ExecuteConfirmDelete()
+        {
+            if (_pendingDelete != null && Responsaveis.Contains(_pendingDelete))
+            {
+                Responsaveis.Remove(_pendingDelete);
+            }
+
+            _pendingDelete = null;
+            PendingDeleteName = string.Empty;
+            ShowDeleteConfirm = false;
         }
     }
 }
