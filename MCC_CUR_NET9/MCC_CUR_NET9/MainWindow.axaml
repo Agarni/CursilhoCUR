@@ -1,6 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:views="using:MCC_CUR_NET9.Views"
+        xmlns:vm="clr-namespace:MCC_CUR_NET9.ViewModels"
         x:Class="MCC_CUR_NET9.MainWindow"
         Title="MCC CUR - Sistema de Gerenciamento de Cursilhos"
         Width="1400" Height="900"
@@ -10,15 +11,42 @@
         FontFamily="Arial"
         ExtendClientAreaToDecorationsHint="True">
 
+    <Window.Resources>
+        <vm:GedSectionToColorConverter x:Key="GedSectionToColor" />
+    </Window.Resources>
+    <Window.Styles>
+        <Style Selector="Button.SidebarButton">
+            <Setter Property="Foreground" Value="#263238" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="10,6" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="FontFamily" Value="Arial" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.SidebarButton:pointerover">
+            <Setter Property="Background" Value="#E3F2FD" />
+        </Style>
+        <Style Selector="Button.SidebarButton:pressed">
+            <Setter Property="Background" Value="#B3E5FC" />
+        </Style>
+    </Window.Styles>
+    <Window.DataContext>
+        <vm:MainWindowViewModel />
+    </Window.DataContext>
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
         <!-- Header -->
-        <Border Grid.Row="0" 
+        <Border Grid.Row="0"
                 Background="#1565C0"
                 Padding="24">
             <DockPanel>
@@ -27,218 +55,266 @@
                         CornerRadius="25"
                         Width="50" Height="50"
                         Margin="0,0,20,0">
-                    <TextBlock Text="⛪" 
-                              FontSize="32"
-                              FontWeight="Bold"
-                              HorizontalAlignment="Center"
-                              VerticalAlignment="Center"
-                              Foreground="#1565C0"/>
+                    <TextBlock Text="⛪"
+                               FontSize="32"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Foreground="#1565C0" />
                 </Border>
-                
+
                 <StackPanel VerticalAlignment="Center" Margin="3,15,0,15">
                     <TextBlock Text="MCC CUR - Sistema de Gerenciamento de Cursilhos"
                                FontSize="22"
                                FontWeight="Bold"
                                Foreground="White"
-                               FontFamily="Arial"/>
-                    <TextBlock Text="Interface Modernizada com AvaloniaUI Cross-Platform + QuestPDF"
+                               FontFamily="Arial" />
+                    <TextBlock Text="Movimento de Cursilhos de Cristandade"
                                FontSize="14"
                                Foreground="#E3F2FD"
-                               FontFamily="Arial"/>
+                               FontFamily="Arial" />
                 </StackPanel>
             </DockPanel>
         </Border>
 
         <!-- Content com Tabs -->
-        <TabControl Grid.Row="1" 
-                    Margin="16" 
+        <TabControl Grid.Row="1"
+                    Margin="16"
                     Background="White"
                     FontSize="16"
                     FontFamily="Arial">
-            
-                    <!-- Tab GED -->
-                    <TabItem FontSize="16" FontWeight="SemiBold">
-                        <TabItem.Header>
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <TextBlock Text="📁" FontSize="18"/>
-                                <TextBlock Text="GED" FontSize="16" FontFamily="Arial" Foreground="#424242"/>
-                            </StackPanel>
-                        </TabItem.Header>
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="220" />
-                                <ColumnDefinition Width="12" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
-                            <!-- Sidebar -->
-                            <StackPanel Grid.Column="0" Background="#F3F6FB" Spacing="4" Margin="12,24,12,24">
-                                <Button Content="Responsáveis" Margin="0,0,0,8"/>
-                                <Button Content="Grupos" Margin="0,0,0,8"/>
-                                <Button Content="Mensagens" Margin="0,0,0,8"/>
-                                <Button Content="Cursilho" Margin="0,0,0,8"/>
-                            </StackPanel>
-                            <!-- Placeholder para o container de UserControls -->
-                            <Border Grid.Column="2" Background="White" CornerRadius="12" Margin="0,0,0,0" Padding="24">
-                                <TextBlock Text="Selecione um cadastro na barra lateral para começar." FontSize="18" Foreground="#888" VerticalAlignment="Center" HorizontalAlignment="Center"/>
-                            </Border>
-                        </Grid>
-                    </TabItem>
+                <TabControl.Styles>
+                    <Style Selector="TextBlock">
+                        <Setter Property="FontFamily" Value="Arial" />
+                        <Setter Property="FontSize" Value="16" />
+                        <Setter Property="Foreground" Value="#424242" />
+                    </Style>
+                </TabControl.Styles>
+
             <!-- Tab Cadastros -->
             <TabItem FontSize="16" FontWeight="SemiBold">
                 <TabItem.Header>
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <TextBlock Text="📝" FontSize="18"/>
-                        <TextBlock Text="Cadastros" FontSize="16" FontFamily="Arial" Foreground="#424242"/>
-                    </StackPanel>
+                    <TextBlock Text="Cadastros"/>
                 </TabItem.Header>
                 <views:CadastrosView />
             </TabItem>
-            
+
+            <!-- Tab GED -->
             <TabItem FontSize="16" FontWeight="SemiBold">
                 <TabItem.Header>
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <TextBlock Text="📊" FontSize="18"/>
-                        <TextBlock Text="Relatórios" FontSize="16" FontFamily="Arial" Foreground="#424242"/>
+                    <TextBlock Text="GED" />
+                </TabItem.Header>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="220" />
+                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <!-- Sidebar -->
+                    <StackPanel Grid.Column="0" Background="#F3F6FB" Spacing="4" Margin="12,24,12,24">
+                        <Button Margin="0,0,0,8" Command="{Binding ShowResponsaveisCommand}"
+                                Background="{Binding SelectedGedSection, Converter={StaticResource GedSectionToColor}, ConverterParameter=Responsaveis}"
+                                Classes="SidebarButton">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <TextBlock Text="👤" FontSize="18" />
+                                <TextBlock Text="Responsáveis" FontSize="15" />
+                            </StackPanel>
+                        </Button>
+                        <Button Margin="0,0,0,8" Command="{Binding ShowGruposCommand}"
+                                Background="{Binding SelectedGedSection, Converter={StaticResource GedSectionToColor}, ConverterParameter=Grupos}"
+                                Classes="SidebarButton">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <TextBlock Text="👥" FontSize="18" />
+                                <TextBlock Text="Grupos" FontSize="15" />
+                            </StackPanel>
+                        </Button>
+                        <Button Margin="0,0,0,8" Command="{Binding ShowMensagensCommand}"
+                                Background="{Binding SelectedGedSection, Converter={StaticResource GedSectionToColor}, ConverterParameter=Mensagens}"
+                                Classes="SidebarButton">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <TextBlock Text="💬" FontSize="18" />
+                                <TextBlock Text="Mensagens" FontSize="15" />
+                            </StackPanel>
+                        </Button>
+                        <Button Margin="0,0,0,8" Command="{Binding ShowCursilhoCommand}"
+                                Background="{Binding SelectedGedSection, Converter={StaticResource GedSectionToColor}, ConverterParameter=Cursilho}"
+                                Classes="SidebarButton">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <TextBlock Text="📅" FontSize="18" />
+                                <TextBlock Text="Cursilho" FontSize="15" />
+                            </StackPanel>
+                        </Button>
                     </StackPanel>
+                    <Border Grid.Column="2" Background="White" CornerRadius="12" Margin="0,0,0,0" Padding="24">
+                        <ContentControl Content="{Binding GedContent}" />
+                    </Border>
+                </Grid>
+            </TabItem>
+            <TabItem FontSize="16" FontWeight="SemiBold">
+                <TabItem.Header>
+                    <TextBlock Text="Relatórios"/>
                 </TabItem.Header>
                 <ScrollViewer>
                     <views:ImpressoesView />
                 </ScrollViewer>
             </TabItem>
-            
+
             <TabItem FontSize="16" FontWeight="SemiBold">
                 <TabItem.Header>
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <TextBlock Text="🏷️" FontSize="18"/>
-                        <TextBlock Text="Crachás" FontSize="16" FontFamily="Arial" Foreground="#424242"/>
-                    </StackPanel>
+                    <TextBlock Text="Crachás"/>
                 </TabItem.Header>
                 <ScrollViewer>
                     <views:ImpressaoCrachasView />
                 </ScrollViewer>
             </TabItem>
-            
+
             <TabItem FontSize="16" FontWeight="SemiBold">
                 <TabItem.Header>
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <TextBlock Text="ℹ️" FontSize="18"/>
-                        <TextBlock Text="Sobre" FontSize="16" FontFamily="Arial" Foreground="#424242"/>
-                    </StackPanel>
+                    <TextBlock Text="Sobre"/>
                 </TabItem.Header>
-                
+
                 <ScrollViewer>
                     <StackPanel Margin="32" Spacing="24">
                         <!-- Banner Principal -->
                         <Border Background="#4CAF50"
-                                Padding="32" 
+                                Padding="32"
                                 CornerRadius="8"
                                 BorderBrush="#2E7D32"
                                 BorderThickness="2">
                             <StackPanel Spacing="12">
-                                <TextBlock Text="SISTEMA FUNCIONANDO!" 
-                                           FontSize="24" 
+                                <TextBlock Text="SISTEMA FUNCIONANDO!"
+                                           FontSize="24"
                                            FontWeight="Bold"
                                            HorizontalAlignment="Center"
                                            Foreground="White"
-                                           FontFamily="Arial"/>
-                                <TextBlock Text="✅ Cadastros Completos ✅ Relatórios QuestPDF ✅ Crachás Personalizáveis ✅ Interface Moderna" 
-                                           FontSize="16"
-                                           HorizontalAlignment="Center"
-                                           Foreground="White"
-                                           FontFamily="Arial"/>
+                                           FontFamily="Arial" />
+                                <TextBlock
+                                    Text="✅ Cadastros Completos ✅ Relatórios QuestPDF ✅ Crachás Personalizáveis ✅ Interface Moderna"
+                                    FontSize="16"
+                                    HorizontalAlignment="Center"
+                                    Foreground="White"
+                                    FontFamily="Arial" />
                             </StackPanel>
                         </Border>
-                        
+
                         <!-- Funcionalidades -->
                         <Grid>
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
-                            
-                            <Border Grid.Column="0" Background="White" Padding="16" CornerRadius="8" BorderBrush="#4CAF50" BorderThickness="1" Margin="0,0,8,0">
+
+                            <Border Grid.Column="0" Background="White" Padding="16" CornerRadius="8"
+                                    BorderBrush="#4CAF50" BorderThickness="1" Margin="0,0,8,0">
                                 <StackPanel Spacing="8">
-                                    <TextBlock Text="📝 CADASTROS" 
-                                               FontWeight="Bold" 
+                                    <TextBlock Text="📝 CADASTROS"
+                                               FontWeight="Bold"
                                                FontSize="16"
                                                Foreground="#4CAF50"
-                                               FontFamily="Arial"/>
-                                    <TextBlock Text="• Interface master-detail moderna" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
-                                    <TextBlock Text="• Gestão completa de cidades" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
-                                    <TextBlock Text="• CRUD de cursilhistas com filtros" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
-                                    <TextBlock Text="• ✅ FUNCIONANDO" FontSize="14" FontFamily="Arial" Foreground="#4CAF50" FontWeight="Bold"/>
+                                               FontFamily="Arial" />
+                                    <TextBlock Text="• Interface master-detail moderna" FontSize="14"
+                                               FontFamily="Arial" Foreground="#424242" />
+                                    <TextBlock Text="• Gestão completa de cidades" FontSize="14" FontFamily="Arial"
+                                               Foreground="#424242" />
+                                    <TextBlock Text="• CRUD de cursilhistas com filtros" FontSize="14"
+                                               FontFamily="Arial" Foreground="#424242" />
+                                    <TextBlock Text="• ✅ FUNCIONANDO" FontSize="14" FontFamily="Arial"
+                                               Foreground="#4CAF50" FontWeight="Bold" />
                                 </StackPanel>
                             </Border>
-                            
-                            <Border Grid.Column="1" Background="White" Padding="16" CornerRadius="8" BorderBrush="#4CAF50" BorderThickness="1" Margin="4,0,4,0">
+
+                            <Border Grid.Column="1" Background="White" Padding="16" CornerRadius="8"
+                                    BorderBrush="#4CAF50" BorderThickness="1" Margin="4,0,4,0">
                                 <StackPanel Spacing="8">
-                                    <TextBlock Text="📊 RELATÓRIOS" 
-                                               FontWeight="Bold" 
+                                    <TextBlock Text="📊 RELATÓRIOS"
+                                               FontWeight="Bold"
                                                FontSize="16"
                                                Foreground="#4CAF50"
-                                               FontFamily="Arial"/>
-                                    <TextBlock Text="• QuestPDF moderno" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
-                                    <TextBlock Text="• 5 tipos diferentes" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
-                                    <TextBlock Text="• Cross-platform" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
-                                    <TextBlock Text="• ✅ FUNCIONANDO" FontSize="14" FontFamily="Arial" Foreground="#4CAF50" FontWeight="Bold"/>
+                                               FontFamily="Arial" />
+                                    <TextBlock Text="• QuestPDF moderno" FontSize="14" FontFamily="Arial"
+                                               Foreground="#424242" />
+                                    <TextBlock Text="• 5 tipos diferentes" FontSize="14" FontFamily="Arial"
+                                               Foreground="#424242" />
+                                    <TextBlock Text="• Cross-platform" FontSize="14" FontFamily="Arial"
+                                               Foreground="#424242" />
+                                    <TextBlock Text="• ✅ FUNCIONANDO" FontSize="14" FontFamily="Arial"
+                                               Foreground="#4CAF50" FontWeight="Bold" />
                                 </StackPanel>
                             </Border>
-                            
-                            <Border Grid.Column="2" Background="White" Padding="16" CornerRadius="8" BorderBrush="#2196F3" BorderThickness="1" Margin="8,0,0,0">
+
+                            <Border Grid.Column="2" Background="White" Padding="16" CornerRadius="8"
+                                    BorderBrush="#2196F3" BorderThickness="1" Margin="8,0,0,0">
                                 <StackPanel Spacing="8">
-                                    <TextBlock Text="🏷️ CRACHÁS" 
-                                               FontWeight="Bold" 
+                                    <TextBlock Text="🏷️ CRACHÁS"
+                                               FontWeight="Bold"
                                                FontSize="16"
                                                Foreground="#2196F3"
-                                               FontFamily="Arial"/>
-                                    <TextBlock Text="• Cores personalizáveis" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
-                                    <TextBlock Text="• Capas de pastas" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
-                                    <TextBlock Text="• Layout profissional" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
-                                    <TextBlock Text="• ✅ FUNCIONANDO" FontSize="14" FontFamily="Arial" Foreground="#4CAF50" FontWeight="Bold"/>
+                                               FontFamily="Arial" />
+                                    <TextBlock Text="• Cores personalizáveis" FontSize="14" FontFamily="Arial"
+                                               Foreground="#424242" />
+                                    <TextBlock Text="• Capas de pastas" FontSize="14" FontFamily="Arial"
+                                               Foreground="#424242" />
+                                    <TextBlock Text="• Layout profissional" FontSize="14" FontFamily="Arial"
+                                               Foreground="#424242" />
+                                    <TextBlock Text="• ✅ FUNCIONANDO" FontSize="14" FontFamily="Arial"
+                                               Foreground="#4CAF50" FontWeight="Bold" />
                                 </StackPanel>
                             </Border>
                         </Grid>
-                        
+
                         <!-- Instruções de Uso -->
-                        <Border Background="#E3F2FD" 
-                                Padding="20" 
+                        <Border Background="#E3F2FD"
+                                Padding="20"
                                 CornerRadius="8"
                                 BorderBrush="#2196F3"
                                 BorderThickness="1">
                             <StackPanel Spacing="8">
-                                <TextBlock Text="🚀 COMO USAR O SISTEMA:" 
-                                           FontWeight="Bold" 
+                                <TextBlock Text="🚀 COMO USAR O SISTEMA:"
+                                           FontWeight="Bold"
                                            FontSize="16"
                                            Foreground="#1565C0"
                                            FontFamily="Arial"
-                                           HorizontalAlignment="Center"/>
-                                <TextBlock Text="1. Tab 'Cadastros': ✅ Gerencie cidades e cursilhistas com interface moderna (100% funcional)" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
-                                <TextBlock Text="2. Tab 'Relatórios': ✅ Selecione tipo → Gere PDFs automáticos (100% funcional)" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
-                                <TextBlock Text="3. Tab 'Crachás': ✅ Configure cores → Imprima crachás personalizados (100% funcional)" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
-                                <TextBlock Text="4. Tab 'Sobre': Documentação completa e status do sistema" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
-                                <TextBlock Text="5. Console Debug: Acompanhe o progresso de todas as operações" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
+                                           HorizontalAlignment="Center" />
+                                <TextBlock
+                                    Text="1. Tab 'Cadastros': ✅ Gerencie cidades e cursilhistas com interface moderna (100% funcional)"
+                                    FontSize="14" FontFamily="Arial" Foreground="#424242" />
+                                <TextBlock
+                                    Text="2. Tab 'Relatórios': ✅ Selecione tipo → Gere PDFs automáticos (100% funcional)"
+                                    FontSize="14" FontFamily="Arial" Foreground="#424242" />
+                                <TextBlock
+                                    Text="3. Tab 'Crachás': ✅ Configure cores → Imprima crachás personalizados (100% funcional)"
+                                    FontSize="14" FontFamily="Arial" Foreground="#424242" />
+                                <TextBlock Text="4. Tab 'Sobre': Documentação completa e status do sistema"
+                                           FontSize="14" FontFamily="Arial" Foreground="#424242" />
+                                <TextBlock Text="5. Console Debug: Acompanhe o progresso de todas as operações"
+                                           FontSize="14" FontFamily="Arial" Foreground="#424242" />
                             </StackPanel>
                         </Border>
-                        
+
                         <!-- Tecnologias -->
-                        <Border Background="#F3E5F5" 
-                                Padding="20" 
+                        <Border Background="#F3E5F5"
+                                Padding="20"
                                 CornerRadius="8"
                                 BorderBrush="#9C27B0"
                                 BorderThickness="1">
                             <StackPanel Spacing="8">
-                                <TextBlock Text="⚡ TECNOLOGIAS UTILIZADAS:" 
-                                           FontWeight="Bold" 
+                                <TextBlock Text="⚡ TECNOLOGIAS UTILIZADAS:"
+                                           FontWeight="Bold"
                                            FontSize="16"
                                            Foreground="#7B1FA2"
                                            FontFamily="Arial"
-                                           HorizontalAlignment="Center"/>
-                                <TextBlock Text="• AvaloniaUI 11.0 - Interface cross-platform moderna" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
-                                <TextBlock Text="• QuestPDF 2024.10 - Geração de relatórios profissionais" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
-                                <TextBlock Text="• .NET 8 - Performance e compatibilidade otimizadas" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
-                                <TextBlock Text="• CommunityToolkit.Mvvm - Arquitetura MVVM reativa" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
-                                <TextBlock Text="• Entity Framework Core - Persistência de dados (planejado)" FontSize="14" FontFamily="Arial" Foreground="#424242"/>
+                                           HorizontalAlignment="Center" />
+                                <TextBlock Text="• AvaloniaUI 11.0 - Interface cross-platform moderna" FontSize="14"
+                                           FontFamily="Arial" Foreground="#424242" />
+                                <TextBlock Text="• QuestPDF 2024.10 - Geração de relatórios profissionais"
+                                           FontSize="14" FontFamily="Arial" Foreground="#424242" />
+                                <TextBlock Text="• .NET 8 - Performance e compatibilidade otimizadas" FontSize="14"
+                                           FontFamily="Arial" Foreground="#424242" />
+                                <TextBlock Text="• CommunityToolkit.Mvvm - Arquitetura MVVM reativa" FontSize="14"
+                                           FontFamily="Arial" Foreground="#424242" />
+                                <TextBlock Text="• Entity Framework Core - Persistência de dados (planejado)"
+                                           FontSize="14" FontFamily="Arial" Foreground="#424242" />
                             </StackPanel>
                         </Border>
                     </StackPanel>
@@ -247,28 +323,20 @@
         </TabControl>
 
         <!-- Status Bar -->
-        <Border Grid.Row="2" 
+        <Border Grid.Row="2"
                 Background="#263238"
                 Padding="16,8">
             <DockPanel>
                 <Border DockPanel.Dock="Left"
-                        Background="#4CAF50" 
-                        CornerRadius="12" 
+                        Background="#4CAF50"
+                        CornerRadius="12"
                         Padding="12,6">
-                    <TextBlock Text="✅ Sistema Funcional" 
+                    <TextBlock Text="91º Cursilho Feminino - 19 a 21 de Setembro de 2025" HorizontalAlignment="Center"
                                Foreground="White"
                                FontSize="12"
                                FontWeight="SemiBold"
-                               FontFamily="Arial"/>
+                               FontFamily="Arial" />
                 </Border>
-                
-                <TextBlock Text="📝 Cadastros + 📊 Relatórios QuestPDF + 🏷️ Crachás - Tudo 100% Funcionando!"
-                           DockPanel.Dock="Right"
-                           VerticalAlignment="Center"
-                           FontSize="12"
-                           Foreground="#CFD8DC"
-                           FontWeight="SemiBold"
-                           FontFamily="Arial"/>
             </DockPanel>
         </Border>
     </Grid>

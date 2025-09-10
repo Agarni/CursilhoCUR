@@ -12,13 +12,17 @@
     <UserControl.DataContext>
         <vm:ResponsaveisViewModel />
     </UserControl.DataContext>
-    <Grid RowDefinitions="Auto,*">
-        <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,16,0,16">
-            <TextBlock Text="Cadastro de Responsáveis" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"/>
-            <Button Content="Novo" Command="{Binding NovoCommand}" Margin="24,0,0,0"/>
-        </StackPanel>
-        <Grid Grid.Row="1">
-            <DataGrid ItemsSource="{Binding Responsaveis}" SelectedItem="{Binding ResponsavelSelecionado, Mode=TwoWay}" AutoGenerateColumns="False" Margin="0,0,0,0">
+    <Border Background="#FFF" CornerRadius="10" Padding="24" Margin="0">
+        <Grid RowDefinitions="Auto,Auto,*" ColumnDefinitions="*">
+                <Grid RowDefinitions="Auto" Margin="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Cadastro de Responsáveis" FontSize="24" FontWeight="Bold" VerticalAlignment="Center" Grid.Column="0"/>
+                    <Button Content="Novo responsável" Grid.Column="1" Margin="24,0,0,0" Padding="20,10" Command="{Binding NovoCommand}"/>
+                </Grid>
+            <DataGrid Grid.Row="2" ItemsSource="{Binding Responsaveis}" SelectedItem="{Binding ResponsavelSelecionado, Mode=TwoWay}" AutoGenerateColumns="False" Margin="0,0,0,0" Height="320">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="Nome" Binding="{Binding Nome}" Width="2*"/>
                     <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="2*"/>
@@ -28,8 +32,8 @@
             </DataGrid>
             <!-- Popup de edição -->
             <Border IsVisible="{Binding ResponsavelSelecionado, Converter={StaticResource NotNullConverter}}"
-                    Background="#80000000" ZIndex="100" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
-                <Border Background="White" CornerRadius="12" Padding="32" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="400">
+                    Background="#80000080" ZIndex="100" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                <Border Background="White" CornerRadius="12" Padding="32" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="400" MinWidth="320">
                     <StackPanel Spacing="16">
                         <TextBlock Text="Editar Responsável" FontWeight="Bold" FontSize="18" HorizontalAlignment="Center"/>
                         <TextBox Watermark="Nome" Text="{Binding ResponsavelSelecionado.Nome, Mode=TwoWay}"/>
@@ -37,12 +41,12 @@
                         <TextBox Watermark="Telefone" Text="{Binding ResponsavelSelecionado.Telefones, Mode=TwoWay}"/>
                         <TextBox Watermark="Profissão" Text="{Binding ResponsavelSelecionado.Profissao, Mode=TwoWay}"/>
                         <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Right">
-                            <Button Content="Salvar" Command="{Binding SalvarCommand}"/>
-                            <Button Content="Cancelar" Command="{Binding CancelarCommand}"/>
+                            <Button Content="Salvar" Command="{Binding SalvarCommand}" Width="80"/>
+                            <Button Content="Cancelar" Command="{Binding CancelarCommand}" Width="80"/>
                         </StackPanel>
                     </StackPanel>
                 </Border>
             </Border>
         </Grid>
-    </Grid>
+    </Border>
 </UserControl>

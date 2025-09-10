@@ -1,6 +1,5 @@
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
-using QuestPDF.Infrastructure;
 using MCC_CUR_NET9.Models;
 
 namespace MCC_CUR_NET9.Reports;
@@ -26,38 +25,39 @@ public class GruposReport : BaseQuestPDFReport
                     if (_candidatos.Any())
                     {
                         var cursilho = _candidatos.First().Cursilho;
-                        ComposeHeader(column, cursilho, "RELATÓRIO POR GRUPOS");
+                        ComposeHeader(column, cursilho, "RELATÃ“RIO POR GRUPOS");
                     }
                     
-                    // Espaçamento
+                    // Espaï¿½amento
                     column.Item().PaddingVertical(15);
                     
                     // Agrupar por grupos
                     var candidatosPorGrupo = _candidatos
-                        .GroupBy(c => c.Grupo ?? new Grupo { Nome = "Sem Grupo", GrupoId = 0 })
-                        .OrderBy(g => g.Key.Nome.Contains("#") ? "zzz" : g.Key.Nome);
-                    
-                    foreach (var grupo in candidatosPorGrupo)
+                        .GroupBy(c => c.Grupo)
+                        .OrderBy(g => g.Key?.Nome != null && g.Key.Nome.Contains("#") ? "zzz" : g.Key?.Nome ?? "");
+                    var gruposList = candidatosPorGrupo.ToList(); // Evita mÃºltipla enumeraÃ§Ã£o
+                    for (int i = 0; i < gruposList.Count; i++)
                     {
+                        var grupo = gruposList[i];
                         var grupoInfo = grupo.Key;
                         
-                        // Seção do grupo
+                        // Seï¿½ï¿½o do grupo
                         column.Item().PaddingVertical(10).Border(1).Background(Colors.Blue.Lighten5).Column(grupoSection =>
                         {
-                            // Título do grupo com responsáveis
+                            // Tï¿½tulo do grupo com responsï¿½veis
                             grupoSection.Item().Background(Colors.Blue.Darken2).Padding(10).Text(text =>
                             {
                                 text.Span($"GRUPO: {grupoInfo.Nome}").FontColor(Colors.White).Bold().FontSize(14);
                                 
-                                // Aqui deveria buscar responsáveis do banco
+                                // Aqui deveria buscar responsï¿½veis do banco
                                 // Por simplicidade, vamos mostrar placeholder
                                 if (!grupoInfo.Nome.Contains("#"))
                                 {
-                                    text.Span(" - Responsável: [A ser carregado do banco]").FontColor(Colors.White).FontSize(11);
+                                    text.Span(" - Responsï¿½vel: [A ser carregado do banco]").FontColor(Colors.White).FontSize(11);
                                 }
                             });
                             
-                            // Estatísticas do grupo
+                            // Estatï¿½sticas do grupo
                             grupoSection.Item().Padding(10).Row(statsRow =>
                             {
                                 statsRow.RelativeItem().Background(Colors.Green.Lighten4).Padding(8).Column(stats =>
@@ -71,10 +71,10 @@ public class GruposReport : BaseQuestPDFReport
                                     stats.Item().Text($"Homens: {homens} | Mulheres: {mulheres}")
                                         .FontSize(11);
                                     
-                                    var idadeMedia = grupo.Where(c => c.Idade.HasValue)
-                                        .Select(c => c.Idade.Value).DefaultIfEmpty().Average();
+                                    var idadeMedia = grupo.Where(c => c.Idade.HasValue && c.Idade != null)
+                                        .Select(c => c.Idade!.Value).DefaultIfEmpty(0).Average();
                                     
-                                    stats.Item().Text($"Idade Média: {idadeMedia:F1} anos")
+                                    stats.Item().Text($"Idade Mï¿½dia: {idadeMedia:F1} anos")
                                         .FontSize(11);
                                 });
                             });
@@ -89,7 +89,7 @@ public class GruposReport : BaseQuestPDFReport
                                     columns.RelativeColumn(2);  // Cidade
                                     columns.RelativeColumn(2);  // Telefone
                                     columns.RelativeColumn(1);  // Idade
-                                    columns.RelativeColumn(2);  // Paróquia
+                                    columns.RelativeColumn(2);  // Parï¿½quia
                                 });
                                 
                                 // Header da tabela
@@ -106,7 +106,7 @@ public class GruposReport : BaseQuestPDFReport
                                     header.Cell().Border(1).Background(Colors.Grey.Lighten3)
                                         .Padding(5).AlignCenter().Text("IDADE").FontSize(10).Bold();
                                     header.Cell().Border(1).Background(Colors.Grey.Lighten3)
-                                        .Padding(5).Text("PARÓQUIA").FontSize(10).Bold();
+                                        .Padding(5).Text("PARï¿½QUIA").FontSize(10).Bold();
                                 });
                                 
                                 // Dados dos candidatos
@@ -131,8 +131,8 @@ public class GruposReport : BaseQuestPDFReport
                             });
                         });
                         
-                        // Nova página para cada grupo (exceto o último)
-                        if (grupo != candidatosPorGrupo.Last())
+                        // Nova pï¿½gina para cada grupo (exceto o ï¿½ltimo)
+                        if (i < gruposList.Count - 1)
                         {
                             column.Item().PageBreak();
                         }

@@ -2,8 +2,13 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:converters="clr-namespace:MCC_CUR_NET9.Converters"
-             xmlns:comp="clr-namespace:MCC_CUR.Componentes;assembly=MCC_CUR.Componentes"
              xmlns:cnv="clr-namespace:MCC_CUR_NET9.Converters"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             xmlns:vm="clr-namespace:MCC_CUR_NET9.ViewModels"
+             x:DataType="vm:CadastrosViewModel"
+             d:DataContext="{d:DesignInstance vm:CadastrosViewModel}"
              x:Class="MCC_CUR_NET9.Views.CadastrosView"
              Background="Transparent">
     <UserControl.Resources>
@@ -65,7 +70,7 @@
                 ZIndex="2000"
                 HorizontalAlignment="Stretch"
                 VerticalAlignment="Stretch"
-                Grid.ColumnSpan="3">
+                Grid.ColumnSpan="3" Grid.Column="0">
             <Border Background="White"
                     CornerRadius="12"
                     Padding="32"
@@ -116,7 +121,6 @@
                         CornerRadius="12,12,0,0" 
                         Padding="20,18">
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
-                        <TextBlock Text="🏙️" FontSize="20" VerticalAlignment="Center" />
                         <TextBlock Text="CIDADES" 
                                    FontSize="18" 
                                    FontWeight="Bold" 
@@ -160,25 +164,15 @@
                              Background="Transparent">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" 
-                                               Text="🌆" 
-                                               FontSize="16"
-                                               VerticalAlignment="Center" 
-                                               Margin="0,0,8,0" />
-                                    <TextBlock Grid.Column="1"
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock Grid.Column="0"
                                                Text="{Binding NomeCidade}" 
                                                FontSize="14" 
                                                FontWeight="Medium"
                                                VerticalAlignment="Center"
                                                FontFamily="Arial"
                                                Foreground="#2C3E50" />
-                                    <Border Grid.Column="2"
+                                    <Border Grid.Column="1"
                                             Background="#E8F5E8"
                                             CornerRadius="12"
                                             Padding="6,2">
@@ -191,25 +185,6 @@
                                 </Grid>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
-                        <ListBox.Styles>
-                            <Style Selector="ListBoxItem">
-                                <Setter Property="CornerRadius" Value="8" />
-                                <Setter Property="Padding" Value="12,8" />
-                                <Setter Property="Margin" Value="4,2" />
-                                <Setter Property="BorderThickness" Value="1" />
-                                <Setter Property="BorderBrush" Value="#E0E0E0" />
-                            </Style>
-                            <Style Selector="ListBoxItem:selected">
-                                <Setter Property="Background" Value="#D0F0E0" /> <!-- verde claro, contraste bom -->
-                                <Setter Property="BorderBrush" Value="#4CAF50" />
-                                <Setter Property="BorderThickness" Value="1" />
-                            </Style>
-                            <Style Selector="ListBoxItem:pointerover">
-                                <Setter Property="Background" Value="#B3E5FC" /> <!-- azul claro, contraste bom -->
-                                <Setter Property="BorderBrush" Value="#2196F3" />
-                                <Setter Property="BorderThickness" Value="1" />
-                            </Style>
-                        </ListBox.Styles>
                     </ListBox>
                 </ScrollViewer>
 
@@ -363,7 +338,6 @@
                         </Grid.ColumnDefinitions>
                         
                         <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12">
-                            <TextBlock Text="👥" FontSize="20" VerticalAlignment="Center" />
                             <TextBlock Text="CURSILHISTAS"
                                        FontSize="18" 
                                        FontWeight="Bold" 
@@ -413,7 +387,7 @@
                                 </Grid.ColumnDefinitions>
                                 
                                 <TextBlock Grid.Column="0" 
-                                           Text="🔍" 
+                                           Text="🔍 " 
                                            FontSize="16" 
                                            Foreground="#666"
                                            Margin="16,0,8,0"
@@ -471,7 +445,7 @@
                                                Orientation="Horizontal" 
                                                Spacing="4"
                                                VerticalAlignment="Center">
-                                        <TextBlock Text="📞" FontSize="12" />
+                                        <TextBlock Text="📞 " FontSize="12" />
                                         <TextBlock Text="{Binding Telefones}" 
                                                    FontSize="13" 
                                                    FontFamily="Consolas"
@@ -482,7 +456,7 @@
                                                Orientation="Horizontal" 
                                                Spacing="0"
                                                VerticalAlignment="Center">
-                                        <TextBlock Text="📍" FontSize="12" Margin="10,0,0,0"/>
+                                        <TextBlock Text="📍" FontSize="12" Margin="5,0,5,0"/>
                                         <TextBlock Text="{Binding CandidatoCidade.NomeCidade}" 
                                                    FontSize="13" 
                                                    FontFamily="Arial"
@@ -527,23 +501,6 @@
                                 </Grid>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
-                        <ListBox.Styles>
-                            <Style Selector="ListBoxItem">
-                                <Setter Property="CornerRadius" Value="8" />
-                                <Setter Property="Padding" Value="12,8" />
-                                <Setter Property="Margin" Value="4,2" />
-                            </Style>
-                            <Style Selector="ListBoxItem:selected">
-                                <Setter Property="Background" Value="#D0F0E0" /> <!-- verde claro, contraste bom -->
-                                <Setter Property="BorderBrush" Value="#4CAF50" />
-                                <Setter Property="BorderThickness" Value="1" />
-                            </Style>
-                            <Style Selector="ListBoxItem:pointerover">
-                                <Setter Property="Background" Value="#B3E5FC" /> <!-- azul claro, contraste bom -->
-                                <Setter Property="BorderBrush" Value="#D0F0E0" />
-                                <Setter Property="BorderThickness" Value="1" />
-                            </Style>
-                        </ListBox.Styles>
                     </ListBox>
                 </ScrollViewer>
 
@@ -582,7 +539,7 @@
         </Border>
 
         <!-- POPUP MODAL PARA CIDADES -->
-        <Border Grid.ColumnSpan="3"
+        <Border Grid.ColumnSpan="3" Grid.Column="0"
                 Background="#80000000"
                 IsVisible="{Binding IsPopupCidadeVisible}"
                 ZIndex="1000">
@@ -734,7 +691,7 @@
 
     <!-- POPUP MODAL PARA CURSILHISTAS (apenas edição) -->
     <!-- POPUP MODAL PARA CURSILHISTAS (Edição) -->
-    <Border Grid.ColumnSpan="3"
+    <Border Grid.ColumnSpan="3" Grid.Column="0"
             Background="#80000000"
             IsVisible="{Binding IsPopupCursilhistaVisible}"
             ZIndex="1000">

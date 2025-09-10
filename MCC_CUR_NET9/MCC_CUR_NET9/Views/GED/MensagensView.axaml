@@ -1,8 +1,43 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:MCC_CUR_NET9.ViewModels.GED"
+             xmlns:conv="clr-namespace:MCC_CUR_NET9.Converters"
              x:Class="MCC_CUR_NET9.Views.GED.MensagensView">
-    <Grid>
-        <TextBlock Text="Cadastro de Mensagens" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,24,0,0"/>
-        <!-- Lista e botões serão implementados -->
+    <UserControl.Resources>
+        <conv:NotNullConverter x:Key="NotNullConverter"/>
+    </UserControl.Resources>
+    <UserControl.DataContext>
+        <vm:MensagensViewModel />
+    </UserControl.DataContext>
+    <Grid RowDefinitions="Auto,*">
+        <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,16,0,16">
+            <TextBlock Text="Cadastro de Mensagens" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"/>
+            <Button Content="Novo" Command="{Binding NovoCommand}" Margin="24,0,0,0"/>
+        </StackPanel>
+        <Grid Grid.Row="1">
+            <DataGrid ItemsSource="{Binding Mensagens}" SelectedItem="{Binding MensagemSelecionada, Mode=TwoWay}" AutoGenerateColumns="False" Margin="0,0,0,0">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Nome" Binding="{Binding NomeMensagem}" Width="2*"/>
+                    <DataGridCheckBoxColumn Header="Meditação" Binding="{Binding EhMeditacao}" Width="*"/>
+                    <DataGridCheckBoxColumn Header="Ativa" Binding="{Binding MensagemAtiva}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+            <!-- Popup de edição -->
+            <Border IsVisible="{Binding MensagemSelecionada, Converter={StaticResource NotNullConverter}}"
+                    Background="#80000000" ZIndex="100" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                <Border Background="White" CornerRadius="12" Padding="32" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="400">
+                    <StackPanel Spacing="16">
+                        <TextBlock Text="Editar Mensagem" FontWeight="Bold" FontSize="18" HorizontalAlignment="Center"/>
+                        <TextBox Watermark="Nome" Text="{Binding MensagemSelecionada.NomeMensagem, Mode=TwoWay}"/>
+                        <CheckBox Content="Meditação" IsChecked="{Binding MensagemSelecionada.EhMeditacao, Mode=TwoWay}"/>
+                        <CheckBox Content="Ativa" IsChecked="{Binding MensagemSelecionada.MensagemAtiva, Mode=TwoWay}"/>
+                        <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Right">
+                            <Button Content="Salvar" Command="{Binding SalvarCommand}"/>
+                            <Button Content="Cancelar" Command="{Binding CancelarCommand}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Border>
+        </Grid>
     </Grid>
 </UserControl>

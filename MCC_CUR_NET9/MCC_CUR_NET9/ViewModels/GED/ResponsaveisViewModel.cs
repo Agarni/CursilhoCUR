@@ -13,6 +13,13 @@ namespace MCC_CUR_NET9.ViewModels.GED
         [ObservableProperty]
         private Responsavel? responsavelSelecionado;
 
+        public ResponsaveisViewModel()
+        {
+            // Dados de exemplo para teste visual
+            Responsaveis.Add(new Responsavel { Nome = "Maria Silva", Email = "maria@email.com", Telefones = "(11) 99999-0000", Profissao = "Professora" });
+            Responsaveis.Add(new Responsavel { Nome = "João Souza", Email = "joao@email.com", Telefones = "(21) 98888-1111", Profissao = "Engenheiro" });
+        }
+
         [RelayCommand]
         private void Novo()
         {

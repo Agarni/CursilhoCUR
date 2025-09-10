@@ -52,11 +52,22 @@
         </Setter>
     </Style>
 
-    <!-- Inclua temas Fluent se necessário no App.axaml, não aqui -->
-
-    <!-- Estilos do Estilos.axaml (Path.icon, Button.iconButton, etc.) -->
-    <!-- ...cole todos os estilos do Estilos.axaml aqui... -->
-
-    <!-- Se houver outros estilos exclusivos do AcrilicoTheme, cole aqui -->
+    <Style Selector="ListBoxItem">
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Padding" Value="12,8" />
+        <Setter Property="Margin" Value="4,2" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="#E0E0E0" />
+    </Style>
+    <Style Selector="ListBoxItem:selected">
+        <Setter Property="Background" Value="#D0F0E0" /> <!-- verde claro, contraste bom -->
+        <Setter Property="BorderBrush" Value="#4CAF50" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="ListBoxItem:pointerover">
+        <Setter Property="Background" Value="#B3E5FC" /> <!-- azul claro, contraste bom -->
+        <Setter Property="BorderBrush" Value="#2196F3" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
 
 </Styles>

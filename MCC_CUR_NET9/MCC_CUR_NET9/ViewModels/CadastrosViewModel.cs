@@ -160,8 +160,9 @@ public partial class CadastrosViewModel : ObservableObject
     {
         if (cursilhista == null) return;
 
-    // Clonar objeto para edição (incluindo todos os campos)
-    CursilhistaParaEdicao = cursilhista.Clone();
+        // Clonar objeto para edição (incluindo todos os campos)
+        CursilhistaParaEdicao = cursilhista.Clone();
+        DataNascimentoParaEdicao = new DateTimeOffset(CursilhistaParaEdicao.DataNascimento);
 
         TituloPopupCursilhista = $"Editar Cursilhista - {cursilhista.Nome}";
         IsVisualizandoCursilhista = false;
@@ -482,6 +483,7 @@ public partial class CadastrosViewModel : ObservableObject
             CidadeParaExcluir = null;
             return;
         }
+
         MensagemErroExclusaoCidade = null;
         CidadeParaExcluir = cidade;
         IsConfirmandoExclusaoCidade = true;
@@ -521,6 +523,7 @@ public partial class CadastrosViewModel : ObservableObject
         {
             await ExcluirCursilhistaAsync(CursilhistaParaExcluir);
         }
+
         IsConfirmandoExclusaoCursilhista = false;
         CursilhistaParaExcluir = null;
     }

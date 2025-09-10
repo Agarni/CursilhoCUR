@@ -8,23 +8,21 @@ namespace MCC_CUR_NET9.Models;
 public class Responsavel
 {
     // Classe Pessoa
+    [Key]
     public int Id { get; set; }
     public int CursilhoId { get; set; }
     
     [Required(ErrorMessage = "O nome deve ser preenchido")]
-    [MaxLength(100, ErrorMessage = "Nome não pode ser superior a 100 caracteres")]
+    [MaxLength(100, ErrorMessage = "Nome nÃ£o pode ser superior a 100 caracteres")]
     public string Nome { get; set; } = string.Empty;
     
     public DateTime? DataNascimento { get; set; }
     public Sexo SexoPessoa { get; set; }
     
-    [MaxLength(300, ErrorMessage = "Endereço não pode ser superior a 300 caracteres")]
-    public string? Endereco { get; set; }
-    
-    [MaxLength(150, ErrorMessage = "E-mail não pode ser superior a 150 caracteres")]
+    [MaxLength(150, ErrorMessage = "E-mail nÃ£o pode ser superior a 150 caracteres")]
     public string? Email { get; set; }
     
-    [MaxLength(50, ErrorMessage = "Nºs telefone não podem ser superiores a 50 caracteres")]
+    [MaxLength(50, ErrorMessage = "NÂºs telefone nÃ£o podem ultrapassar 50 caracteres")]
     public string? Telefones { get; set; }
     
     public EstadoCivil EstadoCivil { get; set; }
@@ -34,7 +32,6 @@ public class Responsavel
     
     public NivelEscolaridade Escolaridade { get; set; }
 
-    // Responsável específico
     [MaxLength(20)]
     public string? NomeCracha { get; set; }
     
@@ -50,11 +47,10 @@ public class Responsavel
     
     [Description("Cursilho que fez")]
     [MaxLength(50)]
-    public string? NomeCUR { get; set; }
-    
-    public int AnoCUR { get; set; }
-    public int MensagemId { get; set; }
-    public int GrupoId { get; set; }
+    public string? NomeCUR { get; set; } = null;
+
+    public int? MensagemId { get; set; } = null;
+    public int? GrupoId { get; set; } = null;
     public int CidadeId { get; set; }
     public bool EhResponsavelGrupo { get; set; }
 
