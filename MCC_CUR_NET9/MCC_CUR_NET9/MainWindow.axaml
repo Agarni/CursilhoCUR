@@ -69,7 +69,7 @@
                                FontWeight="Bold"
                                Foreground="White"
                                FontFamily="Arial" />
-                    <TextBlock Text="Movimento de Cursilhos de Cristandade"
+                    <TextBlock Text="91º Cursilho Feminino - 19 a 21 de Setembro de 2025"
                                FontSize="14"
                                Foreground="#E3F2FD"
                                FontFamily="Arial" />
@@ -111,7 +111,13 @@
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <!-- Sidebar -->
-                    <StackPanel Grid.Column="0" Background="#F3F6FB" Spacing="4" Margin="12,24,12,24">
+                    <Grid Grid.Column="0" Background="#F3F6FB" Margin="12,24,12,24"
+                          RowDefinitions="Auto,Auto,Auto,Auto,*" ColumnDefinitions="*">
+                        <Grid.Styles>
+                            <Style Selector="Button">
+                                <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                            </Style>
+                        </Grid.Styles>
                         <Button Margin="0,0,0,8" Command="{Binding ShowResponsaveisCommand}"
                                 Background="{Binding SelectedGedSection, Converter={StaticResource GedSectionToColor}, ConverterParameter=Responsaveis}"
                                 Classes="SidebarButton">
@@ -120,7 +126,7 @@
                                 <TextBlock Text="Responsáveis" FontSize="15" />
                             </StackPanel>
                         </Button>
-                        <Button Margin="0,0,0,8" Command="{Binding ShowGruposCommand}"
+                        <Button Grid.Row="1" Margin="0,0,0,8" Command="{Binding ShowGruposCommand}"
                                 Background="{Binding SelectedGedSection, Converter={StaticResource GedSectionToColor}, ConverterParameter=Grupos}"
                                 Classes="SidebarButton">
                             <StackPanel Orientation="Horizontal" Spacing="8">
@@ -128,7 +134,7 @@
                                 <TextBlock Text="Grupos" FontSize="15" />
                             </StackPanel>
                         </Button>
-                        <Button Margin="0,0,0,8" Command="{Binding ShowMensagensCommand}"
+                        <Button Grid.Row="2" Margin="0,0,0,8" Command="{Binding ShowMensagensCommand}"
                                 Background="{Binding SelectedGedSection, Converter={StaticResource GedSectionToColor}, ConverterParameter=Mensagens}"
                                 Classes="SidebarButton">
                             <StackPanel Orientation="Horizontal" Spacing="8">
@@ -136,7 +142,7 @@
                                 <TextBlock Text="Mensagens" FontSize="15" />
                             </StackPanel>
                         </Button>
-                        <Button Margin="0,0,0,8" Command="{Binding ShowCursilhoCommand}"
+                        <Button Grid.Row="3" Margin="0,0,0,8" Command="{Binding ShowCursilhoCommand}"
                                 Background="{Binding SelectedGedSection, Converter={StaticResource GedSectionToColor}, ConverterParameter=Cursilho}"
                                 Classes="SidebarButton">
                             <StackPanel Orientation="Horizontal" Spacing="8">
@@ -144,7 +150,7 @@
                                 <TextBlock Text="Cursilho" FontSize="15" />
                             </StackPanel>
                         </Button>
-                    </StackPanel>
+                    </Grid>
                     <Border Grid.Column="2" Background="White" CornerRadius="12" Margin="0,0,0,0" Padding="24">
                         <ContentControl Content="{Binding GedContent}" />
                     </Border>
@@ -331,7 +337,7 @@
                         Background="#4CAF50"
                         CornerRadius="12"
                         Padding="12,6">
-                    <TextBlock Text="91º Cursilho Feminino - 19 a 21 de Setembro de 2025" HorizontalAlignment="Center"
+                    <TextBlock Text="MOVIMENTO DE CURSILHOS DE CRISTANDADE" HorizontalAlignment="Center"
                                Foreground="White"
                                FontSize="12"
                                FontWeight="SemiBold"

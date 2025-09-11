@@ -7,6 +7,8 @@
     <Setter Property="CornerRadius" Value="16"/>
     <Setter Property="Padding" Value="14,8"/>
     <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="MinHeight" Value="32"/>
+    <Setter Property="MinWidth" Value="32"/>
     <Setter Property="BorderBrush">
       <Setter.Value>
         <SolidColorBrush Color="#c2dadaff"/>
