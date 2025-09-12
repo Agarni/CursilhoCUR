@@ -11,7 +11,7 @@ public class Cidade
     [MaxLength(70)]
     public string NomeCidade { get; set; } = string.Empty;
     
-    public int CidadeAtiva { get; set; }
+    public bool CidadeAtiva { get; set; }
 
     // Relacionamentos
     public virtual ICollection<Cursilho> Cursilhos { get; set; } = new List<Cursilho>();

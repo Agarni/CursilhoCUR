@@ -11,9 +11,7 @@
         FontFamily="Arial"
         ExtendClientAreaToDecorationsHint="True">
 
-    <Window.Resources>
-        <vm:GedSectionToColorConverter x:Key="GedSectionToColor" />
-    </Window.Resources>
+
     <Window.Styles>
         <Style Selector="Button.SidebarButton">
             <Setter Property="Foreground" Value="#263238" />
@@ -111,46 +109,19 @@
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <!-- Sidebar -->
-                    <Grid Grid.Column="0" Background="#F3F6FB" Margin="12,24,12,24"
-                          RowDefinitions="Auto,Auto,Auto,Auto,*" ColumnDefinitions="*">
-                        <Grid.Styles>
-                            <Style Selector="Button">
-                                <Setter Property="HorizontalAlignment" Value="Stretch"/>
-                            </Style>
-                        </Grid.Styles>
-                        <Button Margin="0,0,0,8" Command="{Binding ShowResponsaveisCommand}"
-                                Background="{Binding SelectedGedSection, Converter={StaticResource GedSectionToColor}, ConverterParameter=Responsaveis}"
-                                Classes="SidebarButton">
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <TextBlock Text="👤" FontSize="18" />
-                                <TextBlock Text="Responsáveis" FontSize="15" />
-                            </StackPanel>
-                        </Button>
-                        <Button Grid.Row="1" Margin="0,0,0,8" Command="{Binding ShowGruposCommand}"
-                                Background="{Binding SelectedGedSection, Converter={StaticResource GedSectionToColor}, ConverterParameter=Grupos}"
-                                Classes="SidebarButton">
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <TextBlock Text="👥" FontSize="18" />
-                                <TextBlock Text="Grupos" FontSize="15" />
-                            </StackPanel>
-                        </Button>
-                        <Button Grid.Row="2" Margin="0,0,0,8" Command="{Binding ShowMensagensCommand}"
-                                Background="{Binding SelectedGedSection, Converter={StaticResource GedSectionToColor}, ConverterParameter=Mensagens}"
-                                Classes="SidebarButton">
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <TextBlock Text="💬" FontSize="18" />
-                                <TextBlock Text="Mensagens" FontSize="15" />
-                            </StackPanel>
-                        </Button>
-                        <Button Grid.Row="3" Margin="0,0,0,8" Command="{Binding ShowCursilhoCommand}"
-                                Background="{Binding SelectedGedSection, Converter={StaticResource GedSectionToColor}, ConverterParameter=Cursilho}"
-                                Classes="SidebarButton">
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <TextBlock Text="📅" FontSize="18" />
-                                <TextBlock Text="Cursilho" FontSize="15" />
-                            </StackPanel>
-                        </Button>
-                    </Grid>
+                    <ListBox Grid.Column="0" Background="#F3F6FB" Margin="12,24,12,24"
+                             ItemsSource="{Binding GedNavigationItems}"
+                             SelectedItem="{Binding SelectedGedNavigationItem}"
+                             BorderThickness="0">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <TextBlock Text="{Binding Icon}" FontSize="15" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding Label}" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
                     <Border Grid.Column="2" Background="White" CornerRadius="12" Margin="0,0,0,0" Padding="24">
                         <ContentControl Content="{Binding GedContent}" />
                     </Border>

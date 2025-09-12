@@ -16,5 +16,5 @@ public class Mensagem
     public bool MensagemAtiva { get; set; }
 
     // Relacionamentos
-    public virtual ICollection<Responsavel> Responsaveis { get; set; } = new List<Responsavel>();
+    public virtual ICollection<Responsavel> Responsaveis { get; set; } = [];
 }

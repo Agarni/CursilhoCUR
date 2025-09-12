@@ -99,7 +99,7 @@
 
             <!-- Overlay: exclusão bloqueada -->
             <Border Grid.Row="0" Grid.RowSpan="3"
-                    IsVisible="{Binding ShowDeleteBlocked}"
+                    IsVisible="{Binding ShowDeleteBlocked, Mode=TwoWay}"
                     Background="#80000080" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ZIndex="60">
                 <Border Background="#FFFFFF" CornerRadius="8" Padding="20" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="520" MinWidth="320">
                     <StackPanel Spacing="12">
