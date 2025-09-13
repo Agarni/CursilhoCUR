@@ -2,6 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:views="using:MCC_CUR_NET9.Views"
         xmlns:vm="clr-namespace:MCC_CUR_NET9.ViewModels"
+        xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia" 
         x:Class="MCC_CUR_NET9.MainWindow"
         Title="MCC CUR - Sistema de Gerenciamento de Cursilhos"
         Width="1400" Height="900"
@@ -109,14 +110,15 @@
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
                     <!-- Sidebar -->
-                    <ListBox Grid.Column="0" Background="#F3F6FB" Margin="12,24,12,24"
+                    <ListBox Grid.Column="0" Margin="12,24,12,24"
                              ItemsSource="{Binding GedNavigationItems}"
+                             Background="Transparent" Padding="5"
                              SelectedItem="{Binding SelectedGedNavigationItem}"
-                             BorderThickness="0">
+                             BorderThickness="1" CornerRadius="12" BorderBrush="#e4e6eff0">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <StackPanel Orientation="Horizontal" Spacing="10">
-                                    <TextBlock Text="{Binding Icon}" FontSize="15" VerticalAlignment="Center"/>
+                                    <materialIcons:MaterialIcon Kind="{Binding Icon}" Width="20" Height="20"/>
                                     <TextBlock Text="{Binding Label}" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </DataTemplate>

@@ -1,0 +1,77 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:MCC_CUR_NET9.Converters">
+
+  <!-- Converter -->
+  <local:LiquidGlassBackgroundStateConverter x:Key="LiquidGlassBackgroundStateConverter"/>
+
+  <!-- Brush padrão azul translúcido -->
+  <LinearGradientBrush x:Key="LiquidGlassDefaultBrush"
+                       StartPoint="0,0"
+                       EndPoint="0,1"
+                       Opacity="0.85">
+    <GradientStop Offset="0" Color="#80e3fffb"/>
+    <GradientStop Offset="1" Color="#40e3fffb"/>
+  </LinearGradientBrush>
+
+  <!-- Normal -->
+  <Style Selector="Button.AcrylicButton">
+    <Setter Property="Background">
+      <Setter.Value>
+        <Object>
+          <MultiBinding Converter="{StaticResource LiquidGlassBackgroundStateConverter}" 
+                        ConverterParameter="Normal" 
+                        FallbackValue="{StaticResource LiquidGlassDefaultBrush}">
+            <Binding Path="Background" RelativeSource="{RelativeSource TemplatedParent}"/>
+          </MultiBinding>
+        </Object>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- Hover -->
+  <Style Selector="Button.AcrylicButton:pointerover">
+    <Setter Property="Background">
+      <Setter.Value>
+        <Object>
+          <MultiBinding Converter="{StaticResource LiquidGlassBackgroundStateConverter}" 
+                        ConverterParameter="Hover" 
+                        FallbackValue="{StaticResource LiquidGlassDefaultBrush}">
+            <Binding Path="Background" RelativeSource="{RelativeSource TemplatedParent}"/>
+          </MultiBinding>
+        </Object>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- Pressed -->
+  <Style Selector="Button.AcrylicButton:pressed">
+    <Setter Property="Background">
+      <Setter.Value>
+        <Object>
+          <MultiBinding Converter="{StaticResource LiquidGlassBackgroundStateConverter}" 
+                        ConverterParameter="Pressed" 
+                        FallbackValue="{StaticResource LiquidGlassDefaultBrush}">
+            <Binding Path="Background" RelativeSource="{RelativeSource TemplatedParent}"/>
+          </MultiBinding>
+        </Object>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- Disabled -->
+  <Style Selector="Button.AcrylicButton:disabled">
+    <Setter Property="Background">
+      <Setter.Value>
+        <Object>
+          <MultiBinding Converter="{StaticResource LiquidGlassBackgroundStateConverter}" 
+                        ConverterParameter="Disabled" 
+                        FallbackValue="{StaticResource LiquidGlassDefaultBrush}">
+            <Binding Path="Background" RelativeSource="{RelativeSource TemplatedParent}"/>
+          </MultiBinding>
+        </Object>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Opacity" Value="0.6"/>
+  </Style>
+</Styles>

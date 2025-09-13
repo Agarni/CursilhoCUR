@@ -1,6 +1,4 @@
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
 using System.Windows.Input;
 using MCC_CUR_NET9.Models;
 using CommunityToolkit.Mvvm.ComponentModel;

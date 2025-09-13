@@ -24,13 +24,13 @@ public partial class MainWindowViewModel : ObservableObject
 
     public MainWindowViewModel()
     {
-        GedNavigationItems = new ObservableCollection<GedNavigationItem>
-        {
-            new() { Icon = "👤", Label = "Responsáveis", Execute = () => GedContent = new ResponsaveisView() },
-            new() { Icon = "👥", Label = "Grupos", Execute = () => GedContent = new GruposView() },
-            new() { Icon = "💬", Label = "Mensagens", Execute = () => GedContent = new MensagensView() },
-            new() { Icon = "📅", Label = "Cursilho", Execute = () => GedContent = new CursilhoView() }
-        };
+        GedNavigationItems =
+        [
+            new() { Icon = "Account", Label = "Responsáveis", Execute = () => GedContent = new ResponsaveisView() },
+            new() { Icon = "AccountMultiple", Label = "Grupos", Execute = () => GedContent = new GruposView() },
+            new() { Icon = "Forum", Label = "Mensagens", Execute = () => GedContent = new MensagensView() },
+            new() { Icon = "Calendar", Label = "Cursilho", Execute = () => GedContent = new CursilhoView() }
+        ];
 
         SelectedGedNavigationItem = GedNavigationItems.FirstOrDefault();
     }

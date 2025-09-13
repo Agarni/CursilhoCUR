@@ -1,9 +1,11 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia" 
              x:Class="MCC_CUR_NET9.App"
              RequestedThemeVariant="Light">
 
     <Application.Styles>
+        <materialIcons:MaterialIconStyles />
         <FluentTheme>
             <FluentTheme.Palettes>
                 <!-- Palette for Light theme variant -->
@@ -12,8 +14,8 @@
                 <ColorPaletteResources x:Key="Dark" Accent="#D0F0E0" RegionColor="Black" ErrorText="Yellow" />
             </FluentTheme.Palettes>
         </FluentTheme>
-    <StyleInclude Source="Styles/GlassButton.axaml" />
-    <StyleInclude Source="Styles/EstilosAcrilico.axaml" />
+    <StyleInclude Source="avares://MCC_CUR_NET9/Styles/GlassButton.axaml" />
+    <StyleInclude Source="avares://MCC_CUR_NET9/Styles/EstilosAcrilico.axaml" />
 
         <!-- Estilos para corrigir problemas visuais -->
         <Style Selector="Window">

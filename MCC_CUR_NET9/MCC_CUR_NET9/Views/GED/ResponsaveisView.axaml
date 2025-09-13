@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="clr-namespace:MCC_CUR_NET9.ViewModels.GED"
              xmlns:conv="clr-namespace:MCC_CUR_NET9.Converters"
+             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              x:Class="MCC_CUR_NET9.Views.GED.ResponsaveisView"
              d:DesignWidth="600" d:DesignHeight="400"
              mc:Ignorable="d">
@@ -29,7 +30,7 @@
                         <Button Command="{Binding DataContext.ExcluirCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                 CommandParameter="{Binding}"
                                 Classes="liquidglass">
-                                <TextBlock Text="🗑" FontSize="12"/>
+                                <materialIcons:MaterialIcon Kind="TrashCanOutline" Width="20" Height="20"/>
                         </Button>
                     </StackPanel>
                 </Grid>

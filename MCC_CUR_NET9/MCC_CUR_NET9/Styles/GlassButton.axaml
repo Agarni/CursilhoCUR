@@ -5,10 +5,15 @@
   <Style Selector="Button.liquidglass">
     <Setter Property="Foreground" Value="{DynamicResource ThemeForegroundBrush}"/>
     <Setter Property="CornerRadius" Value="16"/>
+    <!-- ajuste o padding aqui se quiser 16,8 ao invés de 14,8 -->
     <Setter Property="Padding" Value="14,8"/>
     <Setter Property="BorderThickness" Value="1"/>
-    <Setter Property="MinHeight" Value="32"/>
-    <Setter Property="MinWidth" Value="32"/>
+    <!-- permitir que o botão meça pelo conteúdo + padding -->
+    <Setter Property="MinHeight" Value="0"/>    <!-- antes 32 -->
+    <Setter Property="MinWidth" Value="0"/>
+    <!-- evita que o botão fique esticado pelo layout pai; mude para Center se preferir -->
+    <Setter Property="HorizontalAlignment" Value="Left"/>
+
     <Setter Property="BorderBrush">
       <Setter.Value>
         <SolidColorBrush Color="#c2dadaff"/>
@@ -19,41 +24,43 @@
     <Setter Property="Background">
       <Setter.Value>
         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1" Opacity="0.85">
-          <GradientStop Offset="0" Color="#80FFFFFF"/>
-          <GradientStop Offset="1" Color="#40FFFFFF"/>
+          <GradientStop Offset="0" Color="#80e3fffb"/>
+          <GradientStop Offset="1" Color="#40e3fffb"/>
         </LinearGradientBrush>
       </Setter.Value>
     </Setter>
 
     <Setter Property="Template">
       <ControlTemplate>
+        <!-- IMPORTANT: bind o Padding aqui para que seja considerado na medida -->
         <Border Background="{TemplateBinding Background}"
-            BorderBrush="{TemplateBinding BorderBrush}"
-            BorderThickness="{TemplateBinding BorderThickness}"
-            CornerRadius="{TemplateBinding CornerRadius}">
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Padding="{TemplateBinding Padding}">   <!-- <<< ADICIONADO -->
           <ContentPresenter
             Content="{TemplateBinding Content}"
             ContentTemplate="{TemplateBinding ContentTemplate}"
             Foreground="{TemplateBinding Foreground}"
-          HorizontalAlignment="Center"
-          VerticalAlignment="Center"
-          RecognizesAccessKey="True"/>
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            RecognizesAccessKey="True"/>
         </Border>
       </ControlTemplate>
     </Setter>
   </Style>
 
-  <!-- Estados -->
+  <!-- Estados (mantive como estava) -->
   <Style Selector="Button.liquidglass:pointerover">
     <Setter Property="Background">
       <Setter.Value>
         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1" Opacity="0.95">
-          <GradientStop Offset="0" Color="#A0FFFFFF"/>
-          <GradientStop Offset="1" Color="#60FFFFFF"/>
+          <GradientStop Offset="0" Color="#A0e3FFFF"/>
+          <GradientStop Offset="1" Color="#60e3FFFF"/>
         </LinearGradientBrush>
       </Setter.Value>
     </Setter>
-    <Setter Property="BorderBrush" Value="#B0F2F2F2"/>
+    <Setter Property="BorderBrush" Value="#bec4d5ff"/>
   </Style>
 
   <Style Selector="Button.liquidglass:pressed">
