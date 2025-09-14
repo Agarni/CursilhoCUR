@@ -2,76 +2,78 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:MCC_CUR_NET9.Converters">
 
-  <!-- Converter -->
-  <local:LiquidGlassBackgroundStateConverter x:Key="LiquidGlassBackgroundStateConverter"/>
+  <!-- Botão no estilo "Acrylic Blue" baseado no liquidglass -->
+  <Style Selector="Button.AcrylicBlue">
+    <Setter Property="Foreground" Value="{DynamicResource ThemeForegroundBrush}"/>
+    <Setter Property="CornerRadius" Value="16"/>
+    <Setter Property="Padding" Value="14,8"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="MinHeight" Value="0"/>
+    <Setter Property="MinWidth" Value="0"/>
+    <Setter Property="HorizontalAlignment" Value="Left"/>
 
-  <!-- Brush padrão azul translúcido -->
-  <LinearGradientBrush x:Key="LiquidGlassDefaultBrush"
-                       StartPoint="0,0"
-                       EndPoint="0,1"
-                       Opacity="0.85">
-    <GradientStop Offset="0" Color="#80e3fffb"/>
-    <GradientStop Offset="1" Color="#40e3fffb"/>
-  </LinearGradientBrush>
+    <Setter Property="BorderBrush">
+      <Setter.Value>
+        <SolidColorBrush Color="#c2dadbff"/>
+      </Setter.Value>
+    </Setter>
 
-  <!-- Normal -->
-  <Style Selector="Button.AcrylicButton">
+    <!-- Vidro translúcido com gradiente azul -->
     <Setter Property="Background">
       <Setter.Value>
-        <Object>
-          <MultiBinding Converter="{StaticResource LiquidGlassBackgroundStateConverter}" 
-                        ConverterParameter="Normal" 
-                        FallbackValue="{StaticResource LiquidGlassDefaultBrush}">
-            <Binding Path="Background" RelativeSource="{RelativeSource TemplatedParent}"/>
-          </MultiBinding>
-        </Object>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1" Opacity="0.85">
+          <GradientStop Offset="0" Color="#804da6ff"/>
+          <GradientStop Offset="1" Color="#402196ff"/>
+        </LinearGradientBrush>
       </Setter.Value>
+    </Setter>
+
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Padding="{TemplateBinding Padding}">
+          <ContentPresenter
+            Content="{TemplateBinding Content}"
+            ContentTemplate="{TemplateBinding ContentTemplate}"
+            Foreground="{TemplateBinding Foreground}"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            RecognizesAccessKey="True"/>
+        </Border>
+      </ControlTemplate>
     </Setter>
   </Style>
 
-  <!-- Hover -->
-  <Style Selector="Button.AcrylicButton:pointerover">
+  <!-- Estados do botão azul -->
+  <Style Selector="Button.AcrylicBlue:pointerover">
     <Setter Property="Background">
       <Setter.Value>
-        <Object>
-          <MultiBinding Converter="{StaticResource LiquidGlassBackgroundStateConverter}" 
-                        ConverterParameter="Hover" 
-                        FallbackValue="{StaticResource LiquidGlassDefaultBrush}">
-            <Binding Path="Background" RelativeSource="{RelativeSource TemplatedParent}"/>
-          </MultiBinding>
-        </Object>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1" Opacity="0.95">
+          <GradientStop Offset="0" Color="#A06BB6FF"/>
+          <GradientStop Offset="1" Color="#603A9BFF"/>
+        </LinearGradientBrush>
       </Setter.Value>
     </Setter>
+    <Setter Property="BorderBrush" Value="#bec4e5ff"/>
   </Style>
 
-  <!-- Pressed -->
-  <Style Selector="Button.AcrylicButton:pressed">
+  <Style Selector="Button.AcrylicBlue:pressed">
     <Setter Property="Background">
       <Setter.Value>
-        <Object>
-          <MultiBinding Converter="{StaticResource LiquidGlassBackgroundStateConverter}" 
-                        ConverterParameter="Pressed" 
-                        FallbackValue="{StaticResource LiquidGlassDefaultBrush}">
-            <Binding Path="Background" RelativeSource="{RelativeSource TemplatedParent}"/>
-          </MultiBinding>
-        </Object>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1" Opacity="1">
+          <GradientStop Offset="0" Color="#E087CEEF"/>
+          <GradientStop Offset="1" Color="#905BA3FF"/>
+        </LinearGradientBrush>
       </Setter.Value>
     </Setter>
+    <Setter Property="BorderBrush" Value="#FF87CEEF"/>
   </Style>
 
-  <!-- Disabled -->
-  <Style Selector="Button.AcrylicButton:disabled">
-    <Setter Property="Background">
-      <Setter.Value>
-        <Object>
-          <MultiBinding Converter="{StaticResource LiquidGlassBackgroundStateConverter}" 
-                        ConverterParameter="Disabled" 
-                        FallbackValue="{StaticResource LiquidGlassDefaultBrush}">
-            <Binding Path="Background" RelativeSource="{RelativeSource TemplatedParent}"/>
-          </MultiBinding>
-        </Object>
-      </Setter.Value>
-    </Setter>
+  <Style Selector="Button.AcrylicBlue:disabled">
     <Setter Property="Opacity" Value="0.6"/>
   </Style>
+
 </Styles>

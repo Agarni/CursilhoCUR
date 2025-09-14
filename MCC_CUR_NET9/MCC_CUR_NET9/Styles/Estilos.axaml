@@ -52,22 +52,38 @@
         </Setter>
     </Style>
 
+    <Style Selector="ListBox">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="0"/>
+    </Style>
+
     <Style Selector="ListBoxItem">
         <Setter Property="CornerRadius" Value="8" />
         <Setter Property="Padding" Value="12,8" />
         <Setter Property="Margin" Value="4,2" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="BorderBrush" Value="#E0E0E0" />
-    </Style>
-    <Style Selector="ListBoxItem:selected">
-        <Setter Property="Background" Value="#D0F0E0" /> <!-- verde claro, contraste bom -->
-        <Setter Property="BorderBrush" Value="#4CAF50" />
-        <Setter Property="BorderThickness" Value="1" />
-    </Style>
-    <Style Selector="ListBoxItem:pointerover">
-        <Setter Property="Background" Value="#B3E5FC" /> <!-- azul claro, contraste bom -->
-        <Setter Property="BorderBrush" Value="#2196F3" />
-        <Setter Property="BorderThickness" Value="1" />
+
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="#B3E5FC" /> <!-- azul claro, contraste bom -->
+            <Setter Property="BorderBrush" Value="#2196F3" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        
+        <Style Selector="^:selected">
+            <Setter Property="Background" Value="#D0F0E0" /> <!-- verde claro, contraste bom -->
+            <Setter Property="BorderBrush" Value="#4CAF50" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
     </Style>
 
+    <Style Selector="Border.CardRodape">
+        <Setter Property="Background" Value="#F8F9FA" />
+        <Setter Property="BorderBrush" Value="#E0E0E0" />
+        <Setter Property="BorderThickness" Value="0,1,0,0" />
+        <Setter Property="CornerRadius" Value="0,0,8,8" />
+        <Setter Property="Padding" Value="24,16" />
+        <Setter Property="Margin" Value="0,1,0,0" />
+    </Style>
 </Styles>

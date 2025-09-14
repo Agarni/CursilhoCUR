@@ -1,36 +1,73 @@
-<UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:vm="clr-namespace:MCC_CUR_NET9.ViewModels.GED"
-             xmlns:conv="clr-namespace:MCC_CUR_NET9.Converters"
-             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
-             x:Class="MCC_CUR_NET9.Views.GED.ResponsaveisView"
-             d:DesignWidth="600" d:DesignHeight="400"
-             mc:Ignorable="d">
+<UserControl
+    x:Class="MCC_CUR_NET9.Views.GED.ResponsaveisView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:conv="clr-namespace:MCC_CUR_NET9.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="clr-namespace:MCC_CUR_NET9.ViewModels.GED"
+    d:DesignHeight="400"
+    d:DesignWidth="600"
+    mc:Ignorable="d">
 
-    <!-- Recursos: conversores e templates -->
+    <!--  Recursos: conversores e templates  -->
     <UserControl.Resources>
-        <conv:NotNullConverter x:Key="NotNullConverter"/>
+        <conv:NotNullConverter x:Key="NotNullConverter" />
 
         <DataTemplate x:Key="ResponsavelItemTemplate">
-            <Border Background="Transparent" CornerRadius="8" Padding="10" Margin="4">
-                <Grid ColumnDefinitions="*,Auto" VerticalAlignment="Center">
-                    <StackPanel>
-                        <TextBlock Text="{Binding Nome}" FontWeight="SemiBold" FontSize="14"/>
-                        <TextBlock Text="{Binding Email}" FontSize="12" Foreground="#666"/>
-                        <TextBlock Text="{Binding Telefones}" FontSize="12" Foreground="#666"/>
+            <Border
+                Margin="1"
+                Padding="1"
+                Background="Transparent"
+                CornerRadius="8">
+                <Grid VerticalAlignment="Center" ColumnDefinitions="*,120,Auto" ColumnSpacing="10">
+                    <StackPanel Grid.Column="0" Spacing="2">
+                        <TextBlock
+                            FontFamily="Arial"
+                            FontSize="15"
+                            FontWeight="SemiBold"
+                            Foreground="#2C3E50"
+                            Text="{Binding Nome}" />
+                        <TextBlock
+                            FontFamily="Arial"
+                            FontSize="12"
+                            Foreground="#0C0C0C"
+                            Text="{Binding Email}" />
                     </StackPanel>
-                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                        <Button Command="{Binding DataContext.EditarCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                                CommandParameter="{Binding}"
-                                Classes="liquidglass" Width="80">
+                    <StackPanel
+                        Grid.Column="1"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal"
+                        Spacing="4">
+                        <TextBlock FontSize="12" Text="📞 " />
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            FontFamily="Consolas"
+                            FontSize="13"
+                            Foreground="#5D4037"
+                            Text="{Binding Telefones}" />
+                    </StackPanel>
+                    <StackPanel
+                        Grid.Column="2"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal"
+                        Spacing="8">
+                        <Button
+                            Width="80"
+                            Classes="AcrylicBlue"
+                            Command="{Binding DataContext.EditarCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                            CommandParameter="{Binding}">
                             Editar
                         </Button>
-                        <Button Command="{Binding DataContext.ExcluirCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                                CommandParameter="{Binding}"
-                                Classes="liquidglass">
-                                <materialIcons:MaterialIcon Kind="TrashCanOutline" Width="20" Height="20"/>
+                        <Button
+                            Classes="liquidglass"
+                            Command="{Binding DataContext.ExcluirCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                            CommandParameter="{Binding}">
+                            <materialIcons:MaterialIcon
+                                Width="20"
+                                Height="20"
+                                Kind="TrashCanOutline" />
                         </Button>
                     </StackPanel>
                 </Grid>
@@ -42,72 +79,189 @@
         <vm:ResponsaveisViewModel />
     </UserControl.DataContext>
 
-    <Border Background="#FFFFFF" CornerRadius="10" Padding="16" Margin="0">
+    <Border
+        Margin="0"
+        Padding="16"
+        Background="#FFFFFF"
+        CornerRadius="10">
         <Grid RowDefinitions="Auto,*,Auto">
-            <Grid Grid.Row="0" Margin="0,0,0,12">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <TextBlock Text="Cadastro de Responsáveis" FontSize="20" FontWeight="Bold" VerticalAlignment="Center" />
-                <Button Content="Novo" Grid.Column="1" Classes="liquidglass" Width="80" HorizontalAlignment="Right" 
-                        Command="{Binding NovoCommand}" />
-            </Grid>
+            <Border
+                Grid.Row="0"
+                Padding="20,18"
+                Background="#2196F3"
+                CornerRadius="12,12,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        FontSize="20"
+                        FontWeight="Bold"
+                        Foreground="White"
+                        Text="Cadastro de Responsáveis" />
+                </Grid>
+            </Border>
 
-            <ListBox Grid.Row="1"
-                     ItemsSource="{Binding Responsaveis}"
-                     ItemTemplate="{StaticResource ResponsavelItemTemplate}"
-                     SelectedItem="{Binding SelectedListItem, Mode=TwoWay}"
-                     Margin="0" />
+            <ScrollViewer Grid.Row="1" Margin="1">
+                <ListBox
+                    Margin="0"
+                    ItemTemplate="{StaticResource ResponsavelItemTemplate}"
+                    ItemsSource="{Binding Responsaveis}"
+                    SelectedItem="{Binding SelectedListItem, Mode=TwoWay}" />
+            </ScrollViewer>
 
-            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
-            </StackPanel>
+            <Border Grid.Row="2" Classes="CardRodape">
+                <Button
+                    Width="250"
+                    HorizontalAlignment="Center"
+                    Classes="AcrylicBlue"
+                    Command="{Binding NovoCommand}">
+                    <StackPanel
+                        HorizontalAlignment="Center"
+                        Orientation="Horizontal"
+                        Spacing="6">
+                        <materialIcons:MaterialIcon
+                            Width="30"
+                            Height="30"
+                            Kind="AccountPlus" />
+                        <TextBlock VerticalAlignment="Center" Text="Novo Responsável" />
+                    </StackPanel>
+                </Button>
+            </Border>
 
-            <!-- Overlay: edição -->
-            <Border Grid.Row="0" Grid.RowSpan="3"
-                    IsVisible="{Binding ResponsavelSelecionado, Converter={StaticResource NotNullConverter}}"
-                    Background="#80000080" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ZIndex="50">
-                <Border Background="#FFFFFF" CornerRadius="10" Padding="20" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="520" MinWidth="320">
+            <!--  Overlay: edição  -->
+            <Border
+                Grid.Row="0"
+                Grid.RowSpan="3"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                Background="#80000080"
+                IsVisible="{Binding ResponsavelSelecionado, Converter={StaticResource NotNullConverter}}"
+                ZIndex="50">
+                <Border
+                    MinWidth="320"
+                    MaxWidth="520"
+                    Padding="20"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Background="#FFFFFF"
+                    CornerRadius="10">
                     <StackPanel Spacing="10">
-                        <TextBlock Text="Editar Responsável" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center" />
-                        <TextBox Watermark="Nome" Text="{Binding ResponsavelSelecionado.Nome, Mode=TwoWay}" />
-                        <TextBox Watermark="Email" Text="{Binding ResponsavelSelecionado.Email, Mode=TwoWay}" />
-                        <TextBox Watermark="Telefone" Text="{Binding ResponsavelSelecionado.Telefones, Mode=TwoWay}" />
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-                            <Button Content="Salvar" Command="{Binding SalvarCommand}" MinWidth="88" />
-                            <Button Content="Cancelar" Command="{Binding CancelarCommand}" MinWidth="88" />
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            FontSize="16"
+                            FontWeight="SemiBold"
+                            Text="Editar Responsável" />
+                        <TextBox Text="{Binding ResponsavelSelecionado.Nome, Mode=TwoWay}" Watermark="Nome" />
+                        <TextBox Text="{Binding ResponsavelSelecionado.Email, Mode=TwoWay}" Watermark="Email" />
+                        <TextBox Text="{Binding ResponsavelSelecionado.Telefones, Mode=TwoWay}" Watermark="Telefone" />
+                        <StackPanel
+                            HorizontalAlignment="Right"
+                            Orientation="Horizontal"
+                            Spacing="8">
+                            <Button
+                                MinWidth="88"
+                                Command="{Binding SalvarCommand}"
+                                Content="Salvar" />
+                            <Button
+                                MinWidth="88"
+                                Command="{Binding CancelarCommand}"
+                                Content="Cancelar" />
                         </StackPanel>
                     </StackPanel>
                 </Border>
             </Border>
 
-            <!-- Overlay: confirmação de exclusão -->
-            <Border Grid.Row="0" Grid.RowSpan="3"
-                    IsVisible="{Binding ShowDeleteConfirm}"
-                    Background="#80000080" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ZIndex="60">
-                <Border Background="#FFFFFF" CornerRadius="8" Padding="20" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="460" MinWidth="320">
+            <!--  Overlay: confirmação de exclusão  -->
+            <Border
+                Grid.Row="0"
+                Grid.RowSpan="3"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                Background="#80000080"
+                IsVisible="{Binding ShowDeleteConfirm}"
+                ZIndex="60">
+                <Border
+                    MinWidth="320"
+                    MaxWidth="460"
+                    Padding="20"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Background="#FFFFFF"
+                    CornerRadius="8">
                     <StackPanel Spacing="12">
-                        <TextBlock Text="Confirma exclusão?" FontSize="16" FontWeight="Bold" TextAlignment="Center" />
-                        <TextBlock Text="{Binding PendingDeleteName}" FontSize="14" TextAlignment="Center" Foreground="#333" />
-                        <TextBlock Text="Deseja realmente excluir este responsável?" FontSize="12" Foreground="#666" TextAlignment="Center" />
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-                            <Button Content="Excluir" Command="{Binding ConfirmDeleteCommand}" Background="#d9534f" Foreground="#fff" MinWidth="88" />
-                            <Button Content="Cancelar" Command="{Binding CancelarCommand}" MinWidth="88" />
+                        <TextBlock
+                            FontSize="16"
+                            FontWeight="Bold"
+                            Text="Confirma exclusão?"
+                            TextAlignment="Center" />
+                        <TextBlock
+                            FontSize="14"
+                            Foreground="#333"
+                            Text="{Binding PendingDeleteName}"
+                            TextAlignment="Center" />
+                        <TextBlock
+                            FontSize="12"
+                            Foreground="#666"
+                            Text="Deseja realmente excluir este responsável?"
+                            TextAlignment="Center" />
+                        <StackPanel
+                            HorizontalAlignment="Right"
+                            Orientation="Horizontal"
+                            Spacing="8">
+                            <Button
+                                MinWidth="88"
+                                Background="#d9534f"
+                                Command="{Binding ConfirmDeleteCommand}"
+                                Content="Excluir"
+                                Foreground="#fff" />
+                            <Button
+                                MinWidth="88"
+                                Command="{Binding CancelarCommand}"
+                                Content="Cancelar" />
                         </StackPanel>
                     </StackPanel>
                 </Border>
             </Border>
 
-            <!-- Overlay: exclusão bloqueada -->
-            <Border Grid.Row="0" Grid.RowSpan="3"
-                    IsVisible="{Binding ShowDeleteBlocked, Mode=TwoWay}"
-                    Background="#80000080" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" ZIndex="60">
-                <Border Background="#FFFFFF" CornerRadius="8" Padding="20" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="520" MinWidth="320">
+            <!--  Overlay: exclusão bloqueada  -->
+            <Border
+                Grid.Row="0"
+                Grid.RowSpan="3"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                Background="#80000080"
+                IsVisible="{Binding ShowDeleteBlocked, Mode=TwoWay}"
+                ZIndex="60">
+                <Border
+                    MinWidth="320"
+                    MaxWidth="520"
+                    Padding="20"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Background="#FFFFFF"
+                    CornerRadius="8">
                     <StackPanel Spacing="12">
-                        <TextBlock Text="Exclusão bloqueada" FontSize="16" FontWeight="Bold" TextAlignment="Center" />
-                        <TextBlock Text="{Binding DeleteBlockedMessage}" TextWrapping="Wrap" FontSize="13" Foreground="#333" />
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-                            <Button Content="OK" Command="{Binding CancelarCommand}" MinWidth="88" />
+                        <TextBlock
+                            FontSize="16"
+                            FontWeight="Bold"
+                            Text="Exclusão bloqueada"
+                            TextAlignment="Center" />
+                        <TextBlock
+                            FontSize="13"
+                            Foreground="#333"
+                            Text="{Binding DeleteBlockedMessage}"
+                            TextWrapping="Wrap" />
+                        <StackPanel
+                            HorizontalAlignment="Right"
+                            Orientation="Horizontal"
+                            Spacing="8">
+                            <Button
+                                MinWidth="88"
+                                Command="{Binding CancelarCommand}"
+                                Content="OK" />
                         </StackPanel>
                     </StackPanel>
                 </Border>

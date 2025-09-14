@@ -1,63 +1,71 @@
-﻿
-<UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:converters="clr-namespace:MCC_CUR_NET9.Converters"
-             xmlns:cnv="clr-namespace:MCC_CUR_NET9.Converters"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
-             mc:Ignorable="d"
-             xmlns:vm="clr-namespace:MCC_CUR_NET9.ViewModels"
-             x:DataType="vm:CadastrosViewModel"
-             d:DataContext="{d:DesignInstance vm:CadastrosViewModel}"
-             x:Class="MCC_CUR_NET9.Views.CadastrosView"
-             Background="Transparent">
+﻿<UserControl
+    x:Class="MCC_CUR_NET9.Views.CadastrosView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:cnv="clr-namespace:MCC_CUR_NET9.Converters"
+    xmlns:converters="clr-namespace:MCC_CUR_NET9.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="clr-namespace:MCC_CUR_NET9.ViewModels"
+    d:DataContext="{d:DesignInstance vm:CadastrosViewModel}"
+    x:DataType="vm:CadastrosViewModel"
+    Background="Transparent"
+    mc:Ignorable="d">
     <UserControl.Resources>
-        <cnv:EnumDescriptionConverter x:Key="EnumDescriptionConverter"/>
+        <cnv:EnumDescriptionConverter x:Key="EnumDescriptionConverter" />
 
         <DataTemplate x:Key="EnumTemplate">
-            <TextBlock Text="{Binding Converter={StaticResource EnumDescriptionConverter}}"/>
+            <TextBlock Text="{Binding Converter={StaticResource EnumDescriptionConverter}}" />
         </DataTemplate>
     </UserControl.Resources>
 
     <Grid>
-        <!-- Layout principal com duas colunas -->
+        <!--  Layout principal com duas colunas  -->
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="340" MinWidth="300" MaxWidth="400" />
+            <ColumnDefinition
+                Width="340"
+                MinWidth="300"
+                MaxWidth="400" />
             <ColumnDefinition Width="5" />
             <ColumnDefinition Width="*" MinWidth="600" />
         </Grid.ColumnDefinitions>
 
-        <!-- Painel de confirmação de exclusão de cidade -->
-        <Border IsVisible="{Binding IsConfirmandoExclusaoCidade}"
-                Background="#80000000"
-                ZIndex="2000"
-                HorizontalAlignment="Stretch"
-                VerticalAlignment="Stretch"
-                Grid.ColumnSpan="3">
-            <Border Background="White"
-                    CornerRadius="12"
-                    Padding="32"
-                    HorizontalAlignment="Center"
-                    VerticalAlignment="Center"
-                    MaxWidth="350">
+        <!--  Painel de confirmação de exclusão de cidade  -->
+        <Border
+            Grid.ColumnSpan="3"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            Background="#80000000"
+            IsVisible="{Binding IsConfirmandoExclusaoCidade}"
+            ZIndex="2000">
+            <Border
+                MaxWidth="350"
+                Padding="32"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Background="White"
+                CornerRadius="12">
                 <StackPanel Spacing="18">
-                    <TextBlock Text="Confirma a exclusão da cidade?"
-                               FontWeight="Bold"
-                               FontSize="18"
-                               Foreground="#B71C1C"
-                               HorizontalAlignment="Center" />
-                    <TextBlock Text="{Binding CidadeParaExcluir.NomeCidade}"
-                               FontSize="16"
-                               HorizontalAlignment="Center"
-                               Foreground="#333" />
-                    <StackPanel Orientation="Horizontal" Spacing="16" HorizontalAlignment="Center">
-                        <Button Command="{Binding ConfirmarExclusaoCidadeCommand}"
-                                Background="#D32F2F" Foreground="White" Padding="24,10" CornerRadius="8">
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        FontSize="18"
+                        FontWeight="Bold"
+                        Foreground="#B71C1C"
+                        Text="Confirma a exclusão da cidade?" />
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        FontSize="16"
+                        Foreground="#333"
+                        Text="{Binding CidadeParaExcluir.NomeCidade}" />
+                    <StackPanel
+                        HorizontalAlignment="Center"
+                        Orientation="Horizontal"
+                        Spacing="16">
+                        <Button Classes="AcrylicBlue" Command="{Binding ConfirmarExclusaoCidadeCommand}">
                             Confirmar
                         </Button>
-                        <Button Command="{Binding CancelarExclusaoCidadeCommand}"
-                                Background="#BDBDBD" Foreground="#222" Padding="24,10" CornerRadius="8">
+                        <Button Classes="liquidglass" Command="{Binding CancelarExclusaoCidadeCommand}">
                             Cancelar
                         </Button>
                     </StackPanel>
@@ -65,36 +73,42 @@
             </Border>
         </Border>
 
-        <!-- Painel de confirmação de exclusão de cursilhista -->
-        <Border IsVisible="{Binding IsConfirmandoExclusaoCursilhista}"
-                Background="#80000000"
-                ZIndex="2000"
-                HorizontalAlignment="Stretch"
-                VerticalAlignment="Stretch"
-                Grid.ColumnSpan="3" Grid.Column="0">
-            <Border Background="White"
-                    CornerRadius="12"
-                    Padding="32"
-                    HorizontalAlignment="Center"
-                    VerticalAlignment="Center"
-                    MaxWidth="390">
+        <!--  Painel de confirmação de exclusão de cursilhista  -->
+        <Border
+            Grid.Column="0"
+            Grid.ColumnSpan="3"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            Background="#80000000"
+            IsVisible="{Binding IsConfirmandoExclusaoCursilhista}"
+            ZIndex="2000">
+            <Border
+                MaxWidth="390"
+                Padding="32"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Background="White"
+                CornerRadius="12">
                 <StackPanel Spacing="18">
-                    <TextBlock Text="Confirma a exclusão do cursilhista?"
-                               FontWeight="Bold"
-                               FontSize="18"
-                               Foreground="#B71C1C"
-                               HorizontalAlignment="Center" />
-                    <TextBlock Text="{Binding CursilhistaParaExcluir.Nome}"
-                               FontSize="16"
-                               HorizontalAlignment="Center"
-                               Foreground="#333" />
-                    <StackPanel Orientation="Horizontal" Spacing="16" HorizontalAlignment="Center">
-                        <Button Command="{Binding ConfirmarExclusaoCursilhistaCommand}"
-                                Background="#D32F2F" Classes="liquidglass">
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        FontSize="18"
+                        FontWeight="Bold"
+                        Foreground="#B71C1C"
+                        Text="Confirma a exclusão do cursilhista?" />
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        FontSize="16"
+                        Foreground="#333"
+                        Text="{Binding CursilhistaParaExcluir.Nome}" />
+                    <StackPanel
+                        HorizontalAlignment="Center"
+                        Orientation="Horizontal"
+                        Spacing="16">
+                        <Button Classes="AcrylicBlue" Command="{Binding ConfirmarExclusaoCursilhistaCommand}">
                             Confirmar
                         </Button>
-                        <Button Command="{Binding CancelarExclusaoCursilhistaCommand}"
-                                Background="#BDBDBD" Classes="liquidglass">
+                        <Button Classes="liquidglass" Command="{Binding CancelarExclusaoCursilhistaCommand}">
                             Cancelar
                         </Button>
                     </StackPanel>
@@ -102,12 +116,13 @@
             </Border>
         </Border>
 
-        <!-- COLUNA ESQUERDA - Lista de Cidades -->
-        <Border Grid.Column="0" 
-                Background="White" 
-                CornerRadius="12" 
-                Margin="16"
-                BoxShadow="0 4 16 0.15 #000000">
+        <!--  COLUNA ESQUERDA - Lista de Cidades  -->
+        <Border
+            Grid.Column="0"
+            Margin="16"
+            Background="White"
+            BoxShadow="0 4 16 0.15 #000000"
+            CornerRadius="12">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
@@ -116,72 +131,86 @@
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <!-- Header Cidades -->
-                <Border Grid.Row="0" 
-                        Background="#2196F3" 
-                        CornerRadius="12,12,0,0" 
-                        Padding="20,18">
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
-                        <TextBlock Text="CIDADES" 
-                                   FontSize="18" 
-                                   FontWeight="Bold" 
-                                   Foreground="White"
-                                   FontFamily="Arial" />
+                <!--  Header Cidades  -->
+                <Border
+                    Grid.Row="0"
+                    Padding="20,18"
+                    Background="#2196F3"
+                    CornerRadius="12,12,0,0">
+                    <StackPanel
+                        HorizontalAlignment="Center"
+                        Orientation="Horizontal"
+                        Spacing="10">
+                        <TextBlock
+                            FontFamily="Arial"
+                            FontSize="18"
+                            FontWeight="Bold"
+                            Foreground="White"
+                            Text="CIDADES" />
                     </StackPanel>
                 </Border>
 
-                <!-- Botão Mostrar Todos -->
+                <!--  Botão Mostrar Todos  -->
                 <Border Grid.Row="1" Padding="16,12">
-                    <Button Command="{Binding MostrarTodosCommand}"
-                            HorizontalAlignment="Stretch"
-                            Padding="16,12"
-                            CornerRadius="8"
-                            FontSize="14"
-                            FontFamily="Arial"
-                            FontWeight="SemiBold"
-                            Background="#4CAF50"
-                            Foreground="White"
-                            BorderThickness="0">
+                    <Button
+                        Padding="16,12"
+                        HorizontalAlignment="Stretch"
+                        Background="#4CAF50"
+                        BorderThickness="0"
+                        Command="{Binding MostrarTodosCommand}"
+                        CornerRadius="8"
+                        FontFamily="Arial"
+                        FontSize="14"
+                        FontWeight="SemiBold"
+                        Foreground="White">
                         <Button.Styles>
                             <Style Selector="Button:pointerover">
                                 <Setter Property="Background" Value="#45A049" />
                             </Style>
                         </Button.Styles>
-                        
+
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <materialIcons:MaterialIcon Kind="AccountGroup" Width="30" Height="30" />
-                            <TextBlock Text="Mostrar Todos" VerticalAlignment="Center" />
+                            <materialIcons:MaterialIcon
+                                Width="30"
+                                Height="30"
+                                Kind="AccountGroup" />
+                            <TextBlock VerticalAlignment="Center" Text="Mostrar Todos" />
                         </StackPanel>
                     </Button>
                 </Border>
 
-                <!-- Lista de Cidades -->
-                <ScrollViewer Grid.Row="2" 
-                              Margin="8,0"
-                              VerticalScrollBarVisibility="Auto">
-                    <ListBox ItemsSource="{Binding Cidades}"
-                             SelectedItem="{Binding CidadeSelecionada, Mode=TwoWay}"
-                             BorderThickness="0"
-                             Background="Transparent">
+                <!--  Lista de Cidades  -->
+                <ScrollViewer
+                    Grid.Row="2"
+                    Margin="8,0"
+                    VerticalScrollBarVisibility="Auto">
+                    <ListBox
+                        Background="Transparent"
+                        BorderThickness="0"
+                        ItemsSource="{Binding Cidades}"
+                        SelectedItem="{Binding CidadeSelecionada, Mode=TwoWay}">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <Grid ColumnDefinitions="*,Auto">
-                                    <TextBlock Grid.Column="0"
-                                               Text="{Binding NomeCidade}" 
-                                               FontSize="14" 
-                                               FontWeight="Medium"
-                                               VerticalAlignment="Center"
-                                               FontFamily="Arial"
-                                               Foreground="#2C3E50" />
-                                    <Border Grid.Column="1"
-                                            Background="#E8F5E8"
-                                            CornerRadius="12"
-                                            Padding="6,2">
-                                        <TextBlock Text="✓" 
-                                                   FontSize="12" 
-                                                   FontWeight="Bold"
-                                                   Foreground="#4CAF50"
-                                                   VerticalAlignment="Center" />
+                                    <TextBlock
+                                        Grid.Column="0"
+                                        VerticalAlignment="Center"
+                                        FontFamily="Arial"
+                                        FontSize="14"
+                                        FontWeight="Medium"
+                                        Foreground="#2C3E50"
+                                        Text="{Binding NomeCidade}" />
+                                    <Border
+                                        Grid.Column="1"
+                                        Padding="6,2"
+                                        Background="#E8F5E8"
+                                        CornerRadius="12">
+                                        <TextBlock
+                                            VerticalAlignment="Center"
+                                            FontSize="12"
+                                            FontWeight="Bold"
+                                            Foreground="#4CAF50"
+                                            Text="✓" />
                                     </Border>
                                 </Grid>
                             </DataTemplate>
@@ -189,12 +218,13 @@
                     </ListBox>
                 </ScrollViewer>
 
-                <!-- Botões de Ação para Cidades - Com Ícones Unicode -->
-                <StackPanel Grid.Row="3" 
-                           Orientation="Horizontal" 
-                           HorizontalAlignment="Center"
-                           Spacing="16" 
-                           Margin="16,20">
+                <!--  Botões de Ação para Cidades - Com Ícones Unicode  -->
+                <StackPanel
+                    Grid.Row="3"
+                    Margin="16,20"
+                    HorizontalAlignment="Center"
+                    Orientation="Horizontal"
+                    Spacing="16">
                     <StackPanel.Styles>
                         <Style Selector="Button">
                             <Setter Property="Width" Value="50" />
@@ -202,49 +232,64 @@
                             <Setter Property="Cursor" Value="Hand" />
                         </Style>
                     </StackPanel.Styles>
-                    
-                    <!-- Botão Nova Cidade -->
-                    <Button Command="{Binding NovaCidadeCommand}"
-                            Width="50" Height="50"
-                            ToolTip.Tip="Nova Cidade"
-                            Classes="liquidglass">
-                        <materialIcons:MaterialIcon Kind="HomePlus" Width="40" Height="40"/>
+
+                    <!--  Botão Nova Cidade  -->
+                    <Button
+                        Width="50"
+                        Height="50"
+                        Classes="liquidglass"
+                        Command="{Binding NovaCidadeCommand}"
+                        ToolTip.Tip="Nova Cidade">
+                        <materialIcons:MaterialIcon
+                            Width="40"
+                            Height="40"
+                            Kind="HomePlus" />
                     </Button>
 
-                    <!-- Botão Editar Cidade -->
-                    <Button Command="{Binding EditarCidadeCommand}"
-                            CommandParameter="{Binding CidadeSelecionada}"
-                            ToolTip.Tip="Editar Cidade"
-                            Classes="liquidglass"
-                            IsEnabled="{Binding CidadeSelecionada, Converter={x:Static converters:GeneralConverters.NotNull}}">
-                        <materialIcons:MaterialIcon Kind="HomeEdit" Width="40" Height="40"/>
+                    <!--  Botão Editar Cidade  -->
+                    <Button
+                        Classes="liquidglass"
+                        Command="{Binding EditarCidadeCommand}"
+                        CommandParameter="{Binding CidadeSelecionada}"
+                        IsEnabled="{Binding CidadeSelecionada, Converter={x:Static converters:GeneralConverters.NotNull}}"
+                        ToolTip.Tip="Editar Cidade">
+                        <materialIcons:MaterialIcon
+                            Width="40"
+                            Height="40"
+                            Kind="HomeEdit" />
                     </Button>
 
-                    <!-- Botão Excluir Cidade -->
-                    <Button Command="{Binding SolicitarExclusaoCidadeCommand}"
-                            CommandParameter="{Binding CidadeSelecionada}"
-                            ToolTip.Tip="Excluir Cidade"
-                            Classes="liquidglass"
-                            IsEnabled="{Binding CidadeSelecionada, Converter={x:Static converters:GeneralConverters.NotNull}}">
-                        <materialIcons:MaterialIcon Kind="HomeRemove" Width="40" Height="40"/>
+                    <!--  Botão Excluir Cidade  -->
+                    <Button
+                        Classes="liquidglass"
+                        Command="{Binding SolicitarExclusaoCidadeCommand}"
+                        CommandParameter="{Binding CidadeSelecionada}"
+                        IsEnabled="{Binding CidadeSelecionada, Converter={x:Static converters:GeneralConverters.NotNull}}"
+                        ToolTip.Tip="Excluir Cidade">
+                        <materialIcons:MaterialIcon
+                            Width="40"
+                            Height="40"
+                            Kind="HomeRemove" />
                     </Button>
                 </StackPanel>
             </Grid>
         </Border>
 
-        <!-- Divisor Elegante -->
-        <Border Grid.Column="1" 
-                Background="#E0E0E0"
-                Width="2" 
-                CornerRadius="1"
-                Margin="0,24" />
+        <!--  Divisor Elegante  -->
+        <Border
+            Grid.Column="1"
+            Width="2"
+            Margin="0,24"
+            Background="#E0E0E0"
+            CornerRadius="1" />
 
-        <!-- COLUNA DIREITA - Lista de Cursilhistas -->
-        <Border Grid.Column="2" 
-                Background="White" 
-                CornerRadius="12" 
-                Margin="16"
-                BoxShadow="0 4 16 0.15 #000000">
+        <!--  COLUNA DIREITA - Lista de Cursilhistas  -->
+        <Border
+            Grid.Column="2"
+            Margin="16"
+            Background="White"
+            BoxShadow="0 4 16 0.15 #000000"
+            CornerRadius="12">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
@@ -253,100 +298,116 @@
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <!-- Header Cursilhistas -->
-                <Border Grid.Row="0" 
-                        Background="#4CAF50" 
-                        CornerRadius="12,12,0,0" 
-                        Padding="24,18">
+                <!--  Header Cursilhistas  -->
+                <Border
+                    Grid.Row="0"
+                    Padding="24,18"
+                    Background="#4CAF50"
+                    CornerRadius="12,12,0,0">
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        
-                        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12">
-                            <TextBlock Text="CURSILHISTAS"
-                                       FontSize="18" 
-                                       FontWeight="Bold" 
-                                       Foreground="White"
-                                       FontFamily="Arial"
-                                       VerticalAlignment="Center" />
+
+                        <StackPanel
+                            Grid.Column="0"
+                            Orientation="Horizontal"
+                            Spacing="12">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                FontFamily="Arial"
+                                FontSize="18"
+                                FontWeight="Bold"
+                                Foreground="White"
+                                Text="CURSILHISTAS" />
                         </StackPanel>
-                        
-                        <Border Grid.Column="1"
-                                Background="#40FFFFFF"
-                                CornerRadius="16"
-                                Padding="12,6">
+
+                        <Border
+                            Grid.Column="1"
+                            Padding="12,6"
+                            Background="#40FFFFFF"
+                            CornerRadius="16">
                             <StackPanel Orientation="Horizontal" Spacing="8">
-                                <TextBlock Text="📊" FontSize="16" VerticalAlignment="Center" />
-                                <TextBlock Text="{Binding CursilhistasFiltrados.Count}" 
-                                           FontSize="16" 
-                                           FontWeight="Bold" 
-                                           Foreground="White"
-                                           FontFamily="Arial"
-                                           VerticalAlignment="Center" />
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    FontSize="16"
+                                    Text="📊" />
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    FontFamily="Arial"
+                                    FontSize="16"
+                                    FontWeight="Bold"
+                                    Foreground="White"
+                                    Text="{Binding CursilhistasFiltrados.Count}" />
                             </StackPanel>
                         </Border>
                     </Grid>
                 </Border>
 
-                <!-- Barra de Filtro -->
-                <Border Grid.Row="1" 
-                        Background="#F8F9FA" 
-                        Padding="24,16"
-                        BorderThickness="0,0,0,1"
-                        BorderBrush="#E0E0E0">
+                <!--  Barra de Filtro  -->
+                <Border
+                    Grid.Row="1"
+                    Padding="24,16"
+                    Background="#F8F9FA"
+                    BorderBrush="#E0E0E0"
+                    BorderThickness="0,0,0,1">
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        
-                        <Border Grid.Column="0" 
-                                Background="White"
-                                BorderThickness="2"
-                                BorderBrush="#DDD"
-                                CornerRadius="10">
+
+                        <Border
+                            Grid.Column="0"
+                            Background="White"
+                            BorderBrush="#DDD"
+                            BorderThickness="2"
+                            CornerRadius="10">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
-                                
-                                <TextBlock Grid.Column="0" 
-                                           Text="🔍 " 
-                                           FontSize="16" 
-                                           Foreground="#666"
-                                           Margin="16,0,8,0"
-                                           VerticalAlignment="Center" />
-                                
-                                <TextBox Grid.Column="1"
-                                         Text="{Binding FiltroTexto}"
-                                         Watermark="Buscar por nome ou telefone..."
-                                         Background="Transparent"
-                                         BorderThickness="0"
-                                         Padding="8,12"
-                                         FontSize="14"
-                                         FontFamily="Arial" />
+
+                                <TextBlock
+                                    Grid.Column="0"
+                                    Margin="16,0,8,0"
+                                    VerticalAlignment="Center"
+                                    FontSize="16"
+                                    Foreground="#666"
+                                    Text="🔍 " />
+
+                                <TextBox
+                                    Grid.Column="1"
+                                    Padding="8,12"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    FontFamily="Arial"
+                                    FontSize="14"
+                                    Text="{Binding FiltroTexto}"
+                                    Watermark="Buscar por nome ou telefone..." />
                             </Grid>
                         </Border>
-                        
-                        <TextBlock Grid.Column="1"
-                                   Text="{Binding CidadeSelecionada.NomeCidade}"
-                                   FontSize="12"
-                                   Foreground="#666"
-                                   FontFamily="Arial"
-                                   VerticalAlignment="Center"
-                                   Margin="16,0,0,0" />
+
+                        <TextBlock
+                            Grid.Column="1"
+                            Margin="16,0,0,0"
+                            VerticalAlignment="Center"
+                            FontFamily="Arial"
+                            FontSize="12"
+                            Foreground="#666"
+                            Text="{Binding CidadeSelecionada.NomeCidade}" />
                     </Grid>
                 </Border>
 
-                <!-- Lista de Cursilhistas -->
+                <!--  Lista de Cursilhistas  -->
                 <ScrollViewer Grid.Row="2" Margin="1">
-                    <ListBox ItemsSource="{Binding CursilhistasFiltrados}"
-                             SelectedItem="{Binding CursilhistaSelecionado, Mode=TwoWay}"
-                             BorderThickness="0"
-                             Background="Transparent">
+                    <ListBox
+                        Background="Transparent"
+                        BorderThickness="0"
+                        ItemsSource="{Binding CursilhistasFiltrados}"
+                        SelectedItem="{Binding CursilhistaSelecionado, Mode=TwoWay}">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <Grid>
@@ -358,69 +419,85 @@
                                         <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
                                     <StackPanel Grid.Column="0" Spacing="2">
-                                        <TextBlock Text="{Binding Nome}" 
-                                                   FontSize="15" 
-                                                   FontWeight="SemiBold"
-                                                   FontFamily="Arial"
-                                                   Foreground="#2C3E50" />
-                                        <TextBlock Text="{Binding Email}" 
-                                                   FontSize="12" 
-                                                   Foreground="#0C0C0C"
-                                                   FontFamily="Arial" />
+                                        <TextBlock
+                                            FontFamily="Arial"
+                                            FontSize="15"
+                                            FontWeight="SemiBold"
+                                            Foreground="#2C3E50"
+                                            Text="{Binding Nome}" />
+                                        <TextBlock
+                                            FontFamily="Arial"
+                                            FontSize="12"
+                                            Foreground="#0C0C0C"
+                                            Text="{Binding Email}" />
                                     </StackPanel>
-                                    <StackPanel Grid.Column="1" 
-                                               Orientation="Horizontal" 
-                                               Spacing="4"
-                                               VerticalAlignment="Center">
-                                        <TextBlock Text="📞 " FontSize="12" />
-                                        <TextBlock Text="{Binding Telefones}" 
-                                                   FontSize="13" 
-                                                   FontFamily="Consolas"
-                                                   Foreground="#5D4037"
-                                                   VerticalAlignment="Center" />
+                                    <StackPanel
+                                        Grid.Column="1"
+                                        VerticalAlignment="Center"
+                                        Orientation="Horizontal"
+                                        Spacing="4">
+                                        <TextBlock FontSize="12" Text="📞 " />
+                                        <TextBlock
+                                            VerticalAlignment="Center"
+                                            FontFamily="Consolas"
+                                            FontSize="13"
+                                            Foreground="#5D4037"
+                                            Text="{Binding Telefones}" />
                                     </StackPanel>
-                                    <StackPanel Grid.Column="2" 
-                                               Orientation="Horizontal" 
-                                               Spacing="0"
-                                               VerticalAlignment="Center">
-                                        <TextBlock Text="📍" FontSize="12" Margin="5,0,5,0"/>
-                                        <TextBlock Text="{Binding CandidatoCidade.NomeCidade}" 
-                                                   FontSize="13" 
-                                                   FontFamily="Arial"
-                                                   Foreground="#1976D2"
-                                                   VerticalAlignment="Center" />
+                                    <StackPanel
+                                        Grid.Column="2"
+                                        VerticalAlignment="Center"
+                                        Orientation="Horizontal"
+                                        Spacing="0">
+                                        <TextBlock
+                                            Margin="5,0,5,0"
+                                            FontSize="12"
+                                            Text="📍" />
+                                        <TextBlock
+                                            VerticalAlignment="Center"
+                                            FontFamily="Arial"
+                                            FontSize="13"
+                                            Foreground="#1976D2"
+                                            Text="{Binding CandidatoCidade.NomeCidade}" />
                                     </StackPanel>
-                                    <Border Grid.Column="3"
-                                            Background="#E8F5E8"
-                                            CornerRadius="16"
-                                            Padding="8,4"
+                                    <Border
+                                        Grid.Column="3"
+                                        Padding="8,4"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Background="#E8F5E8"
+                                        CornerRadius="16">
+                                        <TextBlock
                                             HorizontalAlignment="Center"
-                                            VerticalAlignment="Center">
-                                        <TextBlock Text="{Binding Idade}" 
-                                                   FontSize="12" 
-                                                   FontWeight="SemiBold"
-                                                   Foreground="#2E7D32"
-                                                   FontFamily="Arial"
-                                                   HorizontalAlignment="Center" />
+                                            FontFamily="Arial"
+                                            FontSize="12"
+                                            FontWeight="SemiBold"
+                                            Foreground="#2E7D32"
+                                            Text="{Binding Idade}" />
                                     </Border>
-                                    <!-- Botões de Ação Inline -->
-                                    <StackPanel Grid.Column="4" 
-                                               Orientation="Horizontal" 
-                                               Spacing="6"
-                                               VerticalAlignment="Center"
-                                               Margin="12,0,0,0">
-                                        <Button Command="{Binding DataContext.EditarCursilhistaCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                                                CommandParameter="{Binding}"
-                                                Classes="liquidglass"
-                                                
-                                                ToolTip.Tip="Editar Cursilhista">
+                                    <!--  Botões de Ação Inline  -->
+                                    <StackPanel
+                                        Grid.Column="4"
+                                        Margin="12,0,0,0"
+                                        VerticalAlignment="Center"
+                                        Orientation="Horizontal"
+                                        Spacing="6">
+                                        <Button
+                                            Classes="AcrylicBlue"
+                                            Command="{Binding DataContext.EditarCursilhistaCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}"
+                                            ToolTip.Tip="Editar Cursilhista">
                                             Editar
                                         </Button>
-                                        <Button Command="{Binding DataContext.SolicitarExclusaoCursilhistaCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                                                CommandParameter="{Binding}"
-                                                ToolTip.Tip="Excluir Cursilhista"
-                                                Classes="liquidglass">
-                                            <materialIcons:MaterialIcon Kind="TrashCanOutline" Width="20" Height="20"/>
+                                        <Button
+                                            Classes="liquidglass"
+                                            Command="{Binding DataContext.SolicitarExclusaoCursilhistaCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}"
+                                            ToolTip.Tip="Excluir Cursilhista">
+                                            <materialIcons:MaterialIcon
+                                                Width="20"
+                                                Height="20"
+                                                Kind="TrashCanOutline" />
                                         </Button>
                                     </StackPanel>
                                 </Grid>
@@ -429,39 +506,48 @@
                     </ListBox>
                 </ScrollViewer>
 
-                <!-- Botão Novo Cursilhista -->
-                <Border Grid.Row="3" 
-                        Background="#F8F9FA" 
-                        Padding="24,16"
-                        BorderThickness="0,1,0,0"
-                        BorderBrush="#E0E0E0">
-                    <Button Command="{Binding NovoCursilhistaCommand}"
-                        Classes="liquidglass" 
-                        Width="250" Height="40"
-                        HorizontalAlignment="Center">
+                <!--  Botão Novo Cursilhista  -->
+                <Border
+                    Grid.Row="3"
+                    Padding="24,16"
+                    Background="#F8F9FA"
+                    BorderBrush="#E0E0E0"
+                    BorderThickness="0,1,0,0">
+                    <Button
+                        Width="250"
+                        Height="40"
+                        HorizontalAlignment="Center"
+                        Classes="AcrylicBlue"
+                        Command="{Binding NovoCursilhistaCommand}">
                         <StackPanel Orientation="Horizontal" Spacing="12">
-                            <materialIcons:MaterialIcon Kind="AccountPlus" Width="30" Height="30" />
-                            <TextBlock Text="Novo Cursilhista" VerticalAlignment="Center" />
+                            <materialIcons:MaterialIcon
+                                Width="30"
+                                Height="30"
+                                Kind="AccountPlus" />
+                            <TextBlock VerticalAlignment="Center" Text="Novo Cursilhista" />
                         </StackPanel>
                     </Button>
                 </Border>
             </Grid>
         </Border>
 
-        <!-- POPUP MODAL PARA CIDADES -->
-        <Border Grid.ColumnSpan="3" Grid.Column="0"
-                Background="#80000000"
-                IsVisible="{Binding IsPopupCidadeVisible}"
-                ZIndex="1000">
+        <!--  POPUP MODAL PARA CIDADES  -->
+        <Border
+            Grid.Column="0"
+            Grid.ColumnSpan="3"
+            Background="#80000000"
+            IsVisible="{Binding IsPopupCidadeVisible}"
+            ZIndex="1000">
             <Grid>
-                <Border Background="White"
-                        CornerRadius="16"
-                        MaxWidth="500"
-                        MinWidth="400"
-                        Margin="50"
-                        BoxShadow="0 8 32 0.3 #000000"
-                        HorizontalAlignment="Center"
-                        VerticalAlignment="Center">
+                <Border
+                    MinWidth="400"
+                    MaxWidth="500"
+                    Margin="50"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Background="White"
+                    BoxShadow="0 8 32 0.3 #000000"
+                    CornerRadius="16">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
@@ -469,128 +555,119 @@
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
 
-                        <!-- Header do Popup Cidade -->
-                        <Border Grid.Row="0" 
-                                Background="#2196F3" 
-                                CornerRadius="16,16,0,0" 
-                                Padding="32,20">
+                        <!--  Header do Popup Cidade  -->
+                        <Border
+                            Grid.Row="0"
+                            Padding="32,20"
+                            Background="#2196F3"
+                            CornerRadius="16,16,0,0">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                
-                                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12">
-                                    <materialIcons:MaterialIcon Kind="HomeCity" FontSize="24" VerticalAlignment="Center" />
-                                    <TextBlock Text="{Binding TituloPopupCidade}" 
-                                               FontSize="20" 
-                                               FontWeight="Bold" 
-                                               Foreground="White"
-                                               FontFamily="Arial"
-                                               VerticalAlignment="Center" />
-                                </StackPanel>
-                                
-                                <Button Grid.Column="1"
-                                        Command="{Binding FecharPopupCidadeCommand}"
-                                        Background="Transparent"
-                                        Foreground="White"
-                                        BorderThickness="0"
+
+                                <StackPanel
+                                    Grid.Column="0"
+                                    Orientation="Horizontal"
+                                    Spacing="12">
+                                    <materialIcons:MaterialIcon
+                                        VerticalAlignment="Center"
+                                        Width="24"
+                                        Height="24"
+                                        Kind="HomeCity" />
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        FontFamily="Arial"
                                         FontSize="20"
-                                        Width="40" Height="40"
-                                        CornerRadius="20"
-                                        VerticalAlignment="Center">
+                                        FontWeight="Bold"
+                                        Foreground="White"
+                                        Text="{Binding TituloPopupCidade}" />
+                                </StackPanel>
+
+                                <Button
+                                    Grid.Column="1"
+                                    Width="40"
+                                    Height="40"
+                                    VerticalAlignment="Center"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    Command="{Binding FecharPopupCidadeCommand}"
+                                    CornerRadius="20"
+                                    FontSize="20"
+                                    Foreground="White">
                                     <Button.Styles>
                                         <Style Selector="Button:pointerover">
                                             <Setter Property="Background" Value="#40FFFFFF" />
                                         </Style>
                                     </Button.Styles>
-                                    <TextBlock Text="✕" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    <TextBlock
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Text="✕" />
                                 </Button>
                             </Grid>
                         </Border>
 
-                        <!-- Conteúdo do Popup Cidade -->
+                        <!--  Conteúdo do Popup Cidade  -->
                         <Border Grid.Row="1" Padding="32">
                             <StackPanel Spacing="20">
                                 <StackPanel Spacing="8">
-                                    <TextBlock Text="Nome da Cidade:" 
-                                               FontWeight="SemiBold" 
-                                               FontSize="16"
-                                               Foreground="#2196F3"
-                                               FontFamily="Arial" />
-                                    <TextBox Text="{Binding CidadeParaEdicao.NomeCidade}"
-                                             Background="White"
-                                             BorderThickness="2"
-                                             BorderBrush="#E0E0E0"
-                                             CornerRadius="8"
-                                             Padding="16,14"
-                                             FontSize="15"
-                                             FontFamily="Arial"
-                                             IsReadOnly="{Binding IsVisualizandoCidade}" />
+                                    <TextBlock
+                                        FontFamily="Arial"
+                                        FontSize="16"
+                                        FontWeight="SemiBold"
+                                        Foreground="#2196F3"
+                                        Text="Nome da Cidade:" />
+                                    <TextBox
+                                        Padding="16,14"
+                                        Background="White"
+                                        BorderBrush="#E0E0E0"
+                                        BorderThickness="2"
+                                        CornerRadius="8"
+                                        FontFamily="Arial"
+                                        FontSize="15"
+                                        IsReadOnly="{Binding IsVisualizandoCidade}"
+                                        Text="{Binding CidadeParaEdicao.NomeCidade}" />
                                 </StackPanel>
 
                                 <StackPanel Spacing="8">
-                                    <TextBlock Text="Status da Cidade:" 
-                                               FontWeight="SemiBold" 
-                                               FontSize="16"
-                                               Foreground="#2196F3"
-                                               FontFamily="Arial" />
-                                    <CheckBox Content="Cidade Ativa" 
-                                             IsChecked="{Binding CidadeParaEdicao.CidadeAtiva, Converter={x:Static converters:BooleanConverters.IntToBool}}"
-                                             FontSize="15"
-                                             FontFamily="Arial"
-                                             IsEnabled="{Binding !IsVisualizandoCidade}" />
+                                    <TextBlock
+                                        FontFamily="Arial"
+                                        FontSize="16"
+                                        FontWeight="SemiBold"
+                                        Foreground="#2196F3"
+                                        Text="Status da Cidade:" />
+                                    <CheckBox
+                                        Content="Cidade Ativa"
+                                        FontFamily="Arial"
+                                        FontSize="15"
+                                        IsChecked="{Binding CidadeParaEdicao.CidadeAtiva, Converter={x:Static converters:BooleanConverters.IntToBool}}"
+                                        IsEnabled="{Binding !IsVisualizandoCidade}" />
                                 </StackPanel>
                             </StackPanel>
                         </Border>
 
-                        <!-- Botões do Popup Cidade -->
-                        <Border Grid.Row="2" 
-                                Background="#F8F9FA"
-                                CornerRadius="0,0,16,16"
-                                Padding="32,24">
-                            <StackPanel Orientation="Horizontal" 
-                                       HorizontalAlignment="Right"
-                                       Spacing="16">
-                                
-                                <Button Command="{Binding FecharPopupCidadeCommand}"
-                                        Background="#9E9E9E"
-                                        Foreground="White"
-                                        Padding="24,14"
-                                        CornerRadius="8"
-                                        FontSize="15"
-                                        FontFamily="Arial"
-                                        BorderThickness="0">
-                                    <Button.Styles>
-                                        <Style Selector="Button:pointerover">
-                                            <Setter Property="Background" Value="#757575" />
-                                        </Style>
-                                    </Button.Styles>
-                                    <StackPanel Orientation="Horizontal" Spacing="8">
-                                        <TextBlock Text="❌" FontSize="16" />
-                                        <TextBlock Text="Cancelar" />
-                                    </StackPanel>
+                        <!--  Botões do Popup Cidade  -->
+                        <Border
+                            Grid.Row="2"
+                            Padding="32,24"
+                            Background="#F8F9FA"
+                            CornerRadius="0,0,16,16">
+                            <StackPanel
+                                HorizontalAlignment="Right"
+                                Orientation="Horizontal"
+                                Spacing="16">
+
+                                <Button Classes="liquidglass" Command="{Binding FecharPopupCidadeCommand}">
+                                    Cancelar
                                 </Button>
 
-                                <Button Command="{Binding SalvarCidadeCommand}"
-                                        Background="#4CAF50"
-                                        Foreground="White"
-                                        Padding="24,14"
-                                        CornerRadius="8"
-                                        FontSize="15"
-                                        FontWeight="SemiBold"
-                                        FontFamily="Arial"
-                                        BorderThickness="0"
-                                        IsVisible="{Binding !IsVisualizandoCidade}">
-                                    <Button.Styles>
-                                        <Style Selector="Button:pointerover">
-                                            <Setter Property="Background" Value="#45A049" />
-                                        </Style>
-                                    </Button.Styles>
-                                    <StackPanel Orientation="Horizontal" Spacing="8">
-                                        <TextBlock Text="✅" FontSize="16" />
-                                        <TextBlock Text="Salvar" />
-                                    </StackPanel>
+                                <Button
+                                    Classes="AcrylicBlue"
+                                    Command="{Binding SalvarCidadeCommand}"
+                                    IsVisible="{Binding !IsVisualizandoCidade}">
+                                    Salvar
                                 </Button>
                             </StackPanel>
                         </Border>
@@ -599,295 +676,293 @@
             </Grid>
         </Border>
 
-    <!-- POPUP MODAL PARA CURSILHISTAS (apenas edição) -->
-    <!-- POPUP MODAL PARA CURSILHISTAS (Edição) -->
-    <Border Grid.ColumnSpan="3" Grid.Column="0"
+        <!--  POPUP MODAL PARA CURSILHISTAS (apenas edição)  -->
+        <!--  POPUP MODAL PARA CURSILHISTAS (Edição)  -->
+        <Border
+            Grid.Column="0"
+            Grid.ColumnSpan="3"
             Background="#80000000"
             IsVisible="{Binding IsPopupCursilhistaVisible}"
             ZIndex="1000">
-        <Grid>
-            <Border Background="White"
-                    CornerRadius="16"
-                    MaxWidth="1100"
+            <Grid>
+                <Border
                     MinWidth="700"
                     MinHeight="600"
+                    MaxWidth="1100"
                     Margin="32"
-                    BoxShadow="0 8 32 0.3 #000000"
                     HorizontalAlignment="Center"
-                    VerticalAlignment="Center">
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="*" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
+                    VerticalAlignment="Center"
+                    Background="White"
+                    BoxShadow="0 8 32 0.3 #000000"
+                    CornerRadius="16">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
 
-                    <!-- Header do Popup Cursilhista -->
-                    <Border Grid.Row="0"
+                        <!--  Header do Popup Cursilhista  -->
+                        <Border
+                            Grid.Row="0"
+                            Padding="32,20"
                             Background="#4CAF50"
-                            CornerRadius="16,16,0,0"
-                            Padding="32,20">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12">
-                                <TextBlock Text="👤" FontSize="24" VerticalAlignment="Center" />
-                                <TextBlock Text="{Binding TituloPopupCursilhista}"
-                                           FontSize="20"
-                                           FontWeight="Bold"
-                                           Foreground="White"
-                                           FontFamily="Arial"
-                                           VerticalAlignment="Center" />
-                            </StackPanel>
-                            <Button Grid.Column="1"
-                                    Command="{Binding FecharPopupCursilhistaCommand}"
+                            CornerRadius="16,16,0,0">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel
+                                    Grid.Column="0"
+                                    Orientation="Horizontal"
+                                    Spacing="12">
+                                    <materialIcons:MaterialIcon
+                                        VerticalAlignment="Center"
+                                        Width="24"
+                                        Height="24"
+                                        Kind="AccountCircle" />
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        FontFamily="Arial"
+                                        FontSize="20"
+                                        FontWeight="Bold"
+                                        Foreground="White"
+                                        Text="{Binding TituloPopupCursilhista}" />
+                                </StackPanel>
+                                <Button
+                                    Grid.Column="1"
+                                    Width="40"
+                                    Height="40"
+                                    VerticalAlignment="Center"
                                     Background="Transparent"
-                                    Foreground="White"
                                     BorderThickness="0"
-                                    FontSize="20"
-                                    Width="40" Height="40"
+                                    Command="{Binding FecharPopupCursilhistaCommand}"
                                     CornerRadius="20"
-                                    VerticalAlignment="Center">
-                                <Button.Styles>
-                                    <Style Selector="Button:pointerover">
-                                        <Setter Property="Background" Value="#40FFFFFF" />
-                                    </Style>
-                                </Button.Styles>
-                                <TextBlock Text="✕" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                            </Button>
-                        </Grid>
-                    </Border>
+                                    FontSize="20"
+                                    Foreground="White">
+                                    <Button.Styles>
+                                        <Style Selector="Button:pointerover">
+                                            <Setter Property="Background" Value="#40FFFFFF" />
+                                        </Style>
+                                    </Button.Styles>
+                                    <TextBlock
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Text="✕" />
+                                </Button>
+                            </Grid>
+                        </Border>
 
-                    <!-- Abas do Popup Cursilhista -->
-                    <TabControl Grid.Row="1" Margin="0" FontFamily="Arial" FontSize="15">
-                        <TabItem Header="Dados pessoais">
-                            <ScrollViewer Padding="32">
-                                <StackPanel Spacing="16">
-                                    <!-- Nome, Data de Nascimento, Sexo -->
-                                    <Grid ColumnSpacing="16">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="2*" />
-                                            <ColumnDefinition Width="1*" />
-                                            <ColumnDefinition Width="*" />
-                                        </Grid.ColumnDefinitions>
-                                        <StackPanel Grid.Column="0" Spacing="8">
-                                            <TextBlock Text="Nome completo*" FontWeight="SemiBold" />
-                                            <TextBox Text="{Binding CursilhistaParaEdicao.Nome}" />
-                                        </StackPanel>
-                                        <StackPanel Grid.Column="1" Spacing="8">
-                                            <TextBlock Text="Nome para crachá" FontWeight="SemiBold" />
-                                            <TextBox Text="{Binding CursilhistaParaEdicao.NomeCracha}" />
-                                        </StackPanel>
-                                        <StackPanel Grid.Column="2" Spacing="8">
-                                            <TextBlock Text="Sexo" FontWeight="SemiBold" />
-                                            <ComboBox ItemsSource="{Binding SexoValues}"
-                                                SelectedItem="{Binding CursilhistaParaEdicao.SexoPessoa, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                ItemTemplate="{DynamicResource EnumTemplate}"/>
-                                        </StackPanel>
-                                    </Grid>
-                                    <Grid ColumnSpacing="16">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="2*" />
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="*" />
-                                        </Grid.ColumnDefinitions>
-                                        <StackPanel Spacing="8">
-                                            <TextBlock Text="Data de nascimento*" FontWeight="SemiBold" />
-                                            <DatePicker SelectedDate="{Binding DataNascimentoParaEdicao, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                                        </StackPanel>
-                                    </Grid>
-                                    <!-- Email, Telefones, Estado Civil -->
-                                    <Grid ColumnSpacing="16">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="2*" />
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="*" />
-                                        </Grid.ColumnDefinitions>
-                                        <StackPanel Grid.Column="0" Spacing="8">
-                                            <TextBlock Text="Email" FontWeight="SemiBold" />
-                                            <TextBox Text="{Binding CursilhistaParaEdicao.Email}" />
-                                        </StackPanel>
-                                        <StackPanel Grid.Column="1" Spacing="8">
-                                            <TextBlock Text="Telefone(s)" FontWeight="SemiBold" />
-                                            <TextBox Text="{Binding CursilhistaParaEdicao.Telefones}" />
-                                        </StackPanel>
-                                    </Grid>
-                                    <!-- Profissão, Escolaridade, Nome para crachá -->
-                                    <Grid ColumnSpacing="16">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="2*" />
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="*" />
-                                        </Grid.ColumnDefinitions>
-                                        <StackPanel Grid.Column="0" Spacing="8">
-                                            <TextBlock Text="Profissão" FontWeight="SemiBold" />
-                                            <TextBox Text="{Binding CursilhistaParaEdicao.Profissao}" />
-                                        </StackPanel>
-                                        <StackPanel Grid.Column="1" Spacing="8">
-                                            <TextBlock Text="Escolaridade" FontWeight="SemiBold" />
-                                            <ComboBox ItemsSource="{Binding NivelEscolaridadeValues}"
-                                                SelectedItem="{Binding CursilhistaParaEdicao.Escolaridade, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                ItemTemplate="{DynamicResource EnumTemplate}"/>
-                                        </StackPanel>
-                                        <StackPanel Grid.Column="2" Spacing="8">
-                                            <TextBlock Text="Estado civil" FontWeight="SemiBold" />
-                                            <ComboBox ItemsSource="{Binding EstadoCivilValues}"
-                                                SelectedItem="{Binding CursilhistaParaEdicao.EstadoCivil, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                ItemTemplate="{DynamicResource EnumTemplate}"/>
-                                        </StackPanel>
-                                    </Grid>
-                                    <!-- Paróquia, Pastoral -->
-                                    <Grid ColumnSpacing="16">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="*" />
-                                        </Grid.ColumnDefinitions>
-                                        <StackPanel Grid.Column="0" Spacing="8">
-                                            <TextBlock Text="Paróquia" FontWeight="SemiBold" />
-                                            <TextBox Text="{Binding CursilhistaParaEdicao.Paroquia}" />
-                                        </StackPanel>
-                                        <StackPanel Grid.Column="1" Spacing="8">
-                                            <TextBlock Text="Participa de pastoral?" FontWeight="SemiBold" />
-                                            <TextBox Text="{Binding CursilhistaParaEdicao.PastoralQueParticipa}" />
-                                        </StackPanel>
-                                    </Grid>
-                                    <!-- Restrição alimentar, Cidade -->
-                                    <Grid ColumnSpacing="16">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="*" />
-                                        </Grid.ColumnDefinitions>
-                                        <StackPanel Grid.Column="0" Spacing="8">
-                                            <TextBlock Text="Restrição alimentar" FontWeight="SemiBold" />
-                                            <TextBox Text="{Binding CursilhistaParaEdicao.RestricaoAlimentar}" />
-                                        </StackPanel>
-                                        <StackPanel Grid.Column="1" Spacing="8">
-                                            <TextBlock Text="Cidade" FontWeight="SemiBold" />
-                                            <ComboBox ItemsSource="{Binding Cidades}" SelectedItem="{Binding CursilhistaParaEdicao.CandidatoCidade, Mode=TwoWay}">
-                                                <ComboBox.ItemTemplate>
-                                                    <DataTemplate>
-                                                        <TextBlock Text="{Binding NomeCidade}" />
-                                                    </DataTemplate>
-                                                </ComboBox.ItemTemplate>
-                                            </ComboBox>
-                                        </StackPanel>
-                                    </Grid>
-                                    <HeaderedContentControl Header="Sacramentos" BorderBrush="#4CAF50">
-                                        <StackPanel>
-                                            <StackPanel Orientation="Horizontal" Spacing="24">
-                                                <CheckBox Content="Batismo" IsChecked="{Binding CursilhistaParaEdicao.SacramentoBatismo, Mode=TwoWay}" />
-                                                <CheckBox Content="Eucaristia" IsChecked="{Binding CursilhistaParaEdicao.SacramentoEucaristia, Mode=TwoWay}" />
-                                                <CheckBox Content="Crisma" IsChecked="{Binding CursilhistaParaEdicao.SacramentoCrisma, Mode=TwoWay}" />
-                                                <CheckBox Content="Matrimônio/Ordem" IsChecked="{Binding CursilhistaParaEdicao.SacramentoOrdemMatrimonio, Mode=TwoWay}" />
+                        <!--  Abas do Popup Cursilhista  -->
+                        <TabControl
+                            Grid.Row="1"
+                            Margin="0"
+                            FontFamily="Arial"
+                            FontSize="15">
+                            <TabItem Header="Dados pessoais">
+                                <ScrollViewer Padding="32">
+                                    <StackPanel Spacing="16">
+                                        <!--  Nome, Data de Nascimento, Sexo  -->
+                                        <Grid ColumnSpacing="16">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="2*" />
+                                                <ColumnDefinition Width="1*" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" Spacing="8">
+                                                <TextBlock FontWeight="SemiBold" Text="Nome completo*" />
+                                                <TextBox Text="{Binding CursilhistaParaEdicao.Nome}" />
                                             </StackPanel>
+                                            <StackPanel Grid.Column="1" Spacing="8">
+                                                <TextBlock FontWeight="SemiBold" Text="Nome para crachá" />
+                                                <TextBox Text="{Binding CursilhistaParaEdicao.NomeCracha}" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="2" Spacing="8">
+                                                <TextBlock FontWeight="SemiBold" Text="Sexo" />
+                                                <ComboBox
+                                                    ItemTemplate="{DynamicResource EnumTemplate}"
+                                                    ItemsSource="{Binding SexoValues}"
+                                                    SelectedItem="{Binding CursilhistaParaEdicao.SexoPessoa, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                            </StackPanel>
+                                        </Grid>
+                                        <Grid ColumnSpacing="16">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="2*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Spacing="8">
+                                                <TextBlock FontWeight="SemiBold" Text="Data de nascimento*" />
+                                                <DatePicker SelectedDate="{Binding DataNascimentoParaEdicao, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                            </StackPanel>
+                                        </Grid>
+                                        <!--  Email, Telefones, Estado Civil  -->
+                                        <Grid ColumnSpacing="16">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="2*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" Spacing="8">
+                                                <TextBlock FontWeight="SemiBold" Text="Email" />
+                                                <TextBox Text="{Binding CursilhistaParaEdicao.Email}" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Spacing="8">
+                                                <TextBlock FontWeight="SemiBold" Text="Telefone(s)" />
+                                                <TextBox Text="{Binding CursilhistaParaEdicao.Telefones}" />
+                                            </StackPanel>
+                                        </Grid>
+                                        <!--  Profissão, Escolaridade, Nome para crachá  -->
+                                        <Grid ColumnSpacing="16">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="2*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" Spacing="8">
+                                                <TextBlock FontWeight="SemiBold" Text="Profissão" />
+                                                <TextBox Text="{Binding CursilhistaParaEdicao.Profissao}" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Spacing="8">
+                                                <TextBlock FontWeight="SemiBold" Text="Escolaridade" />
+                                                <ComboBox
+                                                    ItemTemplate="{DynamicResource EnumTemplate}"
+                                                    ItemsSource="{Binding NivelEscolaridadeValues}"
+                                                    SelectedItem="{Binding CursilhistaParaEdicao.Escolaridade, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="2" Spacing="8">
+                                                <TextBlock FontWeight="SemiBold" Text="Estado civil" />
+                                                <ComboBox
+                                                    ItemTemplate="{DynamicResource EnumTemplate}"
+                                                    ItemsSource="{Binding EstadoCivilValues}"
+                                                    SelectedItem="{Binding CursilhistaParaEdicao.EstadoCivil, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                            </StackPanel>
+                                        </Grid>
+                                        <!--  Paróquia, Pastoral  -->
+                                        <Grid ColumnSpacing="16">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" Spacing="8">
+                                                <TextBlock FontWeight="SemiBold" Text="Paróquia" />
+                                                <TextBox Text="{Binding CursilhistaParaEdicao.Paroquia}" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Spacing="8">
+                                                <TextBlock FontWeight="SemiBold" Text="Participa de pastoral?" />
+                                                <TextBox Text="{Binding CursilhistaParaEdicao.PastoralQueParticipa}" />
+                                            </StackPanel>
+                                        </Grid>
+                                        <!--  Restrição alimentar, Cidade  -->
+                                        <Grid ColumnSpacing="16">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" Spacing="8">
+                                                <TextBlock FontWeight="SemiBold" Text="Restrição alimentar" />
+                                                <TextBox Text="{Binding CursilhistaParaEdicao.RestricaoAlimentar}" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Spacing="8">
+                                                <TextBlock FontWeight="SemiBold" Text="Cidade" />
+                                                <ComboBox ItemsSource="{Binding Cidades}" SelectedItem="{Binding CursilhistaParaEdicao.CandidatoCidade, Mode=TwoWay}">
+                                                    <ComboBox.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <TextBlock Text="{Binding NomeCidade}" />
+                                                        </DataTemplate>
+                                                    </ComboBox.ItemTemplate>
+                                                </ComboBox>
+                                            </StackPanel>
+                                        </Grid>
+                                        <HeaderedContentControl BorderBrush="#4CAF50" Header="Sacramentos">
+                                            <StackPanel>
+                                                <StackPanel Orientation="Horizontal" Spacing="24">
+                                                    <CheckBox Content="Batismo" IsChecked="{Binding CursilhistaParaEdicao.SacramentoBatismo, Mode=TwoWay}" />
+                                                    <CheckBox Content="Eucaristia" IsChecked="{Binding CursilhistaParaEdicao.SacramentoEucaristia, Mode=TwoWay}" />
+                                                    <CheckBox Content="Crisma" IsChecked="{Binding CursilhistaParaEdicao.SacramentoCrisma, Mode=TwoWay}" />
+                                                    <CheckBox Content="Matrimônio/Ordem" IsChecked="{Binding CursilhistaParaEdicao.SacramentoOrdemMatrimonio, Mode=TwoWay}" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </HeaderedContentControl>
+                                        <StackPanel Spacing="8">
+                                            <TextBlock FontWeight="SemiBold" Text="Observações" />
+                                            <TextBox
+                                                Height="60"
+                                                AcceptsReturn="True"
+                                                Text="{Binding CursilhistaParaEdicao.Observacoes}" />
                                         </StackPanel>
-                                    </HeaderedContentControl>
-                                    <StackPanel Spacing="8">
-                                        <TextBlock Text="Observações" FontWeight="SemiBold" />
-                                        <TextBox Text="{Binding CursilhistaParaEdicao.Observacoes}" AcceptsReturn="True" Height="60" />
                                     </StackPanel>
-                                </StackPanel>
-                            </ScrollViewer>
-                        </TabItem>
-                        <TabItem Header="Dados do Padrinho">
-                            <ScrollViewer Padding="32">
-                                <StackPanel Spacing="16">
-                                    <Grid ColumnSpacing="16">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="2*" />
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="*" />
-                                        </Grid.ColumnDefinitions>
-                                        <StackPanel Grid.Column="0" Spacing="8">
-                                            <TextBlock Text="Nome do padrinho" FontWeight="SemiBold" />
-                                            <TextBox Text="{Binding CursilhistaParaEdicao.NomePadrinho}" />
-                                        </StackPanel>
-                                        <StackPanel Grid.Column="1" Spacing="8">
-                                            <TextBlock Text="CUR do padrinho" FontWeight="SemiBold" />
-                                            <TextBox Text="{Binding CursilhistaParaEdicao.CURPadrinho}" />
-                                        </StackPanel>
-                                        <StackPanel Grid.Column="2" Spacing="8">
-                                            <TextBlock Text="Telefone(s) do padrinho" FontWeight="SemiBold" />
-                                            <TextBox Text="{Binding CursilhistaParaEdicao.PadrinhoTelefones}" />
-                                        </StackPanel>
-                                    </Grid>
-                                    <Grid ColumnSpacing="16">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="*" />
-                                        </Grid.ColumnDefinitions>
-                                        <StackPanel Grid.Column="0" Spacing="8">
-                                            <TextBlock Text="Paróquia do padrinho" FontWeight="SemiBold" />
-                                            <TextBox Text="{Binding CursilhistaParaEdicao.PadrinhoParoquia}" />
-                                        </StackPanel>
-                                        <StackPanel Grid.Column="1" Spacing="8">
-                                            <TextBlock Text="Cidade do padrinho" FontWeight="SemiBold" />
-                                            <ComboBox ItemsSource="{Binding Cidades}" SelectedItem="{Binding CursilhistaParaEdicao.PadrinhoCidade, Mode=TwoWay}">
-                                                <ComboBox.ItemTemplate>
-                                                    <DataTemplate>
-                                                        <TextBlock Text="{Binding NomeCidade}" />
-                                                    </DataTemplate>
-                                                </ComboBox.ItemTemplate>
-                                            </ComboBox>
-                                        </StackPanel>
-                                    </Grid>
-                                </StackPanel>
-                            </ScrollViewer>
-                        </TabItem>
-                    </TabControl>
+                                </ScrollViewer>
+                            </TabItem>
+                            <TabItem Header="Dados do Padrinho">
+                                <ScrollViewer Padding="32">
+                                    <StackPanel Spacing="16">
+                                        <Grid ColumnSpacing="16">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="2*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" Spacing="8">
+                                                <TextBlock FontWeight="SemiBold" Text="Nome do padrinho" />
+                                                <TextBox Text="{Binding CursilhistaParaEdicao.NomePadrinho}" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Spacing="8">
+                                                <TextBlock FontWeight="SemiBold" Text="CUR do padrinho" />
+                                                <TextBox Text="{Binding CursilhistaParaEdicao.CURPadrinho}" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="2" Spacing="8">
+                                                <TextBlock FontWeight="SemiBold" Text="Telefone(s) do padrinho" />
+                                                <TextBox Text="{Binding CursilhistaParaEdicao.PadrinhoTelefones}" />
+                                            </StackPanel>
+                                        </Grid>
+                                        <Grid ColumnSpacing="16">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" Spacing="8">
+                                                <TextBlock FontWeight="SemiBold" Text="Paróquia do padrinho" />
+                                                <TextBox Text="{Binding CursilhistaParaEdicao.PadrinhoParoquia}" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Spacing="8">
+                                                <TextBlock FontWeight="SemiBold" Text="Cidade do padrinho" />
+                                                <ComboBox ItemsSource="{Binding Cidades}" SelectedItem="{Binding CursilhistaParaEdicao.PadrinhoCidade, Mode=TwoWay}">
+                                                    <ComboBox.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <TextBlock Text="{Binding NomeCidade}" />
+                                                        </DataTemplate>
+                                                    </ComboBox.ItemTemplate>
+                                                </ComboBox>
+                                            </StackPanel>
+                                        </Grid>
+                                    </StackPanel>
+                                </ScrollViewer>
+                            </TabItem>
+                        </TabControl>
 
-                    <!-- Botões do Popup Cursilhista -->
-                    <Border Grid.Row="2"
+                        <!--  Botões do Popup Cursilhista  -->
+                        <Border
+                            Grid.Row="2"
+                            Padding="32,24"
                             Background="#F8F9FA"
-                            CornerRadius="0,0,16,16"
-                            Padding="32,24">
-                        <StackPanel Orientation="Horizontal"
-                                   HorizontalAlignment="Right"
-                                   Spacing="16">
-                            <Button Command="{Binding FecharPopupCursilhistaCommand}"
-                                    Background="#9E9E9E"
-                                    Foreground="White"
-                                    Padding="24,14"
-                                    CornerRadius="8"
-                                    FontSize="15"
-                                    FontFamily="Arial"
-                                    BorderThickness="0">
-                                <Button.Styles>
-                                    <Style Selector="Button:pointerover">
-                                        <Setter Property="Background" Value="#757575" />
-                                    </Style>
-                                </Button.Styles>
-                                <StackPanel Orientation="Horizontal" Spacing="8">
-                                    <TextBlock Text="❌" FontSize="16" />
-                                    <TextBlock Text="Cancelar" />
-                                </StackPanel>
-                            </Button>
-                            <Button Command="{Binding SalvarCursilhistaCommand}"
-                                    Background="#4CAF50"
-                                    Foreground="White"
-                                    Padding="24,14"
-                                    CornerRadius="8"
-                                    FontSize="15"
-                                    FontWeight="SemiBold"
-                                    FontFamily="Arial"
-                                    BorderThickness="0">
-                                <Button.Styles>
-                                    <Style Selector="Button:pointerover">
-                                        <Setter Property="Background" Value="#45A049" />
-                                    </Style>
-                                </Button.Styles>
-                                <StackPanel Orientation="Horizontal" Spacing="8">
-                                    <TextBlock Text="✅" FontSize="16" />
-                                    <TextBlock Text="Salvar" />
-                                </StackPanel>
-                            </Button>
-                        </StackPanel>
-                    </Border>
-                </Grid>
-            </Border>
-        </Grid>
-    </Border>
+                            CornerRadius="0,0,16,16">
+                            <StackPanel
+                                HorizontalAlignment="Right"
+                                Orientation="Horizontal"
+                                Spacing="16">
+                                <Button Classes="liquidglass" Command="{Binding FecharPopupCursilhistaCommand}">
+                                    Cancelar
+                                </Button>
+                                <Button Classes="AcrylicBlue" Command="{Binding SalvarCursilhistaCommand}">
+                                    Salvar
+                                </Button>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
     </Grid>
 </UserControl>
