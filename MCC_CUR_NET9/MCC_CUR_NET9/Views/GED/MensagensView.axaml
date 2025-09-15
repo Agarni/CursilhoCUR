@@ -5,8 +5,7 @@
              xmlns:conv="clr-namespace:MCC_CUR_NET9.Converters"
              xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              xmlns:controls="clr-namespace:MCC_CUR_NET9.Controls"
-             x:Class="MCC_CUR_NET9.Views.GED.MensagensView"
-             x:DataType="vm:MensagensViewModel">
+             x:Class="MCC_CUR_NET9.Views.GED.MensagensView">
 
   <UserControl.Resources>
     <conv:BoolToStringConverter x:Key="BoolToStringConverter"/>
@@ -60,7 +59,7 @@
                           BorderBrush="#E0E0E0" 
                           BorderThickness="1" 
                           CornerRadius="8"
-                          Classes.selected="{Binding $parent[UserControl].((vm:MensagensViewModel)DataContext).SelectedListItem, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={Binding}}">
+                          Classes.selected="{Binding $parent[UserControl].DataContext.SelectedListItem, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={Binding}}">
                     
                     <Grid>
                       <Grid.ColumnDefinitions>
@@ -105,7 +104,7 @@
                               Margin="0,0,15,0"/>
                       
                       <Button Grid.Column="3" 
-                              Command="{Binding $parent[UserControl].((vm:MensagensViewModel)DataContext).EditarCommand}"
+                              Command="{Binding $parent[UserControl].DataContext.EditarCommand}"
                               CommandParameter="{Binding}"
                               Classes="tertiary"
                               Margin="0,0,10,0">
@@ -113,7 +112,7 @@
                       </Button>
                       
                       <Button Grid.Column="4" 
-                              Command="{Binding $parent[UserControl].((vm:MensagensViewModel)DataContext).ExcluirCommand}"
+                              Command="{Binding $parent[UserControl].DataContext.ExcluirCommand}"
                               CommandParameter="{Binding}"
                               Classes="danger">
                         <materialIcons:MaterialIcon Kind="Delete" Width="16" Height="16"/>

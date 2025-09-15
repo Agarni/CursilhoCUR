@@ -1,16 +1,16 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:vm="using:MCC_CUR_NET9.ViewModels.GED"
-             xmlns:models="using:MCC_CUR_NET9.Models"
+             xmlns:vm="clr-namespace:MCC_CUR_NET9.ViewModels.GED"
+             xmlns:models="clr-namespace:MCC_CUR_NET9.Models"
              xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              xmlns:controls="clr-namespace:MCC_CUR_NET9.Controls"
              xmlns:conv="clr-namespace:MCC_CUR_NET9.Converters"
-             x:Class="MCC_CUR_NET9.Views.GED.GruposView"
-             x:DataType="vm:GruposViewModel">
+             x:Class="MCC_CUR_NET9.Views.GED.GruposView">
 
   <UserControl.Resources>
     <conv:NotNullConverter x:Key="NotNullConverter"/>
     <conv:BoolToStringConverter x:Key="BoolToStringConverter"/>
+    <conv:EqualityConverter x:Key="EqualityConverter"/>
   </UserControl.Resources>
 
   <UserControl.DataContext>
@@ -64,7 +64,7 @@
                           BorderBrush="#E0E0E0" 
                           BorderThickness="1" 
                           CornerRadius="8"
-                          Classes.selected="{Binding $parent[UserControl].((vm:GruposViewModel)DataContext).SelectedListItem, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={Binding}}">
+                          Classes.selected="{Binding $parent[UserControl].((vm:GruposViewModel)DataContext).SelectedListItem, Converter={StaticResource EqualityConverter}, ConverterParameter={Binding}}">
                     
                     <Grid>
                       <Grid.ColumnDefinitions>
