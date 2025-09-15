@@ -106,11 +106,25 @@
             
             <!-- Content -->
             <controls:CustomCard.Content>
-                <ListBox
-                    Margin="0"
-                    ItemTemplate="{StaticResource ResponsavelItemTemplate}"
-                    ItemsSource="{Binding Responsaveis}"
-                    SelectedItem="{Binding SelectedListItem, Mode=TwoWay}" />
+                <StackPanel Spacing="8">
+                    <!-- Filtro de busca -->
+                    <Border Background="White" BorderBrush="#DDD" BorderThickness="2" CornerRadius="10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Margin="16,0,8,0" VerticalAlignment="Center" FontSize="16" Foreground="#666" Text="🔍 " />
+                            <TextBox Grid.Column="1" Padding="8,12" Background="Transparent" BorderThickness="0" FontFamily="Arial" FontSize="14" Text="{Binding FiltroTexto, UpdateSourceTrigger=PropertyChanged}" Watermark="Buscar por nome ou telefone..." />
+                        </Grid>
+                    </Border>
+                    <!-- Lista filtrada -->
+                    <ListBox
+                        Margin="0"
+                        ItemTemplate="{StaticResource ResponsavelItemTemplate}"
+                        ItemsSource="{Binding ResponsaveisFiltrados}"
+                        SelectedItem="{Binding SelectedListItem, Mode=TwoWay}" />
+                </StackPanel>
             </controls:CustomCard.Content>
             
             <!-- Footer -->

@@ -9,6 +9,17 @@ namespace MCC_CUR_NET9.ViewModels.GED
 {
     public partial class ResponsaveisViewModel : ObservableObject
     {
+        // Filtro de busca
+        [ObservableProperty]
+        private string filtroTexto = string.Empty;
+
+        public IEnumerable<Responsavel> ResponsaveisFiltrados =>
+            string.IsNullOrWhiteSpace(FiltroTexto)
+                ? Responsaveis
+                : Responsaveis.Where(r =>
+                    (!string.IsNullOrEmpty(r.Nome) && r.Nome.Contains(FiltroTexto, StringComparison.OrdinalIgnoreCase)) ||
+                    (!string.IsNullOrEmpty(r.Telefones) && r.Telefones.Contains(FiltroTexto, StringComparison.OrdinalIgnoreCase))
+                );
         [ObservableProperty]
         private ObservableCollection<Responsavel> responsaveis = new();
 
@@ -56,6 +67,14 @@ namespace MCC_CUR_NET9.ViewModels.GED
 
         public ResponsaveisViewModel()
         {
+            // Atualiza lista filtrada ao mudar filtro ou coleção
+            PropertyChanged += (s, e) =>
+            {
+                if (e.PropertyName == nameof(FiltroTexto) || e.PropertyName == nameof(Responsaveis))
+                {
+                    OnPropertyChanged(nameof(ResponsaveisFiltrados));
+                }
+            };
             // Inicializa o serviço de cidades
             _cidadeService = ServiceLocator.GetService<ICidadeService>();
             
@@ -76,6 +95,15 @@ namespace MCC_CUR_NET9.ViewModels.GED
             CancelarCommand = new RelayCommand(ExecuteCancelar);
             ExcluirCommand = new RelayCommand<Responsavel?>(ExecuteExcluir);
             ConfirmDeleteCommand = new RelayCommand(ExecuteConfirmDelete);
+
+            // Atualiza lista filtrada ao mudar filtro ou coleção
+            PropertyChanged += (s, e) =>
+            {
+                if (e.PropertyName == nameof(FiltroTexto) || e.PropertyName == nameof(Responsaveis))
+                {
+                    OnPropertyChanged(nameof(ResponsaveisFiltrados));
+                }
+            };
         }
 
         private void OnCidadeChanged(object? sender, CidadeChangedEventArgs e)
@@ -148,6 +176,9 @@ namespace MCC_CUR_NET9.ViewModels.GED
                 ResponsavelSelecionado.Id = novoId;
                 Responsaveis.Add(ResponsavelSelecionado);
             }
+
+            // Atualiza lista filtrada para refletir edição
+            OnPropertyChanged(nameof(ResponsaveisFiltrados));
 
             // Fecha popup e limpa seleção
             ResponsavelSelecionado = null;
