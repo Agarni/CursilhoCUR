@@ -14,6 +14,7 @@
     <!--  Recursos: conversores e templates  -->
     <UserControl.Resources>
         <conv:NotNullConverter x:Key="NotNullConverter" />
+        <conv:BoolToStringConverter x:Key="BoolToStringConverter" />
 
         <DataTemplate x:Key="ResponsavelItemTemplate">
             <Border
@@ -141,36 +142,102 @@
                 IsVisible="{Binding ResponsavelSelecionado, Converter={StaticResource NotNullConverter}}"
                 ZIndex="50">
                 <Border
-                    MinWidth="320"
-                    MaxWidth="520"
+                    MinWidth="600"
+                    MaxWidth="700"
+                    MaxHeight="600"
                     Padding="20"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
                     Background="#FFFFFF"
                     CornerRadius="10">
-                    <StackPanel Spacing="10">
-                        <TextBlock
-                            HorizontalAlignment="Center"
-                            FontSize="16"
-                            FontWeight="SemiBold"
-                            Text="Editar Responsável" />
-                        <TextBox Text="{Binding ResponsavelSelecionado.Nome, Mode=TwoWay}" Watermark="Nome" />
-                        <TextBox Text="{Binding ResponsavelSelecionado.Email, Mode=TwoWay}" Watermark="Email" />
-                        <TextBox Text="{Binding ResponsavelSelecionado.Telefones, Mode=TwoWay}" Watermark="Telefone" />
-                        <StackPanel
-                            HorizontalAlignment="Right"
-                            Orientation="Horizontal"
-                            Spacing="8">
-                            <Button
-                                MinWidth="88"
-                                Command="{Binding SalvarCommand}"
-                                Content="Salvar" />
-                            <Button
-                                MinWidth="88"
-                                Command="{Binding CancelarCommand}"
-                                Content="Cancelar" />
+                    <ScrollViewer>
+                        <StackPanel Spacing="12">
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                FontSize="18"
+                                FontWeight="SemiBold"
+                                Text="{Binding IsNovoResponsavel, Converter={StaticResource BoolToStringConverter}, ConverterParameter='Novo Responsável|Editar Responsável'}" />
+                            
+                            <!-- Dados Pessoais -->
+                            <Border Background="#F8F9FA" CornerRadius="8" Padding="15">
+                                <StackPanel Spacing="10">
+                                    <TextBlock FontWeight="SemiBold" Text="Dados Pessoais" Foreground="#2C3E50"/>
+                                    
+                                    <Grid ColumnDefinitions="2*,*" ColumnSpacing="10">
+                                        <TextBox Grid.Column="0" Text="{Binding ResponsavelSelecionado.Nome, Mode=TwoWay}" Watermark="Nome completo*" />
+                                        <TextBox Grid.Column="1" Text="{Binding ResponsavelSelecionado.NomeCracha, Mode=TwoWay}" Watermark="Nome do crachá" />
+                                    </Grid>
+                                    
+                                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                                        <DatePicker Grid.Column="0" SelectedDate="{Binding ResponsavelSelecionado.DataNascimento, Mode=TwoWay}" />
+                                        <ComboBox Grid.Column="1" SelectedItem="{Binding ResponsavelSelecionado.SexoPessoa, Mode=TwoWay}" ItemsSource="{Binding SexoOptions}" PlaceholderText="Sexo" />
+                                        <ComboBox Grid.Column="2" SelectedItem="{Binding ResponsavelSelecionado.EstadoCivil, Mode=TwoWay}" ItemsSource="{Binding EstadoCivilOptions}" PlaceholderText="Estado civil" />
+                                    </Grid>
+                                    
+                                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                        <TextBox Grid.Column="0" Text="{Binding ResponsavelSelecionado.Profissao, Mode=TwoWay}" Watermark="Profissão" />
+                                        <ComboBox Grid.Column="1" SelectedItem="{Binding ResponsavelSelecionado.Escolaridade, Mode=TwoWay}" ItemsSource="{Binding EscolaridadeOptions}" PlaceholderText="Escolaridade" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                            
+                            <!-- Contato -->
+                            <Border Background="#F8F9FA" CornerRadius="8" Padding="15">
+                                <StackPanel Spacing="10">
+                                    <TextBlock FontWeight="SemiBold" Text="Contato" Foreground="#2C3E50"/>
+                                    
+                                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                        <TextBox Grid.Column="0" Text="{Binding ResponsavelSelecionado.Email, Mode=TwoWay}" Watermark="E-mail" />
+                                        <TextBox Grid.Column="1" Text="{Binding ResponsavelSelecionado.Telefones, Mode=TwoWay}" Watermark="Telefones" />
+                                    </Grid>
+                                    
+                                    <ComboBox SelectedValue="{Binding ResponsavelSelecionado.CidadeId, Mode=TwoWay}" 
+                                              ItemsSource="{Binding CidadesDisponiveis}" 
+                                              DisplayMemberBinding="{Binding NomeCidade}"
+                                              SelectedValueBinding="{Binding CidadeId}"
+                                              PlaceholderText="Selecione a cidade" />
+                                </StackPanel>
+                            </Border>
+                            
+                            <!-- Função e Equipe -->
+                            <Border Background="#F8F9FA" CornerRadius="8" Padding="15">
+                                <StackPanel Spacing="10">
+                                    <TextBlock FontWeight="SemiBold" Text="Função e Equipe" Foreground="#2C3E50"/>
+                                    
+                                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                        <ComboBox Grid.Column="0" SelectedItem="{Binding ResponsavelSelecionado.TipoFuncao, Mode=TwoWay}" ItemsSource="{Binding TipoFuncaoOptions}" PlaceholderText="Tipo de função" />
+                                        <TextBox Grid.Column="1" Text="{Binding ResponsavelSelecionado.Funcao, Mode=TwoWay}" Watermark="Função específica" />
+                                    </Grid>
+                                    
+                                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                        <ComboBox Grid.Column="0" SelectedItem="{Binding ResponsavelSelecionado.Equipe, Mode=TwoWay}" ItemsSource="{Binding EquipeOptions}" PlaceholderText="Equipe" />
+                                        <TextBox Grid.Column="1" Text="{Binding ResponsavelSelecionado.EquipeFuncional, Mode=TwoWay}" Watermark="Equipe funcional" />
+                                    </Grid>
+                                    
+                                    <TextBox Text="{Binding ResponsavelSelecionado.NomeCUR, Mode=TwoWay}" Watermark="Nome do Cursilho que fez" />
+                                    
+                                    <CheckBox IsChecked="{Binding ResponsavelSelecionado.EhResponsavelGrupo, Mode=TwoWay}" Content="É responsável de grupo" />
+                                </StackPanel>
+                            </Border>
+                            
+                            <!-- Botões -->
+                            <StackPanel
+                                HorizontalAlignment="Right"
+                                Orientation="Horizontal"
+                                Spacing="12">
+                                <Button
+                                    MinWidth="100"
+                                    Classes="AcrylicBlue"
+                                    Command="{Binding SalvarCommand}"
+                                    Content="Salvar" />
+                                <Button
+                                    MinWidth="100"
+                                    Classes="liquidglass"
+                                    Command="{Binding CancelarCommand}"
+                                    Content="Cancelar" />
+                            </StackPanel>
                         </StackPanel>
-                    </StackPanel>
+                    </ScrollViewer>
                 </Border>
             </Border>
 

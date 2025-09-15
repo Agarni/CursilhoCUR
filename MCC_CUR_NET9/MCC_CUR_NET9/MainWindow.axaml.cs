@@ -13,13 +13,18 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         AvaloniaXamlLoader.Load(this);
-        
-        this.PointerMoved += InputElement_OnPointerMoved;
-        this.PointerPressed += InputElement_OnPointerPressed;
-        this.PointerReleased += InputElement_OnPointerReleased;
     }
 
-    private void InputElement_OnPointerMoved(object? sender, PointerEventArgs e)
+    // Eventos específicos para o header permitir arrastar a janela
+    private void HeaderApp_OnPointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (WindowState == WindowState.Maximized || WindowState == WindowState.FullScreen) return;
+
+        _mouseDownForWindowMoving = true;
+        _originalPoint = e.GetCurrentPoint(this);
+    }
+
+    private void HeaderApp_OnPointerMoved(object? sender, PointerEventArgs e)
     {
         if (!_mouseDownForWindowMoving) return;
 
@@ -28,16 +33,7 @@ public partial class MainWindow : Window
             Position.Y + (int)(currentPoint.Position.Y - _originalPoint.Position.Y));
     }
 
-    private void InputElement_OnPointerPressed(object? sender, PointerPressedEventArgs e)
-    {
-        
-        if (WindowState == WindowState.Maximized || WindowState == WindowState.FullScreen) return;
-
-        _mouseDownForWindowMoving = true;
-        _originalPoint = e.GetCurrentPoint(this);
-    }
-
-    private void InputElement_OnPointerReleased(object? sender, PointerReleasedEventArgs e)
+    private void HeaderApp_OnPointerReleased(object? sender, PointerReleasedEventArgs e)
     {
         _mouseDownForWindowMoving = false;
     }

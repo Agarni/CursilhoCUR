@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using System.Windows.Input;
 using MCC_CUR_NET9.Models;
+using MCC_CUR_NET9.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -29,7 +30,21 @@ namespace MCC_CUR_NET9.ViewModels.GED
         [ObservableProperty]
         private string pendingDeleteName = string.Empty;
 
+        [ObservableProperty]
+        private bool isNovoResponsavel;
+
+        [ObservableProperty]
+        private ObservableCollection<Cidade> cidadesDisponiveis = new();
+
         private Responsavel? _pendingDelete;
+        private readonly ICidadeService _cidadeService;
+
+        // Opções para ComboBoxes
+        public Array SexoOptions => Enum.GetValues(typeof(Sexo));
+        public Array EstadoCivilOptions => Enum.GetValues(typeof(EstadoCivil));
+        public Array EscolaridadeOptions => Enum.GetValues(typeof(NivelEscolaridade));
+        public Array TipoFuncaoOptions => Enum.GetValues(typeof(TipoFuncao));
+        public Array EquipeOptions => Enum.GetValues(typeof(Equipe));
 
         // Explicit ICommand properties to avoid designer/source-generator warnings
         public ICommand NovoCommand { get; }
@@ -41,6 +56,15 @@ namespace MCC_CUR_NET9.ViewModels.GED
 
         public ResponsaveisViewModel()
         {
+            // Inicializa o serviço de cidades
+            _cidadeService = ServiceLocator.GetService<ICidadeService>();
+            
+            // Carrega cidades disponíveis
+            CidadesDisponiveis = _cidadeService.GetCidadesAtivas();
+            
+            // Assina eventos de mudança de cidades
+            _cidadeService.CidadeChanged += OnCidadeChanged;
+
             // Dados de exemplo para teste visual
             responsaveis.Add(new Responsavel { Id = 1, Nome = "Maria Silva", Email = "maria@email.com", Telefones = "(11) 99999-0000", Profissao = "Professora", CursilhoId = 0 });
             responsaveis.Add(new Responsavel { Id = 2, Nome = "João Souza", Email = "joao@email.com", Telefones = "(21) 98888-1111", Profissao = "Engenheiro", CursilhoId = 1 });
@@ -54,10 +78,17 @@ namespace MCC_CUR_NET9.ViewModels.GED
             ConfirmDeleteCommand = new RelayCommand(ExecuteConfirmDelete);
         }
 
+        private void OnCidadeChanged(object? sender, CidadeChangedEventArgs e)
+        {
+            // Atualiza a lista de cidades quando houver mudanças
+            CidadesDisponiveis = _cidadeService.GetCidadesAtivas();
+        }
+
         // Métodos chamados pelos comandos
         private void ExecuteNovo()
         {
             SelectedListItem = null; // Indica que é um novo responsável
+            IsNovoResponsavel = true;
             ResponsavelSelecionado = new Responsavel();
         }
 
@@ -66,6 +97,7 @@ namespace MCC_CUR_NET9.ViewModels.GED
             if (responsavel == null) return;
 
             SelectedListItem = responsavel; // Guarda referência do item original
+            IsNovoResponsavel = false;
 
             // Copiar campos para edição (evitar editar por referência)
             ResponsavelSelecionado = new Responsavel
@@ -127,6 +159,7 @@ namespace MCC_CUR_NET9.ViewModels.GED
             // Fecha popups/overlays e limpa estado
             ResponsavelSelecionado = null;
             SelectedListItem = null;
+            IsNovoResponsavel = false;
             ShowDeleteConfirm = false;
             ShowDeleteBlocked = false;
             _pendingDelete = null;

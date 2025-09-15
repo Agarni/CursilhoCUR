@@ -45,9 +45,13 @@
         </Grid.RowDefinitions>
 
         <!-- Header -->
-        <Border Grid.Row="0"
+        <Border Grid.Row="0" x:Name="headerApp"
                 Background="#1565C0"
-                Padding="24">
+                Padding="24"
+                Cursor="Hand"
+                PointerPressed="HeaderApp_OnPointerPressed"
+                PointerMoved="HeaderApp_OnPointerMoved"
+                PointerReleased="HeaderApp_OnPointerReleased">
             <DockPanel>
                 <Border DockPanel.Dock="Left"
                         Background="White"
