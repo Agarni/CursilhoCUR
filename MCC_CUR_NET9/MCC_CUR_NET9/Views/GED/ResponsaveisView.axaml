@@ -3,6 +3,7 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:conv="clr-namespace:MCC_CUR_NET9.Converters"
+    xmlns:controls="clr-namespace:MCC_CUR_NET9.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -80,40 +81,40 @@
         <vm:ResponsaveisViewModel />
     </UserControl.DataContext>
 
-    <Border
-        Margin="0"
-        Padding="16"
-        Background="#FFFFFF"
-        CornerRadius="10">
-        <Grid RowDefinitions="Auto,*,Auto">
-            <Border
-                Grid.Row="0"
-                Padding="20,18"
-                Background="#2196F3"
-                CornerRadius="12,12,0,0">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <TextBlock
-                        VerticalAlignment="Center"
-                        FontSize="20"
-                        FontWeight="Bold"
-                        Foreground="White"
-                        Text="Cadastro de Responsáveis" />
-                </Grid>
-            </Border>
-
-            <ScrollViewer Grid.Row="1" Margin="1">
+    <!-- Grid principal contendo o Card e os overlays -->
+    <Grid>
+        
+        <!-- Card principal -->
+        <controls:CustomCard CornerRadius="12" 
+                             BorderThickness="0.5"
+                             BorderBrush="#909ca8ff"
+                             HasShadow="True"
+                             HeaderBackground="#2196F3"
+                             ContentBackground="#FFFFFF"
+                             FooterBackground="#F8F9FA"
+                             Padding="0">
+            
+            <!-- Header -->
+            <controls:CustomCard.Header>
+                <TextBlock
+                    VerticalAlignment="Center"
+                    FontSize="20"
+                    FontWeight="Bold"
+                    Foreground="White"
+                    Text="Cadastro de Responsáveis" />
+            </controls:CustomCard.Header>
+            
+            <!-- Content -->
+            <controls:CustomCard.Content>
                 <ListBox
                     Margin="0"
                     ItemTemplate="{StaticResource ResponsavelItemTemplate}"
                     ItemsSource="{Binding Responsaveis}"
                     SelectedItem="{Binding SelectedListItem, Mode=TwoWay}" />
-            </ScrollViewer>
-
-            <Border Grid.Row="2" Classes="CardRodape">
+            </controls:CustomCard.Content>
+            
+            <!-- Footer -->
+            <controls:CustomCard.Footer>
                 <Button
                     Width="250"
                     HorizontalAlignment="Center"
@@ -130,17 +131,16 @@
                         <TextBlock VerticalAlignment="Center" Text="Novo Responsável" />
                     </StackPanel>
                 </Button>
-            </Border>
+            </controls:CustomCard.Footer>
+        </controls:CustomCard>
 
-            <!--  Overlay: edição  -->
-            <Border
-                Grid.Row="0"
-                Grid.RowSpan="3"
-                HorizontalAlignment="Stretch"
-                VerticalAlignment="Stretch"
-                Background="#80000080"
-                IsVisible="{Binding ResponsavelSelecionado, Converter={StaticResource NotNullConverter}}"
-                ZIndex="50">
+        <!--  Overlay: edição  -->
+        <Border
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            Background="#80000080"
+            IsVisible="{Binding ResponsavelSelecionado, Converter={StaticResource NotNullConverter}}"
+            ZIndex="50">
                 <Border
                     MinWidth="600"
                     MaxWidth="700"
@@ -241,15 +241,13 @@
                 </Border>
             </Border>
 
-            <!--  Overlay: confirmação de exclusão  -->
-            <Border
-                Grid.Row="0"
-                Grid.RowSpan="3"
-                HorizontalAlignment="Stretch"
-                VerticalAlignment="Stretch"
-                Background="#80000080"
-                IsVisible="{Binding ShowDeleteConfirm}"
-                ZIndex="60">
+        <!--  Overlay: confirmação de exclusão  -->
+        <Border
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            Background="#80000080"
+            IsVisible="{Binding ShowDeleteConfirm}"
+            ZIndex="60">
                 <Border
                     MinWidth="320"
                     MaxWidth="460"
@@ -293,15 +291,13 @@
                 </Border>
             </Border>
 
-            <!--  Overlay: exclusão bloqueada  -->
-            <Border
-                Grid.Row="0"
-                Grid.RowSpan="3"
-                HorizontalAlignment="Stretch"
-                VerticalAlignment="Stretch"
-                Background="#80000080"
-                IsVisible="{Binding ShowDeleteBlocked, Mode=TwoWay}"
-                ZIndex="60">
+        <!--  Overlay: exclusão bloqueada  -->
+        <Border
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            Background="#80000080"
+            IsVisible="{Binding ShowDeleteBlocked, Mode=TwoWay}"
+            ZIndex="60">
                 <Border
                     MinWidth="320"
                     MaxWidth="520"
@@ -333,6 +329,6 @@
                     </StackPanel>
                 </Border>
             </Border>
-        </Grid>
-    </Border>
+        
+    </Grid>
 </UserControl>

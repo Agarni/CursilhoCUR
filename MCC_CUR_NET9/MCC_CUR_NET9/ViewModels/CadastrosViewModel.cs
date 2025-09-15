@@ -385,22 +385,6 @@ public partial class CadastrosViewModel : ObservableObject
 
     private void CarregarDadosExemplo()
     {
-        // // Cidades de exemplo
-        // var cidades = new[]
-        // {
-        //     new Cidade { CidadeId = 1, NomeCidade = "Jaboticabal", CidadeAtiva = true },
-        //     new Cidade { CidadeId = 2, NomeCidade = "Monte Alto", CidadeAtiva = true },
-        //     new Cidade { CidadeId = 3, NomeCidade = "Guariba", CidadeAtiva = true },
-        //     new Cidade { CidadeId = 4, NomeCidade = "Pitangueiras", CidadeAtiva = true },
-        //     new Cidade { CidadeId = 5, NomeCidade = "Taquaritinga", CidadeAtiva = true },
-        //     new Cidade { CidadeId = 6, NomeCidade = "Matão", CidadeAtiva = true }
-        // };
-
-        // foreach (var cidade in cidades.OrderBy(c => c.NomeCidade))
-        // {
-        //     Cidades.Add(cidade);
-        // }
-
         // Cursilhistas de exemplo
         var cursilhistas = new[]
         {

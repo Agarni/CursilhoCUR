@@ -17,6 +17,7 @@
     <StyleInclude Source="avares://MCC_CUR_NET9/Styles/GlassButton.axaml" />
     <StyleInclude Source="avares://MCC_CUR_NET9/Styles/Estilos.axaml" />
     <StyleInclude Source="avares://MCC_CUR_NET9/Styles/AcrylicButton.axaml" />
+    <StyleInclude Source="avares://MCC_CUR_NET9/Styles/CustomCard.axaml" />
 
         <!-- Estilos para corrigir problemas visuais -->
         <Style Selector="Window">
