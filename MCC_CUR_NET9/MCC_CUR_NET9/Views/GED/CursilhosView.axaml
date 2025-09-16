@@ -88,9 +88,9 @@
                                    Foreground="#757575"/>
                         <StackPanel Orientation="Horizontal" Spacing="5">
                           <TextBlock Text="Realização:" FontSize="11" Foreground="#9E9E9E"/>
-                          <TextBlock Text="{Binding DataInicioCursilho, StringFormat='{}{0:dd/MM/yyyy}'}" FontSize="11" Foreground="#9E9E9E"/>
+                          <TextBlock Text="{Binding DataInicioCUR, StringFormat='{}{0:dd/MM/yyyy}'}" FontSize="11" Foreground="#9E9E9E"/>
                           <TextBlock Text="a" FontSize="11" Foreground="#9E9E9E"/>
-                          <TextBlock Text="{Binding DataFimCursilho, StringFormat='{}{0:dd/MM/yyyy}'}" FontSize="11" Foreground="#9E9E9E"/>
+                          <TextBlock Text="{Binding DataFimCUR, StringFormat='{}{0:dd/MM/yyyy}'}" FontSize="11" Foreground="#9E9E9E"/>
                         </StackPanel>
                       </StackPanel>
                       
@@ -241,7 +241,7 @@
                   <!-- Data Início Cursilho -->
                   <StackPanel Grid.Column="0">
                     <TextBlock Text="Início do Cursilho *" FontWeight="SemiBold" Margin="0,0,0,5" Foreground="#424242"/>
-                    <DatePicker SelectedDate="{Binding CursilhoSelecionado.DataInicioCursilho, Converter={StaticResource DateOnlyToDateTimeConverter}}"
+                    <DatePicker SelectedDate="{Binding CursilhoSelecionado.DataInicioCUR}"
                                 Classes="modern"
                                 HorizontalAlignment="Stretch"/>
                   </StackPanel>
@@ -249,7 +249,7 @@
                   <!-- Data Fim Cursilho -->
                   <StackPanel Grid.Column="2">
                     <TextBlock Text="Fim do Cursilho *" FontWeight="SemiBold" Margin="0,0,0,5" Foreground="#424242"/>
-                    <DatePicker SelectedDate="{Binding CursilhoSelecionado.DataFimCursilho, Converter={StaticResource DateOnlyToDateTimeConverter}}"
+                    <DatePicker SelectedDate="{Binding CursilhoSelecionado.DataFimCUR}"
                                 Classes="modern"
                                 HorizontalAlignment="Stretch"/>
                   </StackPanel>

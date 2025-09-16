@@ -4,6 +4,7 @@ using MCC_CUR_NET9.Models;
 using MCC_CUR_NET9.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Microsoft.EntityFrameworkCore;
 
 namespace MCC_CUR_NET9.ViewModels.GED
 {
@@ -55,28 +56,8 @@ namespace MCC_CUR_NET9.ViewModels.GED
             // Carrega as cidades disponíveis
             CidadesDisponiveis = _cidadeService.GetCidadesAtivas();
 
-            // Dados de exemplo para teste visual
-            cursilhos.Add(new Cursilho 
-            { 
-                CursilhoId = 1, 
-                DescricaoCursilho = "91º Cursilho Feminino",
-                TemaCursilho = "Perseverança na Fé",
-                LemaCursilho = "Com Jesus, sempre em frente!",
-                DataInicioCUR = new DateTime(2024, 3, 15),
-                DataFimCUR = new DateTime(2024, 3, 17),
-                CidadeId = 1
-            });
-            
-            cursilhos.Add(new Cursilho 
-            { 
-                CursilhoId = 2, 
-                DescricaoCursilho = "90º Cursilho Masculino",
-                TemaCursilho = "Coragem para Testemunhar",
-                LemaCursilho = "Sede corajosos na fé!",
-                DataInicioCUR = new DateTime(2024, 4, 5),
-                DataFimCUR = new DateTime(2024, 4, 7),
-                CidadeId = 2
-            });
+            // Carrega cursilhos do banco de dados
+            _ = LoadCursilhosFromDatabaseAsync();
 
             // Inicializa comandos
             NovoCommand = new RelayCommand(ExecuteNovo);
@@ -85,6 +66,30 @@ namespace MCC_CUR_NET9.ViewModels.GED
             CancelarCommand = new RelayCommand(ExecuteCancelar);
             ExcluirCommand = new RelayCommand<Cursilho?>(ExecuteExcluir);
             ConfirmDeleteCommand = new RelayCommand(ExecuteConfirmDelete);
+        }
+
+        private async Task LoadCursilhosFromDatabaseAsync()
+        {
+            try
+            {
+                using var context = new MCC_CUR_NET9.Dados.CursilhoDbContext();
+                var cursilhosFromDb = await context.Cursilhos
+                    .Include(c => c.Cidade)
+                    .OrderBy(c => c.DescricaoCursilho)
+                    .ToListAsync();
+
+                Cursilhos.Clear();
+                foreach (var cursilho in cursilhosFromDb)
+                {
+                    Cursilhos.Add(cursilho);
+                }
+                
+                System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Carregados {cursilhosFromDb.Count} cursilhos do banco");
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Erro ao carregar cursilhos: {ex.Message}");
+            }
         }
 
         private void ExecuteNovo()
@@ -118,26 +123,54 @@ namespace MCC_CUR_NET9.ViewModels.GED
             };
         }
 
-        private void ExecuteSalvar()
+        private async void ExecuteSalvar()
         {
             if (CursilhoSelecionado == null) return;
 
-            if (SelectedListItem != null)
+            try
             {
-                // Editando existente
-                var idx = Cursilhos.IndexOf(SelectedListItem);
-                if (idx >= 0)
+                using var context = new MCC_CUR_NET9.Dados.CursilhoDbContext();
+                
+                if (SelectedListItem != null)
                 {
-                    CursilhoSelecionado.CursilhoId = SelectedListItem.CursilhoId;
-                    Cursilhos[idx] = CursilhoSelecionado;
+                    // Editando existente - atualiza no banco
+                    var cursilhoExistente = await context.Cursilhos.FindAsync(SelectedListItem.CursilhoId);
+                    if (cursilhoExistente != null)
+                    {
+                        cursilhoExistente.DescricaoCursilho = CursilhoSelecionado.DescricaoCursilho;
+                        cursilhoExistente.TemaCursilho = CursilhoSelecionado.TemaCursilho;
+                        cursilhoExistente.LemaCursilho = CursilhoSelecionado.LemaCursilho;
+                        cursilhoExistente.DataInicioCUR = CursilhoSelecionado.DataInicioCUR;
+                        cursilhoExistente.DataFimCUR = CursilhoSelecionado.DataFimCUR;
+                        cursilhoExistente.CidadeId = CursilhoSelecionado.CidadeId;
+                        
+                        await context.SaveChangesAsync();
+                        
+                        // Atualiza na lista local
+                        var idx = Cursilhos.IndexOf(SelectedListItem);
+                        if (idx >= 0)
+                        {
+                            Cursilhos[idx] = cursilhoExistente;
+                        }
+                        
+                        System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Cursilho {cursilhoExistente.DescricaoCursilho} atualizado no banco");
+                    }
+                }
+                else
+                {
+                    // Novo cursilho - salva no banco
+                    context.Cursilhos.Add(CursilhoSelecionado);
+                    await context.SaveChangesAsync();
+                    
+                    // Adiciona na lista local
+                    Cursilhos.Add(CursilhoSelecionado);
+                    
+                    System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Novo cursilho {CursilhoSelecionado.DescricaoCursilho} salvo no banco");
                 }
             }
-            else
+            catch (Exception ex)
             {
-                // Novo cursilho
-                var novoId = Cursilhos.Count > 0 ? Cursilhos.Max(c => c.CursilhoId) + 1 : 1;
-                CursilhoSelecionado.CursilhoId = novoId;
-                Cursilhos.Add(CursilhoSelecionado);
+                System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Erro ao salvar cursilho: {ex.Message}");
             }
 
             CursilhoSelecionado = null;

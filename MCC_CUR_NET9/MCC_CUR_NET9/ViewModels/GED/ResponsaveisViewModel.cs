@@ -45,19 +45,26 @@ namespace MCC_CUR_NET9.ViewModels.GED
         }
     public ObservableCollection<Responsavel> Responsaveis { get; set; } = new();
 
-    public Responsavel? ResponsavelSelecionado { get; set; }
+    [ObservableProperty]
+    private Responsavel? responsavelSelecionado;
 
-    public Responsavel? SelectedListItem { get; set; }
+    [ObservableProperty]
+    private Responsavel? selectedListItem;
 
-    public bool ShowDeleteConfirm { get; set; }
+    [ObservableProperty]
+    private bool showDeleteConfirm;
 
-    public bool ShowDeleteBlocked { get; set; }
+    [ObservableProperty]
+    private bool showDeleteBlocked;
 
-    public string DeleteBlockedMessage { get; set; } = string.Empty;
+    [ObservableProperty]
+    private string deleteBlockedMessage = string.Empty;
 
-    public string PendingDeleteName { get; set; } = string.Empty;
+    [ObservableProperty]
+    private string pendingDeleteName = string.Empty;
 
-    public bool IsNovoResponsavel { get; set; }
+    [ObservableProperty]
+    private bool isNovoResponsavel;
 
     public ObservableCollection<Cidade> CidadesDisponiveis { get; set; } = new();
 
@@ -130,10 +137,30 @@ namespace MCC_CUR_NET9.ViewModels.GED
             SelectedListItem = null; // Indica que é um novo responsável
             IsNovoResponsavel = true;
             ResponsavelSelecionado = new Responsavel();
+            
+            // Configura CursilhoId
             if (CursilhoPadrao != null)
             {
                 ResponsavelSelecionado.CursilhoId = CursilhoPadrao.CursilhoId;
+                System.Diagnostics.Debug.WriteLine($"ExecuteNovo: CursilhoId definido como {CursilhoPadrao.CursilhoId} ({CursilhoPadrao.DescricaoCursilho})");
             }
+            else
+            {
+                System.Diagnostics.Debug.WriteLine("ExecuteNovo: ERRO - CursilhoPadrao é null!");
+            }
+            
+            // Configura uma cidade padrão se disponível
+            if (CidadesDisponiveis.Any())
+            {
+                ResponsavelSelecionado.CidadeId = CidadesDisponiveis.First().CidadeId;
+                System.Diagnostics.Debug.WriteLine($"ExecuteNovo: CidadeId definido como {CidadesDisponiveis.First().CidadeId} ({CidadesDisponiveis.First().NomeCidade})");
+            }
+            else
+            {
+                System.Diagnostics.Debug.WriteLine("ExecuteNovo: ERRO - Nenhuma cidade disponível!");
+            }
+            
+            System.Diagnostics.Debug.WriteLine($"ExecuteNovo: Responsável criado - CursilhoId: {ResponsavelSelecionado.CursilhoId}, CidadeId: {ResponsavelSelecionado.CidadeId}");
         }
 
         private void ExecuteEditar(Responsavel? responsavel)
@@ -292,22 +319,83 @@ namespace MCC_CUR_NET9.ViewModels.GED
             {
                 using var context = new CursilhoDbContext();
                 
-                if (responsavel.Id == 0)
+                // Validações antes de salvar
+                System.Diagnostics.Debug.WriteLine($"Validando responsável antes de salvar...");
+                System.Diagnostics.Debug.WriteLine($"Nome: {responsavel.Nome}");
+                System.Diagnostics.Debug.WriteLine($"CursilhoId: {responsavel.CursilhoId}");
+                System.Diagnostics.Debug.WriteLine($"CidadeId: {responsavel.CidadeId}");
+                
+                // Verifica se o Nome está preenchido (obrigatório)
+                if (string.IsNullOrWhiteSpace(responsavel.Nome))
+                {
+                    System.Diagnostics.Debug.WriteLine("Erro: Nome é obrigatório");
+                    return;
+                }
+                
+                // Verifica se CursilhoId existe
+                var cursilhoExists = await context.Cursilhos.AnyAsync(c => c.CursilhoId == responsavel.CursilhoId);
+                if (!cursilhoExists)
+                {
+                    System.Diagnostics.Debug.WriteLine($"Erro: CursilhoId {responsavel.CursilhoId} não existe na tabela Cursilhos");
+                    return;
+                }
+                
+                // Verifica se CidadeId existe
+                var cidadeExists = await context.Cidades.AnyAsync(c => c.CidadeId == responsavel.CidadeId);
+                if (!cidadeExists)
+                {
+                    System.Diagnostics.Debug.WriteLine($"Erro: CidadeId {responsavel.CidadeId} não existe na tabela Cidades");
+                    return;
+                }
+                
+                System.Diagnostics.Debug.WriteLine("Validações passaram, salvando...");
+                
+                // Limpa relacionamentos para evitar problemas de tracking
+                var responsavelToSave = new Responsavel
+                {
+                    Id = responsavel.Id,
+                    CursilhoId = responsavel.CursilhoId,
+                    Nome = responsavel.Nome,
+                    DataNascimento = responsavel.DataNascimento,
+                    SexoPessoa = responsavel.SexoPessoa,
+                    Email = responsavel.Email,
+                    Telefones = responsavel.Telefones,
+                    EstadoCivil = responsavel.EstadoCivil,
+                    Profissao = responsavel.Profissao,
+                    Escolaridade = responsavel.Escolaridade,
+                    NomeCracha = responsavel.NomeCracha,
+                    TipoFuncao = responsavel.TipoFuncao,
+                    Funcao = responsavel.Funcao,
+                    Equipe = responsavel.Equipe,
+                    EquipeFuncional = responsavel.EquipeFuncional,
+                    NomeCUR = responsavel.NomeCUR,
+                    MensagemId = responsavel.MensagemId,
+                    GrupoId = responsavel.GrupoId,
+                    CidadeId = responsavel.CidadeId,
+                    EhResponsavelGrupo = responsavel.EhResponsavelGrupo
+                };
+                
+                if (responsavelToSave.Id == 0)
                 {
                     // Novo responsável
-                    context.Responsaveis.Add(responsavel);
+                    context.Responsaveis.Add(responsavelToSave);
+                    System.Diagnostics.Debug.WriteLine($"Salvando novo responsável: {responsavelToSave.Nome}, CidadeId: {responsavelToSave.CidadeId}, CursilhoId: {responsavelToSave.CursilhoId}");
                 }
                 else
                 {
                     // Responsável existente
-                    context.Responsaveis.Update(responsavel);
+                    context.Responsaveis.Update(responsavelToSave);
+                    System.Diagnostics.Debug.WriteLine($"Atualizando responsável: {responsavelToSave.Nome}, Id: {responsavelToSave.Id}");
                 }
 
                 await context.SaveChangesAsync();
+                System.Diagnostics.Debug.WriteLine($"Responsável salvo com sucesso no banco");
             }
             catch (Exception ex)
             {
                 System.Diagnostics.Debug.WriteLine($"Erro ao salvar responsável: {ex.Message}");
+                System.Diagnostics.Debug.WriteLine($"Inner exception: {ex.InnerException?.Message}");
+                System.Diagnostics.Debug.WriteLine($"Stack trace: {ex.StackTrace}");
             }
         }
 

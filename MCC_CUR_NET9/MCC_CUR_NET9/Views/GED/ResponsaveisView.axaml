@@ -77,10 +77,6 @@
         </DataTemplate>
     </UserControl.Resources>
 
-    <UserControl.DataContext>
-        <vm:ResponsaveisViewModel />
-    </UserControl.DataContext>
-
     <!-- Grid principal contendo o Card e os overlays -->
     <Grid>
         

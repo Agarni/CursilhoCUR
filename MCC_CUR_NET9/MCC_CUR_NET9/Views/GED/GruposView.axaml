@@ -13,10 +13,6 @@
     <conv:EqualityConverter x:Key="EqualityConverter"/>
   </UserControl.Resources>
 
-  <UserControl.DataContext>
-    <vm:GruposViewModel />
-  </UserControl.DataContext>
-
   <Grid>
     <!-- Layout principal com o CustomCard -->
     <controls:CustomCard
