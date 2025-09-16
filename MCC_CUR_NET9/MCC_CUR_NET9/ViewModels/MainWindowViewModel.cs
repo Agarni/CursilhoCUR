@@ -134,7 +134,7 @@ public partial class MainWindowViewModel : ObservableObject
         value?.Execute();
     }
 
-    private async Task LoadCursilhosFromDatabase()
+    public async Task LoadCursilhosFromDatabase()
     {
         try
         {

@@ -96,12 +96,24 @@ namespace MCC_CUR_NET9.ViewModels.GED
         {
             SelectedListItem = null;
             IsNovoCursilho = true;
+            
+            var cidadeId = CidadesDisponiveis.FirstOrDefault()?.CidadeId ?? 0;
+            
             CursilhoSelecionado = new Cursilho
             {
                 DataInicioCUR = DateTime.Now,
                 DataFimCUR = DateTime.Now.AddDays(2),
-                CidadeId = CidadesDisponiveis.FirstOrDefault()?.CidadeId ?? 0
+                CidadeId = cidadeId
             };
+            
+            System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: ExecuteNovo chamado");
+            System.Diagnostics.Debug.WriteLine($"CidadeId configurado: {cidadeId}");
+            System.Diagnostics.Debug.WriteLine($"Cidades disponíveis: {CidadesDisponiveis.Count}");
+            
+            if (cidadeId == 0)
+            {
+                System.Diagnostics.Debug.WriteLine("CursilhosViewModel: AVISO - Nenhuma cidade disponível!");
+            }
         }
 
         private void ExecuteEditar(Cursilho? cursilho)
@@ -125,15 +137,44 @@ namespace MCC_CUR_NET9.ViewModels.GED
 
         private async void ExecuteSalvar()
         {
-            if (CursilhoSelecionado == null) return;
+            if (CursilhoSelecionado == null) 
+            {
+                System.Diagnostics.Debug.WriteLine("CursilhosViewModel: Erro - CursilhoSelecionado é null");
+                return;
+            }
 
             try
             {
+                System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Iniciando salvamento...");
+                System.Diagnostics.Debug.WriteLine($"Descrição: {CursilhoSelecionado.DescricaoCursilho}");
+                System.Diagnostics.Debug.WriteLine($"CidadeId: {CursilhoSelecionado.CidadeId}");
+                System.Diagnostics.Debug.WriteLine($"IsNovoCursilho: {IsNovoCursilho}");
+                System.Diagnostics.Debug.WriteLine($"SelectedListItem: {SelectedListItem?.DescricaoCursilho ?? "NULL"}");
+
+                // Validações
+                if (string.IsNullOrWhiteSpace(CursilhoSelecionado.DescricaoCursilho))
+                {
+                    System.Diagnostics.Debug.WriteLine("CursilhosViewModel: Erro - Descrição é obrigatória");
+                    return;
+                }
+
                 using var context = new MCC_CUR_NET9.Dados.CursilhoDbContext();
+                
+                // Verifica se CidadeId existe
+                if (CursilhoSelecionado.CidadeId > 0)
+                {
+                    var cidadeExists = await context.Cidades.AnyAsync(c => c.CidadeId == CursilhoSelecionado.CidadeId);
+                    if (!cidadeExists)
+                    {
+                        System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Erro - CidadeId {CursilhoSelecionado.CidadeId} não existe");
+                        return;
+                    }
+                }
                 
                 if (SelectedListItem != null)
                 {
                     // Editando existente - atualiza no banco
+                    System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Editando cursilho existente ID: {SelectedListItem.CursilhoId}");
                     var cursilhoExistente = await context.Cursilhos.FindAsync(SelectedListItem.CursilhoId);
                     if (cursilhoExistente != null)
                     {
@@ -144,6 +185,7 @@ namespace MCC_CUR_NET9.ViewModels.GED
                         cursilhoExistente.DataFimCUR = CursilhoSelecionado.DataFimCUR;
                         cursilhoExistente.CidadeId = CursilhoSelecionado.CidadeId;
                         
+                        System.Diagnostics.Debug.WriteLine("CursilhosViewModel: Salvando alterações no banco...");
                         await context.SaveChangesAsync();
                         
                         // Atualiza na lista local
@@ -151,31 +193,54 @@ namespace MCC_CUR_NET9.ViewModels.GED
                         if (idx >= 0)
                         {
                             Cursilhos[idx] = cursilhoExistente;
+                            System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Lista local atualizada na posição {idx}");
                         }
                         
-                        System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Cursilho {cursilhoExistente.DescricaoCursilho} atualizado no banco");
+                        System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Cursilho {cursilhoExistente.DescricaoCursilho} atualizado no banco com sucesso");
+                    }
+                    else
+                    {
+                        System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Erro - Cursilho com ID {SelectedListItem.CursilhoId} não encontrado no banco");
                     }
                 }
                 else
                 {
                     // Novo cursilho - salva no banco
+                    System.Diagnostics.Debug.WriteLine("CursilhosViewModel: Criando novo cursilho...");
                     context.Cursilhos.Add(CursilhoSelecionado);
+                    
+                    System.Diagnostics.Debug.WriteLine("CursilhosViewModel: Salvando novo cursilho no banco...");
                     await context.SaveChangesAsync();
+                    
+                    System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Novo cursilho salvo com ID: {CursilhoSelecionado.CursilhoId}");
                     
                     // Adiciona na lista local
                     Cursilhos.Add(CursilhoSelecionado);
+                    System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Cursilho adicionado à lista local. Total: {Cursilhos.Count}");
                     
-                    System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Novo cursilho {CursilhoSelecionado.DescricaoCursilho} salvo no banco");
+                    System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Novo cursilho {CursilhoSelecionado.DescricaoCursilho} salvo no banco com sucesso");
+                    
+                    // Notifica o MainWindow para atualizar o combobox
+                    await NotifyMainWindowCursilhoChanged();
+                }
+                
+                // Notifica o MainWindow sobre mudanças nos cursilhos
+                if (SelectedListItem != null)
+                {
+                    await NotifyMainWindowCursilhoChanged();
                 }
             }
             catch (Exception ex)
             {
                 System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Erro ao salvar cursilho: {ex.Message}");
+                System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Inner exception: {ex.InnerException?.Message}");
+                System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Stack trace: {ex.StackTrace}");
             }
 
             CursilhoSelecionado = null;
             SelectedListItem = null;
             IsNovoCursilho = false;
+            System.Diagnostics.Debug.WriteLine("CursilhosViewModel: Popup fechado e estados limpos");
         }
 
         private void ExecuteCancelar()
@@ -215,16 +280,71 @@ namespace MCC_CUR_NET9.ViewModels.GED
             ShowDeleteConfirm = true;
         }
 
-        private void ExecuteConfirmDelete()
+        private async void ExecuteConfirmDelete()
         {
             if (_pendingDelete != null && Cursilhos.Contains(_pendingDelete))
             {
-                Cursilhos.Remove(_pendingDelete);
+                try
+                {
+                    System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Iniciando exclusão do cursilho ID: {_pendingDelete.CursilhoId}");
+                    
+                    // Remove do banco de dados
+                    using var context = new MCC_CUR_NET9.Dados.CursilhoDbContext();
+                    var cursilhoToDelete = await context.Cursilhos.FindAsync(_pendingDelete.CursilhoId);
+                    if (cursilhoToDelete != null)
+                    {
+                        context.Cursilhos.Remove(cursilhoToDelete);
+                        await context.SaveChangesAsync();
+                        System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Cursilho {cursilhoToDelete.DescricaoCursilho} excluído do banco com sucesso");
+                    }
+                    else
+                    {
+                        System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Cursilho com ID {_pendingDelete.CursilhoId} não encontrado no banco");
+                    }
+                    
+                    // Remove da lista local
+                    Cursilhos.Remove(_pendingDelete);
+                    System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Cursilho removido da lista local. Total: {Cursilhos.Count}");
+                    
+                    // Notifica o MainWindow para atualizar o combobox
+                    await NotifyMainWindowCursilhoChanged();
+                }
+                catch (Exception ex)
+                {
+                    System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Erro ao excluir cursilho: {ex.Message}");
+                    System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Inner exception: {ex.InnerException?.Message}");
+                }
             }
 
             _pendingDelete = null;
             PendingDeleteName = string.Empty;
             ShowDeleteConfirm = false;
+        }
+        
+        private async Task NotifyMainWindowCursilhoChanged()
+        {
+            try
+            {
+                // Busca o MainWindowViewModel para atualizar a lista de cursilhos
+                if (App.Current?.ApplicationLifetime is Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime desktop &&
+                    desktop.MainWindow?.DataContext is MCC_CUR_NET9.ViewModels.MainWindowViewModel mainVm)
+                {
+                    System.Diagnostics.Debug.WriteLine("CursilhosViewModel: Notificando MainWindow sobre mudanças...");
+                    
+                    // Recarrega a lista de cursilhos no MainWindow
+                    await mainVm.LoadCursilhosFromDatabase();
+                    
+                    System.Diagnostics.Debug.WriteLine("CursilhosViewModel: MainWindow atualizado com sucesso");
+                }
+                else
+                {
+                    System.Diagnostics.Debug.WriteLine("CursilhosViewModel: Não foi possível acessar MainWindowViewModel");
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Erro ao notificar MainWindow: {ex.Message}");
+            }
         }
     }
 }
