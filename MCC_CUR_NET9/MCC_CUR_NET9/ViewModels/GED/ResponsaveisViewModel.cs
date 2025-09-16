@@ -10,42 +10,54 @@ namespace MCC_CUR_NET9.ViewModels.GED
     public partial class ResponsaveisViewModel : ObservableObject
     {
         // Filtro de busca
-        [ObservableProperty]
-        private string filtroTexto = string.Empty;
+        public string FiltroTexto { get; set; } = string.Empty;
+
+        // Construtor público sem parâmetros para Avalonia
+        public ResponsaveisViewModel() : this(null) {}
+
+
+
+        private readonly Models.AppConfig? appConfig;
 
         public IEnumerable<Responsavel> ResponsaveisFiltrados =>
-            string.IsNullOrWhiteSpace(FiltroTexto)
-                ? Responsaveis
-                : Responsaveis.Where(r =>
-                    (!string.IsNullOrEmpty(r.Nome) && r.Nome.Contains(FiltroTexto, StringComparison.OrdinalIgnoreCase)) ||
-                    (!string.IsNullOrEmpty(r.Telefones) && r.Telefones.Contains(FiltroTexto, StringComparison.OrdinalIgnoreCase))
-                );
-        [ObservableProperty]
-        private ObservableCollection<Responsavel> responsaveis = new();
+            Responsaveis.Where(r =>
+                (appConfig?.CursilhoPadrao == null || r.CursilhoId == appConfig.CursilhoPadrao.CursilhoId)
+                && (string.IsNullOrWhiteSpace(FiltroTexto)
+                    || (!string.IsNullOrEmpty(r.Nome) && r.Nome.Contains(FiltroTexto, StringComparison.OrdinalIgnoreCase))
+                    || (!string.IsNullOrEmpty(r.Telefones) && r.Telefones.Contains(FiltroTexto, StringComparison.OrdinalIgnoreCase))
+                )
+            );
+        private Cursilho? cursilhoPadrao;
+        public Cursilho? CursilhoPadrao
+        {
+            get => cursilhoPadrao;
+            set
+            {
+                if (cursilhoPadrao != value)
+                {
+                    cursilhoPadrao = value;
+                    OnPropertyChanged(nameof(CursilhoPadrao));
+                    OnPropertyChanged(nameof(ResponsaveisFiltrados));
+                }
+            }
+        }
+    public ObservableCollection<Responsavel> Responsaveis { get; set; } = new();
 
-        [ObservableProperty]
-        private Responsavel? responsavelSelecionado;
+    public Responsavel? ResponsavelSelecionado { get; set; }
 
-        [ObservableProperty]
-        private Responsavel? selectedListItem;
+    public Responsavel? SelectedListItem { get; set; }
 
-        [ObservableProperty]
-        private bool showDeleteConfirm;
+    public bool ShowDeleteConfirm { get; set; }
 
-        [ObservableProperty]
-        private bool showDeleteBlocked;
+    public bool ShowDeleteBlocked { get; set; }
 
-        [ObservableProperty]
-        private string deleteBlockedMessage = string.Empty;
+    public string DeleteBlockedMessage { get; set; } = string.Empty;
 
-        [ObservableProperty]
-        private string pendingDeleteName = string.Empty;
+    public string PendingDeleteName { get; set; } = string.Empty;
 
-        [ObservableProperty]
-        private bool isNovoResponsavel;
+    public bool IsNovoResponsavel { get; set; }
 
-        [ObservableProperty]
-        private ObservableCollection<Cidade> cidadesDisponiveis = new();
+    public ObservableCollection<Cidade> CidadesDisponiveis { get; set; } = new();
 
         private Responsavel? _pendingDelete;
         private readonly ICidadeService _cidadeService;
@@ -65,8 +77,9 @@ namespace MCC_CUR_NET9.ViewModels.GED
         public ICommand ExcluirCommand { get; }
         public ICommand ConfirmDeleteCommand { get; }
 
-        public ResponsaveisViewModel()
+    public ResponsaveisViewModel(Models.AppConfig? config = null)
         {
+            appConfig = config;
             // Atualiza lista filtrada ao mudar filtro ou coleção
             PropertyChanged += (s, e) =>
             {
@@ -77,17 +90,13 @@ namespace MCC_CUR_NET9.ViewModels.GED
             };
             // Inicializa o serviço de cidades
             _cidadeService = ServiceLocator.GetService<ICidadeService>();
-            
             // Carrega cidades disponíveis
             CidadesDisponiveis = _cidadeService.GetCidadesAtivas();
-            
             // Assina eventos de mudança de cidades
             _cidadeService.CidadeChanged += OnCidadeChanged;
-
             // Dados de exemplo para teste visual
-            responsaveis.Add(new Responsavel { Id = 1, Nome = "Maria Silva", Email = "maria@email.com", Telefones = "(11) 99999-0000", Profissao = "Professora", CursilhoId = 0 });
-            responsaveis.Add(new Responsavel { Id = 2, Nome = "João Souza", Email = "joao@email.com", Telefones = "(21) 98888-1111", Profissao = "Engenheiro", CursilhoId = 1 });
-
+            Responsaveis.Add(new Responsavel { Id = 1, Nome = "Maria Silva", Email = "maria@email.com", Telefones = "(11) 99999-0000", Profissao = "Professora", CursilhoId = 0 });
+            Responsaveis.Add(new Responsavel { Id = 2, Nome = "João Souza", Email = "joao@email.com", Telefones = "(21) 98888-1111", Profissao = "Engenheiro", CursilhoId = 1 });
             // Inicializa comandos explicitamente
             NovoCommand = new RelayCommand(ExecuteNovo);
             EditarCommand = new RelayCommand<Responsavel?>(ExecuteEditar);
@@ -95,15 +104,17 @@ namespace MCC_CUR_NET9.ViewModels.GED
             CancelarCommand = new RelayCommand(ExecuteCancelar);
             ExcluirCommand = new RelayCommand<Responsavel?>(ExecuteExcluir);
             ConfirmDeleteCommand = new RelayCommand(ExecuteConfirmDelete);
-
-            // Atualiza lista filtrada ao mudar filtro ou coleção
-            PropertyChanged += (s, e) =>
+            // Assina mudanças do cursilho padrão global
+            if (appConfig != null)
             {
-                if (e.PropertyName == nameof(FiltroTexto) || e.PropertyName == nameof(Responsaveis))
+                appConfig.PropertyChanged += (s, e) =>
                 {
-                    OnPropertyChanged(nameof(ResponsaveisFiltrados));
-                }
-            };
+                    if (e.PropertyName == nameof(appConfig.CursilhoPadrao))
+                    {
+                        OnPropertyChanged(nameof(ResponsaveisFiltrados));
+                    }
+                };
+            }
         }
 
         private void OnCidadeChanged(object? sender, CidadeChangedEventArgs e)
@@ -118,6 +129,10 @@ namespace MCC_CUR_NET9.ViewModels.GED
             SelectedListItem = null; // Indica que é um novo responsável
             IsNovoResponsavel = true;
             ResponsavelSelecionado = new Responsavel();
+            if (CursilhoPadrao != null)
+            {
+                ResponsavelSelecionado.CursilhoId = CursilhoPadrao.CursilhoId;
+            }
         }
 
         private void ExecuteEditar(Responsavel? responsavel)

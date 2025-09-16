@@ -30,10 +30,12 @@ public class EnumDescriptionConverter : IValueConverter
         foreach (var field in targetType.GetFields())
         {
             var attribute = Attribute.GetCustomAttribute(field, typeof(DescriptionAttribute)) as DescriptionAttribute;
-            if (attribute != null && attribute.Description == (string)value)
+            if (attribute != null && value is string strValue && attribute.Description == strValue)
                 return Enum.Parse(targetType, field.Name);
         }
 
-        return Enum.Parse(targetType, (string)value);
+        if (value is string str)
+            return Enum.Parse(targetType, str);
+        return null;
     }
 }

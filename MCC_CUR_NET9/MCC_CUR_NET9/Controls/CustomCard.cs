@@ -25,7 +25,7 @@ public class CustomCard : TemplatedControl
     public static readonly StyledProperty<IBrush?> FooterBackgroundProperty =
         AvaloniaProperty.Register<CustomCard, IBrush?>(nameof(FooterBackground), Brush.Parse("#F8F9FA"));
 
-    public static readonly StyledProperty<CornerRadius> CornerRadiusProperty =
+    public static new readonly StyledProperty<CornerRadius> CornerRadiusProperty =
         AvaloniaProperty.Register<CustomCard, CornerRadius>(nameof(CornerRadius), new CornerRadius(10));
 
     public static readonly StyledProperty<bool> IsHeaderVisibleProperty =

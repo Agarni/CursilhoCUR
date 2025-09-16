@@ -57,12 +57,11 @@
                         CornerRadius="25"
                         Width="50" Height="50"
                         Margin="0,0,20,0">
-                    <TextBlock Text="⛪"
-                               FontSize="32"
-                               FontWeight="Bold"
-                               HorizontalAlignment="Center"
-                               VerticalAlignment="Center"
-                               Foreground="#1565C0" />
+                    <materialIcons:MaterialIcon Kind="Church"
+                                            Width="32" Height="32"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            Foreground="#1565C0"/>
                 </Border>
 
                 <StackPanel VerticalAlignment="Center" Margin="3,15,0,15">
@@ -107,34 +106,53 @@
                     <TextBlock Text="GED" />
                 </TabItem.Header>
                 <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="220" />
-                        <ColumnDefinition Width="12" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-                    <!-- Sidebar -->
-                    <ListBox Grid.Column="0" Margin="12,24,12,24"
-                             ItemsSource="{Binding GedNavigationItems}"
-                             Background="Transparent" Padding="5"
-                             SelectedItem="{Binding SelectedGedNavigationItem}"
-                             BorderThickness="1" CornerRadius="12" BorderBrush="#e4e6eff0">
-                        <ListBox.ItemTemplate>
-                            <DataTemplate>
-                                <StackPanel Orientation="Horizontal" Spacing="10">
-                                    <materialIcons:MaterialIcon Kind="{Binding Icon}" Width="20" Height="20"/>
-                                    <TextBlock Text="{Binding Label}" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                                </StackPanel>
-                            </DataTemplate>
-                        </ListBox.ItemTemplate>
-                    </ListBox>
-                    <Border Grid.Column="2" Background="White" CornerRadius="12" Margin="0,0,0,0" Padding="24">
-                        <ContentControl Content="{Binding GedContent}" />
-                    </Border>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Cursilho padrão:" FontWeight="SemiBold" FontSize="15" VerticalAlignment="Center" Margin="0,0,12,0" />
+                        <ComboBox Grid.Column="1" Width="320"
+                                  ItemsSource="{Binding Cursilhos}"
+                                  SelectedItem="{Binding CursilhoPadrao, Mode=TwoWay}"
+                                  DisplayMemberBinding="{Binding DescricaoCursilho}"
+                                  PlaceholderText="Selecione o cursilho padrão" />
+                    </Grid>
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="220" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <!-- Sidebar -->
+                        <ListBox Grid.Column="0" Margin="12,24,12,24"
+                                 ItemsSource="{Binding GedNavigationItems}"
+                                 Background="Transparent" Padding="5"
+                                 SelectedItem="{Binding SelectedGedNavigationItem}"
+                                 BorderThickness="1" CornerRadius="12" BorderBrush="#e4e6eff0">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" Spacing="10">
+                                        <materialIcons:MaterialIcon Kind="{Binding Icon}" Width="20" Height="20"/>
+                                        <TextBlock Text="{Binding Label}" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <Border Grid.Column="2" Background="White" CornerRadius="12" Margin="0,0,0,0" Padding="24">
+                            <ContentControl Content="{Binding GedContent}" />
+                        </Border>
+                    </Grid>
                 </Grid>
             </TabItem>
+            <!-- Tab Impressoes -->
             <TabItem FontSize="16" FontWeight="SemiBold">
                 <TabItem.Header>
-                    <TextBlock Text="Relatórios"/>
+                    <TextBlock Text="Impressões" />
                 </TabItem.Header>
                 <ScrollViewer>
                     <views:ImpressoesView />
@@ -273,38 +291,10 @@
                                            FontSize="14" FontFamily="Arial" Foreground="#424242" />
                             </StackPanel>
                         </Border>
-
-                        <!-- Tecnologias -->
-                        <Border Background="#F3E5F5"
-                                Padding="20"
-                                CornerRadius="8"
-                                BorderBrush="#9C27B0"
-                                BorderThickness="1">
-                            <StackPanel Spacing="8">
-                                <TextBlock Text="⚡ TECNOLOGIAS UTILIZADAS:"
-                                           FontWeight="Bold"
-                                           FontSize="16"
-                                           Foreground="#7B1FA2"
-                                           FontFamily="Arial"
-                                           HorizontalAlignment="Center" />
-                                <TextBlock Text="• AvaloniaUI 11.0 - Interface cross-platform moderna" FontSize="14"
-                                           FontFamily="Arial" Foreground="#424242" />
-                                <TextBlock Text="• QuestPDF 2024.10 - Geração de relatórios profissionais"
-                                           FontSize="14" FontFamily="Arial" Foreground="#424242" />
-                                <TextBlock Text="• .NET 8 - Performance e compatibilidade otimizadas" FontSize="14"
-                                           FontFamily="Arial" Foreground="#424242" />
-                                <TextBlock Text="• CommunityToolkit.Mvvm - Arquitetura MVVM reativa" FontSize="14"
-                                           FontFamily="Arial" Foreground="#424242" />
-                                <TextBlock Text="• Entity Framework Core - Persistência de dados (planejado)"
-                                           FontSize="14" FontFamily="Arial" Foreground="#424242" />
-                            </StackPanel>
-                        </Border>
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
         </TabControl>
-
-        <!-- Status Bar -->
         <Border Grid.Row="2"
                 Background="#263238"
                 Padding="16,8">

@@ -92,7 +92,7 @@ public class ItemSelectedConverter : IMultiValueConverter
         if (values.Count >= 2 && values[0] != null && values[1] != null)
         {
             // Compara se o item atual � igual ao item selecionado
-            bool isSelected = ReferenceEquals(values[0], values[1]) || values[0].Equals(values[1]);
+            bool isSelected = ReferenceEquals(values[0], values[1]) || (values[0] != null && values[0].Equals(values[1]));
             
             if (parameter?.ToString() == "Background")
             {

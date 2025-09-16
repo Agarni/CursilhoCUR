@@ -2,11 +2,18 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using MCC_CUR_NET9.Views.GED;
 using System.Collections.ObjectModel;
 using System.Linq;
+using MCC_CUR_NET9.Models;
 
 namespace MCC_CUR_NET9.ViewModels;
 
 public partial class MainWindowViewModel : ObservableObject
 {
+    public static Models.AppConfig Config { get; } = new Models.AppConfig();
+    [ObservableProperty]
+    private ObservableCollection<Cursilho> cursilhos = new();
+
+    [ObservableProperty]
+    private Cursilho? cursilhoPadrao;
     public class GedNavigationItem
     {
         public required string Icon { get; init; }
@@ -29,29 +36,34 @@ public partial class MainWindowViewModel : ObservableObject
 
     public MainWindowViewModel()
     {
-        GedNavigationItems =
-        [
-            new()
+        GedNavigationItems = new ObservableCollection<GedNavigationItem>
+        {
+            new GedNavigationItem
             {
                 Icon = "Account", Label = "Responsáveis",
                 Execute = () => GedContent = _responsaveisView ??= new ResponsaveisView()
             },
-            new()
+            new GedNavigationItem
             {
                 Icon = "AccountMultiple", Label = "Grupos",
                 Execute = () => GedContent = _gruposView ??= new GruposView()
             },
-            new()
+            new GedNavigationItem
             {
                 Icon = "Forum", Label = "Mensagens",
                 Execute = () => GedContent = _mensagensView ??= new MensagensView()
             },
-            new()
+            new GedNavigationItem
             {
                 Icon = "Calendar", Label = "Cursilho",
                 Execute = () => GedContent = _cursilhosView ??= new CursilhosView()
             }
-        ];
+        };
+
+        // Popula a lista de cursilhos cadastrados
+        var cursilhosVm = new MCC_CUR_NET9.ViewModels.GED.CursilhosViewModel();
+        foreach (var c in cursilhosVm.Cursilhos)
+            Cursilhos.Add(c);
 
         SelectedGedNavigationItem = GedNavigationItems.FirstOrDefault();
     }
