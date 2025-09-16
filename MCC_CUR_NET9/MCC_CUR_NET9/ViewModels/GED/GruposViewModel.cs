@@ -34,18 +34,36 @@ public partial class GruposViewModel : ObservableObject
     [ObservableProperty]
     private ObservableCollection<Cursilho> cursilhosDisponiveis = new();
 
+    private Cursilho? cursilhoPadrao;
+    public Cursilho? CursilhoPadrao
+    {
+        get => cursilhoPadrao;
+        set
+        {
+            if (cursilhoPadrao != value)
+            {
+                cursilhoPadrao = value;
+                OnPropertyChanged(nameof(CursilhoPadrao));
+                OnPropertyChanged(nameof(GruposFiltrados));
+            }
+        }
+    }
+
+    public IEnumerable<Grupo> GruposFiltrados =>
+        Grupos.Where(g => CursilhoPadrao == null || g.CursilhoId == CursilhoPadrao.CursilhoId);
+
     private Grupo? _pendingDelete;
 
     public GruposViewModel()
     {
         // Dados de exemplo para teste visual
-        grupos.Add(new Grupo { GrupoId = 1, Nome = "Grupo São Pedro", CursilhoId = 1 });
-        grupos.Add(new Grupo { GrupoId = 2, Nome = "Grupo São Paulo", CursilhoId = 1 });
+        grupos.Add(new Grupo { GrupoId = 1, Nome = "Grupo Sï¿½o Pedro", CursilhoId = 1 });
+        grupos.Add(new Grupo { GrupoId = 2, Nome = "Grupo Sï¿½o Paulo", CursilhoId = 1 });
         grupos.Add(new Grupo { GrupoId = 3, Nome = "Grupo Santa Maria", CursilhoId = 2 });
 
         // Cursilhos de exemplo
-        cursilhosDisponiveis.Add(new Cursilho { CursilhoId = 1, DescricaoCursilho = "91º Cursilho Feminino" });
-        cursilhosDisponiveis.Add(new Cursilho { CursilhoId = 2, DescricaoCursilho = "90º Cursilho Masculino" });
+        cursilhosDisponiveis.Add(new Cursilho { CursilhoId = 1, DescricaoCursilho = "91ï¿½ Cursilho Feminino" });
+        cursilhosDisponiveis.Add(new Cursilho { CursilhoId = 2, DescricaoCursilho = "90ï¿½ Cursilho Masculino" });
     }
 
     [RelayCommand]
@@ -54,6 +72,13 @@ public partial class GruposViewModel : ObservableObject
         SelectedListItem = null;
         IsNovoGrupo = true;
         GrupoSelecionado = new Grupo();
+        
+        // Define o cursilho padrÃ£o automaticamente se estiver definido
+        if (CursilhoPadrao != null)
+        {
+            GrupoSelecionado.CursilhoId = CursilhoPadrao.CursilhoId;
+            GrupoSelecionado.Cursilho = CursilhoPadrao;
+        }
     }
 
     [RelayCommand]
@@ -95,6 +120,9 @@ public partial class GruposViewModel : ObservableObject
             Grupos.Add(GrupoSelecionado);
         }
 
+        // Atualiza a lista filtrada
+        OnPropertyChanged(nameof(GruposFiltrados));
+
         GrupoSelecionado = null;
         SelectedListItem = null;
         IsNovoGrupo = false;
@@ -118,16 +146,16 @@ public partial class GruposViewModel : ObservableObject
     {
         if (grupo == null) return;
 
-        // Verifica vínculos que impedem exclusão
+        // Verifica vï¿½nculos que impedem exclusï¿½o
         var vinculos = new List<string>();
         if (grupo.Responsaveis?.Count > 0)
-            vinculos.Add("responsáveis associados");
+            vinculos.Add("responsï¿½veis associados");
         if (grupo.Candidatos?.Count > 0)
             vinculos.Add("candidatos associados");
 
         if (vinculos.Count > 0)
         {
-            DeleteBlockedMessage = "Não é possível excluir: " + string.Join(", ", vinculos) + ".";
+            DeleteBlockedMessage = "Nï¿½o ï¿½ possï¿½vel excluir: " + string.Join(", ", vinculos) + ".";
             ShowDeleteBlocked = true;
             return;
         }
@@ -144,6 +172,9 @@ public partial class GruposViewModel : ObservableObject
         {
             Grupos.Remove(_pendingDelete);
         }
+
+        // Atualiza a lista filtrada
+        OnPropertyChanged(nameof(GruposFiltrados));
 
         _pendingDelete = null;
         PendingDeleteName = string.Empty;

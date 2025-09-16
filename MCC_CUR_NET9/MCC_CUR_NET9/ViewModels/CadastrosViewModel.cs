@@ -67,6 +67,7 @@ public partial class CadastrosViewModel : ObservableObject
             {
                 if (e.PropertyName == nameof(appConfig.CursilhoPadrao))
                 {
+                    OnPropertyChanged(nameof(CursilhoPadrao));
                     AtualizarCursilhistasFiltrados();
                 }
             };
@@ -321,9 +322,9 @@ public partial class CadastrosViewModel : ObservableObject
         {
             query = query.Where(c => c.CandidatoCidade?.CidadeId == CidadeSelecionada.CidadeId);
         }
-        if (appConfig?.CursilhoPadrao != null)
+        if (CursilhoPadrao != null)
         {
-            query = query.Where(c => c.CursilhoId == appConfig.CursilhoPadrao.CursilhoId);
+            query = query.Where(c => c.CursilhoId == CursilhoPadrao.CursilhoId);
         }
         if (!string.IsNullOrWhiteSpace(FiltroTexto))
         {
@@ -377,7 +378,8 @@ public partial class CadastrosViewModel : ObservableObject
                         Email = c.email,
                         SexoPessoa = c.sexo,
                         DataNascimento = DateTime.Now.AddYears(c.anos),
-                        PadrinhoCidade = Cidades[c.padrinhoIdx]
+                        PadrinhoCidade = Cidades[c.padrinhoIdx],
+                        CursilhoId = CursilhoPadrao?.CursilhoId ?? 0
                     };
                     if (candidato.CandidatoCidade != null && candidato.PadrinhoCidade != null)
                         Cursilhistas.Add(candidato);

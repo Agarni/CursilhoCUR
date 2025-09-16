@@ -65,6 +65,12 @@ public partial class MainWindowViewModel : ObservableObject
         foreach (var c in cursilhosVm.Cursilhos)
             Cursilhos.Add(c);
 
+        // Define automaticamente o primeiro cursilho como padrão se nenhum estiver definido
+        if (CursilhoPadrao == null && Cursilhos.Count > 0)
+        {
+            CursilhoPadrao = Cursilhos.FirstOrDefault();
+        }
+
         SelectedGedNavigationItem = GedNavigationItems.FirstOrDefault();
     }
 

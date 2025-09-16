@@ -21,7 +21,7 @@ namespace MCC_CUR_NET9.ViewModels.GED
 
         public IEnumerable<Responsavel> ResponsaveisFiltrados =>
             Responsaveis.Where(r =>
-                (appConfig?.CursilhoPadrao == null || r.CursilhoId == appConfig.CursilhoPadrao.CursilhoId)
+                (CursilhoPadrao == null || r.CursilhoId == CursilhoPadrao.CursilhoId)
                 && (string.IsNullOrWhiteSpace(FiltroTexto)
                     || (!string.IsNullOrEmpty(r.Nome) && r.Nome.Contains(FiltroTexto, StringComparison.OrdinalIgnoreCase))
                     || (!string.IsNullOrEmpty(r.Telefones) && r.Telefones.Contains(FiltroTexto, StringComparison.OrdinalIgnoreCase))
@@ -244,6 +244,9 @@ namespace MCC_CUR_NET9.ViewModels.GED
             {
                 Responsaveis.Remove(_pendingDelete);
             }
+
+            // Atualiza lista filtrada
+            OnPropertyChanged(nameof(ResponsaveisFiltrados));
 
             _pendingDelete = null;
             PendingDeleteName = string.Empty;

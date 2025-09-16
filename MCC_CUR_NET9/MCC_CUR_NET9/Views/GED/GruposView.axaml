@@ -55,7 +55,7 @@
       <controls:CustomCard.Content>
         <Grid Margin="20,0,20,20">
           <ScrollViewer>
-            <ItemsControl ItemsSource="{Binding Grupos}">
+            <ItemsControl ItemsSource="{Binding GruposFiltrados}">
               <ItemsControl.ItemTemplate>
                 <DataTemplate DataType="models:Grupo">
                   <Border Margin="0,5" 
