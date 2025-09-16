@@ -10,6 +10,7 @@ public static class ServiceLocator
     {
         // Registra os serviços como singletons
         RegisterSingleton<ICidadeService>(new CidadeService());
+        RegisterSingleton<ICandidatoService>(new CandidatoService());
     }
 
     public static void RegisterSingleton<TInterface>(object implementation)

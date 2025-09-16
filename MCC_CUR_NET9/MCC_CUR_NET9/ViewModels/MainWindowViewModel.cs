@@ -3,6 +3,8 @@ using MCC_CUR_NET9.Views.GED;
 using System.Collections.ObjectModel;
 using System.Linq;
 using MCC_CUR_NET9.Models;
+using MCC_CUR_NET9.Dados;
+using Microsoft.EntityFrameworkCore;
 
 namespace MCC_CUR_NET9.ViewModels;
 
@@ -60,10 +62,8 @@ public partial class MainWindowViewModel : ObservableObject
             }
         };
 
-        // Popula a lista de cursilhos cadastrados
-        var cursilhosVm = new MCC_CUR_NET9.ViewModels.GED.CursilhosViewModel();
-        foreach (var c in cursilhosVm.Cursilhos)
-            Cursilhos.Add(c);
+        // Popula a lista de cursilhos cadastrados do banco de dados
+        LoadCursilhosFromDatabase();
 
         // Define automaticamente o primeiro cursilho como padrão se nenhum estiver definido
         if (CursilhoPadrao == null && Cursilhos.Count > 0)
@@ -77,5 +77,28 @@ public partial class MainWindowViewModel : ObservableObject
     partial void OnSelectedGedNavigationItemChanged(GedNavigationItem? value)
     {
         value?.Execute();
+    }
+
+    private async void LoadCursilhosFromDatabase()
+    {
+        try
+        {
+            using var context = new CursilhoDbContext();
+            var cursilhos = await context.Cursilhos
+                .Include(c => c.Cidade)
+                .OrderBy(c => c.DescricaoCursilho)
+                .ToListAsync();
+
+            Cursilhos.Clear();
+            foreach (var cursilho in cursilhos)
+            {
+                Cursilhos.Add(cursilho);
+            }
+        }
+        catch (Exception ex)
+        {
+            // Log error (você pode implementar um sistema de logging mais robusto)
+            System.Diagnostics.Debug.WriteLine($"Erro ao carregar cursilhos: {ex.Message}");
+        }
     }
 }

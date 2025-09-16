@@ -1,6 +1,8 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MCC_CUR_NET9.Models;
+using MCC_CUR_NET9.Dados;
+using Microsoft.EntityFrameworkCore;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
 
@@ -44,13 +46,6 @@ public partial class MensagensViewModel : ObservableObject
 
     public MensagensViewModel()
     {
-    // Dados de exemplo para teste visual
-    mensagens.Add(new Mensagem { MensagemId = 1, NomeMensagem = "Conhece-te a Ti Mesmo", EhMeditacao = false, MensagemAtiva = true });
-    mensagens.Add(new Mensagem { MensagemId = 2, NomeMensagem = "Estudo do Ambiente", EhMeditacao = false, MensagemAtiva = true });
-    mensagens.Add(new Mensagem { MensagemId = 3, NomeMensagem = "Cristianismo em Ação", EhMeditacao = false, MensagemAtiva = true });
-    mensagens.Add(new Mensagem { MensagemId = 4, NomeMensagem = "Meditação da Manhã", EhMeditacao = true, MensagemAtiva = true });
-    mensagens.Add(new Mensagem { MensagemId = 5, NomeMensagem = "Meditação da Tarde", EhMeditacao = true, MensagemAtiva = false });
-
         // Inicializa comandos
         NovoCommand = new RelayCommand(ExecuteNovo);
         EditarCommand = new RelayCommand<Mensagem?>(ExecuteEditar);
@@ -58,6 +53,9 @@ public partial class MensagensViewModel : ObservableObject
         CancelarCommand = new RelayCommand(ExecuteCancelar);
         ExcluirCommand = new RelayCommand<Mensagem?>(ExecuteExcluir);
         ConfirmDeleteCommand = new RelayCommand(ExecuteConfirmDelete);
+
+        // Carrega dados do banco de dados
+        LoadMensagensFromDatabaseAsync();
     }
 
     private void ExecuteNovo()
@@ -98,23 +96,14 @@ public partial class MensagensViewModel : ObservableObject
     {
         if (MensagemSelecionada == null) return;
 
-        if (SelectedListItem != null)
+        if (!IsNovaMensagem && SelectedListItem != null)
         {
-            // Editando existente
-            var idx = Mensagens.IndexOf(SelectedListItem);
-            if (idx >= 0)
-            {
-                MensagemSelecionada.MensagemId = SelectedListItem.MensagemId;
-                Mensagens[idx] = MensagemSelecionada;
-            }
+            // Editando existente - copia ID do original
+            MensagemSelecionada.MensagemId = SelectedListItem.MensagemId;
         }
-        else
-        {
-            // Nova mensagem
-            var novoId = Mensagens.Count > 0 ? Mensagens.Max(m => m.MensagemId) + 1 : 1;
-            MensagemSelecionada.MensagemId = novoId;
-            Mensagens.Add(MensagemSelecionada);
-        }
+
+        // Salva no banco de dados
+        SaveMensagemToDatabaseAsync(MensagemSelecionada);
 
         MensagemSelecionada = null;
         SelectedListItem = null;
@@ -161,13 +150,85 @@ public partial class MensagensViewModel : ObservableObject
 
     private void ExecuteConfirmDelete()
     {
-        if (_pendingDelete != null && Mensagens.Contains(_pendingDelete))
+        if (_pendingDelete != null)
         {
-            Mensagens.Remove(_pendingDelete);
+            DeleteMensagemFromDatabaseAsync(_pendingDelete);
         }
 
         _pendingDelete = null;
         PendingDeleteName = string.Empty;
         ShowDeleteConfirm = false;
+    }
+
+    private async void LoadMensagensFromDatabaseAsync()
+    {
+        try
+        {
+            using var context = new CursilhoDbContext();
+            
+            var mensagens = await context.Mensagens
+                .OrderBy(m => m.NomeMensagem)
+                .ToListAsync();
+
+            Mensagens.Clear();
+            foreach (var mensagem in mensagens)
+            {
+                Mensagens.Add(mensagem);
+            }
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Erro ao carregar mensagens: {ex.Message}");
+        }
+    }
+
+    private async void SaveMensagemToDatabaseAsync(Mensagem mensagem)
+    {
+        try
+        {
+            using var context = new CursilhoDbContext();
+            
+            if (mensagem.MensagemId == 0)
+            {
+                // Nova mensagem
+                context.Mensagens.Add(mensagem);
+            }
+            else
+            {
+                // Atualizar existente
+                context.Mensagens.Update(mensagem);
+            }
+            
+            await context.SaveChangesAsync();
+            
+            // Recarrega lista
+            LoadMensagensFromDatabaseAsync();
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Erro ao salvar mensagem: {ex.Message}");
+        }
+    }
+
+    private async void DeleteMensagemFromDatabaseAsync(Mensagem mensagem)
+    {
+        try
+        {
+            using var context = new CursilhoDbContext();
+            
+            var mensagemToDelete = await context.Mensagens.FindAsync(mensagem.MensagemId);
+            if (mensagemToDelete != null)
+            {
+                context.Mensagens.Remove(mensagemToDelete);
+                await context.SaveChangesAsync();
+                
+                // Remove da lista local
+                Mensagens.Remove(mensagem);
+            }
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Erro ao excluir mensagem: {ex.Message}");
+        }
     }
 }

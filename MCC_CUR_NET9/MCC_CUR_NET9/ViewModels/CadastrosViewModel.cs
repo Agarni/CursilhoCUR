@@ -5,6 +5,8 @@ using MCC_CUR_NET9.Services;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using MCC_CUR_NET9.Converters;
+using MCC_CUR_NET9.Dados;
+using Microsoft.EntityFrameworkCore;
 
 namespace MCC_CUR_NET9.ViewModels;
 
@@ -12,29 +14,78 @@ public partial class CadastrosViewModel : ObservableObject
 {
     private readonly AppConfig? appConfig;
     private readonly ICidadeService _cidadeService;
+    private readonly ICandidatoService _candidatoService;
 
     public ObservableCollection<Cidade> Cidades { get; set; } = new();
     public ObservableCollection<Candidato> Cursilhistas { get; set; } = new();
     public ObservableCollection<Candidato> CursilhistasFiltrados { get; set; } = new();
-    public Cidade? CidadeSelecionada { get; set; }
-    public Candidato? CursilhistaSelecionado { get; set; }
-    public bool MostrandoTodos { get; set; } = true;
-    public string FiltroTexto { get; set; } = string.Empty;
-    public bool IsPopupCidadeVisible { get; set; } = false;
-    public bool IsPopupCursilhistaVisible { get; set; } = false;
-    public bool IsVisualizandoCidade { get; set; } = false;
-    public bool IsVisualizandoCursilhista { get; set; } = false;
-    public Cidade CidadeParaEdicao { get; set; } = new();
-    public Candidato CursilhistaParaEdicao { get; set; } = new();
-    public DateTimeOffset DataNascimentoParaEdicao { get; set; } = DateTimeOffset.Now;
-    public string TituloPopupCidade { get; set; } = "Nova Cidade";
-    public string TituloPopupCursilhista { get; set; } = "Novo Cursilhista";
-    public bool IsConfirmandoExclusaoCidade { get; set; } = false;
-    public Cidade? CidadeParaExcluir { get; set; }
-    public bool IsConfirmandoExclusaoCursilhista { get; set; } = false;
-    public Candidato? CursilhistaParaExcluir { get; set; }
+    
+    [ObservableProperty]
+    private Cidade? cidadeSelecionada;
+
+    partial void OnCidadeSelecionadaChanged(Cidade? value)
+    {
+        MostrandoTodos = value == null;
+        AtualizarCursilhistasFiltrados();
+    }
+    
+    [ObservableProperty]
+    private Candidato? cursilhistaSelecionado;
+    
+    [ObservableProperty]
+    private bool mostrandoTodos = true;
+    
+    [ObservableProperty]
+    private string filtroTexto = string.Empty;
+
+    partial void OnFiltroTextoChanged(string value)
+    {
+        AtualizarCursilhistasFiltrados();
+    }
+    
+    [ObservableProperty]
+    private bool isPopupCidadeVisible = false;
+    
+    [ObservableProperty]
+    private bool isPopupCursilhistaVisible = false;
+    
+    [ObservableProperty]
+    private bool isVisualizandoCidade = false;
+    
+    [ObservableProperty]
+    private bool isVisualizandoCursilhista = false;
+    
+    [ObservableProperty]
+    private Cidade cidadeParaEdicao = new();
+    
+    [ObservableProperty]
+    private Candidato cursilhistaParaEdicao = new();
+    
+    [ObservableProperty]
+    private DateTimeOffset dataNascimentoParaEdicao = DateTimeOffset.Now;
+    
+    [ObservableProperty]
+    private string tituloPopupCidade = "Nova Cidade";
+    
+    [ObservableProperty]
+    private string tituloPopupCursilhista = "Novo Cursilhista";
+    
+    [ObservableProperty]
+    private bool isConfirmandoExclusaoCidade = false;
+    
+    [ObservableProperty]
+    private Cidade? cidadeParaExcluir;
+    
+    [ObservableProperty]
+    private bool isConfirmandoExclusaoCursilhista = false;
+    
+    [ObservableProperty]
+    private Candidato? cursilhistaParaExcluir;
+    
     public ObservableCollection<Responsavel> Responsaveis { get; set; } = new();
-    public string? MensagemErroExclusaoCidade { get; set; }
+    
+    [ObservableProperty]
+    private string? mensagemErroExclusaoCidade;
 
     public Array SexoValues { get; }
     public Array EstadoCivilValues { get; } = EnumHelper.GetValues<EstadoCivil>();
@@ -56,11 +107,18 @@ public partial class CadastrosViewModel : ObservableObject
     {
         appConfig = config;
         _cidadeService = ServiceLocator.GetService<ICidadeService>();
+        _candidatoService = ServiceLocator.GetService<ICandidatoService>();
+        
         Cidades = _cidadeService.GetCidadesAtivas();
         _cidadeService.CidadeChanged += OnCidadeServiceChanged;
+        
+        // Carrega candidatos do banco via serviço
+        Cursilhistas = _candidatoService.GetCandidatos();
+        _candidatoService.CandidatoChanged += OnCandidatoServiceChanged;
+        
         SexoValues = Enum.GetValues(typeof(Sexo));
-        CarregarDadosExemplo();
         AtualizarCursilhistasFiltrados();
+        
         if (appConfig != null)
         {
             appConfig.PropertyChanged += (s, e) =>
@@ -74,9 +132,18 @@ public partial class CadastrosViewModel : ObservableObject
         }
     }
 
-    private void OnCidadeServiceChanged(object? sender, CidadeChangedEventArgs e)
+    private async void OnCidadeServiceChanged(object? sender, CidadeChangedEventArgs e)
     {
-        Cidades = _cidadeService.GetCidadesAtivas();
+        // Recarrega a lista de cidades do banco de dados
+        await _cidadeService.RecarregarCidadesAsync();
+        AtualizarCursilhistasFiltrados();
+    }
+
+    private void OnCandidatoServiceChanged(object? sender, CandidatoChangedEventArgs e)
+    {
+        // Recarrega a lista de candidatos quando há mudanças
+        Cursilhistas = _candidatoService.GetCandidatos();
+        AtualizarCursilhistasFiltrados();
     }
 
     [RelayCommand]
@@ -85,7 +152,7 @@ public partial class CadastrosViewModel : ObservableObject
         CidadeSelecionada = null;
         MostrandoTodos = true;
         AtualizarCursilhistasFiltrados();
-        Debug.WriteLine("? Mostrando todos os cursilhistas");
+        Debug.WriteLine("✓ Mostrando todos os cursilhistas");
     }
 
     [RelayCommand]
@@ -95,7 +162,7 @@ public partial class CadastrosViewModel : ObservableObject
         TituloPopupCidade = "Nova Cidade";
         IsVisualizandoCidade = false;
         IsPopupCidadeVisible = true;
-        Debug.WriteLine("? Abrindo formulário para nova cidade");
+        Debug.WriteLine("✓ Abrindo formulário para nova cidade");
     }
 
     [RelayCommand]
@@ -111,7 +178,7 @@ public partial class CadastrosViewModel : ObservableObject
         TituloPopupCidade = $"Editar Cidade - {cidade.NomeCidade}";
         IsVisualizandoCidade = false;
         IsPopupCidadeVisible = true;
-        Debug.WriteLine($"?? Editando cidade: {cidade.NomeCidade}");
+        Debug.WriteLine($"✓ Editando cidade: {cidade.NomeCidade}");
         AtualizarCidadesOrdenadas();
     }
 
@@ -140,21 +207,25 @@ public partial class CadastrosViewModel : ObservableObject
     [RelayCommand]
     private void NovoCursilhista()
     {
+        var primeiraCidade = Cidades.FirstOrDefault();
         CursilhistaParaEdicao = new Candidato
         {
             SexoPessoa = Sexo.Masculino,
             EstadoCivil = EstadoCivil.Solteiro,
             Escolaridade = NivelEscolaridade.NaoInformado,
             DataNascimento = DateTime.Now.AddYears(-18),
-            CandidatoCidade = Cidades.FirstOrDefault() ?? new Cidade(),
-            PadrinhoCidade = Cidades.FirstOrDefault() ?? new Cidade(),
-            CursilhoId = CursilhoPadrao?.CursilhoId ?? 0
+            CandidatoCidade = primeiraCidade ?? new Cidade(),
+            CandidatoCidadeId = primeiraCidade?.CidadeId ?? 0,
+            PadrinhoCidade = primeiraCidade ?? new Cidade(),
+            PadrinhoCidadeId = primeiraCidade?.CidadeId ?? 0,
+            CursilhoId = CursilhoPadrao?.CursilhoId ?? 0,
+            GrupoId = 0 // Será definido posteriormente se necessário
         };
         DataNascimentoParaEdicao = new DateTimeOffset(CursilhistaParaEdicao.DataNascimento);
         TituloPopupCursilhista = "Novo Cursilhista";
         IsVisualizandoCursilhista = false;
         IsPopupCursilhistaVisible = true;
-        Debug.WriteLine("? Abrindo formulário para novo cursilhista");
+        Debug.WriteLine("✓ Abrindo formulário para novo cursilhista");
     }
 
     [RelayCommand]
@@ -183,100 +254,104 @@ public partial class CadastrosViewModel : ObservableObject
     [RelayCommand]
     private void ExcluirCursilhista(Candidato? cursilhista)
     {
-        if (cursilhista == null) return;
-        Debug.WriteLine($"??? Solicitada exclusão do cursilhista: {cursilhista.Nome}");
-        Cursilhistas.Remove(cursilhista);
-        AtualizarCursilhistasFiltrados();
-        Debug.WriteLine($"? Cursilhista {cursilhista.Nome} removido");
+        // Este comando redireciona para SolicitarExclusaoCursilhista para manter compatibilidade
+        SolicitarExclusaoCursilhista(cursilhista);
     }
 
     [RelayCommand]
-    private void SalvarCidade()
+    private async Task SalvarCidade()
     {
         try
         {
             if (string.IsNullOrWhiteSpace(CidadeParaEdicao.NomeCidade))
             {
-                Debug.WriteLine("? Nome da cidade é obrigatório");
+                Debug.WriteLine("✗ Nome da cidade é obrigatório");
                 return;
             }
+            
+            bool sucesso;
             if (CidadeParaEdicao.CidadeId == 0)
             {
-                CidadeParaEdicao.CidadeId = Cidades.Count > 0 ? Cidades.Max(c => c.CidadeId) + 1 : 1;
-                Cidades.Add(CidadeParaEdicao);
-                Debug.WriteLine($"? Nova cidade salva: {CidadeParaEdicao.NomeCidade}");
+                // Nova cidade
+                sucesso = await _cidadeService.AdicionarCidadeAsync(CidadeParaEdicao);
+                Debug.WriteLine(sucesso ? $"✓ Nova cidade salva: {CidadeParaEdicao.NomeCidade}" : "✗ Erro ao salvar nova cidade");
             }
             else
             {
-                var cidadeExistente = Cidades.FirstOrDefault(c => c.CidadeId == CidadeParaEdicao.CidadeId);
-                if (cidadeExistente != null)
-                {
-                    cidadeExistente.NomeCidade = CidadeParaEdicao.NomeCidade;
-                    cidadeExistente.CidadeAtiva = CidadeParaEdicao.CidadeAtiva;
-                    Debug.WriteLine($"? Cidade atualizada: {CidadeParaEdicao.NomeCidade}");
-                }
+                // Cidade existente
+                sucesso = await _cidadeService.AtualizarCidadeAsync(CidadeParaEdicao);
+                Debug.WriteLine(sucesso ? $"✓ Cidade atualizada: {CidadeParaEdicao.NomeCidade}" : "✗ Erro ao atualizar cidade");
             }
-            AtualizarCidadesOrdenadas();
-            AtualizarCursilhistasFiltrados();
+            
+            if (sucesso)
+            {
+                // Atualiza lista local
+                Cidades = _cidadeService.GetCidadesAtivas();
+                AtualizarCursilhistasFiltrados();
+                IsPopupCidadeVisible = false;
+            }
         }
         catch (Exception ex)
         {
-            Debug.WriteLine($"? Erro ao salvar cidade: {ex.Message}");
+            Debug.WriteLine($"✗ Erro ao salvar cidade: {ex.Message}");
         }
     }
 
     [RelayCommand]
-    private void SalvarCursilhista()
+    private async Task SalvarCursilhista()
     {
         try
         {
             if (string.IsNullOrWhiteSpace(CursilhistaParaEdicao.Nome))
             {
-                Debug.WriteLine("? Nome do cursilhista é obrigatório");
+                Debug.WriteLine("✗ Nome do cursilhista é obrigatório");
                 return;
             }
+
+            // Atualiza a data de nascimento
+            CursilhistaParaEdicao.DataNascimento = DataNascimentoParaEdicao.DateTime;
+            
+            // Configura o CursilhoId se necessário
+            if (CursilhoPadrao != null)
+            {
+                CursilhistaParaEdicao.CursilhoId = CursilhoPadrao.CursilhoId;
+            }
+
+            // Garante que os IDs das cidades estão corretos
+            if (CursilhistaParaEdicao.CandidatoCidade != null)
+            {
+                CursilhistaParaEdicao.CandidatoCidadeId = CursilhistaParaEdicao.CandidatoCidade.CidadeId;
+            }
+            if (CursilhistaParaEdicao.PadrinhoCidade != null)
+            {
+                CursilhistaParaEdicao.PadrinhoCidadeId = CursilhistaParaEdicao.PadrinhoCidade.CidadeId;
+            }
+
+            bool sucesso;
             if (CursilhistaParaEdicao.Id == 0)
             {
-                CursilhistaParaEdicao.Id = Cursilhistas.Count > 0 ? Cursilhistas.Max(c => c.Id) + 1 : 1;
-                Cursilhistas.Add(CursilhistaParaEdicao);
-                Debug.WriteLine($"? Novo cursilhista salvo: {CursilhistaParaEdicao.Nome}");
+                // Novo cursilhista
+                sucesso = await _candidatoService.AdicionarCandidatoAsync(CursilhistaParaEdicao);
+                Debug.WriteLine(sucesso ? $"✓ Novo cursilhista salvo: {CursilhistaParaEdicao.Nome}" : "✗ Erro ao salvar novo cursilhista");
             }
             else
             {
-                var cursilhistaExistente = Cursilhistas.FirstOrDefault(c => c.Id == CursilhistaParaEdicao.Id);
-                if (cursilhistaExistente is not null)
-                {
-                    cursilhistaExistente.Nome = CursilhistaParaEdicao.Nome;
-                    cursilhistaExistente.NomeCracha = CursilhistaParaEdicao.NomeCracha;
-                    cursilhistaExistente.DataNascimento = DataNascimentoParaEdicao.DateTime;
-                    cursilhistaExistente.SexoPessoa = CursilhistaParaEdicao.SexoPessoa;
-                    cursilhistaExistente.Email = CursilhistaParaEdicao.Email;
-                    cursilhistaExistente.Telefones = CursilhistaParaEdicao.Telefones;
-                    cursilhistaExistente.EstadoCivil = CursilhistaParaEdicao.EstadoCivil;
-                    cursilhistaExistente.Profissao = CursilhistaParaEdicao.Profissao;
-                    cursilhistaExistente.Escolaridade = CursilhistaParaEdicao.Escolaridade;
-                    cursilhistaExistente.Paroquia = CursilhistaParaEdicao.Paroquia;
-                    cursilhistaExistente.PastoralQueParticipa = CursilhistaParaEdicao.PastoralQueParticipa;
-                    cursilhistaExistente.RestricaoAlimentar = CursilhistaParaEdicao.RestricaoAlimentar;
-                    cursilhistaExistente.NomePadrinho = CursilhistaParaEdicao.NomePadrinho;
-                    cursilhistaExistente.CURPadrinho = CursilhistaParaEdicao.CURPadrinho;
-                    cursilhistaExistente.PadrinhoTelefones = CursilhistaParaEdicao.PadrinhoTelefones;
-                    cursilhistaExistente.PadrinhoParoquia = CursilhistaParaEdicao.PadrinhoParoquia;
-                    cursilhistaExistente.CandidatoCidade = CursilhistaParaEdicao.CandidatoCidade;
-                    cursilhistaExistente.PadrinhoCidade = CursilhistaParaEdicao.PadrinhoCidade;
-                    cursilhistaExistente.SacramentoBatismo = CursilhistaParaEdicao.SacramentoBatismo;
-                    cursilhistaExistente.SacramentoEucaristia = CursilhistaParaEdicao.SacramentoEucaristia;
-                    cursilhistaExistente.SacramentoCrisma = CursilhistaParaEdicao.SacramentoCrisma;
-                    cursilhistaExistente.SacramentoOrdemMatrimonio = CursilhistaParaEdicao.SacramentoOrdemMatrimonio;
-                    cursilhistaExistente.Observacoes = CursilhistaParaEdicao.Observacoes;
-                }
+                // Cursilhista existente
+                sucesso = await _candidatoService.AtualizarCandidatoAsync(CursilhistaParaEdicao);
+                Debug.WriteLine(sucesso ? $"✓ Cursilhista atualizado: {CursilhistaParaEdicao.Nome}" : "✗ Erro ao atualizar cursilhista");
             }
-            IsPopupCursilhistaVisible = false;
-            AtualizarCursilhistasFiltrados();
+
+            if (sucesso)
+            {
+                // Recarrega a lista do banco de dados
+                Cursilhistas = _candidatoService.GetCandidatos();
+                AtualizarCursilhistasFiltrados();
+                IsPopupCursilhistaVisible = false;
+            }
         }
         catch (Exception ex)
         {
-            Debug.WriteLine($"? Erro ao salvar cursilhista: {ex.Message}");
+            Debug.WriteLine($"✗ Erro ao salvar cursilhista: {ex.Message}");
         }
     }
 
@@ -348,47 +423,6 @@ public partial class CadastrosViewModel : ObservableObject
             Cidades.Add(cidade);
     }
 
-    private void CarregarDadosExemplo()
-    {
-        if (Cidades.Count > 5)
-        {
-            var candidatos = new List<(int id, string nome, string cracha, int cidadeIdx, string tel, string email, int padrinhoIdx, int anos, Sexo sexo)>
-            {
-                (1, "João Silva Santos", "João", 0, "(16) 99999-1111", "joao@email.com", 0, -30, Sexo.Masculino),
-                (2, "Pedro Santos Oliveira", "Pedro", 1, "(16) 99999-2222", "pedro@email.com", 1, -35, Sexo.Masculino),
-                (3, "Paulo Oliveira Costa", "Paulo", 0, "(16) 99999-3333", "paulo@email.com", 0, -28, Sexo.Masculino),
-                (4, "Lucas Costa Silva", "Lucas", 1, "(16) 99999-4444", "lucas@email.com", 1, -32, Sexo.Masculino),
-                (5, "Marcos Ferreira Lima", "Marcos", 2, "(16) 99999-5555", "marcos@email.com", 2, -29, Sexo.Masculino),
-                (6, "André Rodrigues Alves", "André", 3, "(16) 99999-6666", "andre@email.com", 3, -33, Sexo.Masculino),
-                (7, "Felipe Nascimento Pereira", "Felipe", 0, "(16) 99999-7777", "felipe@email.com", 0, -26, Sexo.Masculino),
-                (8, "Rafael Martins Souza", "Rafael", 2, "(16) 99999-8888", "rafael@email.com", 2, -31, Sexo.Masculino),
-                (9, "Carlos Ribeiro Santos", "Carlos", 4, "(16) 99999-9999", "carlos@email.com", 4, -27, Sexo.Masculino),
-                (10, "Daniel Souza Lima", "Daniel", 5, "(16) 99999-0000", "daniel@email.com", 5, -34, Sexo.Masculino)
-            };
-            foreach (var c in candidatos)
-            {
-                if (c.cidadeIdx < Cidades.Count && c.padrinhoIdx < Cidades.Count)
-                {
-                    var candidato = new Candidato {
-                        Id = c.id,
-                        Nome = c.nome,
-                        NomeCracha = c.cracha,
-                        CandidatoCidade = Cidades[c.cidadeIdx],
-                        Telefones = c.tel,
-                        Email = c.email,
-                        SexoPessoa = c.sexo,
-                        DataNascimento = DateTime.Now.AddYears(c.anos),
-                        PadrinhoCidade = Cidades[c.padrinhoIdx],
-                        CursilhoId = CursilhoPadrao?.CursilhoId ?? 0
-                    };
-                    if (candidato.CandidatoCidade != null && candidato.PadrinhoCidade != null)
-                        Cursilhistas.Add(candidato);
-                }
-            }
-            Debug.WriteLine($"? Carregados {Cidades.Count} cidades e {Cursilhistas.Count} cursilhistas");
-        }
-    }
-
     [RelayCommand]
     private void SelecionarCursilhista(Candidato? cursilhista)
     {
@@ -409,8 +443,110 @@ public partial class CadastrosViewModel : ObservableObject
     private void SolicitarExclusaoCidade(Cidade? cidade)
     {
         if (cidade == null) return;
+        
+        // Verifica se a cidade tem cursilhistas ou responsáveis associados
         bool temCursilhista = Cursilhistas.Any(c => c.CandidatoCidade?.CidadeId == cidade.CidadeId);
         bool temResponsavel = Responsaveis.Any(r => r.CidadeId == cidade.CidadeId);
-        // ... lógica de confirmação/exclusão ...
+        
+        if (temCursilhista || temResponsavel)
+        {
+            MensagemErroExclusaoCidade = "Não é possível excluir esta cidade pois possui cursilhistas ou responsáveis associados.";
+            Debug.WriteLine($"✗ Não é possível excluir a cidade {cidade.NomeCidade} - possui dependências");
+            return;
+        }
+        
+        CidadeParaExcluir = cidade;
+        IsConfirmandoExclusaoCidade = true;
+        Debug.WriteLine($"❓ Solicitando confirmação para exclusão da cidade: {cidade.NomeCidade}");
+    }
+
+    [RelayCommand]
+    private async Task ConfirmarExclusaoCidade()
+    {
+        if (CidadeParaExcluir == null) return;
+        
+        try
+        {
+            bool sucesso = await _cidadeService.RemoverCidadeAsync(CidadeParaExcluir.CidadeId);
+            
+            if (sucesso)
+            {
+                // Atualiza lista local
+                Cidades = _cidadeService.GetCidadesAtivas();
+                AtualizarCursilhistasFiltrados();
+                Debug.WriteLine($"✓ Cidade {CidadeParaExcluir.NomeCidade} excluída com sucesso");
+            }
+            else
+            {
+                Debug.WriteLine($"✗ Erro ao excluir a cidade {CidadeParaExcluir.NomeCidade}");
+            }
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"✗ Erro ao excluir cidade: {ex.Message}");
+        }
+        finally
+        {
+            IsConfirmandoExclusaoCidade = false;
+            CidadeParaExcluir = null;
+        }
+    }
+
+    [RelayCommand]
+    private void CancelarExclusaoCidade()
+    {
+        IsConfirmandoExclusaoCidade = false;
+        CidadeParaExcluir = null;
+        Debug.WriteLine("❌ Exclusão de cidade cancelada");
+    }
+
+    [RelayCommand]
+    private void SolicitarExclusaoCursilhista(Candidato? cursilhista)
+    {
+        if (cursilhista == null) return;
+        
+        CursilhistaParaExcluir = cursilhista;
+        IsConfirmandoExclusaoCursilhista = true;
+        Debug.WriteLine($"❓ Solicitando confirmação para exclusão do cursilhista: {cursilhista.Nome}");
+    }
+
+    [RelayCommand]
+    private async Task ConfirmarExclusaoCursilhista()
+    {
+        if (CursilhistaParaExcluir == null) return;
+        
+        try
+        {
+            bool sucesso = await _candidatoService.RemoverCandidatoAsync(CursilhistaParaExcluir.Id);
+            
+            if (sucesso)
+            {
+                // Recarrega a lista do banco de dados
+                Cursilhistas = _candidatoService.GetCandidatos();
+                AtualizarCursilhistasFiltrados();
+                Debug.WriteLine($"✓ Cursilhista {CursilhistaParaExcluir.Nome} excluído com sucesso");
+            }
+            else
+            {
+                Debug.WriteLine($"✗ Erro ao excluir o cursilhista {CursilhistaParaExcluir.Nome}");
+            }
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"✗ Erro ao excluir cursilhista: {ex.Message}");
+        }
+        finally
+        {
+            IsConfirmandoExclusaoCursilhista = false;
+            CursilhistaParaExcluir = null;
+        }
+    }
+
+    [RelayCommand]
+    private void CancelarExclusaoCursilhista()
+    {
+        IsConfirmandoExclusaoCursilhista = false;
+        CursilhistaParaExcluir = null;
+        Debug.WriteLine("❌ Exclusão de cursilhista cancelada");
     }
 }

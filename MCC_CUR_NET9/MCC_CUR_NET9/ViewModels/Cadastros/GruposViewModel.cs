@@ -4,6 +4,8 @@ using MCC_CUR_NET9.Models;
 using MCC_CUR_NET9.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using MCC_CUR_NET9.Dados;
+using Microsoft.EntityFrameworkCore;
 
 namespace MCC_CUR_NET9.ViewModels.Cadastros
 {
@@ -36,44 +38,36 @@ namespace MCC_CUR_NET9.ViewModels.Cadastros
         [ObservableProperty]
         private ObservableCollection<Cursilho> cursilhosDisponiveis = new();
 
-        private Grupo? _pendingDelete;
+        [ObservableProperty]
+        private Cursilho? cursilhoPadrao;
 
-        // Explicit ICommand properties
-        public ICommand NovoCommand { get; }
-        public ICommand EditarCommand { get; }
-        public ICommand SalvarCommand { get; }
-        public ICommand CancelarCommand { get; }
-        public ICommand ExcluirCommand { get; }
-        public ICommand ConfirmDeleteCommand { get; }
+        partial void OnCursilhoPadraoChanged(Cursilho? value)
+        {
+            OnPropertyChanged(nameof(GruposFiltrados));
+        }
+
+        public IEnumerable<Grupo> GruposFiltrados =>
+            Grupos.Where(g => CursilhoPadrao == null || g.CursilhoId == CursilhoPadrao.CursilhoId);
+
+        private Grupo? _pendingDelete;
 
         public GruposViewModel()
         {
-            // Dados de exemplo para teste visual
-            grupos.Add(new Grupo { GrupoId = 1, Nome = "Grupo São Pedro", CursilhoId = 1 });
-            grupos.Add(new Grupo { GrupoId = 2, Nome = "Grupo São Paulo", CursilhoId = 1 });
-            grupos.Add(new Grupo { GrupoId = 3, Nome = "Grupo Santa Maria", CursilhoId = 2 });
-
-            // Cursilhos de exemplo
-            cursilhosDisponiveis.Add(new Cursilho { CursilhoId = 1, DescricaoCursilho = "91º Cursilho Feminino" });
-            cursilhosDisponiveis.Add(new Cursilho { CursilhoId = 2, DescricaoCursilho = "90º Cursilho Masculino" });
-
-            // Inicializa comandos
-            NovoCommand = new RelayCommand(ExecuteNovo);
-            EditarCommand = new RelayCommand<Grupo?>(ExecuteEditar);
-            SalvarCommand = new RelayCommand(ExecuteSalvar);
-            CancelarCommand = new RelayCommand(ExecuteCancelar);
-            ExcluirCommand = new RelayCommand<Grupo?>(ExecuteExcluir);
-            ConfirmDeleteCommand = new RelayCommand(ExecuteConfirmDelete);
+            // Carrega dados do banco de dados
+            _ = LoadGruposFromDatabaseAsync();
+            _ = LoadCursilhosFromDatabaseAsync();
         }
 
-        private void ExecuteNovo()
+        [RelayCommand]
+        private void Novo()
         {
             SelectedListItem = null;
             IsNovoGrupo = true;
             GrupoSelecionado = new Grupo();
         }
 
-        private void ExecuteEditar(Grupo? grupo)
+        [RelayCommand]
+        private void Editar(Grupo? grupo)
         {
             if (grupo == null) return;
 
@@ -88,26 +82,21 @@ namespace MCC_CUR_NET9.ViewModels.Cadastros
             };
         }
 
-        private void ExecuteSalvar()
+        [RelayCommand]
+        private async Task Salvar()
         {
             if (GrupoSelecionado == null) return;
 
-            if (SelectedListItem != null)
+            if (IsNovoGrupo)
             {
-                // Editando existente
-                var idx = Grupos.IndexOf(SelectedListItem);
-                if (idx >= 0)
-                {
-                    GrupoSelecionado.GrupoId = SelectedListItem.GrupoId;
-                    Grupos[idx] = GrupoSelecionado;
-                }
+                // Novo grupo - salva no banco
+                await SaveGrupoToDatabaseAsync(GrupoSelecionado);
             }
-            else
+            else if (SelectedListItem != null)
             {
-                // Novo grupo
-                var novoId = Grupos.Count > 0 ? Grupos.Max(g => g.GrupoId) + 1 : 1;
-                GrupoSelecionado.GrupoId = novoId;
-                Grupos.Add(GrupoSelecionado);
+                // Editando existente - atualiza no banco
+                GrupoSelecionado.GrupoId = SelectedListItem.GrupoId;
+                await UpdateGrupoInDatabaseAsync(GrupoSelecionado);
             }
 
             GrupoSelecionado = null;
@@ -115,7 +104,8 @@ namespace MCC_CUR_NET9.ViewModels.Cadastros
             IsNovoGrupo = false;
         }
 
-        private void ExecuteCancelar()
+        [RelayCommand]
+        private void Cancelar()
         {
             GrupoSelecionado = null;
             SelectedListItem = null;
@@ -127,7 +117,8 @@ namespace MCC_CUR_NET9.ViewModels.Cadastros
             DeleteBlockedMessage = string.Empty;
         }
 
-        private void ExecuteExcluir(Grupo? grupo)
+        [RelayCommand]
+        private void Excluir(Grupo? grupo)
         {
             if (grupo == null) return;
 
@@ -150,16 +141,123 @@ namespace MCC_CUR_NET9.ViewModels.Cadastros
             ShowDeleteConfirm = true;
         }
 
-        private void ExecuteConfirmDelete()
+        [RelayCommand]
+        private async Task ConfirmDelete()
         {
             if (_pendingDelete != null && Grupos.Contains(_pendingDelete))
             {
-                Grupos.Remove(_pendingDelete);
+                await DeleteGrupoFromDatabaseAsync(_pendingDelete);
             }
 
             _pendingDelete = null;
             PendingDeleteName = string.Empty;
             ShowDeleteConfirm = false;
+        }
+
+        private async Task LoadGruposFromDatabaseAsync()
+        {
+            try
+            {
+                using var context = new CursilhoDbContext();
+                
+                var grupos = await context.Grupos
+                    .Include(g => g.Cursilho)
+                    .OrderBy(g => g.Nome)
+                    .ToListAsync();
+
+                Grupos.Clear();
+                foreach (var grupo in grupos)
+                {
+                    Grupos.Add(grupo);
+                }
+
+                OnPropertyChanged(nameof(GruposFiltrados));
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Erro ao carregar grupos: {ex.Message}");
+            }
+        }
+
+        private async Task LoadCursilhosFromDatabaseAsync()
+        {
+            try
+            {
+                using var context = new CursilhoDbContext();
+                
+                var cursilhos = await context.Cursilhos
+                    .OrderBy(c => c.DescricaoCursilho)
+                    .ToListAsync();
+
+                CursilhosDisponiveis.Clear();
+                foreach (var cursilho in cursilhos)
+                {
+                    CursilhosDisponiveis.Add(cursilho);
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Erro ao carregar cursilhos: {ex.Message}");
+            }
+        }
+
+        private async Task SaveGrupoToDatabaseAsync(Grupo grupo)
+        {
+            try
+            {
+                using var context = new CursilhoDbContext();
+                
+                context.Grupos.Add(grupo);
+                await context.SaveChangesAsync();
+                
+                // Recarrega lista
+                await LoadGruposFromDatabaseAsync();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Erro ao salvar grupo: {ex.Message}");
+            }
+        }
+
+        private async Task UpdateGrupoInDatabaseAsync(Grupo grupo)
+        {
+            try
+            {
+                using var context = new CursilhoDbContext();
+                
+                context.Grupos.Update(grupo);
+                await context.SaveChangesAsync();
+                
+                // Recarrega lista
+                await LoadGruposFromDatabaseAsync();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Erro ao atualizar grupo: {ex.Message}");
+            }
+        }
+
+        private async Task DeleteGrupoFromDatabaseAsync(Grupo grupo)
+        {
+            try
+            {
+                using var context = new CursilhoDbContext();
+                
+                var grupoToDelete = await context.Grupos.FindAsync(grupo.GrupoId);
+                if (grupoToDelete != null)
+                {
+                    context.Grupos.Remove(grupoToDelete);
+                    await context.SaveChangesAsync();
+                    
+                    // Remove da lista local
+                    Grupos.Remove(grupo);
+                    OnPropertyChanged(nameof(GruposFiltrados));
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Erro ao excluir grupo: {ex.Message}");
+            }
         }
     }
 }

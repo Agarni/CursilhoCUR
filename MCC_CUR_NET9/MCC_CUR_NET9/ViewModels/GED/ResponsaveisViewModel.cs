@@ -4,6 +4,8 @@ using MCC_CUR_NET9.Models;
 using MCC_CUR_NET9.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using MCC_CUR_NET9.Dados;
+using Microsoft.EntityFrameworkCore;
 
 namespace MCC_CUR_NET9.ViewModels.GED
 {
@@ -94,9 +96,8 @@ namespace MCC_CUR_NET9.ViewModels.GED
             CidadesDisponiveis = _cidadeService.GetCidadesAtivas();
             // Assina eventos de mudança de cidades
             _cidadeService.CidadeChanged += OnCidadeChanged;
-            // Dados de exemplo para teste visual
-            Responsaveis.Add(new Responsavel { Id = 1, Nome = "Maria Silva", Email = "maria@email.com", Telefones = "(11) 99999-0000", Profissao = "Professora", CursilhoId = 0 });
-            Responsaveis.Add(new Responsavel { Id = 2, Nome = "João Souza", Email = "joao@email.com", Telefones = "(21) 98888-1111", Profissao = "Engenheiro", CursilhoId = 1 });
+            // Carrega dados do banco de dados
+            LoadResponsaveisFromDatabase();
             // Inicializa comandos explicitamente
             NovoCommand = new RelayCommand(ExecuteNovo);
             EditarCommand = new RelayCommand<Responsavel?>(ExecuteEditar);
@@ -186,11 +187,12 @@ namespace MCC_CUR_NET9.ViewModels.GED
             }
             else
             {
-                // Novo responsável -> gerar novo ID e adicionar à coleção
-                var novoId = Responsaveis.Count > 0 ? Responsaveis.Max(r => r.Id) + 1 : 1;
-                ResponsavelSelecionado.Id = novoId;
+                // Novo responsável -> adicionar à coleção temporariamente
                 Responsaveis.Add(ResponsavelSelecionado);
             }
+
+            // Salva no banco de dados
+            _ = Task.Run(async () => await SaveResponsavelToDatabaseAsync(ResponsavelSelecionado));
 
             // Atualiza lista filtrada para refletir edição
             OnPropertyChanged(nameof(ResponsaveisFiltrados));
@@ -242,6 +244,9 @@ namespace MCC_CUR_NET9.ViewModels.GED
         {
             if (_pendingDelete != null && Responsaveis.Contains(_pendingDelete))
             {
+                // Remove do banco de dados
+                _ = Task.Run(async () => await DeleteResponsavelFromDatabaseAsync(_pendingDelete.Id));
+                
                 Responsaveis.Remove(_pendingDelete);
             }
 
@@ -251,6 +256,77 @@ namespace MCC_CUR_NET9.ViewModels.GED
             _pendingDelete = null;
             PendingDeleteName = string.Empty;
             ShowDeleteConfirm = false;
+        }
+
+        private async void LoadResponsaveisFromDatabase()
+        {
+            try
+            {
+                using var context = new CursilhoDbContext();
+                
+                var responsaveis = await context.Responsaveis
+                    .Include(r => r.Cursilho)
+                    .Include(r => r.Cidade)
+                    .Include(r => r.Mensagem)
+                    .Include(r => r.Grupo)
+                    .OrderBy(r => r.Nome)
+                    .ToListAsync();
+
+                Responsaveis.Clear();
+                foreach (var responsavel in responsaveis)
+                {
+                    Responsaveis.Add(responsavel);
+                }
+
+                OnPropertyChanged(nameof(ResponsaveisFiltrados));
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Erro ao carregar responsáveis: {ex.Message}");
+            }
+        }
+
+        private async Task SaveResponsavelToDatabaseAsync(Responsavel responsavel)
+        {
+            try
+            {
+                using var context = new CursilhoDbContext();
+                
+                if (responsavel.Id == 0)
+                {
+                    // Novo responsável
+                    context.Responsaveis.Add(responsavel);
+                }
+                else
+                {
+                    // Responsável existente
+                    context.Responsaveis.Update(responsavel);
+                }
+
+                await context.SaveChangesAsync();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Erro ao salvar responsável: {ex.Message}");
+            }
+        }
+
+        private async Task DeleteResponsavelFromDatabaseAsync(int responsavelId)
+        {
+            try
+            {
+                using var context = new CursilhoDbContext();
+                var responsavel = await context.Responsaveis.FindAsync(responsavelId);
+                if (responsavel != null)
+                {
+                    context.Responsaveis.Remove(responsavel);
+                    await context.SaveChangesAsync();
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Erro ao excluir responsável: {ex.Message}");
+            }
         }
     }
 }

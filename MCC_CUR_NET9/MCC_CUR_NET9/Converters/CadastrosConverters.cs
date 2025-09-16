@@ -89,10 +89,12 @@ public class ItemSelectedConverter : IMultiValueConverter
 {
     public object? Convert(IList<object?> values, Type targetType, object? parameter, CultureInfo culture)
     {
-        if (values.Count >= 2 && values[0] != null && values[1] != null)
+        if (values.Count >= 2 && values[0] is not null && values[1] is not null)
         {
-            // Compara se o item atual � igual ao item selecionado
-            bool isSelected = ReferenceEquals(values[0], values[1]) || (values[0] != null && values[0].Equals(values[1]));
+            // Compara se o item atual é igual ao item selecionado
+            var obj1 = values[0];
+            var obj2 = values[1];
+            bool isSelected = ReferenceEquals(obj1, obj2) || (obj1?.Equals(obj2) == true);
             
             if (parameter?.ToString() == "Background")
             {
