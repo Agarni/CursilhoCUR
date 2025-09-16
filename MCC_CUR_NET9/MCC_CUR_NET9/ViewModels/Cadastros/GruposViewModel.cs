@@ -11,6 +11,8 @@ namespace MCC_CUR_NET9.ViewModels.Cadastros
 {
     public partial class GruposViewModel : ObservableObject
     {
+        private readonly AppConfig? appConfig;
+
         [ObservableProperty]
         private ObservableCollection<Grupo> grupos = new();
 
@@ -51,8 +53,27 @@ namespace MCC_CUR_NET9.ViewModels.Cadastros
 
         private Grupo? _pendingDelete;
 
-        public GruposViewModel()
+        public GruposViewModel() : this(null)
         {
+        }
+
+        public GruposViewModel(AppConfig? config)
+        {
+            appConfig = config;
+            
+            // Sincroniza com o cursilho padrão do AppConfig
+            if (appConfig != null)
+            {
+                CursilhoPadrao = appConfig.CursilhoPadrao;
+                appConfig.PropertyChanged += (s, e) =>
+                {
+                    if (e.PropertyName == nameof(appConfig.CursilhoPadrao))
+                    {
+                        CursilhoPadrao = appConfig.CursilhoPadrao;
+                    }
+                };
+            }
+            
             // Carrega dados do banco de dados
             _ = LoadGruposFromDatabaseAsync();
             _ = LoadCursilhosFromDatabaseAsync();
@@ -63,7 +84,10 @@ namespace MCC_CUR_NET9.ViewModels.Cadastros
         {
             SelectedListItem = null;
             IsNovoGrupo = true;
-            GrupoSelecionado = new Grupo();
+            GrupoSelecionado = new Grupo
+            {
+                CursilhoId = CursilhoPadrao?.CursilhoId ?? 0
+            };
         }
 
         [RelayCommand]

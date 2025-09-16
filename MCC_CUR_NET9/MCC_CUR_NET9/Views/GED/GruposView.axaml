@@ -1,6 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:vm="clr-namespace:MCC_CUR_NET9.ViewModels.GED"
+             xmlns:vm="clr-namespace:MCC_CUR_NET9.ViewModels.Cadastros"
              xmlns:models="clr-namespace:MCC_CUR_NET9.Models"
              xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              xmlns:controls="clr-namespace:MCC_CUR_NET9.Controls"

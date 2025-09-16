@@ -70,7 +70,7 @@
                                FontWeight="Bold"
                                Foreground="White"
                                FontFamily="Arial" />
-                    <TextBlock Text="91º Cursilho Feminino - 19 a 21 de Setembro de 2025"
+                    <TextBlock Text="Sistema de Gestão de Cursilhos de Cristandade"
                                FontSize="14"
                                Foreground="#E3F2FD"
                                FontFamily="Arial" />

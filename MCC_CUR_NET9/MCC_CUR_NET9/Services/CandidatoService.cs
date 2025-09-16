@@ -61,9 +61,33 @@ public class CandidatoService : ICandidatoService
     {
         try
         {
+            Debug.WriteLine($"🔍 Iniciando AdicionarCandidatoAsync para: {candidato.Nome}");
+            Debug.WriteLine($"🔍 CandidatoCidadeId: {candidato.CandidatoCidadeId}");
+            Debug.WriteLine($"🔍 PadrinhoCidadeId: {candidato.PadrinhoCidadeId}");
+            Debug.WriteLine($"🔍 CursilhoId: {candidato.CursilhoId}");
+            Debug.WriteLine($"🔍 GrupoId: {candidato.GrupoId}");
+            
             using var context = new CursilhoDbContext();
             
             // Valida que os IDs das entidades relacionadas existem
+            if (candidato.CandidatoCidadeId <= 0)
+            {
+                Debug.WriteLine("✗ CandidatoCidadeId é obrigatório");
+                return false;
+            }
+            
+            if (candidato.PadrinhoCidadeId <= 0)
+            {
+                Debug.WriteLine("✗ PadrinhoCidadeId é obrigatório");
+                return false;
+            }
+            
+            if (candidato.CursilhoId <= 0)
+            {
+                Debug.WriteLine("✗ CursilhoId é obrigatório");
+                return false;
+            }
+            
             if (candidato.CandidatoCidadeId > 0)
             {
                 var cidadeExiste = await context.Cidades.AnyAsync(c => c.CidadeId == candidato.CandidatoCidadeId);
@@ -94,6 +118,24 @@ public class CandidatoService : ICandidatoService
                 }
             }
             
+            // Para GrupoId, se for 0, busca o primeiro grupo do cursilho
+            int grupoId = candidato.GrupoId;
+            if (grupoId <= 0 && candidato.CursilhoId > 0)
+            {
+                var primeiroGrupo = await context.Grupos
+                    .Where(g => g.CursilhoId == candidato.CursilhoId)
+                    .FirstOrDefaultAsync();
+                grupoId = primeiroGrupo?.GrupoId ?? 1;
+                Debug.WriteLine($"⚠️ GrupoId não especificado, usando grupo {grupoId} do cursilho {candidato.CursilhoId}");
+            }
+            else if (grupoId <= 0)
+            {
+                // Se não tem cursilho também, usa o primeiro grupo disponível
+                var primeiroGrupo = await context.Grupos.FirstOrDefaultAsync();
+                grupoId = primeiroGrupo?.GrupoId ?? 1;
+                Debug.WriteLine($"⚠️ GrupoId e CursilhoId não especificados, usando grupo padrão {grupoId}");
+            }
+            
             // Cria um novo candidato apenas com os dados necessários
             var novoCandidato = new Candidato
             {
@@ -116,12 +158,12 @@ public class CandidatoService : ICandidatoService
                 CandidatoCidadeId = candidato.CandidatoCidadeId,
                 PadrinhoCidadeId = candidato.PadrinhoCidadeId,
                 CursilhoId = candidato.CursilhoId,
-                GrupoId = candidato.GrupoId,
+                GrupoId = grupoId,
                 SacramentoBatismo = candidato.SacramentoBatismo,
                 SacramentoEucaristia = candidato.SacramentoEucaristia,
                 SacramentoCrisma = candidato.SacramentoCrisma,
                 SacramentoOrdemMatrimonio = candidato.SacramentoOrdemMatrimonio,
-                Observacoes = candidato.Observacoes
+                Observacoes = candidato.Observacoes ?? string.Empty
             };
             
             context.Candidatos.Add(novoCandidato);
@@ -137,7 +179,12 @@ public class CandidatoService : ICandidatoService
             if (ex.InnerException != null)
             {
                 Debug.WriteLine($"✗ Inner exception: {ex.InnerException.Message}");
+                if (ex.InnerException.InnerException != null)
+                {
+                    Debug.WriteLine($"✗ Inner inner exception: {ex.InnerException.InnerException.Message}");
+                }
             }
+            Debug.WriteLine($"✗ Stack trace: {ex.StackTrace}");
             return false;
         }
     }

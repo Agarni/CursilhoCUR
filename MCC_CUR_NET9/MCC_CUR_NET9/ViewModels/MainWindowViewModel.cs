@@ -16,6 +16,11 @@ public partial class MainWindowViewModel : ObservableObject
 
     [ObservableProperty]
     private Cursilho? cursilhoPadrao;
+
+    partial void OnCursilhoPadraoChanged(Cursilho? value)
+    {
+        Config.CursilhoPadrao = value;
+    }
     public class GedNavigationItem
     {
         public required string Icon { get; init; }
@@ -62,16 +67,66 @@ public partial class MainWindowViewModel : ObservableObject
             }
         };
 
+        // Carrega cursilhos e define o padrão de forma assíncrona
+        _ = InitializeAsync();
+
+        SelectedGedNavigationItem = GedNavigationItems.FirstOrDefault();
+    }
+
+    private async Task InitializeAsync()
+    {
         // Popula a lista de cursilhos cadastrados do banco de dados
-        LoadCursilhosFromDatabase();
+        await LoadCursilhosFromDatabase();
 
         // Define automaticamente o primeiro cursilho como padrão se nenhum estiver definido
         if (CursilhoPadrao == null && Cursilhos.Count > 0)
         {
             CursilhoPadrao = Cursilhos.FirstOrDefault();
+            System.Diagnostics.Debug.WriteLine($"MainWindowViewModel: CursilhoPadrao definido como: {CursilhoPadrao?.DescricaoCursilho}");
         }
+        else if (Cursilhos.Count == 0)
+        {
+            // Se não há cursilhos, cria um padrão
+            await CriarCursilhoPadraoAsync();
+        }
+    }
 
-        SelectedGedNavigationItem = GedNavigationItems.FirstOrDefault();
+    private async Task CriarCursilhoPadraoAsync()
+    {
+        try
+        {
+            using var context = new CursilhoDbContext();
+            
+            // Busca a primeira cidade para associar ao cursilho
+            var primeiraCidade = await context.Cidades.FirstOrDefaultAsync();
+            if (primeiraCidade == null)
+            {
+                System.Diagnostics.Debug.WriteLine("MainWindowViewModel: Não há cidades para criar cursilho padrão");
+                return;
+            }
+
+            var cursilhoPadrao = new Cursilho
+            {
+                DescricaoCursilho = "Cursilho Padrão",
+                TemaCursilho = "Conhecendo Jesus Cristo",
+                LemaCursilho = "Com Cristo, tudo é possível!",
+                DataInicioCUR = DateTime.Now.Date,
+                DataFimCUR = DateTime.Now.Date.AddDays(2),
+                CidadeId = primeiraCidade.CidadeId
+            };
+
+            context.Cursilhos.Add(cursilhoPadrao);
+            await context.SaveChangesAsync();
+
+            Cursilhos.Add(cursilhoPadrao);
+            CursilhoPadrao = cursilhoPadrao;
+            
+            System.Diagnostics.Debug.WriteLine($"MainWindowViewModel: Cursilho padrão criado: {cursilhoPadrao.DescricaoCursilho}");
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"MainWindowViewModel: Erro ao criar cursilho padrão: {ex.Message}");
+        }
     }
 
     partial void OnSelectedGedNavigationItemChanged(GedNavigationItem? value)
@@ -79,7 +134,7 @@ public partial class MainWindowViewModel : ObservableObject
         value?.Execute();
     }
 
-    private async void LoadCursilhosFromDatabase()
+    private async Task LoadCursilhosFromDatabase()
     {
         try
         {
@@ -94,6 +149,8 @@ public partial class MainWindowViewModel : ObservableObject
             {
                 Cursilhos.Add(cursilho);
             }
+            
+            System.Diagnostics.Debug.WriteLine($"MainWindowViewModel: Carregados {cursilhos.Count} cursilhos do banco");
         }
         catch (Exception ex)
         {

@@ -207,25 +207,43 @@ public partial class CadastrosViewModel : ObservableObject
     [RelayCommand]
     private void NovoCursilhista()
     {
+        Debug.WriteLine("🔍 Comando NovoCursilhista executado");
+        Debug.WriteLine($"🔍 AppConfig: {(appConfig != null ? "não null" : "NULL")}");
+        Debug.WriteLine($"🔍 appConfig.CursilhoPadrao: {(appConfig?.CursilhoPadrao != null ? appConfig.CursilhoPadrao.DescricaoCursilho : "NULL")}");
+        Debug.WriteLine($"🔍 _cursilhoPadrao: {(_cursilhoPadrao != null ? _cursilhoPadrao.DescricaoCursilho : "NULL")}");
+        Debug.WriteLine($"🔍 CursilhoPadrao (propriedade): {(CursilhoPadrao != null ? CursilhoPadrao.DescricaoCursilho : "NULL")}");
+        
         var primeiraCidade = Cidades.FirstOrDefault();
+        if (primeiraCidade == null)
+        {
+            Debug.WriteLine("✗ Não há cidades disponíveis para criar cursilhista");
+            return;
+        }
+
+        if (CursilhoPadrao == null)
+        {
+            Debug.WriteLine("✗ Não há cursilho padrão definido");
+            return;
+        }
+
         CursilhistaParaEdicao = new Candidato
         {
             SexoPessoa = Sexo.Masculino,
             EstadoCivil = EstadoCivil.Solteiro,
             Escolaridade = NivelEscolaridade.NaoInformado,
             DataNascimento = DateTime.Now.AddYears(-18),
-            CandidatoCidade = primeiraCidade ?? new Cidade(),
-            CandidatoCidadeId = primeiraCidade?.CidadeId ?? 0,
-            PadrinhoCidade = primeiraCidade ?? new Cidade(),
-            PadrinhoCidadeId = primeiraCidade?.CidadeId ?? 0,
-            CursilhoId = CursilhoPadrao?.CursilhoId ?? 0,
-            GrupoId = 0 // Será definido posteriormente se necessário
+            CandidatoCidade = primeiraCidade,
+            CandidatoCidadeId = primeiraCidade.CidadeId,
+            PadrinhoCidade = primeiraCidade,
+            PadrinhoCidadeId = primeiraCidade.CidadeId,
+            CursilhoId = CursilhoPadrao.CursilhoId,
+            GrupoId = 0 // Será definido automaticamente pelo serviço
         };
         DataNascimentoParaEdicao = new DateTimeOffset(CursilhistaParaEdicao.DataNascimento);
         TituloPopupCursilhista = "Novo Cursilhista";
         IsVisualizandoCursilhista = false;
         IsPopupCursilhistaVisible = true;
-        Debug.WriteLine("✓ Abrindo formulário para novo cursilhista");
+        Debug.WriteLine($"✓ Abrindo formulário para novo cursilhista - CidadeId: {primeiraCidade.CidadeId}, CursilhoId: {CursilhoPadrao.CursilhoId}");
     }
 
     [RelayCommand]
@@ -326,6 +344,30 @@ public partial class CadastrosViewModel : ObservableObject
             {
                 CursilhistaParaEdicao.PadrinhoCidadeId = CursilhistaParaEdicao.PadrinhoCidade.CidadeId;
             }
+
+            // Validações básicas antes de enviar
+            if (CursilhistaParaEdicao.CandidatoCidadeId <= 0)
+            {
+                Debug.WriteLine("✗ Cidade do candidato é obrigatória");
+                return;
+            }
+            
+            if (CursilhistaParaEdicao.PadrinhoCidadeId <= 0)
+            {
+                Debug.WriteLine("✗ Cidade do padrinho é obrigatória");
+                return;
+            }
+            
+            if (CursilhistaParaEdicao.CursilhoId <= 0)
+            {
+                Debug.WriteLine("✗ Cursilho é obrigatório");
+                return;
+            }
+
+            Debug.WriteLine($"🔍 Salvando cursilhista: {CursilhistaParaEdicao.Nome}");
+            Debug.WriteLine($"🔍 CandidatoCidadeId: {CursilhistaParaEdicao.CandidatoCidadeId}");
+            Debug.WriteLine($"🔍 PadrinhoCidadeId: {CursilhistaParaEdicao.PadrinhoCidadeId}");
+            Debug.WriteLine($"🔍 CursilhoId: {CursilhistaParaEdicao.CursilhoId}");
 
             bool sucesso;
             if (CursilhistaParaEdicao.Id == 0)
