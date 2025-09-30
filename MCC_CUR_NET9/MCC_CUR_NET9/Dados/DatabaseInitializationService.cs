@@ -24,21 +24,7 @@ public class DatabaseInitializationService
         // Carga inicial de Cidades
         if (!await context.Cidades.AnyAsync())
         {
-            var cidades = new[]
-            {
-                new Cidade { NomeCidade = "São Paulo", CidadeAtiva = true },
-                new Cidade { NomeCidade = "Rio de Janeiro", CidadeAtiva = true },
-                new Cidade { NomeCidade = "Belo Horizonte", CidadeAtiva = true },
-                new Cidade { NomeCidade = "Salvador", CidadeAtiva = true },
-                new Cidade { NomeCidade = "Brasília", CidadeAtiva = true },
-                new Cidade { NomeCidade = "Fortaleza", CidadeAtiva = true },
-                new Cidade { NomeCidade = "Recife", CidadeAtiva = true },
-                new Cidade { NomeCidade = "Porto Alegre", CidadeAtiva = true },
-                new Cidade { NomeCidade = "Curitiba", CidadeAtiva = true },
-                new Cidade { NomeCidade = "Goiânia", CidadeAtiva = true }
-            };
-
-            await context.Cidades.AddRangeAsync(cidades);
+            await context.Cidades.AddAsync(new Cidade { NomeCidade = "Jaboticabal", CidadeAtiva = true });
             await context.SaveChangesAsync();
         }
 
@@ -47,27 +33,27 @@ public class DatabaseInitializationService
         {
             var mensagens = new[]
             {
-                new Mensagem { NomeMensagem = "Ideais", EhMeditacao = false, MensagemAtiva = true },
-                new Mensagem { NomeMensagem = "Piedade", EhMeditacao = false, MensagemAtiva = true },
-                new Mensagem { NomeMensagem = "Estudo", EhMeditacao = false, MensagemAtiva = true },
-                new Mensagem { NomeMensagem = "Ação", EhMeditacao = false, MensagemAtiva = true },
-                new Mensagem { NomeMensagem = "Dirigentes", EhMeditacao = false, MensagemAtiva = true },
-                new Mensagem { NomeMensagem = "Ambiente", EhMeditacao = false, MensagemAtiva = true },
-                new Mensagem { NomeMensagem = "Cristão em seu Ambiente", EhMeditacao = false, MensagemAtiva = true },
-                new Mensagem { NomeMensagem = "Vida em Graça", EhMeditacao = false, MensagemAtiva = true },
+                new Mensagem { NomeMensagem = "Inicial", EhMeditacao = false, MensagemAtiva = true },
+                new Mensagem { NomeMensagem = "O Sentido da Vida", EhMeditacao = false, MensagemAtiva = true },
+                new Mensagem { NomeMensagem = "A Graça", EhMeditacao = false, MensagemAtiva = true },
+                new Mensagem { NomeMensagem = "Jesus Cristo, Homem e Deus Libertador", EhMeditacao = false, MensagemAtiva = true },
+                new Mensagem { NomeMensagem = "A Graça", EhMeditacao = false, MensagemAtiva = true },
                 new Mensagem { NomeMensagem = "Sacramentos", EhMeditacao = false, MensagemAtiva = true },
-                new Mensagem { NomeMensagem = "Figura de Cristo", EhMeditacao = false, MensagemAtiva = true },
-                new Mensagem { NomeMensagem = "Apostolado Seglar", EhMeditacao = false, MensagemAtiva = true },
-                new Mensagem { NomeMensagem = "Cristão em Comunidade", EhMeditacao = false, MensagemAtiva = true },
-                new Mensagem { NomeMensagem = "Hora Santa", EhMeditacao = false, MensagemAtiva = true },
-                new Mensagem { NomeMensagem = "Clausura", EhMeditacao = false, MensagemAtiva = true },
-                new Mensagem { NomeMensagem = "Quarta Dia", EhMeditacao = false, MensagemAtiva = true },
+                new Mensagem { NomeMensagem = "Sacaramento do Matrimônio", EhMeditacao = false, MensagemAtiva = true },
+                new Mensagem { NomeMensagem = "O Cristão Comprometido", EhMeditacao = false, MensagemAtiva = true },
+                new Mensagem { NomeMensagem = "Explicação do Método", EhMeditacao = false, MensagemAtiva = true },
+                new Mensagem { NomeMensagem = "Levantamento do Ver", EhMeditacao = false, MensagemAtiva = true },
+                new Mensagem { NomeMensagem = "Levantamento do Discernir", EhMeditacao = false, MensagemAtiva = true },
+                new Mensagem { NomeMensagem = "Levantamento do Agir", EhMeditacao = false, MensagemAtiva = true },
+                new Mensagem { NomeMensagem = "Esperança", EhMeditacao = false, MensagemAtiva = true },
                 
                 // Meditações
-                new Mensagem { NomeMensagem = "Três Olhadas de Cristo", EhMeditacao = true, MensagemAtiva = true },
-                new Mensagem { NomeMensagem = "Pecado", EhMeditacao = true, MensagemAtiva = true },
-                new Mensagem { NomeMensagem = "Prodigal", EhMeditacao = true, MensagemAtiva = true },
-                new Mensagem { NomeMensagem = "Obstacles to Grace", EhMeditacao = true, MensagemAtiva = true }
+                new Mensagem { NomeMensagem = "Um olhar sobre si mesmo", EhMeditacao = true, MensagemAtiva = true },
+                new Mensagem { NomeMensagem = "Um Pai rico em misericórdia", EhMeditacao = true, MensagemAtiva = true },
+                new Mensagem { NomeMensagem = "Os Encontros com Cristo", EhMeditacao = true, MensagemAtiva = true },
+                new Mensagem { NomeMensagem = "Maria: Mãe de Deus e da Igreja", EhMeditacao = true, MensagemAtiva = true },
+                new Mensagem { NomeMensagem = "Oração", EhMeditacao = true, MensagemAtiva = true },
+                new Mensagem { NomeMensagem = "A Semeadura e a Ceia do Senhor", EhMeditacao = true, MensagemAtiva = true },
             };
 
             await context.Mensagens.AddRangeAsync(mensagens);
@@ -84,31 +70,13 @@ public class DatabaseInitializationService
             {
                 new Cursilho
                 {
-                    DescricaoCursilho = "91º Cursilho Feminino",
-                    TemaCursilho = "Perseverança na Fé",
-                    LemaCursilho = "Com Jesus, sempre em frente!",
-                    DataInicioCUR = new DateTime(2024, 3, 15),
-                    DataFimCUR = new DateTime(2024, 3, 17),
+                    DescricaoCursilho = "Cursilho",
+                    TemaCursilho = "Peregrinos da Esperança",
+                    LemaCursilho = "Alegrai-vos sempre no Senhor",
+                    DataInicioCUR = DateTime.Now.AddMonths(1).AddDays(-2),
+                    DataFimCUR = DateTime.Now.AddMonths(1),
                     CidadeId = primeiraCidade.CidadeId
                 },
-                new Cursilho
-                {
-                    DescricaoCursilho = "90º Cursilho Masculino",
-                    TemaCursilho = "Coragem para Testemunhar",
-                    LemaCursilho = "Sede corajosos na fé!",
-                    DataInicioCUR = new DateTime(2024, 4, 5),
-                    DataFimCUR = new DateTime(2024, 4, 7),
-                    CidadeId = primeiraCidade.CidadeId
-                },
-                new Cursilho
-                {
-                    DescricaoCursilho = "92º Cursilho Feminino",
-                    TemaCursilho = "Unidos na Esperança",
-                    LemaCursilho = "Esperança que não decepciona!",
-                    DataInicioCUR = new DateTime(2024, 9, 15),
-                    DataFimCUR = new DateTime(2024, 9, 17),
-                    CidadeId = primeiraCidade.CidadeId
-                }
             };
 
             await context.Cursilhos.AddRangeAsync(cursilhos);

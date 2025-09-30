@@ -642,7 +642,7 @@
                                         Content="Cidade Ativa"
                                         FontFamily="Arial"
                                         FontSize="15"
-                                        IsChecked="{Binding CidadeParaEdicao.CidadeAtiva, Converter={x:Static converters:BooleanConverters.IntToBool}}"
+                                        IsChecked="{Binding CidadeParaEdicao.CidadeAtiva}"
                                         IsEnabled="{Binding !IsVisualizandoCidade}" />
                                 </StackPanel>
                             </StackPanel>

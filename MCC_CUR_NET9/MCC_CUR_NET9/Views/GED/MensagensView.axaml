@@ -1,121 +1,124 @@
-<UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:vm="using:MCC_CUR_NET9.ViewModels.GED"
-             xmlns:models="using:MCC_CUR_NET9.Models"
-             xmlns:conv="clr-namespace:MCC_CUR_NET9.Converters"
-             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
-             xmlns:controls="clr-namespace:MCC_CUR_NET9.Controls"
-             x:Class="MCC_CUR_NET9.Views.GED.MensagensView">
+<UserControl
+  x:Class="MCC_CUR_NET9.Views.GED.MensagensView"
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:controls="clr-namespace:MCC_CUR_NET9.Controls"
+  xmlns:conv="clr-namespace:MCC_CUR_NET9.Converters"
+  xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+  xmlns:models="using:MCC_CUR_NET9.Models"
+  xmlns:vm="using:MCC_CUR_NET9.ViewModels.GED">
 
   <UserControl.Resources>
-    <conv:BoolToStringConverter x:Key="BoolToStringConverter"/>
-    <conv:BoolToIconConverter x:Key="BoolToIconConverter"/>
+    <conv:BoolToStringConverter x:Key="BoolToStringConverter" />
+    <conv:BoolToIconConverter x:Key="BoolToIconConverter" />
   </UserControl.Resources>
 
   <Grid>
-    <!-- Layout principal com o CustomCard -->
+    <!--  Layout principal com o CustomCard  -->
     <controls:CustomCard
-      Margin="18"
-      BorderThickness="2"
-      BoxShadow="0 4 16 0 #40000000">
-      
-      <!-- Header do Card -->
+      Padding="0"
+      BorderBrush="#909ca8ff"
+      BorderThickness="0.5"
+      ContentBackground="#FFFFFF"
+      CornerRadius="12"
+      FooterBackground="#F8F9FA"
+      HasShadow="True"
+      HeaderBackground="#2196F3">
+
+      <!--  Header do Card  -->
       <controls:CustomCard.Header>
-        <Grid Margin="20,20,20,0">
-          <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto"/>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="Auto"/>
-          </Grid.ColumnDefinitions>
-          
-          <StackPanel Grid.Column="0" Orientation="Horizontal">
-            <materialIcons:MaterialIcon Kind="MessageText" Margin="0,0,10,0" Width="24" Height="24" Foreground="#1976D2"/>
-            <TextBlock Text="Mensagens" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" Foreground="#1976D2"/>
-          </StackPanel>
-          
-          <Button Grid.Column="2" 
-                  Command="{Binding NovoCommand}"
-                  Classes="success"
-                  VerticalAlignment="Center"
-                  Margin="10,0,0,0">
-            <StackPanel Orientation="Horizontal">
-              <materialIcons:MaterialIcon Kind="Plus" Margin="0,0,5,0" Width="16" Height="16"/>
-              <TextBlock Text="Nova Mensagem"/>
-            </StackPanel>
-          </Button>
-        </Grid>
+        <TextBlock
+          VerticalAlignment="Center"
+          FontSize="20"
+          FontWeight="Bold"
+          Foreground="White"
+          Text="Cadastro de Mensagens/Meditações" />
       </controls:CustomCard.Header>
 
-      <!-- Content do Card -->
+      <!--  Content do Card  -->
       <controls:CustomCard.Content>
         <Grid Margin="20,0,20,20">
           <ScrollViewer>
             <ItemsControl ItemsSource="{Binding Mensagens}">
               <ItemsControl.ItemTemplate>
                 <DataTemplate DataType="models:Mensagem">
-                  <Border Margin="0,5" 
-                          Padding="15" 
-                          Background="White" 
-                          BorderBrush="#E0E0E0" 
-                          BorderThickness="1" 
-                          CornerRadius="8"
-                          Classes.selected="{Binding $parent[UserControl].DataContext.SelectedListItem, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={Binding}}">
-                    
+                  <Border
+                    Margin="0,5"
+                    Padding="15"
+                    Background="White"
+                    BorderBrush="#E0E0E0"
+                    BorderThickness="1"
+                    Classes.selected="{Binding $parent[UserControl].DataContext.SelectedListItem, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={Binding}}"
+                    CornerRadius="8">
+
                     <Grid>
                       <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
                       </Grid.ColumnDefinitions>
-                      
-                      <materialIcons:MaterialIcon Grid.Column="0" 
-                              Kind="{Binding EhMeditacao, Converter={StaticResource BoolToIconConverter}}" 
-                              Width="20" 
-                              Height="20"
-                              Foreground="#757575" 
-                              VerticalAlignment="Center" 
-                              Margin="0,0,15,0"/>
-                      
+
+                      <materialIcons:MaterialIcon
+                        Grid.Column="0"
+                        Width="20"
+                        Height="20"
+                        Margin="0,0,15,0"
+                        VerticalAlignment="Center"
+                        Foreground="#757575"
+                        Kind="{Binding EhMeditacao, Converter={StaticResource BoolToIconConverter}}" />
+
                       <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                        <TextBlock Text="{Binding NomeMensagem}" 
-                                   FontWeight="SemiBold" 
-                                   FontSize="14" 
-                                   Foreground="#212121"/>
+                        <TextBlock
+                          FontSize="14"
+                          FontWeight="SemiBold"
+                          Foreground="#212121"
+                          Text="{Binding NomeMensagem}" />
                         <StackPanel Orientation="Horizontal" Spacing="10">
-                          <TextBlock Text="{Binding EhMeditacao, Converter={StaticResource BoolToStringConverter}, ConverterParameter='Meditação|Palestra'}" 
-                                     FontSize="12" 
-                                     Foreground="#757575"/>
-                          <TextBlock Text="•" FontSize="12" Foreground="#757575"/>
-                          <TextBlock Text="{Binding MensagemAtiva, Converter={StaticResource BoolToStringConverter}, ConverterParameter='Ativa|Inativa'}" 
-                                     FontSize="12" 
-                                     Foreground="{Binding MensagemAtiva, Converter={StaticResource BoolToStringConverter}, ConverterParameter='#4CAF50|#F44336'}"/>
+                          <TextBlock
+                            FontSize="12"
+                            Foreground="#757575"
+                            Text="{Binding EhMeditacao, Converter={StaticResource BoolToStringConverter}, ConverterParameter='Meditação|Mensagem'}" />
+                          <TextBlock
+                            FontSize="12"
+                            Foreground="#757575"
+                            Text="•" />
+                          <TextBlock
+                            FontSize="12"
+                            Foreground="{Binding MensagemAtiva, Converter={StaticResource BoolToStringConverter}, ConverterParameter='#4CAF50|#F44336'}"
+                            Text="{Binding MensagemAtiva, Converter={StaticResource BoolToStringConverter}, ConverterParameter='Ativa|Inativa'}" />
                         </StackPanel>
                       </StackPanel>
-                      
-                      <!-- Status visual -->
-                      <Border Grid.Column="2"
-                              Background="{Binding MensagemAtiva, Converter={StaticResource BoolToStringConverter}, ConverterParameter='#4CAF50|#F44336'}"
-                              Width="8"
-                              Height="8"
-                              CornerRadius="4"
-                              VerticalAlignment="Center"
-                              Margin="0,0,15,0"/>
-                      
-                      <Button Grid.Column="3" 
-                              Command="{Binding $parent[UserControl].DataContext.EditarCommand}"
-                              CommandParameter="{Binding}"
-                              Classes="tertiary"
-                              Margin="0,0,10,0">
-                        <materialIcons:MaterialIcon Kind="Pencil" Width="16" Height="16"/>
+
+                      <!--  Status visual  -->
+                      <Border
+                        Grid.Column="2"
+                        Width="8"
+                        Height="8"
+                        Margin="0,0,15,0"
+                        VerticalAlignment="Center"
+                        Background="{Binding MensagemAtiva, Converter={StaticResource BoolToStringConverter}, ConverterParameter='#4CAF50|#F44336'}"
+                        CornerRadius="4" />
+
+                      <Button
+                        Grid.Column="3"
+                        Margin="0,0,10,0"
+                        Classes="AcrylicBlue"
+                        Command="{Binding $parent[UserControl].DataContext.EditarCommand}"
+                        CommandParameter="{Binding}">
+                        Editar
                       </Button>
-                      
-                      <Button Grid.Column="4" 
-                              Command="{Binding $parent[UserControl].DataContext.ExcluirCommand}"
-                              CommandParameter="{Binding}"
-                              Classes="danger">
-                        <materialIcons:MaterialIcon Kind="Delete" Width="16" Height="16"/>
+
+                      <Button
+                        Grid.Column="4"
+                        Classes="liquidglass"
+                        Command="{Binding $parent[UserControl].DataContext.ExcluirCommand}"
+                        CommandParameter="{Binding}">
+                        <materialIcons:MaterialIcon
+                                Width="20"
+                                Height="20"
+                                Kind="TrashCanOutline" />
                       </Button>
                     </Grid>
                   </Border>
@@ -125,151 +128,231 @@
           </ScrollViewer>
         </Grid>
       </controls:CustomCard.Content>
+
+      <!--  Footer  -->
+      <controls:CustomCard.Footer>
+        <Button
+          Width="300"
+          HorizontalAlignment="Center"
+          Classes="AcrylicBlue"
+          Command="{Binding NovoCommand}">
+          <StackPanel
+            HorizontalAlignment="Center"
+            Orientation="Horizontal"
+            Spacing="6">
+            <materialIcons:MaterialIcon
+              Width="30"
+              Height="30"
+              Kind="MessagePlus" />
+            <TextBlock VerticalAlignment="Center" Text="Nova Mensagem/meditação" />
+          </StackPanel>
+        </Button>
+      </controls:CustomCard.Footer>
     </controls:CustomCard>
 
-    <!-- Popup de Edição/Inclusão -->
-    <Border IsVisible="{Binding MensagemSelecionada, Converter={x:Static ObjectConverters.IsNotNull}}"
-            Background="#80000000"
-            ZIndex="1000">
-      
-      <controls:CustomCard 
+    <!--  Popup de Edição/Inclusão  -->
+    <Border
+      Background="#80000000"
+      IsVisible="{Binding MensagemSelecionada, Converter={x:Static ObjectConverters.IsNotNull}}"
+      ZIndex="1000">
+
+      <controls:CustomCard
         Width="500"
         HorizontalAlignment="Center"
         VerticalAlignment="Center"
         BorderThickness="2"
         BoxShadow="0 8 32 0 #60000000">
-        
+
         <controls:CustomCard.Header>
           <Grid Margin="20,20,20,0">
             <StackPanel Orientation="Horizontal">
-              <materialIcons:MaterialIcon Kind="MessageText" Margin="0,0,10,0" Width="20" Height="20" Foreground="#1976D2"/>
-              <TextBlock Text="{Binding IsNovaMensagem, Converter={StaticResource BoolToStringConverter}, ConverterParameter='Nova Mensagem|Editar Mensagem'}" 
-                         FontSize="16" FontWeight="Bold" VerticalAlignment="Center" Foreground="#1976D2"/>
+              <materialIcons:MaterialIcon
+                Width="20"
+                Height="20"
+                Margin="0,0,10,0"
+                Foreground="#1976D2"
+                Kind="MessageText" />
+              <TextBlock
+                VerticalAlignment="Center"
+                FontSize="16"
+                FontWeight="Bold"
+                Foreground="#1976D2"
+                Text="{Binding IsNovaMensagem, Converter={StaticResource BoolToStringConverter}, ConverterParameter='Nova Mensagem|Editar Mensagem'}" />
             </StackPanel>
           </Grid>
         </controls:CustomCard.Header>
 
         <controls:CustomCard.Content>
           <StackPanel Margin="20,0,20,20" Spacing="15">
-            
-            <!-- Nome da Mensagem -->
+
+            <!--  Nome da Mensagem  -->
             <StackPanel>
-              <TextBlock Text="Nome da Mensagem *" FontWeight="SemiBold" Margin="0,0,0,5" Foreground="#424242"/>
-              <TextBox Text="{Binding MensagemSelecionada.NomeMensagem}" 
-                       Watermark="Digite o nome da mensagem"
-                       Classes="modern"/>
+              <TextBlock
+                Margin="0,0,0,5"
+                FontWeight="SemiBold"
+                Foreground="#424242"
+                Text="Nome da Mensagem *" />
+              <TextBox
+                Classes="modern"
+                Text="{Binding MensagemSelecionada.NomeMensagem}"
+                Watermark="Digite o nome da mensagem" />
             </StackPanel>
 
-            <!-- Configurações -->
+            <!--  Configurações  -->
             <StackPanel Spacing="10">
-              <TextBlock Text="Configurações" FontWeight="SemiBold" Foreground="#424242"/>
-              
-              <CheckBox IsChecked="{Binding MensagemSelecionada.EhMeditacao}"
-                        Content="É uma meditação"
-                        Margin="10,0,0,0"/>
-              
-              <CheckBox IsChecked="{Binding MensagemSelecionada.MensagemAtiva}"
-                        Content="Mensagem ativa"
-                        Margin="10,0,0,0"/>
+              <TextBlock
+                FontWeight="SemiBold"
+                Foreground="#424242"
+                Text="Configurações" />
+
+              <CheckBox
+                Margin="10,0,0,0"
+                Content="É uma meditação"
+                IsChecked="{Binding MensagemSelecionada.EhMeditacao}" />
+
+              <CheckBox
+                Margin="10,0,0,0"
+                Content="Mensagem ativa"
+                IsChecked="{Binding MensagemSelecionada.MensagemAtiva}" />
             </StackPanel>
 
           </StackPanel>
         </controls:CustomCard.Content>
 
         <controls:CustomCard.Footer>
-          <StackPanel Orientation="Horizontal" 
-                      HorizontalAlignment="Right" 
-                      Spacing="10" 
-                      Margin="20,0,20,20">
-            <Button Content="Cancelar" 
-                    Command="{Binding CancelarCommand}"
-                    Classes="tertiary"/>
-            <Button Content="Salvar" 
-                    Command="{Binding SalvarCommand}"
-                    Classes="primary"/>
+          <StackPanel
+            Margin="20,0,20,20"
+            HorizontalAlignment="Right"
+            Orientation="Horizontal"
+            Spacing="10">
+            <Button
+              Classes="tertiary"
+              Command="{Binding CancelarCommand}"
+              Content="Cancelar" />
+            <Button
+              Classes="primary"
+              Command="{Binding SalvarCommand}"
+              Content="Salvar" />
           </StackPanel>
         </controls:CustomCard.Footer>
       </controls:CustomCard>
     </Border>
 
-    <!-- Popup de Confirmação de Exclusão -->
-    <Border IsVisible="{Binding ShowDeleteConfirm}"
-            Background="#80000000"
-            ZIndex="1001">
-      
-      <controls:CustomCard 
+    <!--  Popup de Confirmação de Exclusão  -->
+    <Border
+      Background="#80000000"
+      IsVisible="{Binding ShowDeleteConfirm}"
+      ZIndex="1001">
+
+      <controls:CustomCard
         Width="400"
         HorizontalAlignment="Center"
         VerticalAlignment="Center"
         BorderThickness="2"
         BoxShadow="0 8 32 0 #60000000">
-        
+
         <controls:CustomCard.Header>
           <Grid Margin="20,20,20,0">
             <StackPanel Orientation="Horizontal">
-              <materialIcons:MaterialIcon Kind="Alert" Margin="0,0,10,0" Width="20" Height="20" Foreground="#F44336"/>
-              <TextBlock Text="Confirmar Exclusão" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" Foreground="#F44336"/>
+              <materialIcons:MaterialIcon
+                Width="20"
+                Height="20"
+                Margin="0,0,10,0"
+                Foreground="#F44336"
+                Kind="Alert" />
+              <TextBlock
+                VerticalAlignment="Center"
+                FontSize="16"
+                FontWeight="Bold"
+                Foreground="#F44336"
+                Text="Confirmar Exclusão" />
             </StackPanel>
           </Grid>
         </controls:CustomCard.Header>
 
         <controls:CustomCard.Content>
           <StackPanel Margin="20,0,20,20" Spacing="10">
-            <TextBlock Text="Deseja realmente excluir a mensagem:" FontSize="14" Foreground="#424242"/>
-            <TextBlock Text="{Binding PendingDeleteName}" FontWeight="Bold" FontSize="14" Foreground="#212121"/>
+            <TextBlock
+              FontSize="14"
+              Foreground="#424242"
+              Text="Deseja realmente excluir a mensagem:" />
+            <TextBlock
+              FontSize="14"
+              FontWeight="Bold"
+              Foreground="#212121"
+              Text="{Binding PendingDeleteName}" />
           </StackPanel>
         </controls:CustomCard.Content>
 
         <controls:CustomCard.Footer>
-          <StackPanel Orientation="Horizontal" 
-                      HorizontalAlignment="Right" 
-                      Spacing="10" 
-                      Margin="20,0,20,20">
-            <Button Content="Cancelar" 
-                    Command="{Binding CancelarCommand}"
-                    Classes="tertiary"/>
-            <Button Content="Excluir" 
-                    Command="{Binding ConfirmDeleteCommand}"
-                    Classes="danger"/>
+          <StackPanel
+            Margin="20,0,20,20"
+            HorizontalAlignment="Right"
+            Orientation="Horizontal"
+            Spacing="10">
+            <Button
+              Classes="tertiary"
+              Command="{Binding CancelarCommand}"
+              Content="Cancelar" />
+            <Button
+              Classes="danger"
+              Command="{Binding ConfirmDeleteCommand}"
+              Content="Excluir" />
           </StackPanel>
         </controls:CustomCard.Footer>
       </controls:CustomCard>
     </Border>
 
-    <!-- Popup de Exclusão Bloqueada -->
-    <Border IsVisible="{Binding ShowDeleteBlocked}"
-            Background="#80000000"
-            ZIndex="1002">
-      
-      <controls:CustomCard 
+    <!--  Popup de Exclusão Bloqueada  -->
+    <Border
+      Background="#80000000"
+      IsVisible="{Binding ShowDeleteBlocked}"
+      ZIndex="1002">
+
+      <controls:CustomCard
         Width="400"
         HorizontalAlignment="Center"
         VerticalAlignment="Center"
         BorderThickness="2"
         BoxShadow="0 8 32 0 #60000000">
-        
+
         <controls:CustomCard.Header>
           <Grid Margin="20,20,20,0">
             <StackPanel Orientation="Horizontal">
-              <materialIcons:MaterialIcon Kind="HelpCircle" Margin="0,0,10,0" Width="20" Height="20" Foreground="#FF9800"/>
-              <TextBlock Text="Exclusão Impedida" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" Foreground="#FF9800"/>
+              <materialIcons:MaterialIcon
+                Width="20"
+                Height="20"
+                Margin="0,0,10,0"
+                Foreground="#FF9800"
+                Kind="HelpCircle" />
+              <TextBlock
+                VerticalAlignment="Center"
+                FontSize="16"
+                FontWeight="Bold"
+                Foreground="#FF9800"
+                Text="Exclusão Impedida" />
             </StackPanel>
           </Grid>
         </controls:CustomCard.Header>
 
         <controls:CustomCard.Content>
           <StackPanel Margin="20,0,20,20" Spacing="10">
-            <TextBlock Text="{Binding DeleteBlockedMessage}" FontSize="14" Foreground="#424242"/>
+            <TextBlock
+              FontSize="14"
+              Foreground="#424242"
+              Text="{Binding DeleteBlockedMessage}" />
           </StackPanel>
         </controls:CustomCard.Content>
 
         <controls:CustomCard.Footer>
-          <StackPanel Orientation="Horizontal" 
-                      HorizontalAlignment="Right" 
-                      Margin="20,0,20,20">
-            <Button Content="Entendi" 
-                    Command="{Binding CancelarCommand}"
-                    Classes="primary"/>
+          <StackPanel
+            Margin="20,0,20,20"
+            HorizontalAlignment="Right"
+            Orientation="Horizontal">
+            <Button
+              Classes="primary"
+              Command="{Binding CancelarCommand}"
+              Content="Entendi" />
           </StackPanel>
         </controls:CustomCard.Footer>
       </controls:CustomCard>
