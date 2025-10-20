@@ -1,5 +1,6 @@
 <UserControl
     x:Class="MCC_CUR_NET9.Views.GED.ResponsaveisView"
+    xmlns:views="using:MCC_CUR_NET9.Views"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:conv="clr-namespace:MCC_CUR_NET9.Converters"
@@ -179,7 +180,7 @@
                                     </Grid>
                                     
                                     <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
-                                        <DatePicker Grid.Column="0" SelectedDate="{Binding ResponsavelSelecionado.DataNascimento, Mode=TwoWay}" />
+                                        <controls:DateTimePicker Grid.Column="0" SelectedDate="{Binding ResponsavelSelecionado.DataNascimento, Mode=TwoWay}" />
                                         <ComboBox Grid.Column="1" SelectedItem="{Binding ResponsavelSelecionado.SexoPessoa, Mode=TwoWay}" ItemsSource="{Binding SexoOptions}" PlaceholderText="Sexo" />
                                         <ComboBox Grid.Column="2" SelectedItem="{Binding ResponsavelSelecionado.EstadoCivil, Mode=TwoWay}" ItemsSource="{Binding EstadoCivilOptions}" PlaceholderText="Estado civil" />
                                     </Grid>

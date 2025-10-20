@@ -3,6 +3,7 @@
         xmlns:views="using:MCC_CUR_NET9.Views"
         xmlns:vm="clr-namespace:MCC_CUR_NET9.ViewModels"
         xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia" 
+        xmlns:controls="using:MCC_CUR_NET9.Controls"
         x:Class="MCC_CUR_NET9.MainWindow"
         Title="MCC CUR - Sistema de Gerenciamento de Cursilhos"
         Width="1400" Height="900"
@@ -293,6 +294,13 @@
                         </Border>
                     </StackPanel>
                 </ScrollViewer>
+            </TabItem>
+
+            <TabItem FontSize="16" FontWeight="SemiBold">
+                <TabItem.Header>
+                    <TextBlock Text="Testes Exemplos"/>
+                </TabItem.Header>
+                <controls:DateTimePickerExample />
             </TabItem>
         </TabControl>
         <Border Grid.Row="2"

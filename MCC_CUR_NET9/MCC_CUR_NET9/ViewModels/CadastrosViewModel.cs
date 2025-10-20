@@ -62,9 +62,6 @@ public partial class CadastrosViewModel : ObservableObject
     private Candidato cursilhistaParaEdicao = new();
     
     [ObservableProperty]
-    private DateTimeOffset dataNascimentoParaEdicao = DateTimeOffset.Now;
-    
-    [ObservableProperty]
     private string tituloPopupCidade = "Nova Cidade";
     
     [ObservableProperty]
@@ -239,11 +236,10 @@ public partial class CadastrosViewModel : ObservableObject
             CursilhoId = CursilhoPadrao.CursilhoId,
             GrupoId = 0 // Será definido automaticamente pelo serviço
         };
-        DataNascimentoParaEdicao = new DateTimeOffset(CursilhistaParaEdicao.DataNascimento);
+
         TituloPopupCursilhista = "Novo Cursilhista";
         IsVisualizandoCursilhista = false;
         IsPopupCursilhistaVisible = true;
-        Debug.WriteLine($"✓ Abrindo formulário para novo cursilhista - CidadeId: {primeiraCidade.CidadeId}, CursilhoId: {CursilhoPadrao.CursilhoId}");
     }
 
     [RelayCommand]
@@ -251,7 +247,6 @@ public partial class CadastrosViewModel : ObservableObject
     {
         if (cursilhista == null) return;
         CursilhistaParaEdicao = cursilhista.Clone();
-        DataNascimentoParaEdicao = new DateTimeOffset(CursilhistaParaEdicao.DataNascimento);
         TituloPopupCursilhista = $"Editar Cursilhista - {cursilhista.Nome}";
         IsVisualizandoCursilhista = false;
         IsPopupCursilhistaVisible = true;
@@ -326,9 +321,6 @@ public partial class CadastrosViewModel : ObservableObject
                 return;
             }
 
-            // Atualiza a data de nascimento
-            CursilhistaParaEdicao.DataNascimento = DataNascimentoParaEdicao.DateTime;
-            
             // Configura o CursilhoId se necessário
             if (CursilhoPadrao != null)
             {

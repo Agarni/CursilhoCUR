@@ -24,6 +24,7 @@
     <StyleInclude Source="avares://MCC_CUR_NET9/Styles/Estilos.axaml" />
     <StyleInclude Source="avares://MCC_CUR_NET9/Styles/AcrylicButton.axaml" />
     <StyleInclude Source="avares://MCC_CUR_NET9/Styles/CustomCard.axaml" />
+    <StyleInclude Source="avares://MCC_CUR_NET9/Controls/DateTimePicker.axaml" />
 
         <!-- Estilos para corrigir problemas visuais -->
         <Style Selector="Window">

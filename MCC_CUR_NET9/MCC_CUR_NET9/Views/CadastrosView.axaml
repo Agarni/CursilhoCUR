@@ -6,6 +6,7 @@
     xmlns:converters="clr-namespace:MCC_CUR_NET9.Converters"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+    xmlns:controls="using:MCC_CUR_NET9.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:vm="clr-namespace:MCC_CUR_NET9.ViewModels"
     d:DataContext="{d:DesignInstance vm:CadastrosViewModel}"
@@ -794,7 +795,7 @@
                                             </Grid.ColumnDefinitions>
                                             <StackPanel Spacing="8">
                                                 <TextBlock FontWeight="SemiBold" Text="Data de nascimento*" />
-                                                <DatePicker SelectedDate="{Binding DataNascimentoParaEdicao, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                                <controls:DateTimePicker SelectedDate="{Binding CursilhistaParaEdicao.DataNascimento, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                                             </StackPanel>
                                         </Grid>
                                         <!--  Email, Telefones, Estado Civil  -->

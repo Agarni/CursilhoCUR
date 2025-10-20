@@ -209,7 +209,7 @@
                   <!-- Data Início Inscrições -->
                   <StackPanel Grid.Column="0">
                     <TextBlock Text="Início das Inscrições *" FontWeight="SemiBold" Margin="0,0,0,5" Foreground="#424242"/>
-                    <DatePicker SelectedDate="{Binding CursilhoSelecionado.DataInicioInscricoes, Converter={StaticResource DateOnlyToDateTimeConverter}}"
+                    <controls:DateTimePicker SelectedDate="{Binding CursilhoSelecionado.DataInicioInscricoes, Converter={StaticResource DateOnlyToDateTimeConverter}}"
                                 Classes="modern"
                                 HorizontalAlignment="Stretch"/>
                   </StackPanel>
@@ -217,7 +217,7 @@
                   <!-- Data Fim Inscrições -->
                   <StackPanel Grid.Column="2">
                     <TextBlock Text="Fim das Inscrições *" FontWeight="SemiBold" Margin="0,0,0,5" Foreground="#424242"/>
-                    <DatePicker SelectedDate="{Binding CursilhoSelecionado.DataFimInscricoes, Converter={StaticResource DateOnlyToDateTimeConverter}}"
+                    <controls:DateTimePicker SelectedDate="{Binding CursilhoSelecionado.DataFimInscricoes, Converter={StaticResource DateOnlyToDateTimeConverter}}"
                                 Classes="modern"
                                 HorizontalAlignment="Stretch"/>
                   </StackPanel>
@@ -241,7 +241,7 @@
                   <!-- Data Início Cursilho -->
                   <StackPanel Grid.Column="0">
                     <TextBlock Text="Início do Cursilho *" FontWeight="SemiBold" Margin="0,0,0,5" Foreground="#424242"/>
-                    <DatePicker SelectedDate="{Binding CursilhoSelecionado.DataInicioCUR}"
+                    <controls:DateTimePicker SelectedDate="{Binding CursilhoSelecionado.DataInicioCUR}"
                                 Classes="modern"
                                 HorizontalAlignment="Stretch"/>
                   </StackPanel>
@@ -249,7 +249,7 @@
                   <!-- Data Fim Cursilho -->
                   <StackPanel Grid.Column="2">
                     <TextBlock Text="Fim do Cursilho *" FontWeight="SemiBold" Margin="0,0,0,5" Foreground="#424242"/>
-                    <DatePicker SelectedDate="{Binding CursilhoSelecionado.DataFimCUR}"
+                    <controls:DateTimePicker SelectedDate="{Binding CursilhoSelecionado.DataFimCUR}"
                                 Classes="modern"
                                 HorizontalAlignment="Stretch"/>
                   </StackPanel>
