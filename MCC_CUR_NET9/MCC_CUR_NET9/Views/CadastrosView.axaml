@@ -814,6 +814,16 @@
                                                     SelectedItem="{Binding CursilhistaParaEdicao.EstadoCivil, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                                             </StackPanel>
                                         </Grid>
+                                        <HeaderedContentControl BorderBrush="#4CAF50" Header="Sacramentos">
+                                            <StackPanel>
+                                                <StackPanel Orientation="Horizontal" Spacing="24">
+                                                    <CheckBox Content="Batismo" IsChecked="{Binding CursilhistaParaEdicao.SacramentoBatismo, Mode=TwoWay}" />
+                                                    <CheckBox Content="Eucaristia" IsChecked="{Binding CursilhistaParaEdicao.SacramentoEucaristia, Mode=TwoWay}" />
+                                                    <CheckBox Content="Crisma" IsChecked="{Binding CursilhistaParaEdicao.SacramentoCrisma, Mode=TwoWay}" />
+                                                    <CheckBox Content="Matrimônio/Ordem" IsChecked="{Binding CursilhistaParaEdicao.SacramentoOrdemMatrimonio, Mode=TwoWay}" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </HeaderedContentControl>
                                         <!--  Restrição alimentar, Cidade  -->
                                         <Grid ColumnSpacing="16" ColumnDefinitions="*,*">
                                             <StackPanel Grid.Column="0" Spacing="8">
@@ -831,16 +841,6 @@
                                                 </ComboBox>
                                             </StackPanel>
                                         </Grid>
-                                        <HeaderedContentControl BorderBrush="#4CAF50" Header="Sacramentos">
-                                            <StackPanel>
-                                                <StackPanel Orientation="Horizontal" Spacing="24">
-                                                    <CheckBox Content="Batismo" IsChecked="{Binding CursilhistaParaEdicao.SacramentoBatismo, Mode=TwoWay}" />
-                                                    <CheckBox Content="Eucaristia" IsChecked="{Binding CursilhistaParaEdicao.SacramentoEucaristia, Mode=TwoWay}" />
-                                                    <CheckBox Content="Crisma" IsChecked="{Binding CursilhistaParaEdicao.SacramentoCrisma, Mode=TwoWay}" />
-                                                    <CheckBox Content="Matrimônio/Ordem" IsChecked="{Binding CursilhistaParaEdicao.SacramentoOrdemMatrimonio, Mode=TwoWay}" />
-                                                </StackPanel>
-                                            </StackPanel>
-                                        </HeaderedContentControl>
                                         <StackPanel Spacing="8">
                                             <TextBlock FontWeight="SemiBold" Text="Observações" />
                                             <TextBox
