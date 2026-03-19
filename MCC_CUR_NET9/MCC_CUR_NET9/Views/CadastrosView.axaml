@@ -765,12 +765,7 @@
                                 <ScrollViewer Padding="32">
                                     <StackPanel Spacing="16">
                                         <!--  Nome, Data de Nascimento, Sexo  -->
-                                        <Grid ColumnSpacing="16">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="2*" />
-                                                <ColumnDefinition Width="1*" />
-                                                <ColumnDefinition Width="*" />
-                                            </Grid.ColumnDefinitions>
+                                        <Grid ColumnSpacing="16" ColumnDefinitions="2*,1*,*">
                                             <StackPanel Grid.Column="0" Spacing="8">
                                                 <TextBlock FontWeight="SemiBold" Text="Nome completo*" />
                                                 <TextBox Text="{Binding CursilhistaParaEdicao.Nome}" />
@@ -787,40 +782,19 @@
                                                     SelectedItem="{Binding CursilhistaParaEdicao.SexoPessoa, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                                             </StackPanel>
                                         </Grid>
-                                        <Grid ColumnSpacing="16">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="2*" />
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="*" />
-                                            </Grid.ColumnDefinitions>
+                                        <!--  Data de Nascimento, Telefones, Estado Civil  -->
+                                        <Grid ColumnSpacing="16" ColumnDefinitions="*,*">
                                             <StackPanel Spacing="8">
                                                 <TextBlock FontWeight="SemiBold" Text="Data de nascimento*" />
                                                 <controls:DateTimePicker SelectedDate="{Binding CursilhistaParaEdicao.DataNascimento, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                                             </StackPanel>
-                                        </Grid>
-                                        <!--  Email, Telefones, Estado Civil  -->
-                                        <Grid ColumnSpacing="16">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="2*" />
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="*" />
-                                            </Grid.ColumnDefinitions>
-                                            <StackPanel Grid.Column="0" Spacing="8">
-                                                <TextBlock FontWeight="SemiBold" Text="Email" />
-                                                <TextBox Text="{Binding CursilhistaParaEdicao.Email}" />
-                                            </StackPanel>
                                             <StackPanel Grid.Column="1" Spacing="8">
-                                                <TextBlock FontWeight="SemiBold" Text="Telefone(s)" />
+                                                <TextBlock FontWeight="SemiBold" Text="Telefone (Celular - WhatsApp)" />
                                                 <TextBox Text="{Binding CursilhistaParaEdicao.Telefones}" />
                                             </StackPanel>
                                         </Grid>
                                         <!--  Profissão, Escolaridade, Nome para crachá  -->
-                                        <Grid ColumnSpacing="16">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="2*" />
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="*" />
-                                            </Grid.ColumnDefinitions>
+                                        <Grid ColumnSpacing="16" ColumnDefinitions="2*,*,*">
                                             <StackPanel Grid.Column="0" Spacing="8">
                                                 <TextBlock FontWeight="SemiBold" Text="Profissão" />
                                                 <TextBox Text="{Binding CursilhistaParaEdicao.Profissao}" />
@@ -840,27 +814,8 @@
                                                     SelectedItem="{Binding CursilhistaParaEdicao.EstadoCivil, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                                             </StackPanel>
                                         </Grid>
-                                        <!--  Paróquia, Pastoral  -->
-                                        <Grid ColumnSpacing="16">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="*" />
-                                            </Grid.ColumnDefinitions>
-                                            <StackPanel Grid.Column="0" Spacing="8">
-                                                <TextBlock FontWeight="SemiBold" Text="Paróquia" />
-                                                <TextBox Text="{Binding CursilhistaParaEdicao.Paroquia}" />
-                                            </StackPanel>
-                                            <StackPanel Grid.Column="1" Spacing="8">
-                                                <TextBlock FontWeight="SemiBold" Text="Participa de pastoral?" />
-                                                <TextBox Text="{Binding CursilhistaParaEdicao.PastoralQueParticipa}" />
-                                            </StackPanel>
-                                        </Grid>
                                         <!--  Restrição alimentar, Cidade  -->
-                                        <Grid ColumnSpacing="16">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="*" />
-                                            </Grid.ColumnDefinitions>
+                                        <Grid ColumnSpacing="16" ColumnDefinitions="*,*">
                                             <StackPanel Grid.Column="0" Spacing="8">
                                                 <TextBlock FontWeight="SemiBold" Text="Restrição alimentar" />
                                                 <TextBox Text="{Binding CursilhistaParaEdicao.RestricaoAlimentar}" />
@@ -896,51 +851,51 @@
                                     </StackPanel>
                                 </ScrollViewer>
                             </TabItem>
-                            <TabItem Header="Dados do Padrinho">
-                                <ScrollViewer Padding="32">
-                                    <StackPanel Spacing="16">
-                                        <Grid ColumnSpacing="16">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="2*" />
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="*" />
-                                            </Grid.ColumnDefinitions>
-                                            <StackPanel Grid.Column="0" Spacing="8">
-                                                <TextBlock FontWeight="SemiBold" Text="Nome do padrinho" />
-                                                <TextBox Text="{Binding CursilhistaParaEdicao.NomePadrinho}" />
-                                            </StackPanel>
-                                            <StackPanel Grid.Column="1" Spacing="8">
-                                                <TextBlock FontWeight="SemiBold" Text="CUR do padrinho" />
-                                                <TextBox Text="{Binding CursilhistaParaEdicao.CURPadrinho}" />
-                                            </StackPanel>
-                                            <StackPanel Grid.Column="2" Spacing="8">
-                                                <TextBlock FontWeight="SemiBold" Text="Telefone(s) do padrinho" />
-                                                <TextBox Text="{Binding CursilhistaParaEdicao.PadrinhoTelefones}" />
-                                            </StackPanel>
-                                        </Grid>
-                                        <Grid ColumnSpacing="16">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="*" />
-                                            </Grid.ColumnDefinitions>
-                                            <StackPanel Grid.Column="0" Spacing="8">
-                                                <TextBlock FontWeight="SemiBold" Text="Paróquia do padrinho" />
-                                                <TextBox Text="{Binding CursilhistaParaEdicao.PadrinhoParoquia}" />
-                                            </StackPanel>
-                                            <StackPanel Grid.Column="1" Spacing="8">
-                                                <TextBlock FontWeight="SemiBold" Text="Cidade do padrinho" />
-                                                <ComboBox ItemsSource="{Binding Cidades}" SelectedItem="{Binding CursilhistaParaEdicao.PadrinhoCidade, Mode=TwoWay}">
-                                                    <ComboBox.ItemTemplate>
-                                                        <DataTemplate>
-                                                            <TextBlock Text="{Binding NomeCidade}" />
-                                                        </DataTemplate>
-                                                    </ComboBox.ItemTemplate>
-                                                </ComboBox>
-                                            </StackPanel>
-                                        </Grid>
-                                    </StackPanel>
-                                </ScrollViewer>
-                            </TabItem>
+                            <!-- <TabItem Header="Dados do Padrinho"> -->
+                            <!--     <ScrollViewer Padding="32"> -->
+                            <!--         <StackPanel Spacing="16"> -->
+                            <!--             <Grid ColumnSpacing="16"> -->
+                            <!--                 <Grid.ColumnDefinitions> -->
+                            <!--                     <ColumnDefinition Width="2*" /> -->
+                            <!--                     <ColumnDefinition Width="*" /> -->
+                            <!--                     <ColumnDefinition Width="*" /> -->
+                            <!--                 </Grid.ColumnDefinitions> -->
+                            <!--                 <StackPanel Grid.Column="0" Spacing="8"> -->
+                            <!--                     <TextBlock FontWeight="SemiBold" Text="Nome do padrinho" /> -->
+                            <!--                     <TextBox Text="{Binding CursilhistaParaEdicao.NomePadrinho}" /> -->
+                            <!--                 </StackPanel> -->
+                            <!--                 <StackPanel Grid.Column="1" Spacing="8"> -->
+                            <!--                     <TextBlock FontWeight="SemiBold" Text="CUR do padrinho" /> -->
+                            <!--                     <TextBox Text="{Binding CursilhistaParaEdicao.CURPadrinho}" /> -->
+                            <!--                 </StackPanel> -->
+                            <!--                 <StackPanel Grid.Column="2" Spacing="8"> -->
+                            <!--                     <TextBlock FontWeight="SemiBold" Text="Telefone(s) do padrinho" /> -->
+                            <!--                     <TextBox Text="{Binding CursilhistaParaEdicao.PadrinhoTelefones}" /> -->
+                            <!--                 </StackPanel> -->
+                            <!--             </Grid> -->
+                            <!--             <Grid ColumnSpacing="16"> -->
+                            <!--                 <Grid.ColumnDefinitions> -->
+                            <!--                     <ColumnDefinition Width="*" /> -->
+                            <!--                     <ColumnDefinition Width="*" /> -->
+                            <!--                 </Grid.ColumnDefinitions> -->
+                            <!--                 <StackPanel Grid.Column="0" Spacing="8"> -->
+                            <!--                     <TextBlock FontWeight="SemiBold" Text="Paróquia do padrinho" /> -->
+                            <!--                     <TextBox Text="{Binding CursilhistaParaEdicao.PadrinhoParoquia}" /> -->
+                            <!--                 </StackPanel> -->
+                            <!--                 <StackPanel Grid.Column="1" Spacing="8"> -->
+                            <!--                     <TextBlock FontWeight="SemiBold" Text="Cidade do padrinho" /> -->
+                            <!--                     <ComboBox ItemsSource="{Binding Cidades}" SelectedItem="{Binding CursilhistaParaEdicao.PadrinhoCidade, Mode=TwoWay}"> -->
+                            <!--                         <ComboBox.ItemTemplate> -->
+                            <!--                             <DataTemplate> -->
+                            <!--                                 <TextBlock Text="{Binding NomeCidade}" /> -->
+                            <!--                             </DataTemplate> -->
+                            <!--                         </ComboBox.ItemTemplate> -->
+                            <!--                     </ComboBox> -->
+                            <!--                 </StackPanel> -->
+                            <!--             </Grid> -->
+                            <!--         </StackPanel> -->
+                            <!--     </ScrollViewer> -->
+                            <!-- </TabItem> -->
                         </TabControl>
 
                         <!--  Botões do Popup Cursilhista  -->
