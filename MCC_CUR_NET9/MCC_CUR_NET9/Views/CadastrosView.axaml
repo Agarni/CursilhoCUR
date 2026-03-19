@@ -9,10 +9,13 @@
     xmlns:controls="using:MCC_CUR_NET9.Controls"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:vm="clr-namespace:MCC_CUR_NET9.ViewModels"
-    d:DataContext="{d:DesignInstance vm:CadastrosViewModel}"
     x:DataType="vm:CadastrosViewModel"
     Background="Transparent"
     mc:Ignorable="d">
+    <Design.DataContext>
+        <vm:CadastrosViewModel />
+    </Design.DataContext>
+
     <UserControl.Resources>
         <cnv:EnumDescriptionConverter x:Key="EnumDescriptionConverter" />
 
@@ -688,11 +691,10 @@
             <Grid>
                 <Border
                     MinWidth="700"
-                    MinHeight="600"
                     MaxWidth="1100"
                     Margin="32"
                     HorizontalAlignment="Center"
-                    VerticalAlignment="Center"
+                    VerticalAlignment="Stretch"
                     Background="White"
                     BoxShadow="0 8 32 0.3 #000000"
                     CornerRadius="16">
@@ -759,10 +761,17 @@
                         <TabControl
                             Grid.Row="1"
                             Margin="0"
+                            MinHeight="0"
+                            VerticalAlignment="Stretch"
                             FontFamily="Arial"
                             FontSize="15">
                             <TabItem Header="Dados pessoais">
-                                <ScrollViewer Padding="32">
+                                <ScrollViewer
+                                    MinHeight="0"
+                                    Padding="0,0,14,8"
+                                    VerticalAlignment="Stretch"
+                                    HorizontalScrollBarVisibility="Disabled"
+                                    VerticalScrollBarVisibility="Auto">
                                     <StackPanel Spacing="16">
                                         <!--  Nome, Data de Nascimento, Sexo  -->
                                         <Grid ColumnSpacing="16" ColumnDefinitions="2*,1*,*">
@@ -841,13 +850,16 @@
                                                 </ComboBox>
                                             </StackPanel>
                                         </Grid>
-                                        <StackPanel Spacing="8">
+                                        <StackPanel Spacing="8" Margin="3,3,3,10">
                                             <TextBlock FontWeight="SemiBold" Text="Observações" />
                                             <TextBox
-                                                Height="60"
+                                                MinHeight="72"
                                                 AcceptsReturn="True"
+                                                TextWrapping="Wrap"
+                                                VerticalContentAlignment="Top"
                                                 Text="{Binding CursilhistaParaEdicao.Observacoes}" />
                                         </StackPanel>
+                                        <Border Height="12" />
                                     </StackPanel>
                                 </ScrollViewer>
                             </TabItem>

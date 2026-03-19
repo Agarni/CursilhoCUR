@@ -23,6 +23,11 @@ public partial class CadastrosViewModel : ObservableObject
     [ObservableProperty]
     private Cidade? cidadeSelecionada;
 
+    public CadastrosViewModel()
+    {
+        
+    }
+
     partial void OnCidadeSelecionadaChanged(Cidade? value)
     {
         MostrandoTodos = value == null;
@@ -204,12 +209,6 @@ public partial class CadastrosViewModel : ObservableObject
     [RelayCommand]
     private void NovoCursilhista()
     {
-        Debug.WriteLine("🔍 Comando NovoCursilhista executado");
-        Debug.WriteLine($"🔍 AppConfig: {(appConfig != null ? "não null" : "NULL")}");
-        Debug.WriteLine($"🔍 appConfig.CursilhoPadrao: {(appConfig?.CursilhoPadrao != null ? appConfig.CursilhoPadrao.DescricaoCursilho : "NULL")}");
-        Debug.WriteLine($"🔍 _cursilhoPadrao: {(_cursilhoPadrao != null ? _cursilhoPadrao.DescricaoCursilho : "NULL")}");
-        Debug.WriteLine($"🔍 CursilhoPadrao (propriedade): {(CursilhoPadrao != null ? CursilhoPadrao.DescricaoCursilho : "NULL")}");
-        
         var primeiraCidade = Cidades.FirstOrDefault();
         if (primeiraCidade == null)
         {
