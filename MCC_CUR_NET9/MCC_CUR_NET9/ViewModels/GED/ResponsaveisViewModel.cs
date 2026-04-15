@@ -4,6 +4,7 @@ using MCC_CUR_NET9.Models;
 using MCC_CUR_NET9.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using MCC_CUR_NET9.Converters;
 using MCC_CUR_NET9.Dados;
 using Microsoft.EntityFrameworkCore;
 
@@ -72,11 +73,11 @@ namespace MCC_CUR_NET9.ViewModels.GED
         private readonly ICidadeService _cidadeService;
 
         // Opções para ComboBoxes
-        public Array SexoOptions => Enum.GetValues(typeof(Sexo));
-        public Array EstadoCivilOptions => Enum.GetValues(typeof(EstadoCivil));
-        public Array EscolaridadeOptions => Enum.GetValues(typeof(NivelEscolaridade));
-        public Array TipoFuncaoOptions => Enum.GetValues(typeof(TipoFuncao));
-        public Array EquipeOptions => Enum.GetValues(typeof(Equipe));
+        public Array SexoOptions { get; } = EnumHelper.GetValues<Sexo>();
+        public Array EstadoCivilOptions { get; } = EnumHelper.GetValues<EstadoCivil>();
+        public Array EscolaridadeOptions { get; } = EnumHelper.GetValues<NivelEscolaridade>();
+        public Array TipoFuncaoOptions { get; } = EnumHelper.GetValues<TipoFuncao>();
+        public Array EquipeOptions { get; } = EnumHelper.GetValues<Equipe>();
 
         // Explicit ICommand properties to avoid designer/source-generator warnings
         public ICommand NovoCommand { get; }

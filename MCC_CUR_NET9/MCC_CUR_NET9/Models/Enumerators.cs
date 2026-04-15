@@ -5,7 +5,13 @@ namespace MCC_CUR_NET9.Models;
 public enum Equipe
 {
     Vanguarda,
-    Retaguarda
+    Retaguarda,
+    
+    [Description("Auxiliar Vanguarda")]
+    AuxiliarVanguarda,
+    
+    [Description("Auxiliar Vanguarda")]
+    AuxiliarRetaguarda,
 }
 
 public enum Sexo

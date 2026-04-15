@@ -17,6 +17,10 @@
     <UserControl.Resources>
         <conv:NotNullConverter x:Key="NotNullConverter" />
         <conv:BoolToStringConverter x:Key="BoolToStringConverter" />
+        <conv:EnumDescriptionConverter x:Key="EnumDescriptionConverter" />
+        <DataTemplate x:Key="EnumTemplate">
+            <TextBlock Text="{Binding Converter={StaticResource EnumDescriptionConverter}}" />
+        </DataTemplate>
 
         <DataTemplate x:Key="ResponsavelItemTemplate">
             <Border
@@ -181,13 +185,22 @@
                                     
                                     <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
                                         <controls:DateTimePicker Grid.Column="0" SelectedDate="{Binding ResponsavelSelecionado.DataNascimento, Mode=TwoWay}" />
-                                        <ComboBox Grid.Column="1" SelectedItem="{Binding ResponsavelSelecionado.SexoPessoa, Mode=TwoWay}" ItemsSource="{Binding SexoOptions}" PlaceholderText="Sexo" />
-                                        <ComboBox Grid.Column="2" SelectedItem="{Binding ResponsavelSelecionado.EstadoCivil, Mode=TwoWay}" ItemsSource="{Binding EstadoCivilOptions}" PlaceholderText="Estado civil" />
+                                        <ComboBox Grid.Column="1"
+                                                  ItemTemplate="{DynamicResource EnumTemplate}"
+                                                  SelectedItem="{Binding ResponsavelSelecionado.SexoPessoa, Mode=TwoWay}" 
+                                                  ItemsSource="{Binding SexoOptions}" PlaceholderText="Sexo" />
+                                        <ComboBox Grid.Column="2"
+                                                  ItemTemplate="{DynamicResource EnumTemplate}"
+                                                  SelectedItem="{Binding ResponsavelSelecionado.EstadoCivil, Mode=TwoWay}" 
+                                                  ItemsSource="{Binding EstadoCivilOptions}" PlaceholderText="Estado civil" />
                                     </Grid>
                                     
                                     <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
                                         <TextBox Grid.Column="0" Text="{Binding ResponsavelSelecionado.Profissao, Mode=TwoWay}" Watermark="Profissão" />
-                                        <ComboBox Grid.Column="1" SelectedItem="{Binding ResponsavelSelecionado.Escolaridade, Mode=TwoWay}" ItemsSource="{Binding EscolaridadeOptions}" PlaceholderText="Escolaridade" />
+                                        <ComboBox Grid.Column="1"
+                                                  ItemTemplate="{DynamicResource EnumTemplate}"
+                                                  SelectedItem="{Binding ResponsavelSelecionado.Escolaridade, Mode=TwoWay}" 
+                                                  ItemsSource="{Binding EscolaridadeOptions}" PlaceholderText="Escolaridade" />
                                     </Grid>
                                 </StackPanel>
                             </Border>
@@ -213,16 +226,17 @@
                             <!-- Função e Equipe -->
                             <Border Background="#F8F9FA" CornerRadius="8" Padding="15">
                                 <StackPanel Spacing="10">
-                                    <TextBlock FontWeight="SemiBold" Text="Função e Equipe" Foreground="#2C3E50"/>
-                                    
+                                    <TextBlock FontWeight="SemiBold" Text="Equipe" Foreground="#2C3E50"/>
                                     <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
-                                        <ComboBox Grid.Column="0" SelectedItem="{Binding ResponsavelSelecionado.TipoFuncao, Mode=TwoWay}" ItemsSource="{Binding TipoFuncaoOptions}" PlaceholderText="Tipo de função" />
-                                        <TextBox Grid.Column="1" Text="{Binding ResponsavelSelecionado.Funcao, Mode=TwoWay}" Watermark="Função específica" />
-                                    </Grid>
-                                    
-                                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
-                                        <ComboBox Grid.Column="0" SelectedItem="{Binding ResponsavelSelecionado.Equipe, Mode=TwoWay}" ItemsSource="{Binding EquipeOptions}" PlaceholderText="Equipe" />
+                                        <ComboBox Grid.Column="0" SelectedItem="{Binding ResponsavelSelecionado.Equipe, Mode=TwoWay}"
+                                                  ItemTemplate="{DynamicResource EnumTemplate}"
+                                                  HorizontalAlignment="Stretch"
+                                                  ItemsSource="{Binding EquipeOptions}" PlaceholderText="Equipe" />
                                         <TextBox Grid.Column="1" Text="{Binding ResponsavelSelecionado.EquipeFuncional, Mode=TwoWay}" Watermark="Equipe funcional" />
+                                    </Grid>
+                                    <Grid RowDefinitions="Auto,Auto" ColumnSpacing="10">
+                                        <TextBlock FontWeight="SemiBold" Text="Função" Foreground="#2C3E50"/>
+                                        <TextBox Grid.Row="1" Text="{Binding ResponsavelSelecionado.Funcao, Mode=TwoWay}"/>
                                     </Grid>
                                     
                                     <TextBox Text="{Binding ResponsavelSelecionado.NomeCUR, Mode=TwoWay}" Watermark="Nome do Cursilho que fez" />
