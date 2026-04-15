@@ -1,7 +1,9 @@
-using CommunityToolkit.Mvvm.ComponentModel;
+Ôªøusing CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using MCC_CUR_NET9.Dados;
 using MCC_CUR_NET9.Services;
 using MCC_CUR_NET9.Models;
+using Microsoft.EntityFrameworkCore;
 using System.Diagnostics;
 using System.IO;
 
@@ -32,12 +34,9 @@ public partial class ImpressoesViewModel : ObservableObject
     public string CurrentDescription => GetCurrentDescription();
     public bool IsAnyCursilhistasSelected => CursilhistasNormal || CursilhistasCracha;
 
-    // Para teste, usando cursilho ID fixo
-    private const int CURSILHO_ID_TESTE = 1;
-
     public ImpressoesViewModel()
     {
-        // Para teste sem DI, criando inst‚ncias diretamente
+        // Para teste sem DI, criando inst√¢ncias diretamente
         _pdfService = new PdfReportService();
     }
 
@@ -59,7 +58,7 @@ public partial class ImpressoesViewModel : ObservableObject
     {
         if (value) ClearOtherSelections(nameof(QuadranteGrupos));
         UpdateProperties();
-        Debug.WriteLine($"Selecionado: RelatÛrio por Grupos");
+        Debug.WriteLine($"Selecionado: Relat√≥rio por Grupos");
     }
 
     partial void OnQuadranteCapasChanged(bool value)
@@ -80,7 +79,7 @@ public partial class ImpressoesViewModel : ObservableObject
     {
         if (value) ClearOtherSelections(nameof(CursilhistasCracha));
         UpdateProperties();
-        Debug.WriteLine($"Selecionado: Lista com Crach·s");
+        Debug.WriteLine($"Selecionado: Lista com Crach√°s");
     }
 
     private void UpdateProperties()
@@ -102,19 +101,19 @@ public partial class ImpressoesViewModel : ObservableObject
     private string GetCurrentDescription()
     {
         if (QuadranteNormal)
-            return "Gera um relatÛrio em formato retrato com lista completa de candidatos e respons·veis, incluindo nome, cidade, telefone, email e grupo. Ideal para impress„o em papel A4.";
+            return "Gera um relat√≥rio em formato retrato com lista completa de candidatos e respons√°veis, incluindo nome, cidade, telefone, email e grupo. Ideal para impress√£o em papel A4.";
         if (QuadrantePaisagem)
-            return "Gera um relatÛrio em formato paisagem com lista completa de candidatos e respons·veis, ideal para visualizaÁ„o horizontal em tela ou impress„o em formato landscape.";
+            return "Gera um relat√≥rio em formato paisagem com lista completa de candidatos e respons√°veis, ideal para visualiza√ß√£o horizontal em tela ou impress√£o em formato landscape.";
         if (QuadranteGrupos)
-            return "Gera um relatÛrio organizado por grupos, mostrando para cada grupo seus respons·veis, auxiliares e candidatos com todas as informaÁıes detalhadas.";
+            return "Gera um relat√≥rio organizado por grupos, mostrando para cada grupo seus respons√°veis, auxiliares e candidatos com todas as informa√ß√µes detalhadas.";
         if (QuadranteCapas)
-            return "Gera capas personalizadas para pastas dos respons·veis, ideal para organizaÁ„o de documentos do cursilho com design profissional.";
+            return "Gera capas personalizadas para pastas dos respons√°veis, ideal para organiza√ß√£o de documentos do cursilho com design profissional.";
         if (CursilhistasNormal)
-            return "Gera lista completa de candidatos agrupados por grupos, com informaÁıes de nome, cidade, telefone, anivers·rio e email. Formato compacto para consulta.";
+            return "Gera lista completa de candidatos agrupados por grupos, com informa√ß√µes de nome, cidade, telefone, anivers√°rio e email. Formato compacto para consulta.";
         if (CursilhistasCracha)
-            return "Gera lista de candidatos com nomes de crach· ao invÈs de telefones, agrupados por grupos. ⁄til durante atividades para identificaÁ„o r·pida.";
+            return "Gera lista de candidatos com nomes de crach√° ao inv√©s de telefones, agrupados por grupos. √ötil durante atividades para identifica√ß√£o r√°pida.";
         
-        return "Selecione uma das opÁıes acima para ver a descriÁ„o detalhada do relatÛrio que ser· gerado.";
+        return "Selecione uma das op√ß√µes acima para ver a descri√ß√£o detalhada do relat√≥rio que ser√° gerado.";
     }
 
     [RelayCommand]
@@ -124,21 +123,21 @@ public partial class ImpressoesViewModel : ObservableObject
         {
             var tipo = QuadrantePaisagem ? "Paisagem" : QuadranteGrupos ? "Grupos" : QuadranteCapas ? "Capas" : "Normal";
             
-            Debug.WriteLine("=== INICIANDO GERA«√O DE RELAT”RIO QUADRANTE ===");
-            Debug.WriteLine($"Tipo selecionado: {tipo}");
-            Debug.WriteLine($"Timestamp: {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
+            var candidatos = await LoadCandidatosDoBancoAsync();
+            if (candidatos.Count == 0)
+            {
+                Debug.WriteLine("Aviso: n√£o h√° candidatos cadastrados para o cursilho selecionado.");
+                return;
+            }
             
-            // Dados de exemplo para teste (substitua pela busca real no banco)
-            var candidatosExemplo = GetCandidatosExemplo();
-            
-            Debug.WriteLine($"Carregados {candidatosExemplo.Count} candidatos para o relatÛrio");
+            Debug.WriteLine($"Carregados {candidatos.Count} candidatos para o relat√≥rio");
             
             byte[] pdfBytes = tipo switch
             {
-                "Paisagem" => _pdfService.GerarQuadrantePaisagem(candidatosExemplo),
-                "Grupos" => _pdfService.GerarRelatorioGrupos(candidatosExemplo),
-                "Capas" => _pdfService.GerarCapasPastas(candidatosExemplo),
-                _ => _pdfService.GerarListaCursilhistas(candidatosExemplo)
+                "Paisagem" => _pdfService.GerarQuadrantePaisagem(candidatos),
+                "Grupos" => _pdfService.GerarRelatorioGrupos(candidatos),
+                "Capas" => _pdfService.GerarCapasPastas(candidatos),
+                _ => _pdfService.GerarListaCursilhistas(candidatos)
             };
             
             // Salvar arquivo
@@ -146,7 +145,7 @@ public partial class ImpressoesViewModel : ObservableObject
             var tempPath = Path.Combine(Path.GetTempPath(), fileName);
             await File.WriteAllBytesAsync(tempPath, pdfBytes);
             
-            Debug.WriteLine($"? SUCESSO: RelatÛrio Quadrante {tipo} gerado!");
+            Debug.WriteLine($"? SUCESSO: Relat√≥rio Quadrante {tipo} gerado!");
             Debug.WriteLine($"?? Arquivo salvo em: {tempPath}");
             Debug.WriteLine($"?? Tamanho: {pdfBytes.Length / 1024:F1} KB");
             
@@ -158,12 +157,12 @@ public partial class ImpressoesViewModel : ObservableObject
             };
             Process.Start(psi);
             
-            Debug.WriteLine("?? Arquivo PDF aberto no visualizador padr„o");
-            Debug.WriteLine("=== PROCESSO CONCLUÕDO ===");
+            Debug.WriteLine("?? Arquivo PDF aberto no visualizador padr√£o");
+            Debug.WriteLine("=== PROCESSO CONCLU√çDO ===");
         }
         catch (Exception ex)
         {
-            Debug.WriteLine($"? ERRO ao gerar relatÛrio: {ex.Message}");
+            Debug.WriteLine($"? ERRO ao gerar relat√≥rio: {ex.Message}");
             Debug.WriteLine($"Stack trace: {ex.StackTrace}");
         }
     }
@@ -173,18 +172,22 @@ public partial class ImpressoesViewModel : ObservableObject
     {
         try
         {
-            var tipo = CursilhistasCracha ? "com Crach·s" : "Normal";
+            var tipo = CursilhistasCracha ? "com Crach√°s" : "Normal";
             
-            Debug.WriteLine("=== INICIANDO GERA«√O DE LISTA DE CURSILHISTAS ===");
+            Debug.WriteLine("=== INICIANDO GERA√á√ÉO DE LISTA DE CURSILHISTAS ===");
             Debug.WriteLine($"Tipo selecionado: {tipo}");
             Debug.WriteLine($"Timestamp: {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
             
-            // Dados de exemplo para teste
-            var candidatosExemplo = GetCandidatosExemplo();
+            var candidatos = await LoadCandidatosDoBancoAsync();
+            if (candidatos.Count == 0)
+            {
+                Debug.WriteLine("Aviso: n√£o h√° candidatos cadastrados para o cursilho selecionado.");
+                return;
+            }
             
-            Debug.WriteLine($"Carregados {candidatosExemplo.Count} candidatos para a lista");
+            Debug.WriteLine($"Carregados {candidatos.Count} candidatos para a lista");
             
-            byte[] pdfBytes = _pdfService.GerarListaCursilhistas(candidatosExemplo, CursilhistasCracha);
+            byte[] pdfBytes = _pdfService.GerarListaCursilhistas(candidatos, CursilhistasCracha);
             
             // Salvar arquivo
             var fileName = $"Cursilhistas_{(CursilhistasCracha ? "Cracha" : "Normal")}_{DateTime.Now:yyyyMMdd_HHmmss}.pdf";
@@ -203,8 +206,8 @@ public partial class ImpressoesViewModel : ObservableObject
             };
             Process.Start(psi);
             
-            Debug.WriteLine("?? Arquivo PDF aberto no visualizador padr„o");
-            Debug.WriteLine("=== PROCESSO CONCLUÕDO ===");
+            Debug.WriteLine("?? Arquivo PDF aberto no visualizador padr√£o");
+            Debug.WriteLine("=== PROCESSO CONCLU√çDO ===");
         }
         catch (Exception ex)
         {
@@ -213,31 +216,32 @@ public partial class ImpressoesViewModel : ObservableObject
         }
     }
     
-    // MÈtodo para gerar dados de exemplo (remova quando integrar com o banco real)
-    private List<Candidato> GetCandidatosExemplo()
+    private async Task<List<Candidato>> LoadCandidatosDoBancoAsync()
     {
-        var cidade1 = new Cidade { CidadeId = 1, NomeCidade = "Jaboticabal" };
-        var cidade2 = new Cidade { CidadeId = 2, NomeCidade = "Monte Alto" };
-        
-        var grupo1 = new Grupo { GrupoId = 1, Nome = "Grupo S„o Pedro" };
-        var grupo2 = new Grupo { GrupoId = 2, Nome = "Grupo S„o Paulo" };
-        
-        var cursilho = new Cursilho 
-        { 
-            CursilhoId = 1, 
-            DescricaoCursilho = "101∫ Cursilho Masculino",
-            DataInicioCUR = DateTime.Now.AddDays(30),
-            DataFimCUR = DateTime.Now.AddDays(32),
-            TemaCursilho = "Cristo vive em nÛs",
-            Cidade = cidade1
-        };
-        
-        return new List<Candidato>
+        using var context = new CursilhoDbContext();
+
+        var cursilhoPadraoId = MainWindowViewModel.Config.CursilhoPadrao?.CursilhoId;
+
+        IQueryable<Candidato> query = context.Candidatos
+            .AsNoTrackingWithIdentityResolution()
+            .Include(c => c.Cursilho)
+                .ThenInclude(cursilho => cursilho.Cidade)
+            .Include(c => c.Grupo)
+                .ThenInclude(grupo => grupo.Responsaveis)
+            .Include(c => c.CandidatoCidade);
+
+        if (cursilhoPadraoId.HasValue)
         {
-            new() { Id = 1, Nome = "Jo„o Silva", NomeCracha = "Jo„o", CandidatoCidade = cidade1, Grupo = grupo1, Cursilho = cursilho, Telefones = "(16) 99999-1111", Email = "joao@email.com", DataNascimento = DateTime.Now.AddYears(-30), Profissao = "Engenheiro", Paroquia = "S„o Jo„o", SexoPessoa = Sexo.Masculino },
-            new() { Id = 2, Nome = "Pedro Santos", NomeCracha = "Pedro", CandidatoCidade = cidade2, Grupo = grupo1, Cursilho = cursilho, Telefones = "(16) 99999-2222", Email = "pedro@email.com", DataNascimento = DateTime.Now.AddYears(-35), Profissao = "Professor", Paroquia = "S„o Pedro", SexoPessoa = Sexo.Masculino },
-            new() { Id = 3, Nome = "Paulo Oliveira", NomeCracha = "Paulo", CandidatoCidade = cidade1, Grupo = grupo2, Cursilho = cursilho, Telefones = "(16) 99999-3333", Email = "paulo@email.com", DataNascimento = DateTime.Now.AddYears(-28), Profissao = "MÈdico", Paroquia = "S„o Paulo", SexoPessoa = Sexo.Masculino },
-            new() { Id = 4, Nome = "Lucas Costa", NomeCracha = "Lucas", CandidatoCidade = cidade2, Grupo = grupo2, Cursilho = cursilho, Telefones = "(16) 99999-4444", Email = "lucas@email.com", DataNascimento = DateTime.Now.AddYears(-32), Profissao = "Advogado", Paroquia = "S„o Lucas", SexoPessoa = Sexo.Masculino }
-        };
+            query = query.Where(c => c.CursilhoId == cursilhoPadraoId.Value);
+        }
+
+        var candidatos = await query
+            .OrderBy(c => c.Grupo.Nome)
+            .ThenBy(c => c.Nome)
+            .ToListAsync();
+
+        Debug.WriteLine($"Carregados {candidatos.Count} candidatos do banco para gera√ß√£o de relat√≥rio.");
+
+        return candidatos;
     }
 }

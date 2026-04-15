@@ -1,4 +1,4 @@
-using MCC_CUR_NET9.Models;
+﻿using MCC_CUR_NET9.Models;
 using MCC_CUR_NET9.Reports;
 using QuestPDF.Infrastructure;
 
@@ -17,7 +17,7 @@ public class PdfReportService : IPdfReportService
 {
     public PdfReportService()
     {
-        // Configurar licen�a do QuestPDF (Community License)
+        // Configurar licença do QuestPDF (Community License)
         QuestPDF.Settings.License = LicenseType.Community;
     }
     

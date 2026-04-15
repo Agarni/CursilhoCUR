@@ -1,6 +1,8 @@
-using QuestPDF.Fluent;
+﻿using QuestPDF.Fluent;
 using QuestPDF.Helpers;
+using QuestPDF.Infrastructure;
 using MCC_CUR_NET9.Models;
+using System.ComponentModel;
 
 namespace MCC_CUR_NET9.Reports;
 
@@ -12,126 +14,117 @@ public class GruposReport : BaseQuestPDFReport
     
     public override byte[] GeneratePDF()
     {
+        var cursilho = _candidatos.FirstOrDefault()?.Cursilho;
+        var gruposList = _candidatos
+            .GroupBy(c => c.GrupoId)
+            .Select(grupo => new
+            {
+                Grupo = grupo.First().Grupo,
+                Candidatos = grupo.OrderBy(c => c.Nome).ToList()
+            })
+            .OrderBy(grupo => grupo.Grupo?.Nome != null && grupo.Grupo.Nome.Contains("#") ? "zzz" : grupo.Grupo?.Nome ?? string.Empty)
+            .ToList();
+
         var document = Document.Create(container =>
         {
             container.Page(page =>
             {
-                page.Size(PageSizes.A4);
+                page.Size(PageSizes.A4.Landscape());
                 page.Margin(20);
+
+                page.Header().Element(header =>
+                {
+                    ComposeReportHeader(header, cursilho);
+                });
                 
                 page.Content().Column(column =>
                 {
-                    // Header
-                    if (_candidatos.Any())
+                    if (!gruposList.Any())
                     {
-                        var cursilho = _candidatos.First().Cursilho;
-                        ComposeHeader(column, cursilho, "RELATÓRIO POR GRUPOS");
+                        column.Item().PaddingTop(20).AlignCenter().Text("NENHUM GRUPO ENCONTRADO")
+                            .FontSize(18).FontColor(Colors.Grey.Darken1);
+                        return;
                     }
                     
-                    // Espa�amento
-                    column.Item().PaddingVertical(15);
-                    
-                    // Agrupar por grupos
-                    var candidatosPorGrupo = _candidatos
-                        .GroupBy(c => c.Grupo)
-                        .OrderBy(g => g.Key?.Nome != null && g.Key.Nome.Contains("#") ? "zzz" : g.Key?.Nome ?? "");
-                    var gruposList = candidatosPorGrupo.ToList(); // Evita múltipla enumeração
                     for (int i = 0; i < gruposList.Count; i++)
                     {
                         var grupo = gruposList[i];
-                        var grupoInfo = grupo.Key;
+                        var grupoInfo = grupo.Grupo;
+                        var candidatosDoGrupo = grupo.Candidatos;
+                        var responsaveis = (grupoInfo?.Responsaveis ?? Enumerable.Empty<Responsavel>())
+                            .OrderByDescending(responsavel => responsavel.EhResponsavelGrupo)
+                            .ThenBy(responsavel => responsavel.Nome)
+                            .ToList();
+                        var nomeGrupo = grupoInfo?.Nome ?? "Sem grupo";
                         
-                        // Se��o do grupo
-                        column.Item().PaddingVertical(10).Border(1).Background(Colors.Blue.Lighten5).Column(grupoSection =>
+                        column.Item().PaddingTop(10).Border(1).BorderColor(Colors.Blue.Lighten2).Background(Colors.White).Column(grupoSection =>
                         {
-                            // T�tulo do grupo com respons�veis
-                            grupoSection.Item().Background(Colors.Blue.Darken2).Padding(10).Text(text =>
+                            grupoSection.Item().Background(Colors.Blue.Darken2).Padding(12).AlignCenter().Text(nomeGrupo)
+                                .FontColor(Colors.White).Bold().FontSize(18);
+
+                            grupoSection.Item().Padding(12).BorderBottom(1).BorderColor(Colors.Grey.Lighten2).Column(responsaveisSection =>
                             {
-                                text.Span($"GRUPO: {grupoInfo.Nome}").FontColor(Colors.White).Bold().FontSize(14);
-                                
-                                // Aqui deveria buscar respons�veis do banco
-                                // Por simplicidade, vamos mostrar placeholder
-                                if (!grupoInfo.Nome.Contains("#"))
+                                responsaveisSection.Item().Text("Responsáveis")
+                                    .FontSize(12).Bold().FontColor(Colors.Blue.Darken2);
+
+                                if (responsaveis.Count == 0)
                                 {
-                                    text.Span(" - Respons�vel: [A ser carregado do banco]").FontColor(Colors.White).FontSize(11);
+                                    responsaveisSection.Item().PaddingTop(4).Text("Nenhum responsável associado a este grupo.")
+                                        .FontSize(10).FontColor(Colors.Grey.Darken1);
+                                }
+                                else
+                                {
+                                    foreach (var responsavel in responsaveis)
+                                    {
+                                        var papel = GetResponsavelLabel(responsavel);
+                                        responsaveisSection.Item().PaddingTop(4).Text(text =>
+                                        {
+                                            text.Span(responsavel.Nome).FontSize(10).Bold();
+                                            text.Span($" - {papel}").FontSize(10).FontColor(Colors.Grey.Darken2);
+                                        });
+                                    }
                                 }
                             });
                             
-                            // Estat�sticas do grupo
-                            grupoSection.Item().Padding(10).Row(statsRow =>
-                            {
-                                statsRow.RelativeItem().Background(Colors.Green.Lighten4).Padding(8).Column(stats =>
-                                {
-                                    stats.Item().Text($"Total de Candidatos: {grupo.Count()}")
-                                        .FontSize(12).Bold();
-                                    
-                                    var homens = grupo.Count(c => c.SexoPessoa == Sexo.Masculino);
-                                    var mulheres = grupo.Count(c => c.SexoPessoa == Sexo.Feminino);
-                                    
-                                    stats.Item().Text($"Homens: {homens} | Mulheres: {mulheres}")
-                                        .FontSize(11);
-                                    
-                                    var idadeMedia = grupo.Where(c => c.Idade.HasValue && c.Idade != null)
-                                        .Select(c => c.Idade!.Value).DefaultIfEmpty(0).Average();
-                                    
-                                    stats.Item().Text($"Idade M�dia: {idadeMedia:F1} anos")
-                                        .FontSize(11);
-                                });
-                            });
-                            
-                            // Lista de candidatos do grupo
-                            grupoSection.Item().Padding(10).Table(table =>
+                            grupoSection.Item().Padding(12).Table(table =>
                             {
                                 table.ColumnsDefinition(columns =>
                                 {
-                                    columns.ConstantColumn(30); // #
-                                    columns.RelativeColumn(3);  // Nome
-                                    columns.RelativeColumn(2);  // Cidade
-                                    columns.RelativeColumn(2);  // Telefone
-                                    columns.RelativeColumn(1);  // Idade
-                                    columns.RelativeColumn(2);  // Par�quia
+                                    columns.RelativeColumn(4);
+                                    columns.RelativeColumn(2);
+                                    columns.RelativeColumn(3);
+                                    columns.RelativeColumn(2);
                                 });
                                 
-                                // Header da tabela
                                 table.Header(header =>
                                 {
                                     header.Cell().Border(1).Background(Colors.Grey.Lighten3)
-                                        .Padding(5).AlignCenter().Text("#").FontSize(10).Bold();
+                                        .Padding(6).Text("NOME").FontSize(10).Bold();
                                     header.Cell().Border(1).Background(Colors.Grey.Lighten3)
-                                        .Padding(5).Text("NOME").FontSize(10).Bold();
+                                        .Padding(6).Text("CIDADE").FontSize(10).Bold();
                                     header.Cell().Border(1).Background(Colors.Grey.Lighten3)
-                                        .Padding(5).Text("CIDADE").FontSize(10).Bold();
+                                        .Padding(6).Text("PROFISSÃO").FontSize(10).Bold();
                                     header.Cell().Border(1).Background(Colors.Grey.Lighten3)
-                                        .Padding(5).Text("TELEFONE").FontSize(10).Bold();
-                                    header.Cell().Border(1).Background(Colors.Grey.Lighten3)
-                                        .Padding(5).AlignCenter().Text("IDADE").FontSize(10).Bold();
-                                    header.Cell().Border(1).Background(Colors.Grey.Lighten3)
-                                        .Padding(5).Text("PAR�QUIA").FontSize(10).Bold();
+                                        .Padding(6).Text("ESTADO CIVIL").FontSize(10).Bold();
                                 });
                                 
-                                // Dados dos candidatos
-                                int contador = 1;
-                                foreach (var candidato in grupo.OrderBy(c => c.Nome))
+                                foreach (var candidato in candidatosDoGrupo)
                                 {
-                                    table.Cell().Border(1).Padding(3).AlignCenter()
-                                        .Text(contador.ToString()).FontSize(9);
-                                    table.Cell().Border(1).Padding(3)
+                                    table.Cell().Border(1).Padding(5)
                                         .Text(candidato.Nome).FontSize(9);
-                                    table.Cell().Border(1).Padding(3)
+                                    table.Cell().Border(1).Padding(5)
                                         .Text(candidato.CandidatoCidade?.NomeCidade ?? "").FontSize(9);
-                                    table.Cell().Border(1).Padding(3)
-                                        .Text(candidato.Telefones ?? "").FontSize(9);
-                                    table.Cell().Border(1).Padding(3).AlignCenter()
-                                        .Text(candidato.Idade?.ToString() ?? "").FontSize(9);
-                                    table.Cell().Border(1).Padding(3)
-                                        .Text(candidato.Paroquia ?? "").FontSize(9);
-                                    
-                                    contador++;
+                                    table.Cell().Border(1).Padding(5)
+                                        .Text(candidato.Profissao ?? "").FontSize(9);
+                                    table.Cell().Border(1).Padding(5)
+                                        .Text(GetEstadoCivilLabel(candidato.EstadoCivil)).FontSize(9);
                                 }
                             });
+
+                            grupoSection.Item().Padding(12).AlignRight().Text($"Total de cursilhistas no grupo: {candidatosDoGrupo.Count}")
+                                .FontSize(11).Bold().FontColor(Colors.Blue.Darken2);
                         });
                         
-                        // Nova p�gina para cada grupo (exceto o �ltimo)
                         if (i < gruposList.Count - 1)
                         {
                             column.Item().PageBreak();
@@ -147,5 +140,73 @@ public class GruposReport : BaseQuestPDFReport
         });
         
         return document.GeneratePdf();
+    }
+
+    private void ComposeReportHeader(QuestPDF.Infrastructure.IContainer container, Cursilho? cursilho)
+    {
+        container.Border(1).BorderColor(Colors.Grey.Lighten2).Background(Colors.Grey.Lighten5).Padding(12).Column(headerColumn =>
+        {
+            headerColumn.Item().AlignCenter().Text("RELATÓRIO POR GRUPOS")
+                .FontSize(18).Bold().FontColor(Colors.Blue.Darken2);
+
+            if (cursilho == null)
+            {
+                return;
+            }
+
+            headerColumn.Item().PaddingTop(4).AlignCenter().Text(cursilho.DescricaoCursilho)
+                .FontSize(16).Bold();
+
+            headerColumn.Item().PaddingTop(8).Row(row =>
+            {
+                row.RelativeItem().Column(info =>
+                {
+                    info.Item().Text("Período").FontSize(9).Bold().FontColor(Colors.Grey.Darken2);
+                    info.Item().Text(FormatPeriod(cursilho)).FontSize(10);
+                });
+
+                row.RelativeItem(2).Column(info =>
+                {
+                    info.Item().Text("Tema").FontSize(9).Bold().FontColor(Colors.Grey.Darken2);
+                    info.Item().Text(cursilho.TemaCursilho ?? "-").FontSize(10);
+                });
+
+                row.RelativeItem(2).Column(info =>
+                {
+                    info.Item().Text("Lema").FontSize(9).Bold().FontColor(Colors.Grey.Darken2);
+                    info.Item().Text(cursilho.LemaCursilho ?? "-").FontSize(10);
+                });
+            });
+        });
+    }
+
+    private static string GetResponsavelLabel(Responsavel responsavel)
+    {
+        if (responsavel.EhResponsavelGrupo)
+        {
+            return "Responsável de grupo";
+        }
+
+        if (!string.IsNullOrWhiteSpace(responsavel.Funcao))
+        {
+            return responsavel.Funcao;
+        }
+
+        return GetEnumDescription(responsavel.TipoFuncao);
+    }
+
+    private static string GetEstadoCivilLabel(EstadoCivil estadoCivil)
+    {
+        return GetEnumDescription(estadoCivil);
+    }
+
+    private static string GetEnumDescription<TEnum>(TEnum value) where TEnum : struct, Enum
+    {
+        var member = typeof(TEnum).GetMember(value.ToString()).FirstOrDefault();
+        var description = member?.GetCustomAttributes(typeof(DescriptionAttribute), false)
+            .OfType<DescriptionAttribute>()
+            .FirstOrDefault();
+
+        return description?.Description ?? value.ToString();
     }
 }
