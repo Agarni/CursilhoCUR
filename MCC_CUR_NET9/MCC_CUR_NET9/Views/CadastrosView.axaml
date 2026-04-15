@@ -833,7 +833,7 @@
                                                 </StackPanel>
                                             </StackPanel>
                                         </HeaderedContentControl>
-                                        <!--  Restrição alimentar, Cidade  -->
+                                        <!--  Restrição alimentar e Cidade  -->
                                         <Grid ColumnSpacing="16" ColumnDefinitions="*,*">
                                             <StackPanel Grid.Column="0" Spacing="8">
                                                 <TextBlock FontWeight="SemiBold" Text="Restrição alimentar" />
@@ -865,7 +865,57 @@
                             </TabItem>
                             <TabItem Header="GED">
                                 <ScrollViewer Padding="32">
-                                    
+                                    <StackPanel Spacing="16">
+                                        <Border
+                                            Padding="20"
+                                            Background="#F8F9FA"
+                                            BorderBrush="#E0E0E0"
+                                            BorderThickness="1"
+                                            CornerRadius="10">
+                                            <StackPanel Spacing="12">
+                                                <TextBlock
+                                                    FontSize="16"
+                                                    FontWeight="Bold"
+                                                    Foreground="#2E7D32"
+                                                    Text="Associação GED" />
+                                                <TextBlock
+                                                    Foreground="#666"
+                                                    Text="Vincule o cursilhista a um grupo já cadastrado." />
+                                                <StackPanel Spacing="8">
+                                                    <TextBlock FontWeight="SemiBold" Text="Grupo" />
+                                                    <ComboBox
+                                                        IsEnabled="{Binding !IsVisualizandoCursilhista}"
+                                                        ItemsSource="{Binding GruposDoCursilhoAtual}"
+                                                        SelectedItem="{Binding GrupoSelecionadoParaEdicao, Mode=TwoWay}">
+                                                        <ComboBox.ItemTemplate>
+                                                            <DataTemplate>
+                                                                <TextBlock Text="{Binding Nome}" />
+                                                            </DataTemplate>
+                                                        </ComboBox.ItemTemplate>
+                                                    </ComboBox>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Border>
+                                
+                                        <Border
+                                            Padding="20"
+                                            Background="#FFFFFF"
+                                            BorderBrush="#E0E0E0"
+                                            BorderThickness="1"
+                                            CornerRadius="10">
+                                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                                                <TextBlock
+                                                    VerticalAlignment="Center"
+                                                    FontWeight="SemiBold"
+                                                    Text="Grupo selecionado:" />
+                                                <TextBlock
+                                                    Grid.Column="1"
+                                                    VerticalAlignment="Center"
+                                                    Foreground="#1B5E20"
+                                                    Text="{Binding GrupoSelecionadoParaEdicao.Nome}" />
+                                            </Grid>
+                                        </Border>
+                                    </StackPanel>
                                 </ScrollViewer>
                             </TabItem>
                             <!-- <TabItem Header="Dados do Padrinho"> -->

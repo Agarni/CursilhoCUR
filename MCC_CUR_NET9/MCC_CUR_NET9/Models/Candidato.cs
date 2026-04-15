@@ -132,6 +132,8 @@ public class Candidato
             PadrinhoCidadeId = this.PadrinhoCidadeId,
             CandidatoCidade = this.CandidatoCidade,
             PadrinhoCidade = this.PadrinhoCidade,
+            Grupo = this.Grupo,
+            Cursilho = this.Cursilho,
             Observacoes = this.Observacoes
         };
     }

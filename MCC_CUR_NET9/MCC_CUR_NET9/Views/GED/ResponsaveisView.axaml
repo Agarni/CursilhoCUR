@@ -242,8 +242,25 @@
                                     <TextBox Text="{Binding ResponsavelSelecionado.NomeCUR, Mode=TwoWay}" Watermark="Nome do Cursilho que fez" />
                                     
                                     <CheckBox IsChecked="{Binding ResponsavelSelecionado.EhResponsavelGrupo, Mode=TwoWay}" Content="É responsável de grupo" />
+
+                                    <StackPanel Spacing="4">
+                                        <TextBlock FontWeight="SemiBold" Text="Grupo associado" />
+                                        <ComboBox
+                                            HorizontalAlignment="Stretch"
+                                            ItemsSource="{Binding GruposParaResponsavel}"
+                                            SelectedItem="{Binding GrupoSelecionadoResponsavel, Mode=TwoWay}"
+                                            PlaceholderText="Selecione um grupo">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding Nome}" />
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+                                    </StackPanel>
                                 </StackPanel>
                             </Border>
+
+
                             
                             <!-- Botões -->
                             <StackPanel

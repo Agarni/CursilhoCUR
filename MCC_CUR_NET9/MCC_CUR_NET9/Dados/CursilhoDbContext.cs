@@ -99,6 +99,13 @@ public class CursilhoDbContext : DbContext
             .HasForeignKey(c => c.PadrinhoCidadeId)
             .OnDelete(DeleteBehavior.Restrict);
 
+        // Candidato -> Grupo
+        modelBuilder.Entity<Candidato>()
+            .HasOne(c => c.Grupo)
+            .WithMany(g => g.Candidatos)
+            .HasForeignKey(c => c.GrupoId)
+            .OnDelete(DeleteBehavior.Restrict);
+
         // Grupo -> Cursilho
         modelBuilder.Entity<Grupo>()
             .HasOne(g => g.Cursilho)

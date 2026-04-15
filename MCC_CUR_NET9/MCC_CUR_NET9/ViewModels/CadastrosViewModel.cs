@@ -19,6 +19,7 @@ public partial class CadastrosViewModel : ObservableObject
     public ObservableCollection<Cidade> Cidades { get; set; } = new();
     public ObservableCollection<Candidato> Cursilhistas { get; set; } = new();
     public ObservableCollection<Candidato> CursilhistasFiltrados { get; set; } = new();
+    public ObservableCollection<Grupo> GruposDisponiveis { get; set; } = new();
     
     [ObservableProperty]
     private Cidade? cidadeSelecionada;
@@ -47,6 +48,22 @@ public partial class CadastrosViewModel : ObservableObject
     {
         AtualizarCursilhistasFiltrados();
     }
+
+    partial void OnGrupoSelecionadoParaEdicaoChanged(Grupo? value)
+    {
+        if (CursilhistaParaEdicao == null)
+        {
+            return;
+        }
+
+        CursilhistaParaEdicao.GrupoId = value?.GrupoId ?? 0;
+        CursilhistaParaEdicao.Grupo = value!;
+
+        if (value != null)
+        {
+            Debug.WriteLine($"✓ Grupo selecionado para cursilhista: {value.Nome} ({value.GrupoId})");
+        }
+    }
     
     [ObservableProperty]
     private bool isPopupCidadeVisible = false;
@@ -65,6 +82,9 @@ public partial class CadastrosViewModel : ObservableObject
     
     [ObservableProperty]
     private Candidato cursilhistaParaEdicao = new();
+
+    [ObservableProperty]
+    private Grupo? grupoSelecionadoParaEdicao;
     
     [ObservableProperty]
     private string tituloPopupCidade = "Nova Cidade";
@@ -102,6 +122,7 @@ public partial class CadastrosViewModel : ObservableObject
             _cursilhoPadrao = value;
             AtualizarCursilhistasFiltrados();
             OnPropertyChanged(nameof(CursilhoPadrao));
+            OnPropertyChanged(nameof(GruposDoCursilhoAtual));
         }
     }
 
@@ -117,6 +138,7 @@ public partial class CadastrosViewModel : ObservableObject
         // Carrega candidatos do banco via serviço
         Cursilhistas = _candidatoService.GetCandidatos();
         _candidatoService.CandidatoChanged += OnCandidatoServiceChanged;
+        CarregarGruposDisponiveis();
         
         SexoValues = Enum.GetValues(typeof(Sexo));
         AtualizarCursilhistasFiltrados();
@@ -145,6 +167,7 @@ public partial class CadastrosViewModel : ObservableObject
     {
         // Recarrega a lista de candidatos quando há mudanças
         Cursilhistas = _candidatoService.GetCandidatos();
+        CarregarGruposDisponiveis();
         AtualizarCursilhistasFiltrados();
     }
 
@@ -210,6 +233,9 @@ public partial class CadastrosViewModel : ObservableObject
     private void NovoCursilhista()
     {
         var primeiraCidade = Cidades.FirstOrDefault();
+        CarregarGruposDisponiveis();
+        var primeiroGrupo = GruposDoCursilhoAtual.FirstOrDefault();
+
         if (primeiraCidade == null)
         {
             Debug.WriteLine("✗ Não há cidades disponíveis para criar cursilhista");
@@ -233,8 +259,11 @@ public partial class CadastrosViewModel : ObservableObject
             PadrinhoCidade = primeiraCidade,
             PadrinhoCidadeId = primeiraCidade.CidadeId,
             CursilhoId = CursilhoPadrao.CursilhoId,
-            GrupoId = 0 // Será definido automaticamente pelo serviço
+            GrupoId = primeiroGrupo?.GrupoId ?? 0,
+            Grupo = primeiroGrupo!
         };
+
+        GrupoSelecionadoParaEdicao = primeiroGrupo;
 
         TituloPopupCursilhista = "Novo Cursilhista";
         IsVisualizandoCursilhista = false;
@@ -245,7 +274,10 @@ public partial class CadastrosViewModel : ObservableObject
     private void EditarCursilhista(Candidato? cursilhista)
     {
         if (cursilhista == null) return;
+        CarregarGruposDisponiveis();
         CursilhistaParaEdicao = cursilhista.Clone();
+        GrupoSelecionadoParaEdicao = GruposDoCursilhoAtual
+            .FirstOrDefault(g => g.GrupoId == CursilhistaParaEdicao.GrupoId);
         TituloPopupCursilhista = $"Editar Cursilhista - {cursilhista.Nome}";
         IsVisualizandoCursilhista = false;
         IsPopupCursilhistaVisible = true;
@@ -256,7 +288,10 @@ public partial class CadastrosViewModel : ObservableObject
     private void VisualizarCursilhista(Candidato? cursilhista)
     {
         if (cursilhista == null) return;
+        CarregarGruposDisponiveis();
         CursilhistaParaEdicao = cursilhista;
+        GrupoSelecionadoParaEdicao = GruposDoCursilhoAtual
+            .FirstOrDefault(g => g.GrupoId == CursilhistaParaEdicao.GrupoId);
         TituloPopupCursilhista = $"Visualizar Cursilhista - {cursilhista.Nome}";
         IsVisualizandoCursilhista = true;
         IsPopupCursilhistaVisible = true;
@@ -326,6 +361,9 @@ public partial class CadastrosViewModel : ObservableObject
                 CursilhistaParaEdicao.CursilhoId = CursilhoPadrao.CursilhoId;
             }
 
+            CursilhistaParaEdicao.GrupoId = GrupoSelecionadoParaEdicao?.GrupoId ?? 0;
+            CursilhistaParaEdicao.Grupo = GrupoSelecionadoParaEdicao!;
+
             // Garante que os IDs das cidades estão corretos
             if (CursilhistaParaEdicao.CandidatoCidade != null)
             {
@@ -355,6 +393,12 @@ public partial class CadastrosViewModel : ObservableObject
                 return;
             }
 
+            if (CursilhistaParaEdicao.GrupoId <= 0)
+            {
+                Debug.WriteLine("✗ Grupo é obrigatório");
+                return;
+            }
+
             Debug.WriteLine($"🔍 Salvando cursilhista: {CursilhistaParaEdicao.Nome}");
             Debug.WriteLine($"🔍 CandidatoCidadeId: {CursilhistaParaEdicao.CandidatoCidadeId}");
             Debug.WriteLine($"🔍 PadrinhoCidadeId: {CursilhistaParaEdicao.PadrinhoCidadeId}");
@@ -380,6 +424,7 @@ public partial class CadastrosViewModel : ObservableObject
                 Cursilhistas = _candidatoService.GetCandidatos();
                 AtualizarCursilhistasFiltrados();
                 IsPopupCursilhistaVisible = false;
+                GrupoSelecionadoParaEdicao = null;
             }
         }
         catch (Exception ex)
@@ -399,7 +444,45 @@ public partial class CadastrosViewModel : ObservableObject
     private void FecharPopupCursilhista()
     {
         IsPopupCursilhistaVisible = false;
+        GrupoSelecionadoParaEdicao = null;
         Debug.WriteLine("? Popup de cursilhista fechado");
+    }
+
+    private void CarregarGruposDisponiveis()
+    {
+        try
+        {
+            using var context = new CursilhoDbContext();
+            var grupos = context.Grupos
+                .Include(g => g.Cursilho)
+                .OrderBy(g => g.Nome)
+                .ToList();
+
+            GruposDisponiveis.Clear();
+            foreach (var grupo in grupos)
+            {
+                GruposDisponiveis.Add(grupo);
+            }
+
+            OnPropertyChanged(nameof(GruposDoCursilhoAtual));
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine($"✗ Erro ao carregar grupos: {ex.Message}");
+        }
+    }
+
+    public IEnumerable<Grupo> GruposDoCursilhoAtual
+    {
+        get
+        {
+            if (CursilhoPadrao == null)
+            {
+                return GruposDisponiveis;
+            }
+
+            return GruposDisponiveis.Where(g => g.CursilhoId == CursilhoPadrao.CursilhoId);
+        }
     }
 
     private void FiltrarCursilhistasPorCidade(Cidade cidade)

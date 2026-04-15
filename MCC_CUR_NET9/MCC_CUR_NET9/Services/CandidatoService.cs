@@ -18,6 +18,7 @@ public class CandidatoService : ICandidatoService
             var candidatos = context.Candidatos
                 .Include(c => c.CandidatoCidade)
                 .Include(c => c.PadrinhoCidade)
+                .Include(c => c.Grupo)
                 .Include(c => c.Cursilho)
                 .OrderBy(c => c.Nome)
                 .ToList();
@@ -41,6 +42,7 @@ public class CandidatoService : ICandidatoService
             var candidatos = context.Candidatos
                 .Include(c => c.CandidatoCidade)
                 .Include(c => c.PadrinhoCidade)
+                .Include(c => c.Grupo)
                 .Include(c => c.Cursilho)
                 .Where(c => c.CursilhoId == cursilhoId)
                 .OrderBy(c => c.Nome)
@@ -116,6 +118,19 @@ public class CandidatoService : ICandidatoService
                     Debug.WriteLine($"✗ Cursilho com ID {candidato.CursilhoId} não encontrado");
                     return false;
                 }
+            }
+
+            Grupo? grupoSelecionado = null;
+            if (candidato.GrupoId > 0)
+            {
+                grupoSelecionado = await context.Grupos.FirstOrDefaultAsync(g => g.GrupoId == candidato.GrupoId);
+                if (grupoSelecionado == null)
+                {
+                    Debug.WriteLine($"✗ Grupo com ID {candidato.GrupoId} não encontrado");
+                    return false;
+                }
+
+                candidato.CursilhoId = grupoSelecionado.CursilhoId;
             }
             
             // Para GrupoId, se for 0, busca o primeiro grupo do cursilho
@@ -201,6 +216,19 @@ public class CandidatoService : ICandidatoService
                 Debug.WriteLine($"✗ Candidato com ID {candidato.Id} não encontrado");
                 return false;
             }
+
+            if (candidato.GrupoId <= 0)
+            {
+                Debug.WriteLine("✗ GrupoId é obrigatório para atualizar o candidato");
+                return false;
+            }
+
+            var grupoSelecionado = await context.Grupos.FirstOrDefaultAsync(g => g.GrupoId == candidato.GrupoId);
+            if (grupoSelecionado == null)
+            {
+                Debug.WriteLine($"✗ Grupo com ID {candidato.GrupoId} não encontrado");
+                return false;
+            }
             
             // Atualiza os campos
             candidatoExistente.Nome = candidato.Nome;
@@ -221,7 +249,8 @@ public class CandidatoService : ICandidatoService
             candidatoExistente.PadrinhoParoquia = candidato.PadrinhoParoquia;
             candidatoExistente.CandidatoCidadeId = candidato.CandidatoCidadeId;
             candidatoExistente.PadrinhoCidadeId = candidato.PadrinhoCidadeId;
-            candidatoExistente.CursilhoId = candidato.CursilhoId;
+            candidatoExistente.CursilhoId = grupoSelecionado.CursilhoId;
+            candidatoExistente.GrupoId = candidato.GrupoId;
             candidatoExistente.SacramentoBatismo = candidato.SacramentoBatismo;
             candidatoExistente.SacramentoEucaristia = candidato.SacramentoEucaristia;
             candidatoExistente.SacramentoCrisma = candidato.SacramentoCrisma;

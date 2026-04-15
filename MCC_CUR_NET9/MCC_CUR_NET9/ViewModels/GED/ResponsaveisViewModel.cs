@@ -41,6 +41,7 @@ namespace MCC_CUR_NET9.ViewModels.GED
                     cursilhoPadrao = value;
                     OnPropertyChanged(nameof(CursilhoPadrao));
                     OnPropertyChanged(nameof(ResponsaveisFiltrados));
+                    OnPropertyChanged(nameof(GruposParaResponsavel));
                 }
             }
         }
@@ -68,6 +69,18 @@ namespace MCC_CUR_NET9.ViewModels.GED
     private bool isNovoResponsavel;
 
     public ObservableCollection<Cidade> CidadesDisponiveis { get; set; } = new();
+    public ObservableCollection<Grupo> GruposDisponiveis { get; set; } = new();
+
+    // Sentinela que representa "sem grupo" (GrupoId = 0 não existe no banco)
+    private static readonly Grupo _nenhumGrupo = new Grupo { GrupoId = 0, Nome = "— Nenhum grupo —" };
+
+    public IEnumerable<Grupo> GruposParaResponsavel =>
+        Enumerable.Repeat(_nenhumGrupo, 1)
+            .Concat(GruposDisponiveis.Where(g =>
+                CursilhoPadrao == null || g.CursilhoId == CursilhoPadrao.CursilhoId));
+
+    [ObservableProperty]
+    private Grupo? grupoSelecionadoResponsavel;
 
         private Responsavel? _pendingDelete;
         private readonly ICidadeService _cidadeService;
@@ -105,6 +118,7 @@ namespace MCC_CUR_NET9.ViewModels.GED
             // Assina eventos de mudança de cidades
             _cidadeService.CidadeChanged += OnCidadeChanged;
             // Carrega dados do banco de dados
+            CarregarGruposDisponiveis();
             LoadResponsaveisFromDatabase();
             // Inicializa comandos explicitamente
             NovoCommand = new RelayCommand(ExecuteNovo);
@@ -133,10 +147,35 @@ namespace MCC_CUR_NET9.ViewModels.GED
         }
 
         // Métodos chamados pelos comandos
+        partial void OnGrupoSelecionadoResponsavelChanged(Grupo? value)
+        {
+            if (ResponsavelSelecionado == null) return;
+            ResponsavelSelecionado.GrupoId = (value == null || value.GrupoId == 0) ? null : value.GrupoId;
+        }
+
+        private void CarregarGruposDisponiveis()
+        {
+            try
+            {
+                using var context = new CursilhoDbContext();
+                var grupos = context.Grupos.OrderBy(g => g.Nome).ToList();
+                GruposDisponiveis.Clear();
+                foreach (var g in grupos)
+                    GruposDisponiveis.Add(g);
+                OnPropertyChanged(nameof(GruposParaResponsavel));
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Erro ao carregar grupos: {ex.Message}");
+            }
+        }
+
         private void ExecuteNovo()
         {
             SelectedListItem = null; // Indica que é um novo responsável
             IsNovoResponsavel = true;
+            CarregarGruposDisponiveis();
+            GrupoSelecionadoResponsavel = _nenhumGrupo;
             ResponsavelSelecionado = new Responsavel();
             
             // Configura CursilhoId
@@ -170,6 +209,7 @@ namespace MCC_CUR_NET9.ViewModels.GED
 
             SelectedListItem = responsavel; // Guarda referência do item original
             IsNovoResponsavel = false;
+            CarregarGruposDisponiveis();
 
             // Copiar campos para edição (evitar editar por referência)
             ResponsavelSelecionado = new Responsavel
@@ -195,6 +235,10 @@ namespace MCC_CUR_NET9.ViewModels.GED
                 CidadeId = responsavel.CidadeId,
                 EhResponsavelGrupo = responsavel.EhResponsavelGrupo
             };
+
+            GrupoSelecionadoResponsavel = responsavel.GrupoId.HasValue
+                ? GruposParaResponsavel.FirstOrDefault(g => g.GrupoId == responsavel.GrupoId.Value) ?? _nenhumGrupo
+                : _nenhumGrupo;
         }
 
         private void ExecuteSalvar()
@@ -241,6 +285,7 @@ namespace MCC_CUR_NET9.ViewModels.GED
             _pendingDelete = null;
             PendingDeleteName = string.Empty;
             DeleteBlockedMessage = string.Empty;
+            GrupoSelecionadoResponsavel = null;
         }
 
         private void ExecuteExcluir(Responsavel? responsavel)
