@@ -1,4 +1,4 @@
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MCC_CUR_NET9.Dados;
 using MCC_CUR_NET9.Services;
@@ -36,7 +36,7 @@ public partial class FunctionalImpressoesViewModel : ObservableObject
 
     public FunctionalImpressoesViewModel()
     {
-        // Inicializar servi�o de PDF
+        // Inicializar serviço de PDF
         _pdfService = new PdfReportService();
     }
 
@@ -58,7 +58,7 @@ public partial class FunctionalImpressoesViewModel : ObservableObject
     {
         if (value) ClearOtherSelections(nameof(QuadranteGrupos));
         UpdateProperties();
-        Debug.WriteLine($"? Selecionado: Relat�rio por Grupos");
+        Debug.WriteLine($"? Selecionado: Relatório por Grupos");
     }
 
     partial void OnQuadranteCapasChanged(bool value)
@@ -79,7 +79,7 @@ public partial class FunctionalImpressoesViewModel : ObservableObject
     {
         if (value) ClearOtherSelections(nameof(CursilhistasCracha));
         UpdateProperties();
-        Debug.WriteLine($"? Selecionado: Lista de Cursilhistas com Crach�s");
+        Debug.WriteLine($"? Selecionado: Lista de Cursilhistas com Crachás");
     }
 
     private void UpdateProperties()
@@ -101,19 +101,19 @@ public partial class FunctionalImpressoesViewModel : ObservableObject
     private string GetCurrentDescription()
     {
         if (QuadranteNormal)
-            return "Gera um relat�rio em formato retrato com lista completa de candidatos e respons�veis, incluindo nome, cidade, telefone, email e grupo. Ideal para impress�o em papel A4.";
+            return "Gera um relatório em formato retrato com lista completa de candidatos e responsáveis, incluindo nome, cidade, telefone, email e grupo. Ideal para impressão em papel A4.";
         if (QuadrantePaisagem)
-            return "Gera um relat�rio em formato paisagem com lista completa de candidatos e respons�veis, ideal para visualiza��o horizontal em tela ou impress�o em formato landscape.";
+            return "Gera um relatório em formato paisagem com lista completa de candidatos e responsáveis, ideal para visualização horizontal em tela ou impressão em formato landscape.";
         if (QuadranteGrupos)
-            return "Gera um relat�rio organizado por grupos, mostrando para cada grupo seus respons�veis, auxiliares e candidatos com todas as informa��es detalhadas.";
+            return "Gera um relatório organizado por grupos, mostrando para cada grupo seus responsáveis, auxiliares e candidatos com todas as informações detalhadas.";
         if (QuadranteCapas)
-            return "Gera capas personalizadas para pastas dos respons�veis, ideal para organiza��o de documentos do cursilho com design profissional.";
+            return "Gera capas personalizadas para pastas dos responsáveis, ideal para organização de documentos do cursilho com design profissional.";
         if (CursilhistasNormal)
-            return "Gera lista completa de candidatos agrupados por grupos, com informa��es de nome, cidade, telefone, anivers�rio e email. Formato compacto para consulta.";
+            return "Gera lista completa de candidatos agrupados por grupos, com informações de nome, cidade, telefone, aniversário e email. Formato compacto para consulta.";
         if (CursilhistasCracha)
-            return "Gera lista de candidatos com nomes de crach� ao inv�s de telefones, agrupados por grupos. �til durante atividades para identifica��o r�pida.";
+            return "Gera lista de candidatos com nomes de crachá ao invés de telefones, agrupados por grupos. Útil durante atividades para identificação rápida.";
         
-        return "Selecione uma op��o acima para ver a descri��o detalhada do relat�rio que ser� gerado.";
+        return "Selecione uma opção acima para ver a descrição detalhada do relatório que será gerado.";
     }
 
     [RelayCommand]
@@ -123,11 +123,11 @@ public partial class FunctionalImpressoesViewModel : ObservableObject
         {
             var tipo = QuadrantePaisagem ? "Paisagem" : QuadranteGrupos ? "Grupos" : QuadranteCapas ? "Capas" : "Normal";
             
-            Debug.WriteLine("=== ?? INICIANDO GERA��O DE RELAT�RIO QUADRANTE ===");
+            Debug.WriteLine("=== ?? INICIANDO GERAÇÃO DE RELATÓRIO QUADRANTE ===");
             Debug.WriteLine($"?? Tipo selecionado: {tipo}");
             Debug.WriteLine($"? Timestamp: {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
             
-            ShowNotification("Processando", $"Gerando relat�rio {tipo}...");
+            ShowNotification("Processando", $"Gerando relatório {tipo}...");
             
             var candidatos = await LoadCandidatosDoBancoAsync();
             if (candidatos.Count == 0)
@@ -135,7 +135,7 @@ public partial class FunctionalImpressoesViewModel : ObservableObject
                 ShowNotification("Aviso", "Nenhum candidato encontrado para o cursilho selecionado.");
                 return;
             }
-            Debug.WriteLine($"?? Carregados {candidatos.Count} candidatos para o relat�rio");
+            Debug.WriteLine($"?? Carregados {candidatos.Count} candidatos para o relatório");
             
             // Gerar PDF com base no tipo selecionado
             byte[] pdfBytes = tipo switch
@@ -148,15 +148,15 @@ public partial class FunctionalImpressoesViewModel : ObservableObject
             
             Debug.WriteLine($"?? PDF gerado: {pdfBytes.Length / 1024:F1} KB");
             
-            // Salvar arquivo tempor�rio
+            // Salvar arquivo temporário
             var fileName = $"Quadrante_{tipo}_{DateTime.Now:yyyyMMdd_HHmmss}.pdf";
             var tempPath = Path.Combine(Path.GetTempPath(), fileName);
             await File.WriteAllBytesAsync(tempPath, pdfBytes);
             
-            Debug.WriteLine($"? SUCESSO: Relat�rio Quadrante {tipo} gerado!");
+            Debug.WriteLine($"? SUCESSO: Relatório Quadrante {tipo} gerado!");
             Debug.WriteLine($"?? Arquivo salvo em: {tempPath}");
             
-            // Abrir arquivo no visualizador padr�o
+            // Abrir arquivo no visualizador padrão
             ProcessStartInfo psi = new()
             {
                 FileName = tempPath,
@@ -164,15 +164,15 @@ public partial class FunctionalImpressoesViewModel : ObservableObject
             };
             Process.Start(psi);
             
-            Debug.WriteLine("?? Arquivo PDF aberto no visualizador padr�o");
-            ShowNotification("Conclu�do", $"Relat�rio {tipo} gerado e aberto com sucesso!");
-            Debug.WriteLine("=== ? PROCESSO CONCLU�DO ===");
+            Debug.WriteLine("?? Arquivo PDF aberto no visualizador padrão");
+            ShowNotification("Concluído", $"Relatório {tipo} gerado e aberto com sucesso!");
+            Debug.WriteLine("=== ? PROCESSO CONCLUÍDO ===");
         }
         catch (Exception ex)
         {
-            Debug.WriteLine($"? ERRO ao gerar relat�rio: {ex.Message}");
+            Debug.WriteLine($"? ERRO ao gerar relatório: {ex.Message}");
             Debug.WriteLine($"?? Stack trace: {ex.StackTrace}");
-            ShowNotification("Erro", $"Falha ao gerar relat�rio: {ex.Message}");
+            ShowNotification("Erro", $"Falha ao gerar relatório: {ex.Message}");
         }
     }
 
@@ -181,9 +181,9 @@ public partial class FunctionalImpressoesViewModel : ObservableObject
     {
         try
         {
-            var tipo = CursilhistasCracha ? "com Crach�s" : "Normal";
+            var tipo = CursilhistasCracha ? "com Crachás" : "Normal";
             
-            Debug.WriteLine("=== ?? INICIANDO GERA��O DE LISTA DE CURSILHISTAS ===");
+            Debug.WriteLine("=== ?? INICIANDO GERAÇÃO DE LISTA DE CURSILHISTAS ===");
             Debug.WriteLine($"?? Tipo selecionado: {tipo}");
             Debug.WriteLine($"? Timestamp: {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
             
@@ -202,7 +202,7 @@ public partial class FunctionalImpressoesViewModel : ObservableObject
             
             Debug.WriteLine($"?? PDF gerado: {pdfBytes.Length / 1024:F1} KB");
             
-            // Salvar arquivo tempor�rio
+            // Salvar arquivo temporário
             var fileName = $"Cursilhistas_{(CursilhistasCracha ? "Cracha" : "Normal")}_{DateTime.Now:yyyyMMdd_HHmmss}.pdf";
             var tempPath = Path.Combine(Path.GetTempPath(), fileName);
             await File.WriteAllBytesAsync(tempPath, pdfBytes);
@@ -210,7 +210,7 @@ public partial class FunctionalImpressoesViewModel : ObservableObject
             Debug.WriteLine($"? SUCESSO: Lista de Cursilhistas {tipo} gerada!");
             Debug.WriteLine($"?? Arquivo salvo em: {tempPath}");
             
-            // Abrir arquivo no visualizador padr�o
+            // Abrir arquivo no visualizador padrão
             ProcessStartInfo psi = new()
             {
                 FileName = tempPath,
@@ -218,9 +218,9 @@ public partial class FunctionalImpressoesViewModel : ObservableObject
             };
             Process.Start(psi);
             
-            Debug.WriteLine("?? Arquivo PDF aberto no visualizador padr�o");
-            ShowNotification("Conclu�do", $"Lista de Cursilhistas {tipo} gerada e aberta com sucesso!");
-            Debug.WriteLine("=== ? PROCESSO CONCLU�DO ===");
+            Debug.WriteLine("?? Arquivo PDF aberto no visualizador padrão");
+            ShowNotification("Concluído", $"Lista de Cursilhistas {tipo} gerada e aberta com sucesso!");
+            Debug.WriteLine("=== ? PROCESSO CONCLUÍDO ===");
         }
         catch (Exception ex)
         {
@@ -233,8 +233,8 @@ public partial class FunctionalImpressoesViewModel : ObservableObject
     private void ShowNotification(string title, string message)
     {
         Debug.WriteLine($"?? [{title}] {message}");
-        // TODO: Implementar notifica��o visual quando necess�rio
-        // Por enquanto, o feedback � via Debug Console
+        // TODO: Implementar notificação visual quando necessário
+        // Por enquanto, o feedback é via Debug Console
     }
     
     private async Task<List<Candidato>> LoadCandidatosDoBancoAsync()

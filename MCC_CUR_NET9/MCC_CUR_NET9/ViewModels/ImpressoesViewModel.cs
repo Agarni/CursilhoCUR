@@ -145,10 +145,6 @@ public partial class ImpressoesViewModel : ObservableObject
             var tempPath = Path.Combine(Path.GetTempPath(), fileName);
             await File.WriteAllBytesAsync(tempPath, pdfBytes);
             
-            Debug.WriteLine($"? SUCESSO: Relatório Quadrante {tipo} gerado!");
-            Debug.WriteLine($"?? Arquivo salvo em: {tempPath}");
-            Debug.WriteLine($"?? Tamanho: {pdfBytes.Length / 1024:F1} KB");
-            
             // Abrir arquivo
             ProcessStartInfo psi = new()
             {
@@ -156,9 +152,6 @@ public partial class ImpressoesViewModel : ObservableObject
                 UseShellExecute = true
             };
             Process.Start(psi);
-            
-            Debug.WriteLine("?? Arquivo PDF aberto no visualizador padrão");
-            Debug.WriteLine("=== PROCESSO CONCLUÍDO ===");
         }
         catch (Exception ex)
         {

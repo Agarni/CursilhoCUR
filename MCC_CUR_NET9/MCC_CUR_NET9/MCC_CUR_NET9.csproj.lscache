@@ -72,6 +72,7 @@ Converters/
 Dados/
  CursilhoDbContext.cs
  DatabaseInitializationService.cs
+Helpers/Helpers.cs
 MainWindow.axaml.cs
 Migrations/
  20250916033621_InitialCreate.cs

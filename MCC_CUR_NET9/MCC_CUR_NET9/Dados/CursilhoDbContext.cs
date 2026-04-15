@@ -74,7 +74,7 @@ public class CursilhoDbContext : DbContext
         // Responsavel -> Grupo
         modelBuilder.Entity<Responsavel>()
             .HasOne(r => r.Grupo)
-            .WithMany()
+            .WithMany(g => g.Responsaveis)
             .HasForeignKey(r => r.GrupoId)
             .OnDelete(DeleteBehavior.SetNull);
 

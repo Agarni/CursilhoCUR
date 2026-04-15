@@ -61,17 +61,17 @@ public abstract class BaseQuestPDFReport
             }
         });
     }
-    
-    protected void ComposeFooter(ColumnDescriptor column)
+
+    protected static void ComposeFooter(ColumnDescriptor column)
     {
         column.Item().Border(1).Background(Colors.Grey.Lighten5).Padding(8).Row(row =>
         {
             row.RelativeItem().AlignLeft().Text($"Gerado em: {DateTime.Now:dd/MM/yyyy 'às' HH:mm}")
                 .FontSize(9).FontColor(Colors.Grey.Darken1);
-                
-            row.RelativeItem().AlignCenter().Text("Sistema MCC CUR - AvaloniaUI + QuestPDF")
+
+            row.RelativeItem().AlignCenter().Text("Sistema MCC CUR")
                 .FontSize(9).FontColor(Colors.Grey.Darken1).Italic();
-                
+
             row.RelativeItem().AlignRight().Text(text =>
             {
                 text.Span("Página ").FontSize(9).FontColor(Colors.Grey.Darken1);
@@ -79,6 +79,15 @@ public abstract class BaseQuestPDFReport
                 text.Span(" de ").FontSize(9).FontColor(Colors.Grey.Darken1);
                 text.TotalPages().FontSize(9).FontColor(Colors.Blue.Medium);
             });
+        });
+    }
+    
+    protected static void ComposeFooterMcc(ColumnDescriptor column)
+    {
+        column.Item().Border(1).Background(Colors.Grey.Lighten5).Padding(8).Row(row =>
+        {
+            row.RelativeItem().AlignCenter().Text("Movimento de Cursilhos de Cristandade - MCC - Diocese de Jaboticabal")
+                .FontSize(9).FontColor(Colors.Grey.Darken1).Italic();
         });
     }
 }
