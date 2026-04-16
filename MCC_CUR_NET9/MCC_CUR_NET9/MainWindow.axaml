@@ -11,6 +11,7 @@
         WindowStartupLocation="CenterScreen"
         Background="#F5F5F5"
         FontFamily="Arial"
+        Icon="avares://MCC_CUR_NET9/Assets/AppIcon.ico"
         ExtendClientAreaToDecorationsHint="True">
 
 

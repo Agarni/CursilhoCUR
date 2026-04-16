@@ -1,0 +1,62 @@
+## .NET / C#
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+*.cache
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+## Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+build/
+bld/
+
+## NuGet
+*.nupkg
+**/packages/*
+*.nuget.props
+*.nuget.targets
+
+## IDE
+.vs/
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+## macOS app bundle
+*.app/
+
+## Rider
+*.sln.iml
+
+## User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+## Build log / diagnostic files
+*.log
+build_log.txt
+build_diag.txt
+dotnet_info.txt
+
+## Entity Framework Migrations are kept, but DB files are not
+*.db
+*.db-shm
+*.db-wal
+
+## lscache
+*.lscache
+

@@ -5,6 +5,9 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
+    <AssemblyTitle>MCC CUR - Sistema de Gerenciamento de Cursilhos</AssemblyTitle>
+    <Product>MCC CUR - Sistema de Gerenciamento de Cursilhos</Product>
   </PropertyGroup>
 
   <ItemGroup>
