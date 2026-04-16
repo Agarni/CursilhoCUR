@@ -1,4 +1,4 @@
-using QuestPDF.Fluent;
+﻿using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
 using MCC_CUR_NET9.Models;
@@ -30,11 +30,15 @@ public class CursilhistasReport : BaseQuestPDFReport
                     if (_candidatos.Any())
                     {
                         var cursilho = _candidatos.First().Cursilho;
-                        var titulo = _imprimirCracha ? "LISTA DE CURSILHISTAS - CRACH�S" : "LISTA DE CURSILHISTAS";
-                        ComposeHeader(column, cursilho, titulo);
+                        var titulo = _imprimirCracha ? "LISTA DE CURSILHISTAS - CRACHÁS" : "LISTA DE CURSILHISTAS";
+                        //ComposeHeader(column, cursilho, titulo);
+                        ComposeReportHeaderMcc(column, cursilho);
+
+                        var responsaveis = GetResponsaveisCursilho(cursilho);
+                        ComposeResponsaveisSection(column, responsaveis);
                     }
                     
-                    // Espa�amento
+                    // Espaçamento
                     column.Item().PaddingVertical(15);
                     
                     // Agrupar por grupos
@@ -59,45 +63,40 @@ public class CursilhistasReport : BaseQuestPDFReport
                         {
                             table.ColumnsDefinition(columns =>
                             {
-                                columns.ConstantColumn(30); // #
                                 columns.RelativeColumn(3);  // Nome
                                 columns.RelativeColumn(2);  // Cidade
-                                columns.RelativeColumn(2);  // Telefone/Crach�
+                                columns.RelativeColumn(2);  // Telefone/Crachá
                                 if (!_imprimirCracha)
                                 {
                                     columns.RelativeColumn(2);  // Email
                                 }
-                                columns.RelativeColumn(1);  // Idade
                             });
                             
                             // Header da tabela
                             table.Header(header =>
                             {
                                 header.Cell().Border(1).Background(Colors.Grey.Lighten3)
-                                    .Padding(5).AlignCenter().Text("#").FontSize(10).Bold();
-                                header.Cell().Border(1).Background(Colors.Grey.Lighten3)
                                     .Padding(5).Text("NOME").FontSize(10).Bold();
                                 header.Cell().Border(1).Background(Colors.Grey.Lighten3)
                                     .Padding(5).Text("CIDADE").FontSize(10).Bold();
                                 header.Cell().Border(1).Background(Colors.Grey.Lighten3)
-                                    .Padding(5).Text(_imprimirCracha ? "CRACH�" : "TELEFONE").FontSize(10).Bold();
+                                    .Padding(5).Text(_imprimirCracha ? "CRACHÁ" : "TELEFONE").FontSize(10).Bold();
                                 if (!_imprimirCracha)
                                 {
                                     header.Cell().Border(1).Background(Colors.Grey.Lighten3)
                                         .Padding(5).Text("EMAIL").FontSize(10).Bold();
                                 }
-                                header.Cell().Border(1).Background(Colors.Grey.Lighten3)
-                                    .Padding(5).AlignCenter().Text("IDADE").FontSize(10).Bold();
                             });
                             
                             // Dados dos candidatos
-                            int contador = 1;
                             foreach (var candidato in grupo.OrderBy(c => c.Nome))
                             {
-                                table.Cell().Border(1).Padding(3).AlignCenter()
-                                    .Text(contador.ToString()).FontSize(9);
+                                var nomeExibicao = string.IsNullOrWhiteSpace(candidato.NomeCracha)
+                                    ? candidato.Nome
+                                    : $"{candidato.Nome} ({candidato.NomeCracha})";
+
                                 table.Cell().Border(1).Padding(3)
-                                    .Text(candidato.Nome).FontSize(9);
+                                    .Text(nomeExibicao).FontSize(9);
                                 table.Cell().Border(1).Padding(3)
                                     .Text(candidato.CandidatoCidade?.NomeCidade ?? "").FontSize(9);
                                 table.Cell().Border(1).Padding(3)
@@ -107,25 +106,140 @@ public class CursilhistasReport : BaseQuestPDFReport
                                     table.Cell().Border(1).Padding(3)
                                         .Text(candidato.Email ?? "").FontSize(8);
                                 }
-                                table.Cell().Border(1).Padding(3).AlignCenter()
-                                    .Text(candidato.Idade?.ToString() ?? "").FontSize(9);
-                                
-                                contador++;
                             }
                         });
                         
-                        // Espa�o entre grupos
+                        // Espaço entre grupos
                         column.Item().PaddingBottom(15);
                     }
                 });
                 
                 page.Footer().Column(footer =>
                 {
-                    ComposeFooter(footer);
+                    ComposeFooterMcc(footer);
                 });
             });
         });
         
         return document.GeneratePdf();
+    }
+
+    private static List<Responsavel> GetResponsaveisCursilho(Cursilho? cursilho)
+    {
+        if (cursilho?.Responsaveis is not null && cursilho.Responsaveis.Any())
+        {
+            return cursilho.Responsaveis.ToList();
+        }
+
+        return new List<Responsavel>();
+    }
+
+    private void ComposeResponsaveisSection(ColumnDescriptor column, List<Responsavel> responsaveis)
+    {
+        if (!responsaveis.Any())
+        {
+            return;
+        }
+
+        var direcaoEspiritual = responsaveis
+            .Where(r => r.TipoFuncao == TipoFuncao.DiretorEspiritual)
+            .OrderBy(r => r.Nome)
+            .ToList();
+
+        var coordenadores = responsaveis
+            .Where(r => r.TipoFuncao == TipoFuncao.Coordenador)
+            .OrderBy(r => r.Equipe != Equipe.Vanguarda)
+            .ThenBy(r => r.Nome)
+            .ToList();
+
+        var responsaveisVanguarda = responsaveis
+            .Where(r => r.TipoFuncao != TipoFuncao.DiretorEspiritual && r.TipoFuncao != TipoFuncao.Coordenador)
+            .Where(r => r.Equipe == Equipe.Vanguarda || r.Equipe == Equipe.AuxiliarVanguarda)
+            .OrderBy(r => r.Nome)
+            .ToList();
+
+        var responsaveisRetaguarda = responsaveis
+            .Where(r => r.TipoFuncao != TipoFuncao.DiretorEspiritual && r.TipoFuncao != TipoFuncao.Coordenador)
+            .Where(r => r.Equipe == Equipe.Retaguarda || r.Equipe == Equipe.AuxiliarRetaguarda)
+            .OrderBy(r => r.Nome)
+            .ToList();
+
+        var tituloCoordenadores = coordenadores.Any() && coordenadores.All(r => r.SexoPessoa == Sexo.Feminino)
+            ? "Coordenadoras"
+            : "Coordenadores";
+
+        column.Item().PaddingTop(8).Column(section =>
+        {
+            AddResponsavelGrupo(section, "Direção Espiritual", direcaoEspiritual);
+            AddResponsavelGrupo(section, tituloCoordenadores, coordenadores);
+            AddResponsavelGrupo(section, "Responsáveis Vanguarda", responsaveisVanguarda);
+            AddResponsavelGrupo(section, "Responsáveis Retaguarda", responsaveisRetaguarda);
+        });
+
+        column.Item().PaddingBottom(8);
+    }
+
+    private void AddResponsavelGrupo(ColumnDescriptor section, string titulo, List<Responsavel> grupo)
+    {
+        if (!grupo.Any())
+        {
+            return;
+        }
+
+        section.Item().PaddingTop(8).Text(titulo)
+            .FontSize(14).Bold().FontColor(Colors.Blue.Darken2);
+
+        section.Item().PaddingBottom(5)
+            .LineHorizontal(1).LineColor(Colors.Blue.Medium);
+
+        section.Item().Table(table =>
+        {
+            table.ColumnsDefinition(columns =>
+            {
+                columns.RelativeColumn(3);  // Nome
+                columns.RelativeColumn(2);  // Cidade
+                columns.RelativeColumn(2);  // Telefone/Crachá
+                if (!_imprimirCracha)
+                {
+                    columns.RelativeColumn(2);  // Email
+                }
+            });
+
+            table.Header(header =>
+            {
+                header.Cell().Border(1).Background(Colors.Grey.Lighten3)
+                    .Padding(5).Text("NOME").FontSize(10).Bold();
+                header.Cell().Border(1).Background(Colors.Grey.Lighten3)
+                    .Padding(5).Text("CIDADE").FontSize(10).Bold();
+                header.Cell().Border(1).Background(Colors.Grey.Lighten3)
+                    .Padding(5).Text(_imprimirCracha ? "CRACHÁ" : "TELEFONE").FontSize(10).Bold();
+                if (!_imprimirCracha)
+                {
+                    header.Cell().Border(1).Background(Colors.Grey.Lighten3)
+                        .Padding(5).Text("EMAIL").FontSize(10).Bold();
+                }
+            });
+
+            foreach (var responsavel in grupo)
+            {
+                var nomeExibicao = string.IsNullOrWhiteSpace(responsavel.NomeCracha)
+                    ? responsavel.Nome
+                    : $"{responsavel.Nome} ({responsavel.NomeCracha})";
+
+                table.Cell().Border(1).Padding(3)
+                    .Text(nomeExibicao).FontSize(9);
+                table.Cell().Border(1).Padding(3)
+                    .Text(responsavel.Cidade?.NomeCidade ?? string.Empty).FontSize(9);
+                table.Cell().Border(1).Padding(3)
+                    .Text(_imprimirCracha ? (responsavel.NomeCracha ?? string.Empty) : (responsavel.Telefones ?? string.Empty)).FontSize(9);
+                if (!_imprimirCracha)
+                {
+                    table.Cell().Border(1).Padding(3)
+                        .Text(responsavel.Email ?? string.Empty).FontSize(8);
+                }
+            }
+        });
+
+        section.Item().PaddingBottom(8);
     }
 }

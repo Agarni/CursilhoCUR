@@ -219,6 +219,8 @@ public partial class ImpressoesViewModel : ObservableObject
             .AsNoTrackingWithIdentityResolution()
             .Include(c => c.Cursilho)
                 .ThenInclude(cursilho => cursilho.Cidade)
+            .Include(c => c.Cursilho)
+                .ThenInclude(cursilho => cursilho.Responsaveis)
             .Include(c => c.Grupo)
                 .ThenInclude(grupo => grupo.Responsaveis)
             .Include(c => c.CandidatoCidade);

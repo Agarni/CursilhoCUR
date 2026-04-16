@@ -66,30 +66,9 @@ public enum TipoFuncao
     [Description("Responsável")]
     Responsavel,
     
-    [Description("Responsável de grupo")]
-    ResponsavelGrupo,
-    
     Coordenador,
     Base,
     
-    [Description("Assessor Eclesiástico")]
-    AssessorEclesiastico,
-    
-    [Description("Ligação")]
-    Ligacao,
-    
-    [Description("Secretário(a)")]
-    Secretario,
-    
-    [Description("Responsável Fogão")]
-    Fogao,
-    
     [Description("Diretor Espiritual")]
     DiretorEspiritual,
-    
-    Copa,
-    Auxiliar,
-    
-    [Description("Atualização")]
-    Atualizacao,
 }

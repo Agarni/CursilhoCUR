@@ -28,37 +28,87 @@ public abstract class BaseQuestPDFReport
             return $"{cursilho.DataInicioCUR:dd/MM} a {cursilho.DataFimCUR:dd} de {cursilho.DataFimCUR:MMMM} de {cursilho.DataFimCUR:yyyy}";
         }
     }
-    
-    protected void ComposeHeader(ColumnDescriptor column, Cursilho cursilho, string reportTitle)
+
+    protected void ComposeHeader(ColumnDescriptor column, Cursilho cursilho, string? reportTitle = null)
     {
-        column.Item().Border(1).Background(Colors.Grey.Lighten4).Padding(15).Column(headerColumn =>
+        column.Item().Border(1).Background(Colors.Grey.Lighten4).Padding(6).Column(headerColumn =>
         {
             // Logo placeholder
             headerColumn.Item().AlignCenter().Text("?").FontSize(32).FontColor(Colors.Blue.Darken2);
-            
+
             // Título principal
-            headerColumn.Item().PaddingTop(5).AlignCenter().Text("MOVIMENTO DE CURSILHOS DE CRISTANDADE")
+            headerColumn.Item().PaddingTop(5).AlignCenter().Text(cursilho.DescricaoCursilho)
                 .FontSize(16).FontColor(Colors.Blue.Darken2).Bold();
-            
-            headerColumn.Item().AlignCenter().Text($"DIOCESE DE {cursilho.Cidade?.NomeCidade?.ToUpper() ?? "JABOTICABAL"}")
+
+            headerColumn.Item().AlignCenter().Text(FormatPeriod(cursilho))
                 .FontSize(14).FontColor(Colors.Blue.Darken1);
-            
+
             // Título do relatório
-            headerColumn.Item().PaddingTop(15).AlignCenter().Text(reportTitle)
-                .FontSize(18).FontColor(Colors.Black).Bold();
-            
-            // Informações do cursilho
-            headerColumn.Item().PaddingTop(10).AlignCenter().Text($"CURSILHO: {cursilho.DescricaoCursilho}")
-                .FontSize(14).Bold();
-            
-            headerColumn.Item().AlignCenter().Text($"PERÍODO: {FormatPeriod(cursilho)}")
-                .FontSize(13);
-            
+            if (!string.IsNullOrEmpty(reportTitle))
+            {
+                headerColumn.Item().PaddingTop(15).AlignCenter().Text(reportTitle)
+                    .FontSize(18).FontColor(Colors.Black).Bold();
+            }
+
             if (!string.IsNullOrEmpty(cursilho.TemaCursilho))
             {
-                headerColumn.Item().PaddingTop(5).AlignCenter().Text($"TEMA: \"{cursilho.TemaCursilho}\"")
+                headerColumn.Item().PaddingTop(5).AlignCenter().Text(cursilho.TemaCursilho)
                     .FontSize(12).Italic().FontColor(Colors.Blue.Darken1);
             }
+        });
+    }
+    
+    protected void ComposeReportHeaderMcc(ColumnDescriptor headerColumn, Cursilho? cursilho)
+    {
+        var logoBytes = Helpers.Helpers.LoadLogoBytes();
+
+        headerColumn.Item().Row(row =>
+        {
+            row.ConstantItem(34).Height(34)
+                .Background(Colors.Transparent).Element(logoContainer =>
+                {
+                    if (logoBytes is { Length: > 0 })
+                    {
+                        logoContainer.Padding(1).Image(logoBytes).FitArea();
+                        return;
+                    }
+
+                    logoContainer.AlignCenter().AlignMiddle().Text("MCC")
+                        .FontSize(8).Bold().FontColor(Colors.Blue.Darken2);
+                });
+
+            row.RelativeItem().PaddingLeft(6).Column(titleColumn =>
+            {
+                titleColumn.Item().Text(cursilho?.DescricaoCursilho ?? "MOVIMENTO DE CURSILHOS DE CRISTANDADE")
+                    .FontSize(16).Bold().FontColor(Colors.Blue.Darken2);
+
+                if (cursilho is not null)
+                {
+                    titleColumn.Item().Text(FormatPeriod(cursilho))
+                        .FontSize(9).Bold().FontColor(Colors.Black);
+                }
+            });
+
+            if (cursilho is null)
+            {
+                headerColumn.Item().PaddingBottom(5).LineHorizontal(1).LineColor(Colors.Blue.Medium);
+                return;
+            }
+
+            headerColumn.Item().PaddingTop(3).Row(row =>
+            {
+                row.RelativeItem(2).Column(info =>
+                {
+                    info.Item().Text(cursilho.TemaCursilho ?? "-").FontSize(8);
+                });
+
+                row.RelativeItem(2).Column(info =>
+                {
+                    info.Item().Text(cursilho.LemaCursilho ?? "-").FontSize(8);
+                });
+            });
+
+            headerColumn.Item().PaddingBottom(5).LineHorizontal(1).LineColor(Colors.Blue.Medium);
         });
     }
 

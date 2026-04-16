@@ -161,7 +161,7 @@ public class GruposReport : BaseQuestPDFReport
 
     private void ComposeReportHeader(QuestPDF.Infrastructure.IContainer container, Cursilho? cursilho)
     {
-        var logoBytes = LoadLogoBytes();
+        var logoBytes = Helpers.Helpers.LoadLogoBytes();
 
         container.Border(1).BorderColor(Colors.Blue.Lighten2).Background(Colors.Grey.Lighten5).Padding(6).Column(headerColumn =>
         {
@@ -218,21 +218,6 @@ public class GruposReport : BaseQuestPDFReport
                 });
             });
         });
-    }
-
-    private static byte[]? LoadLogoBytes()
-    {
-        try
-        {
-            using var stream = AssetLoader.Open(new Uri("avares://MCC_CUR_NET9/Assets/LogoMCC-Flat.png"));
-            using var memory = new MemoryStream();
-            stream.CopyTo(memory);
-            return memory.ToArray();
-        }
-        catch
-        {
-            return null;
-        }
     }
 
     private string GetResponsavelDisplayName(Responsavel responsavel)
