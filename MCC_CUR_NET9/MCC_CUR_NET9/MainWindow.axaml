@@ -177,24 +177,40 @@
                 <ScrollViewer>
                     <StackPanel Margin="32" Spacing="24">
                         <!-- Banner Principal -->
-                        <Border Background="#4CAF50"
+                        <Border Background="#1565C0"
                                 Padding="32"
-                                CornerRadius="8"
-                                BorderBrush="#2E7D32"
+                                CornerRadius="12"
+                                BorderBrush="#0D47A1"
                                 BorderThickness="2">
-                            <StackPanel Spacing="12">
-                                <TextBlock Text="SISTEMA FUNCIONANDO!"
-                                           FontSize="24"
+                            <StackPanel Spacing="12" HorizontalAlignment="Center">
+                                <TextBlock Text="⛪ MCC CUR"
+                                           FontSize="28"
                                            FontWeight="Bold"
                                            HorizontalAlignment="Center"
                                            Foreground="White"
                                            FontFamily="Arial" />
-                                <TextBlock
-                                    Text="✅ Cadastros Completos ✅ Relatórios QuestPDF ✅ Crachás Personalizáveis ✅ Interface Moderna"
-                                    FontSize="16"
-                                    HorizontalAlignment="Center"
-                                    Foreground="White"
-                                    FontFamily="Arial" />
+                                <TextBlock Text="Sistema de Gerenciamento de Cursilhos de Cristandade"
+                                           FontSize="16"
+                                           HorizontalAlignment="Center"
+                                           Foreground="#BBDEFB"
+                                           FontFamily="Arial" />
+                                <TextBlock Text="Movimento de Cursilhos de Cristandade"
+                                           FontSize="14"
+                                           HorizontalAlignment="Center"
+                                           Foreground="#90CAF9"
+                                           FontFamily="Arial" />
+                            </StackPanel>
+                        </Border>
+
+                        <!-- O que o sistema faz -->
+                        <Border Background="White" Padding="24" CornerRadius="12"
+                                BorderBrush="#E0E0E0" BorderThickness="1">
+                            <StackPanel Spacing="12">
+                                <TextBlock Text="📋 O QUE O SISTEMA FAZ"
+                                           FontWeight="Bold" FontSize="18"
+                                           Foreground="#1565C0" FontFamily="Arial" />
+                                <TextBlock TextWrapping="Wrap" FontSize="14" FontFamily="Arial" Foreground="#424242"
+                                           Text="O MCC CUR é um sistema completo para auxiliar na organização e gestão dos Cursilhos de Cristandade. Ele permite gerenciar todas as informações necessárias para a realização dos cursilhos, desde o cadastro de participantes até a impressão de crachás e relatórios." />
                             </StackPanel>
                         </Border>
 
@@ -206,101 +222,102 @@
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
 
-                            <Border Grid.Column="0" Background="White" Padding="16" CornerRadius="8"
-                                    BorderBrush="#4CAF50" BorderThickness="1" Margin="0,0,8,0">
+                            <Border Grid.Column="0" Background="White" Padding="20" CornerRadius="12"
+                                    BorderBrush="#1565C0" BorderThickness="1" Margin="0,0,8,0">
                                 <StackPanel Spacing="8">
-                                    <TextBlock Text="📝 CADASTROS"
-                                               FontWeight="Bold"
-                                               FontSize="16"
-                                               Foreground="#4CAF50"
-                                               FontFamily="Arial" />
-                                    <TextBlock Text="• Interface master-detail moderna" FontSize="14"
-                                               FontFamily="Arial" Foreground="#424242" />
-                                    <TextBlock Text="• Gestão completa de cidades" FontSize="14" FontFamily="Arial"
-                                               Foreground="#424242" />
-                                    <TextBlock Text="• CRUD de cursilhistas com filtros" FontSize="14"
-                                               FontFamily="Arial" Foreground="#424242" />
-                                    <TextBlock Text="• ✅ FUNCIONANDO" FontSize="14" FontFamily="Arial"
-                                               Foreground="#4CAF50" FontWeight="Bold" />
+                                    <TextBlock Text="📝 Cadastros"
+                                               FontWeight="Bold" FontSize="16"
+                                               Foreground="#1565C0" FontFamily="Arial" />
+                                    <TextBlock Text="• Cursilhos e edições" FontSize="14" FontFamily="Arial" Foreground="#424242" />
+                                    <TextBlock Text="• Candidatos e responsáveis" FontSize="14" FontFamily="Arial" Foreground="#424242" />
+                                    <TextBlock Text="• Cidades e grupos" FontSize="14" FontFamily="Arial" Foreground="#424242" />
+                                    <TextBlock Text="• Mensagens e equipes" FontSize="14" FontFamily="Arial" Foreground="#424242" />
                                 </StackPanel>
                             </Border>
 
-                            <Border Grid.Column="1" Background="White" Padding="16" CornerRadius="8"
-                                    BorderBrush="#4CAF50" BorderThickness="1" Margin="4,0,4,0">
+                            <Border Grid.Column="1" Background="White" Padding="20" CornerRadius="12"
+                                    BorderBrush="#1565C0" BorderThickness="1" Margin="4,0,4,0">
                                 <StackPanel Spacing="8">
-                                    <TextBlock Text="📊 RELATÓRIOS"
-                                               FontWeight="Bold"
-                                               FontSize="16"
-                                               Foreground="#4CAF50"
-                                               FontFamily="Arial" />
-                                    <TextBlock Text="• QuestPDF moderno" FontSize="14" FontFamily="Arial"
-                                               Foreground="#424242" />
-                                    <TextBlock Text="• 5 tipos diferentes" FontSize="14" FontFamily="Arial"
-                                               Foreground="#424242" />
-                                    <TextBlock Text="• Cross-platform" FontSize="14" FontFamily="Arial"
-                                               Foreground="#424242" />
-                                    <TextBlock Text="• ✅ FUNCIONANDO" FontSize="14" FontFamily="Arial"
-                                               Foreground="#4CAF50" FontWeight="Bold" />
+                                    <TextBlock Text="📊 Impressões"
+                                               FontWeight="Bold" FontSize="16"
+                                               Foreground="#1565C0" FontFamily="Arial" />
+                                    <TextBlock Text="• Relatórios em PDF" FontSize="14" FontFamily="Arial" Foreground="#424242" />
+                                    <TextBlock Text="• Listas de participantes" FontSize="14" FontFamily="Arial" Foreground="#424242" />
+                                    <TextBlock Text="• Fichas e documentos" FontSize="14" FontFamily="Arial" Foreground="#424242" />
+                                    <TextBlock Text="• Exportação automática" FontSize="14" FontFamily="Arial" Foreground="#424242" />
                                 </StackPanel>
                             </Border>
 
-                            <Border Grid.Column="2" Background="White" Padding="16" CornerRadius="8"
-                                    BorderBrush="#2196F3" BorderThickness="1" Margin="8,0,0,0">
+                            <Border Grid.Column="2" Background="White" Padding="20" CornerRadius="12"
+                                    BorderBrush="#1565C0" BorderThickness="1" Margin="8,0,0,0">
                                 <StackPanel Spacing="8">
-                                    <TextBlock Text="🏷️ CRACHÁS"
-                                               FontWeight="Bold"
-                                               FontSize="16"
-                                               Foreground="#2196F3"
-                                               FontFamily="Arial" />
-                                    <TextBlock Text="• Cores personalizáveis" FontSize="14" FontFamily="Arial"
-                                               Foreground="#424242" />
-                                    <TextBlock Text="• Capas de pastas" FontSize="14" FontFamily="Arial"
-                                               Foreground="#424242" />
-                                    <TextBlock Text="• Layout profissional" FontSize="14" FontFamily="Arial"
-                                               Foreground="#424242" />
-                                    <TextBlock Text="• ✅ FUNCIONANDO" FontSize="14" FontFamily="Arial"
-                                               Foreground="#4CAF50" FontWeight="Bold" />
+                                    <TextBlock Text="🏷️ Crachás"
+                                               FontWeight="Bold" FontSize="16"
+                                               Foreground="#1565C0" FontFamily="Arial" />
+                                    <TextBlock Text="• Crachás personalizados" FontSize="14" FontFamily="Arial" Foreground="#424242" />
+                                    <TextBlock Text="• Cores configuráveis" FontSize="14" FontFamily="Arial" Foreground="#424242" />
+                                    <TextBlock Text="• Capas de pastas" FontSize="14" FontFamily="Arial" Foreground="#424242" />
+                                    <TextBlock Text="• Impressão direta" FontSize="14" FontFamily="Arial" Foreground="#424242" />
                                 </StackPanel>
                             </Border>
                         </Grid>
 
-                        <!-- Instruções de Uso -->
+                        <!-- Localização do Banco de Dados -->
+                        <Border Background="#FFF3E0"
+                                Padding="20"
+                                CornerRadius="12"
+                                BorderBrush="#FF9800"
+                                BorderThickness="1">
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="💾 LOCALIZAÇÃO DO BANCO DE DADOS"
+                                           FontWeight="Bold" FontSize="16"
+                                           Foreground="#E65100" FontFamily="Arial" />
+                                <TextBlock TextWrapping="Wrap" FontSize="14" FontFamily="Arial" Foreground="#424242"
+                                           Text="Os dados do sistema são armazenados localmente no seu computador. O arquivo do banco de dados está localizado em:" />
+                                <Border Background="#FFF8E1" CornerRadius="8" Padding="12">
+                                    <TextBlock Text="{Binding DatabasePath}"
+                                               FontSize="13" FontFamily="Consolas, Courier New" Foreground="#BF360C"
+                                               TextWrapping="Wrap" />
+                                </Border>
+                                <TextBlock TextWrapping="Wrap" FontSize="13" FontFamily="Arial" Foreground="#757575"
+                                           Text="⚠️ Recomenda-se fazer backup periódico deste arquivo para evitar perda de dados." />
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Como usar -->
                         <Border Background="#E3F2FD"
                                 Padding="20"
-                                CornerRadius="8"
+                                CornerRadius="12"
                                 BorderBrush="#2196F3"
                                 BorderThickness="1">
-                            <StackPanel Spacing="8">
-                                <TextBlock Text="🚀 COMO USAR O SISTEMA:"
-                                           FontWeight="Bold"
-                                           FontSize="16"
-                                           Foreground="#1565C0"
-                                           FontFamily="Arial"
+                            <StackPanel Spacing="12">
+                                <TextBlock Text="🚀 COMO USAR O SISTEMA"
+                                           FontWeight="Bold" FontSize="16"
+                                           Foreground="#1565C0" FontFamily="Arial"
                                            HorizontalAlignment="Center" />
-                                <TextBlock
-                                    Text="1. Tab 'Cadastros': ✅ Gerencie cidades e cursilhistas com interface moderna (100% funcional)"
-                                    FontSize="14" FontFamily="Arial" Foreground="#424242" />
-                                <TextBlock
-                                    Text="2. Tab 'Relatórios': ✅ Selecione tipo → Gere PDFs automáticos (100% funcional)"
-                                    FontSize="14" FontFamily="Arial" Foreground="#424242" />
-                                <TextBlock
-                                    Text="3. Tab 'Crachás': ✅ Configure cores → Imprima crachás personalizados (100% funcional)"
-                                    FontSize="14" FontFamily="Arial" Foreground="#424242" />
-                                <TextBlock Text="4. Tab 'Sobre': Documentação completa e status do sistema"
+                                <TextBlock Text="Siga a ordem abaixo para cadastrar corretamente os dados antes de gerar impressões:"
+                                           FontSize="14" FontFamily="Arial" Foreground="#616161" FontStyle="Italic"
+                                           HorizontalAlignment="Center" />
+                                <TextBlock Text="1. Cadastros → Cidades — Cadastre primeiro as cidades que serão utilizadas."
                                            FontSize="14" FontFamily="Arial" Foreground="#424242" />
-                                <TextBlock Text="5. Console Debug: Acompanhe o progresso de todas as operações"
+                                <TextBlock Text="2. GED → Cursilho — Crie o cursilho informando datas, tema, lema e cidade."
+                                           FontSize="14" FontFamily="Arial" Foreground="#424242" />
+                                <TextBlock Text="3. GED → Grupos — Cadastre os grupos de vivência do cursilho."
+                                           FontSize="14" FontFamily="Arial" Foreground="#424242" />
+                                <TextBlock Text="4. GED → Mensagens — Cadastre as mensagens que serão distribuídas."
+                                           FontSize="14" FontFamily="Arial" Foreground="#424242" />
+                                <TextBlock Text="5. GED → Responsáveis — Cadastre a equipe de responsáveis (requer cursilho, cidade e grupo)."
+                                           FontSize="14" FontFamily="Arial" Foreground="#424242" />
+                                <TextBlock Text="6. Cadastros → Cursilhistas — Cadastre os candidatos (requer cursilho, cidade e grupo)."
+                                           FontSize="14" FontFamily="Arial" Foreground="#424242" />
+                                <TextBlock Text="7. Impressões — Gere relatórios e documentos em PDF para impressão."
+                                           FontSize="14" FontFamily="Arial" Foreground="#424242" />
+                                <TextBlock Text="8. Crachás — Configure e imprima crachás personalizados para os participantes."
                                            FontSize="14" FontFamily="Arial" Foreground="#424242" />
                             </StackPanel>
                         </Border>
                     </StackPanel>
                 </ScrollViewer>
-            </TabItem>
-
-            <TabItem FontSize="16" FontWeight="SemiBold">
-                <TabItem.Header>
-                    <TextBlock Text="Testes Exemplos"/>
-                </TabItem.Header>
-                <controls:DateTimePickerExample />
             </TabItem>
         </TabControl>
         <Border Grid.Row="2"

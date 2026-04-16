@@ -5,12 +5,19 @@ using System.Linq;
 using MCC_CUR_NET9.Models;
 using MCC_CUR_NET9.Dados;
 using Microsoft.EntityFrameworkCore;
+using System.IO;
 
 namespace MCC_CUR_NET9.ViewModels;
 
 public partial class MainWindowViewModel : ObservableObject
 {
     public static Models.AppConfig Config { get; } = new Models.AppConfig();
+    
+    public string DatabasePath { get; } = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        "MCC_CUR",
+        "cursilho.db");
+
     [ObservableProperty]
     private ObservableCollection<Cursilho> cursilhos = new();
 
