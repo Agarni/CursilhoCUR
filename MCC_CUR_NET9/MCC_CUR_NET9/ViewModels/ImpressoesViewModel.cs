@@ -221,6 +221,7 @@ public partial class ImpressoesViewModel : ObservableObject
                 .ThenInclude(cursilho => cursilho.Cidade)
             .Include(c => c.Cursilho)
                 .ThenInclude(cursilho => cursilho.Responsaveis)
+                    .ThenInclude(responsavel => responsavel.Cidade)
             .Include(c => c.Grupo)
                 .ThenInclude(grupo => grupo.Responsaveis)
             .Include(c => c.CandidatoCidade);

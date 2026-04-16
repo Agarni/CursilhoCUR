@@ -226,13 +226,18 @@
                             <!-- Função e Equipe -->
                             <Border Background="#F8F9FA" CornerRadius="8" Padding="15">
                                 <StackPanel Spacing="10">
-                                    <TextBlock FontWeight="SemiBold" Text="Equipe" Foreground="#2C3E50"/>
-                                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
-                                        <ComboBox Grid.Column="0" SelectedItem="{Binding ResponsavelSelecionado.Equipe, Mode=TwoWay}"
+                                    <TextBlock FontWeight="SemiBold" Text="Função e Equipe" Foreground="#2C3E50"/>
+                                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                                        <ComboBox Grid.Column="0"
+                                                  SelectedItem="{Binding ResponsavelSelecionado.TipoFuncao, Mode=TwoWay}"
+                                                  ItemTemplate="{DynamicResource EnumTemplate}"
+                                                  HorizontalAlignment="Stretch"
+                                                  ItemsSource="{Binding TipoFuncaoOptions}" PlaceholderText="Tipo de função" />
+                                        <ComboBox Grid.Column="1" SelectedItem="{Binding ResponsavelSelecionado.Equipe, Mode=TwoWay}"
                                                   ItemTemplate="{DynamicResource EnumTemplate}"
                                                   HorizontalAlignment="Stretch"
                                                   ItemsSource="{Binding EquipeOptions}" PlaceholderText="Equipe" />
-                                        <TextBox Grid.Column="1" Text="{Binding ResponsavelSelecionado.EquipeFuncional, Mode=TwoWay}" Watermark="Equipe funcional" />
+                                        <TextBox Grid.Column="2" Text="{Binding ResponsavelSelecionado.EquipeFuncional, Mode=TwoWay}" Watermark="Equipe funcional" />
                                     </Grid>
                                     <Grid RowDefinitions="Auto,Auto" ColumnSpacing="10">
                                         <TextBlock FontWeight="SemiBold" Text="Função" Foreground="#2C3E50"/>

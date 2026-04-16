@@ -77,14 +77,14 @@ public abstract class BaseQuestPDFReport
                         .FontSize(8).Bold().FontColor(Colors.Blue.Darken2);
                 });
 
-            row.RelativeItem().PaddingLeft(6).Column(titleColumn =>
+            row.RelativeItem().AlignCenter().Column(titleColumn =>
             {
                 titleColumn.Item().Text(cursilho?.DescricaoCursilho ?? "MOVIMENTO DE CURSILHOS DE CRISTANDADE")
                     .FontSize(16).Bold().FontColor(Colors.Blue.Darken2);
 
                 if (cursilho is not null)
                 {
-                    titleColumn.Item().Text(FormatPeriod(cursilho))
+                    titleColumn.Item().AlignCenter().Text(FormatPeriod(cursilho))
                         .FontSize(9).Bold().FontColor(Colors.Black);
                 }
             });
@@ -102,7 +102,7 @@ public abstract class BaseQuestPDFReport
                     info.Item().Text(cursilho.TemaCursilho ?? "-").FontSize(8);
                 });
 
-                row.RelativeItem(2).Column(info =>
+                row.RelativeItem(2).AlignRight().Column(info =>
                 {
                     info.Item().Text(cursilho.LemaCursilho ?? "-").FontSize(8);
                 });
