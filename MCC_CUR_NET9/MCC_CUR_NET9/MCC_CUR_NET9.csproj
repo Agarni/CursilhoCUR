@@ -6,8 +6,12 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
     <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
-    <AssemblyTitle>MCC CUR - Sistema de Gerenciamento de Cursilhos</AssemblyTitle>
+    <AssemblyTitle>MCC CUR</AssemblyTitle>
     <Product>MCC CUR - Sistema de Gerenciamento de Cursilhos</Product>
+    <Version>1.0.0</Version>
+    <Company>Movimento de Cursilhos de Cristandade</Company>
+    <Copyright>MCC - Uso livre para a comunidade</Copyright>
+    <Description>Sistema de Gerenciamento de Cursilhos de Cristandade</Description>
   </PropertyGroup>
 
   <ItemGroup>

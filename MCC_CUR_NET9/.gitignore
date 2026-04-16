@@ -36,6 +36,10 @@ Thumbs.db
 ## macOS app bundle
 *.app/
 
+## Installers output
+dist/
+publish/
+
 ## Rider
 *.sln.iml
 

@@ -39,7 +39,7 @@ public class DatabaseInitializationService
                 new Mensagem { NomeMensagem = "Jesus Cristo, Homem e Deus Libertador", EhMeditacao = false, MensagemAtiva = true },
                 new Mensagem { NomeMensagem = "A Graça", EhMeditacao = false, MensagemAtiva = true },
                 new Mensagem { NomeMensagem = "Sacramentos", EhMeditacao = false, MensagemAtiva = true },
-                new Mensagem { NomeMensagem = "Sacaramento do Matrimônio", EhMeditacao = false, MensagemAtiva = true },
+                new Mensagem { NomeMensagem = "Sacramento do Matrimônio", EhMeditacao = false, MensagemAtiva = true },
                 new Mensagem { NomeMensagem = "O Cristão Comprometido", EhMeditacao = false, MensagemAtiva = true },
                 new Mensagem { NomeMensagem = "Explicação do Método", EhMeditacao = false, MensagemAtiva = true },
                 new Mensagem { NomeMensagem = "Levantamento do Ver", EhMeditacao = false, MensagemAtiva = true },
