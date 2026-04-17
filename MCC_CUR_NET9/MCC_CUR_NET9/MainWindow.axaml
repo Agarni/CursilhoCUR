@@ -170,6 +170,16 @@
                 </ScrollViewer>
             </TabItem>
 
+            <!-- Tab Importação -->
+            <TabItem FontSize="16" FontWeight="SemiBold">
+                <TabItem.Header>
+                    <TextBlock Text="Importação"/>
+                </TabItem.Header>
+                <ScrollViewer>
+                    <views:ImportacaoView />
+                </ScrollViewer>
+            </TabItem>
+
             <TabItem FontSize="16" FontWeight="SemiBold">
                 <TabItem.Header>
                     <TextBlock Text="Sobre"/>
