@@ -13,7 +13,13 @@ namespace MCC_CUR_NET9.ViewModels.GED
     public partial class ResponsaveisViewModel : ObservableObject
     {
         // Filtro de busca
-        public string FiltroTexto { get; set; } = string.Empty;
+        [ObservableProperty]
+        private string filtroTexto = string.Empty;
+
+        partial void OnFiltroTextoChanged(string value)
+        {
+            OnPropertyChanged(nameof(ResponsaveisFiltrados));
+        }
 
         // Filtro por equipe: "Todos", "Vanguarda", "Retaguarda"
         [ObservableProperty]
@@ -306,19 +312,6 @@ namespace MCC_CUR_NET9.ViewModels.GED
             if (responsavel == null)
                 return;
 
-            // Verifica vínculos que impedem exclusão (ajuste conforme regras do domínio)
-            var vinculos = new List<string>();
-            if (responsavel.CursilhoId != 0)
-                vinculos.Add("cursilo associado");
-            if (responsavel.MensagemId.HasValue)
-                vinculos.Add("mensagem associada");
-
-            if (vinculos.Count > 0)
-            {
-                DeleteBlockedMessage = "Não é possível excluir: " + string.Join(", ", vinculos) + ".";
-                ShowDeleteBlocked = true;
-                return;
-            }
 
             // Confirma exclusão
             _pendingDelete = responsavel;
