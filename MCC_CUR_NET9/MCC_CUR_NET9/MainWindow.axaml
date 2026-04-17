@@ -243,6 +243,7 @@
                                     <TextBlock Text="• Candidatos e responsáveis" FontSize="14" FontFamily="Arial" Foreground="#424242" />
                                     <TextBlock Text="• Cidades e grupos" FontSize="14" FontFamily="Arial" Foreground="#424242" />
                                     <TextBlock Text="• Mensagens e equipes" FontSize="14" FontFamily="Arial" Foreground="#424242" />
+                                    <TextBlock Text="• Importação via Excel" FontSize="14" FontFamily="Arial" Foreground="#424242" />
                                 </StackPanel>
                             </Border>
 
@@ -323,8 +324,47 @@
                                            FontSize="14" FontFamily="Arial" Foreground="#424242" />
                                 <TextBlock Text="7. Impressões — Gere relatórios e documentos em PDF para impressão."
                                            FontSize="14" FontFamily="Arial" Foreground="#424242" />
-                                <TextBlock Text="8. Crachás — Configure e imprima crachás personalizados para os participantes."
+                                <TextBlock Text="8. Importação — Importe candidatos e responsáveis a partir de planilha Excel (.xlsx)."
                                            FontSize="14" FontFamily="Arial" Foreground="#424242" />
+                                <TextBlock Text="9. Crachás — Configure e imprima crachás personalizados para os participantes."
+                                           FontSize="14" FontFamily="Arial" Foreground="#424242" />
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Importação via Excel -->
+                        <Border Background="#E8F5E9"
+                                Padding="20"
+                                CornerRadius="12"
+                                BorderBrush="#4CAF50"
+                                BorderThickness="1">
+                            <StackPanel Spacing="12">
+                                <TextBlock Text="📥 IMPORTAÇÃO VIA PLANILHA EXCEL"
+                                           FontWeight="Bold" FontSize="16"
+                                           Foreground="#2E7D32" FontFamily="Arial"
+                                           HorizontalAlignment="Center" />
+                                <TextBlock TextWrapping="Wrap" FontSize="14" FontFamily="Arial" Foreground="#424242"
+                                           Text="O sistema permite importar Cursilhistas e Responsáveis diretamente de um arquivo Excel (.xlsx). Acesse a aba 'Importação', selecione o Cursilho destino e o arquivo. Cidades que não existirem no banco serão criadas automaticamente." />
+
+                                <TextBlock Text="📋 Estrutura exigida do arquivo Excel:" FontWeight="Bold" FontSize="14" FontFamily="Arial" Foreground="#1B5E20" Margin="0,8,0,0" />
+
+                                <Border Background="#F1F8E9" CornerRadius="8" Padding="16">
+                                    <StackPanel Spacing="10">
+                                        <TextBlock Text="Aba: Fichas Candidatos" FontWeight="Bold" FontSize="14" FontFamily="Arial" Foreground="#33691E" />
+                                        <TextBlock FontSize="13" FontFamily="Consolas, Courier New" Foreground="#424242" TextWrapping="Wrap"
+                                                   Text="Coluna A — CIDADE&#x0a;Coluna B — NOME COMPLETO&#x0a;Coluna C — NOME NO CRACHÁ&#x0a;Coluna D — DATA DE NASCIMENTO&#x0a;Coluna E — TELEFONE (WhatsApp)&#x0a;Coluna F — PROFISSÃO&#x0a;Coluna G — ESCOLARIDADE&#x0a;Coluna H — ESTADO CIVIL&#x0a;Coluna I — SACRAMENTOS (separados por ;)&#x0a;Coluna J — RESTRIÇÃO ALIMENTAR&#x0a;Coluna K — OBSERVAÇÕES" />
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Background="#F1F8E9" CornerRadius="8" Padding="16">
+                                    <StackPanel Spacing="10">
+                                        <TextBlock Text="Aba: Fichas Responsáveis" FontWeight="Bold" FontSize="14" FontFamily="Arial" Foreground="#33691E" />
+                                        <TextBlock FontSize="13" FontFamily="Consolas, Courier New" Foreground="#424242" TextWrapping="Wrap"
+                                                   Text="Coluna A — CIDADE&#x0a;Coluna B — NOME COMPLETO&#x0a;Coluna C — NOME NO CRACHÁ&#x0a;Coluna D — DATA DE NASCIMENTO&#x0a;Coluna E — TELEFONE (WhatsApp)&#x0a;Coluna F — PROFISSÃO&#x0a;Coluna G — ESCOLARIDADE&#x0a;Coluna H — ESTADO CIVIL&#x0a;Coluna I — EQUIPE (Vanguarda, Retaguarda, Auxiliar Vanguarda, Auxiliar Retaguarda)&#x0a;Coluna J — RESTRIÇÃO ALIMENTAR&#x0a;Coluna K — OBSERVAÇÕES" />
+                                    </StackPanel>
+                                </Border>
+
+                                <TextBlock TextWrapping="Wrap" FontSize="13" FontFamily="Arial" Foreground="#757575"
+                                           Text="⚠️ A primeira linha de cada aba deve conter os cabeçalhos. Os dados começam a partir da linha 2. Sacramentos aceitos na coluna I dos candidatos: BATISMO, EUCARISTIA, CRISMA, ORDEM OU MATRIMÔNIO (separados por ponto e vírgula)." />
                             </StackPanel>
                         </Border>
                     </StackPanel>

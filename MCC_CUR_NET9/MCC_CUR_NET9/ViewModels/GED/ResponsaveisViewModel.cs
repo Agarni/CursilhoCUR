@@ -15,6 +15,15 @@ namespace MCC_CUR_NET9.ViewModels.GED
         // Filtro de busca
         public string FiltroTexto { get; set; } = string.Empty;
 
+        // Filtro por equipe: "Todos", "Vanguarda", "Retaguarda"
+        [ObservableProperty]
+        private string filtroEquipe = "Todos";
+
+        partial void OnFiltroEquipeChanged(string value)
+        {
+            OnPropertyChanged(nameof(ResponsaveisFiltrados));
+        }
+
         // Construtor público sem parâmetros para Avalonia
         public ResponsaveisViewModel() : this(null) {}
 
@@ -29,7 +38,11 @@ namespace MCC_CUR_NET9.ViewModels.GED
                     || (!string.IsNullOrEmpty(r.Nome) && r.Nome.Contains(FiltroTexto, StringComparison.OrdinalIgnoreCase))
                     || (!string.IsNullOrEmpty(r.Telefones) && r.Telefones.Contains(FiltroTexto, StringComparison.OrdinalIgnoreCase))
                 )
-            );
+                && (FiltroEquipe == "Todos"
+                    || (FiltroEquipe == "Vanguarda" && (r.Equipe == Equipe.Vanguarda || r.Equipe == Equipe.AuxiliarVanguarda))
+                    || (FiltroEquipe == "Retaguarda" && (r.Equipe == Equipe.Retaguarda || r.Equipe == Equipe.AuxiliarRetaguarda))
+                )
+            ).OrderBy(r => r.Nome);
         private Cursilho? cursilhoPadrao;
         public Cursilho? CursilhoPadrao
         {

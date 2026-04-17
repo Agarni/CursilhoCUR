@@ -10,7 +10,7 @@ public enum Equipe
     [Description("Auxiliar Vanguarda")]
     AuxiliarVanguarda,
     
-    [Description("Auxiliar Vanguarda")]
+    [Description("Auxiliar Retaguarda")]
     AuxiliarRetaguarda,
 }
 

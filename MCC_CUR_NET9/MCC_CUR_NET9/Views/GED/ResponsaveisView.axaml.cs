@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using MCC_CUR_NET9.ViewModels.GED;
 
@@ -53,6 +54,14 @@ namespace MCC_CUR_NET9.Views.GED
             else
             {
                 System.Diagnostics.Debug.WriteLine("ResponsaveisView: Não foi possível acessar MainWindowViewModel");
+            }
+        }
+
+        private void FiltroEquipe_Checked(object? sender, RoutedEventArgs e)
+        {
+            if (sender is RadioButton rb && rb.Tag is string tag && DataContext is ResponsaveisViewModel vm)
+            {
+                vm.FiltroEquipe = tag;
             }
         }
     }

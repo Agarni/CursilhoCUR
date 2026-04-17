@@ -18,6 +18,8 @@
         <conv:NotNullConverter x:Key="NotNullConverter" />
         <conv:BoolToStringConverter x:Key="BoolToStringConverter" />
         <conv:EnumDescriptionConverter x:Key="EnumDescriptionConverter" />
+        <conv:EquipeToBackgroundConverter x:Key="EquipeToBackgroundConverter" />
+        <conv:EquipeToForegroundConverter x:Key="EquipeToForegroundConverter" />
         <DataTemplate x:Key="EnumTemplate">
             <TextBlock Text="{Binding Converter={StaticResource EnumDescriptionConverter}}" />
         </DataTemplate>
@@ -25,11 +27,12 @@
         <DataTemplate x:Key="ResponsavelItemTemplate">
             <Border
                 Margin="1"
-                Padding="1"
+                Padding="6,4"
                 Background="Transparent"
                 CornerRadius="8">
-                <Grid VerticalAlignment="Center" ColumnDefinitions="*,120,Auto" ColumnSpacing="10">
-                    <StackPanel Grid.Column="0" Spacing="2">
+                <Grid VerticalAlignment="Center" ColumnDefinitions="*,140,140,130,Auto" ColumnSpacing="10">
+                    <!-- Nome completo (Nome crachá) -->
+                    <StackPanel Grid.Column="0" Spacing="1">
                         <TextBlock
                             FontFamily="Arial"
                             FontSize="15"
@@ -39,15 +42,28 @@
                         <TextBlock
                             FontFamily="Arial"
                             FontSize="12"
-                            Foreground="#0C0C0C"
-                            Text="{Binding Email}" />
+                            Foreground="#7F8C8D"
+                            FontStyle="Italic">
+                            <TextBlock.Text>
+                                <MultiBinding StringFormat="({0})">
+                                    <Binding Path="NomeCracha" />
+                                </MultiBinding>
+                            </TextBlock.Text>
+                        </TextBlock>
                     </StackPanel>
-                    <StackPanel
-                        Grid.Column="1"
-                        VerticalAlignment="Center"
-                        Orientation="Horizontal"
-                        Spacing="4">
-                        <TextBlock FontSize="12" Text="📞 " />
+                    <!-- Cidade -->
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                        <TextBlock FontSize="12" Text="📍" />
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            FontFamily="Arial"
+                            FontSize="13"
+                            Foreground="#2980B9"
+                            Text="{Binding Cidade.NomeCidade}" />
+                    </StackPanel>
+                    <!-- Telefone -->
+                    <StackPanel Grid.Column="2" VerticalAlignment="Center" Orientation="Horizontal" Spacing="4">
+                        <TextBlock FontSize="12" Text="📞" />
                         <TextBlock
                             VerticalAlignment="Center"
                             FontFamily="Consolas"
@@ -55,8 +71,19 @@
                             Foreground="#5D4037"
                             Text="{Binding Telefones}" />
                     </StackPanel>
+                    <!-- Equipe -->
+                    <Border Grid.Column="3" VerticalAlignment="Center" Background="{Binding Equipe, Converter={StaticResource EquipeToBackgroundConverter}}" CornerRadius="10" Padding="8,3">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            FontFamily="Arial"
+                            FontSize="12"
+                            FontWeight="SemiBold"
+                            Foreground="{Binding Equipe, Converter={StaticResource EquipeToForegroundConverter}}"
+                            Text="{Binding Equipe, Converter={StaticResource EnumDescriptionConverter}}" />
+                    </Border>
+                    <!-- Ações -->
                     <StackPanel
-                        Grid.Column="2"
+                        Grid.Column="4"
                         VerticalAlignment="Center"
                         Orientation="Horizontal"
                         Spacing="8">
@@ -108,6 +135,16 @@
             <!-- Content -->
             <controls:CustomCard.Content>
                 <StackPanel Spacing="8">
+                    <!-- Filtro por equipe -->
+                    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Left">
+                        <TextBlock Text="Filtrar por equipe:" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="14" Foreground="#2C3E50" Margin="0,0,4,0" />
+                        <RadioButton GroupName="FiltroEquipe" Content="Todos" IsChecked="True"
+                                     Checked="FiltroEquipe_Checked" Tag="Todos" />
+                        <RadioButton GroupName="FiltroEquipe" Content="Vanguarda"
+                                     Checked="FiltroEquipe_Checked" Tag="Vanguarda" />
+                        <RadioButton GroupName="FiltroEquipe" Content="Retaguarda"
+                                     Checked="FiltroEquipe_Checked" Tag="Retaguarda" />
+                    </StackPanel>
                     <!-- Filtro de busca -->
                     <Border Background="White" BorderBrush="#DDD" BorderThickness="2" CornerRadius="10">
                         <Grid>
