@@ -13,9 +13,16 @@ $RootDir = Split-Path -Parent $ScriptDir
 $ProjectDir = Join-Path $RootDir "MCC_CUR_NET9"
 $PublishDir = Join-Path $RootDir "publish\win-x64"
 $DistDir = Join-Path $RootDir "dist"
+$CsprojPath = Join-Path $ProjectDir "MCC_CUR_NET9.csproj"
+
+# Extrair versão do .csproj
+[xml]$csproj = Get-Content $CsprojPath
+$Version = $csproj.Project.PropertyGroup.AssemblyVersion | Where-Object { $_ } | Select-Object -First 1
+if (-not $Version) { $Version = "1.0.0" }
 
 Write-Host "========================================" -ForegroundColor Cyan
 Write-Host "  MCC CUR - Build Instalador Windows"    -ForegroundColor Cyan
+Write-Host "  Versão: $Version"                       -ForegroundColor Cyan
 Write-Host "========================================" -ForegroundColor Cyan
 Write-Host ""
 
@@ -61,7 +68,7 @@ if (-not $InnoSetupPath) {
     exit 0
 }
 
-& $InnoSetupPath "$ScriptDir\setup.iss"
+& $InnoSetupPath "$ScriptDir\setup.iss" /DMyAppVersion="$Version"
 
 if ($LASTEXITCODE -ne 0) {
     Write-Host "ERRO: Falha ao gerar o instalador!" -ForegroundColor Red
@@ -71,6 +78,6 @@ if ($LASTEXITCODE -ne 0) {
 Write-Host ""
 Write-Host "========================================" -ForegroundColor Green
 Write-Host "  Instalador gerado com sucesso!" -ForegroundColor Green
-Write-Host "  Arquivo: $DistDir\MCC_CUR_Setup_1.0.0.exe" -ForegroundColor White
+Write-Host "  Arquivo: $DistDir\MCC_CUR_Setup_$Version.exe" -ForegroundColor White
 Write-Host "========================================" -ForegroundColor Green
 

@@ -12,11 +12,19 @@ ROOT_DIR="$(dirname "$SCRIPT_DIR")"
 PROJECT_DIR="$ROOT_DIR/MCC_CUR_NET9"
 PUBLISH_DIR="$ROOT_DIR/publish/win-x64"
 DIST_DIR="$ROOT_DIR/dist"
-VERSION="1.0.0"
+CSPROJ="$PROJECT_DIR/MCC_CUR_NET9.csproj"
+
+# Extrair versão do .csproj (AssemblyVersion)
+VERSION=$(grep '<AssemblyVersion>' "$CSPROJ" | head -1 | sed 's/.*<AssemblyVersion>\(.*\)<\/AssemblyVersion>.*/\1/' | tr -d ' ')
+if [ -z "$VERSION" ]; then
+    echo "⚠️  Não foi possível extrair a versão do .csproj. Usando 1.0.0"
+    VERSION="1.0.0"
+fi
 
 echo "========================================"
 echo "  MCC CUR - Build Instalador Windows"
 echo "  (Cross-compile a partir do macOS)"
+echo "  Versão: $VERSION"
 echo "========================================"
 echo ""
 
@@ -49,6 +57,7 @@ if command -v docker &> /dev/null && docker info &> /dev/null 2>&1; then
         -v "$ROOT_DIR:/work" \
         amake/innosetup \
         /work/build-installers/setup-docker.iss \
+        /DMyAppVersion="$VERSION" \
         && INSTALLER_CREATED=true || true
 
     # Corrigir permissoes dos arquivos gerados pelo Docker (roda como root)

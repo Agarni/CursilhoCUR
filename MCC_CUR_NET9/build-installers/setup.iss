@@ -1,8 +1,11 @@
 ; Inno Setup Script para MCC CUR
 ; Requer Inno Setup 6+ (https://jrsoftware.org/isinfo.php)
+; A versão é passada via /DMyAppVersion=x.y.z pelo script de build
 
 #define MyAppName "MCC CUR"
-#define MyAppVersion "1.0.0"
+#ifndef MyAppVersion
+  #define MyAppVersion "1.0.0"
+#endif
 #define MyAppPublisher "Movimento de Cursilhos de Cristandade"
 #define MyAppExeName "MCC_CUR_NET9.exe"
 #define MyAppDescription "Sistema de Gerenciamento de Cursilhos de Cristandade"

@@ -10,15 +10,25 @@ ARCH="${1:-arm64}"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 ROOT_DIR="$(dirname "$SCRIPT_DIR")"
 PROJECT_DIR="$ROOT_DIR/MCC_CUR_NET9"
+CSPROJ="$PROJECT_DIR/MCC_CUR_NET9.csproj"
 APP_NAME="MCC CUR"
-APP_BUNDLE="$ROOT_DIR/dist/$APP_NAME.app"
-DMG_OUTPUT="$ROOT_DIR/dist/MCC_CUR_Setup_1.0.0_macOS_${ARCH}.dmg"
 IDENTIFIER="com.mcc.cur"
 TFM="net10.0"
+
+# Extrair versão do .csproj (AssemblyVersion)
+VERSION=$(grep '<AssemblyVersion>' "$CSPROJ" | head -1 | sed 's/.*<AssemblyVersion>\(.*\)<\/AssemblyVersion>.*/\1/' | tr -d ' ')
+if [ -z "$VERSION" ]; then
+    echo "⚠️  Não foi possível extrair a versão do .csproj. Usando 1.0.0"
+    VERSION="1.0.0"
+fi
+
+APP_BUNDLE="$ROOT_DIR/dist/$APP_NAME.app"
+DMG_OUTPUT="$ROOT_DIR/dist/MCC_CUR_Setup_${VERSION}_macOS_${ARCH}.dmg"
 
 echo "========================================"
 echo "  MCC CUR - Build Instalador macOS"
 echo "  Arquitetura: $ARCH"
+echo "  Versão: $VERSION"
 echo "========================================"
 echo ""
 
@@ -84,9 +94,9 @@ cat > "$APP_BUNDLE/Contents/Info.plist" << PLIST
     <key>CFBundleIdentifier</key>
     <string>${IDENTIFIER}</string>
     <key>CFBundleVersion</key>
-    <string>1.0.0</string>
+    <string>${VERSION}</string>
     <key>CFBundleShortVersionString</key>
-    <string>1.0.0</string>
+    <string>${VERSION}</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleExecutable</key>

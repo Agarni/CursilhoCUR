@@ -1,5 +1,7 @@
 #define MyAppName "MCC CUR"
-#define MyAppVersion "1.0.0"
+#ifndef MyAppVersion
+  #define MyAppVersion "1.0.0"
+#endif
 #define MyAppPublisher "Movimento de Cursilhos de Cristandade"
 #define MyAppExeName "MCC_CUR_NET9.exe"
 
