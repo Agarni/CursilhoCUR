@@ -22,7 +22,7 @@ public partial class ImportacaoViewModel : ObservableObject
         _ = CarregarCursilhos();
     }
 
-    private async Task CarregarCursilhos()
+    public async Task CarregarCursilhos()
     {
         await using var db = new CursilhoDbContext();
         var lista = await db.Cursilhos.Include(c => c.Cidade).OrderByDescending(c => c.CursilhoId).ToListAsync();

@@ -63,8 +63,8 @@ public class DatabaseInitializationService
         // Carga inicial de Cursilhos
         if (!await context.Cursilhos.AnyAsync())
         {
-            // Busca primeira cidade para associar aos cursilhos
-            var primeiraCidade = await context.Cidades.FirstAsync();
+            // Busca primeira cidade para associar aos cursilhos (opcional)
+            var primeiraCidade = await context.Cidades.FirstOrDefaultAsync();
 
             var cursilhos = new[]
             {
@@ -75,7 +75,7 @@ public class DatabaseInitializationService
                     LemaCursilho = "Alegrai-vos sempre no Senhor",
                     DataInicioCUR = DateTime.Now.AddMonths(1).AddDays(-2),
                     DataFimCUR = DateTime.Now.AddMonths(1),
-                    CidadeId = primeiraCidade.CidadeId
+                    CidadeId = primeiraCidade?.CidadeId
                 },
             };
 

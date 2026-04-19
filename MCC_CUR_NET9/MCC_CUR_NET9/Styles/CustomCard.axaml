@@ -40,13 +40,9 @@
                         <Border Grid.Row="1"
                                 Background="{TemplateBinding ContentBackground}"
                                 Margin="1">
-                            
-                            <!-- Content com ScrollViewer -->
-                            <ScrollViewer IsVisible="{TemplateBinding IsContentScrollable}">
-                                <ContentPresenter Content="{TemplateBinding Content}"
-                                                  HorizontalAlignment="Stretch"
-                                                  VerticalAlignment="Stretch" />
-                            </ScrollViewer>
+                            <ContentPresenter Content="{TemplateBinding Content}"
+                                              HorizontalAlignment="Stretch"
+                                              VerticalAlignment="Stretch" />
                         </Border>
                         
                         <!-- Footer -->

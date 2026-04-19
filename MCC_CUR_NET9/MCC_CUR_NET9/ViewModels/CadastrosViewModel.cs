@@ -24,9 +24,8 @@ public partial class CadastrosViewModel : ObservableObject
     [ObservableProperty]
     private Cidade? cidadeSelecionada;
 
-    public CadastrosViewModel()
+    public CadastrosViewModel() : this(null)
     {
-        
     }
 
     partial void OnCidadeSelecionadaChanged(Cidade? value)

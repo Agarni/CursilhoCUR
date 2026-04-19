@@ -97,7 +97,7 @@ namespace MCC_CUR_NET9.ViewModels.GED
             SelectedListItem = null;
             IsNovoCursilho = true;
             
-            var cidadeId = CidadesDisponiveis.FirstOrDefault()?.CidadeId ?? 0;
+            var cidadeId = CidadesDisponiveis.FirstOrDefault()?.CidadeId;
             
             CursilhoSelecionado = new Cursilho
             {
@@ -131,7 +131,8 @@ namespace MCC_CUR_NET9.ViewModels.GED
                 LemaCursilho = cursilho.LemaCursilho,
                 DataInicioCUR = cursilho.DataInicioCUR,
                 DataFimCUR = cursilho.DataFimCUR,
-                CidadeId = cursilho.CidadeId
+                CidadeId = cursilho.CidadeId,
+                Cidade = CidadesDisponiveis.FirstOrDefault(c => c.CidadeId == cursilho.CidadeId)
             };
         }
 
@@ -160,8 +161,14 @@ namespace MCC_CUR_NET9.ViewModels.GED
 
                 using var context = new MCC_CUR_NET9.Dados.CursilhoDbContext();
                 
-                // Verifica se CidadeId existe
-                if (CursilhoSelecionado.CidadeId > 0)
+                // Sincroniza CidadeId a partir da Cidade selecionada no ComboBox
+                if (CursilhoSelecionado.Cidade != null)
+                {
+                    CursilhoSelecionado.CidadeId = CursilhoSelecionado.Cidade.CidadeId;
+                }
+                
+                // Verifica se CidadeId existe (se informado)
+                if (CursilhoSelecionado.CidadeId.HasValue && CursilhoSelecionado.CidadeId > 0)
                 {
                     var cidadeExists = await context.Cidades.AnyAsync(c => c.CidadeId == CursilhoSelecionado.CidadeId);
                     if (!cidadeExists)
@@ -169,6 +176,10 @@ namespace MCC_CUR_NET9.ViewModels.GED
                         System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Erro - CidadeId {CursilhoSelecionado.CidadeId} não existe");
                         return;
                     }
+                }
+                else
+                {
+                    CursilhoSelecionado.CidadeId = null;
                 }
                 
                 if (SelectedListItem != null)

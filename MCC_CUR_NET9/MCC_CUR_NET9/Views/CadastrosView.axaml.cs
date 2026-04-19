@@ -10,20 +10,17 @@ public partial class CadastrosView : UserControl
     {
         AvaloniaXamlLoader.Load(this);
         
-        // Primeiro cria o ViewModel com fallback
-        var vm = new CadastrosViewModel();
-        DataContext = vm;
-        
         // Então tenta configurar o AppConfig quando a view estiver carregada
         this.Loaded += OnCadastrosViewLoaded;
     }
     
     private void OnCadastrosViewLoaded(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
+        CadastrosViewModel newVm;
+        
         // Agora o MainWindow deve estar completamente inicializado
         if (App.Current?.ApplicationLifetime is Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime desktop &&
-            desktop.MainWindow?.DataContext is MCC_CUR_NET9.ViewModels.MainWindowViewModel mainVm &&
-            DataContext is CadastrosViewModel vm)
+            desktop.MainWindow?.DataContext is MCC_CUR_NET9.ViewModels.MainWindowViewModel mainVm)
         {
             System.Diagnostics.Debug.WriteLine($"CadastrosView: MainWindow encontrado, configurando AppConfig...");
             
@@ -31,7 +28,7 @@ public partial class CadastrosView : UserControl
             MainWindowViewModel.Config.CursilhoPadrao = mainVm.CursilhoPadrao;
             
             // Cria um novo ViewModel com o AppConfig correto
-            var newVm = new CadastrosViewModel(MainWindowViewModel.Config);
+            newVm = new CadastrosViewModel(MainWindowViewModel.Config);
             DataContext = newVm;
             
             // Escuta mudanças no CursilhoPadrao
@@ -48,7 +45,9 @@ public partial class CadastrosView : UserControl
         }
         else
         {
-            System.Diagnostics.Debug.WriteLine("CadastrosView: Não foi possível acessar MainWindowViewModel");
+            System.Diagnostics.Debug.WriteLine("CadastrosView: MainWindowViewModel não disponível, criando VM sem AppConfig");
+            newVm = new CadastrosViewModel();
+            DataContext = newVm;
         }
     }
 }

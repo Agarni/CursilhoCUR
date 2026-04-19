@@ -20,10 +20,10 @@ public class Cursilho
     
     public DateTime DataInicioCUR { get; set; }
     public DateTime DataFimCUR { get; set; }
-    public int CidadeId { get; set; }
+    public int? CidadeId { get; set; }
 
     // Relacionamentos
-    public virtual Cidade Cidade { get; set; } = null!;
+    public virtual Cidade? Cidade { get; set; }
     public virtual ICollection<Responsavel> Responsaveis { get; set; } = new List<Responsavel>();
     public virtual ICollection<Candidato> Candidatos { get; set; } = new List<Candidato>();
     public virtual ICollection<Grupo> Grupos { get; set; } = new List<Grupo>();

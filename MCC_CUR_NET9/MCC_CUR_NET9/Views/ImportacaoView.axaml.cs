@@ -11,6 +11,11 @@ public partial class ImportacaoView : UserControl
     {
         InitializeComponent();
         DataContext = new ImportacaoViewModel();
+        this.AttachedToVisualTree += async (_, _) =>
+        {
+            if (DataContext is ImportacaoViewModel vm)
+                await vm.CarregarCursilhos();
+        };
     }
 
     private async void OnSelecionarArquivoClick(object? sender, RoutedEventArgs e)

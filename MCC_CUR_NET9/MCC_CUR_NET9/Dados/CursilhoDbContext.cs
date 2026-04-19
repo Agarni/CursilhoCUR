@@ -43,11 +43,12 @@ public class CursilhoDbContext : DbContext
 
     private void ConfigureRelationships(ModelBuilder modelBuilder)
     {
-        // Cursilho -> Cidade
+        // Cursilho -> Cidade (optional)
         modelBuilder.Entity<Cursilho>()
             .HasOne(c => c.Cidade)
             .WithMany(cidade => cidade.Cursilhos)
             .HasForeignKey(c => c.CidadeId)
+            .IsRequired(false)
             .OnDelete(DeleteBehavior.Restrict);
 
         // Responsavel -> Cursilho

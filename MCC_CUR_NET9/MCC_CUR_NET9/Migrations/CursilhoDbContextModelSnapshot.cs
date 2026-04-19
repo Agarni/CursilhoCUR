@@ -15,7 +15,7 @@ namespace MCC_CUR_NET9.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "9.0.9");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.5");
 
             modelBuilder.Entity("MCC_CUR_NET9.Models.Candidato", b =>
                 {
@@ -145,7 +145,7 @@ namespace MCC_CUR_NET9.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("CidadeId")
+                    b.Property<int?>("CidadeId")
                         .HasColumnType("INTEGER");
 
                     b.Property<DateTime>("DataFimCUR")
@@ -259,9 +259,6 @@ namespace MCC_CUR_NET9.Migrations
                     b.Property<int?>("GrupoId")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int?>("GrupoId1")
-                        .HasColumnType("INTEGER");
-
                     b.Property<int?>("MensagemId")
                         .HasColumnType("INTEGER");
 
@@ -300,8 +297,6 @@ namespace MCC_CUR_NET9.Migrations
 
                     b.HasIndex("GrupoId");
 
-                    b.HasIndex("GrupoId1");
-
                     b.HasIndex("MensagemId");
 
                     b.ToTable("Responsaveis");
@@ -324,7 +319,7 @@ namespace MCC_CUR_NET9.Migrations
                     b.HasOne("MCC_CUR_NET9.Models.Grupo", "Grupo")
                         .WithMany("Candidatos")
                         .HasForeignKey("GrupoId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("MCC_CUR_NET9.Models.Cidade", "PadrinhoCidade")
@@ -347,8 +342,7 @@ namespace MCC_CUR_NET9.Migrations
                     b.HasOne("MCC_CUR_NET9.Models.Cidade", "Cidade")
                         .WithMany("Cursilhos")
                         .HasForeignKey("CidadeId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Cidade");
                 });
@@ -379,13 +373,9 @@ namespace MCC_CUR_NET9.Migrations
                         .IsRequired();
 
                     b.HasOne("MCC_CUR_NET9.Models.Grupo", "Grupo")
-                        .WithMany()
+                        .WithMany("Responsaveis")
                         .HasForeignKey("GrupoId")
                         .OnDelete(DeleteBehavior.SetNull);
-
-                    b.HasOne("MCC_CUR_NET9.Models.Grupo", null)
-                        .WithMany("Responsaveis")
-                        .HasForeignKey("GrupoId1");
 
                     b.HasOne("MCC_CUR_NET9.Models.Mensagem", "Mensagem")
                         .WithMany("Responsaveis")

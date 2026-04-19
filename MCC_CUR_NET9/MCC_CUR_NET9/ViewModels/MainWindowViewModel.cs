@@ -104,13 +104,8 @@ public partial class MainWindowViewModel : ObservableObject
         {
             using var context = new CursilhoDbContext();
             
-            // Busca a primeira cidade para associar ao cursilho
+            // Busca a primeira cidade para associar ao cursilho (opcional)
             var primeiraCidade = await context.Cidades.FirstOrDefaultAsync();
-            if (primeiraCidade == null)
-            {
-                System.Diagnostics.Debug.WriteLine("MainWindowViewModel: Não há cidades para criar cursilho padrão");
-                return;
-            }
 
             var cursilhoPadrao = new Cursilho
             {
@@ -119,7 +114,7 @@ public partial class MainWindowViewModel : ObservableObject
                 LemaCursilho = "Com Cristo, tudo é possível!",
                 DataInicioCUR = DateTime.Now.Date,
                 DataFimCUR = DateTime.Now.Date.AddDays(2),
-                CidadeId = primeiraCidade.CidadeId
+                CidadeId = primeiraCidade?.CidadeId
             };
 
             context.Cursilhos.Add(cursilhoPadrao);
@@ -145,6 +140,9 @@ public partial class MainWindowViewModel : ObservableObject
     {
         try
         {
+            // Guarda o ID do cursilho padrão selecionado antes de recarregar
+            var cursilhoPadraoId = CursilhoPadrao?.CursilhoId;
+            
             using var context = new CursilhoDbContext();
             var cursilhos = await context.Cursilhos
                 .Include(c => c.Cidade)
@@ -157,11 +155,16 @@ public partial class MainWindowViewModel : ObservableObject
                 Cursilhos.Add(cursilho);
             }
             
+            // Restaura a seleção do cursilho padrão pelo ID
+            if (cursilhoPadraoId.HasValue)
+            {
+                CursilhoPadrao = Cursilhos.FirstOrDefault(c => c.CursilhoId == cursilhoPadraoId.Value);
+            }
+            
             System.Diagnostics.Debug.WriteLine($"MainWindowViewModel: Carregados {cursilhos.Count} cursilhos do banco");
         }
         catch (Exception ex)
         {
-            // Log error (você pode implementar um sistema de logging mais robusto)
             System.Diagnostics.Debug.WriteLine($"Erro ao carregar cursilhos: {ex.Message}");
         }
     }

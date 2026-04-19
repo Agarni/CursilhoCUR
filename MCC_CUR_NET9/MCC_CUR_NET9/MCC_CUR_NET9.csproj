@@ -12,11 +12,17 @@
     <Company>Movimento de Cursilhos de Cristandade</Company>
     <Copyright>MCC - Uso livre para a comunidade</Copyright>
     <Description>Sistema de Gerenciamento de Cursilhos de Cristandade</Description>
+    <AssemblyVersion>1.0.1</AssemblyVersion>
+    <FileVersion>1.0.1</FileVersion>
   </PropertyGroup>
 
   <ItemGroup>
     <AvaloniaResource Include="Assets\**" />
-    <AvaloniaResource Include="Styles\**" />
+  </ItemGroup>
+
+  <!-- Prevent duplicate AvaloniaResource for Styles .axaml files (already auto-compiled) -->
+  <ItemGroup>
+    <AvaloniaResource Remove="Styles\**\*.axaml" />
   </ItemGroup>
 
 

@@ -95,7 +95,7 @@ namespace MCC_CUR_NET9.ViewModels.Cadastros
             {
                 DataInicioCUR = DateTime.Now,
                 DataFimCUR = DateTime.Now.AddDays(2),
-                CidadeId = CidadesDisponiveis.FirstOrDefault()?.CidadeId ?? 0
+                CidadeId = CidadesDisponiveis.FirstOrDefault()?.CidadeId
             };
         }
 
