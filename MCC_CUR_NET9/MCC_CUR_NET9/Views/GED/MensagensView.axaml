@@ -195,7 +195,7 @@
               <TextBox
                 Classes="modern"
                 Text="{Binding MensagemSelecionada.NomeMensagem}"
-                Watermark="Digite o nome da mensagem" />
+                PlaceholderText="Digite o nome da mensagem" />
             </StackPanel>
 
             <!--  Configurações  -->

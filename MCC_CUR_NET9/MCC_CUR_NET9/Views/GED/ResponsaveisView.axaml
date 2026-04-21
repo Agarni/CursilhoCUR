@@ -142,11 +142,11 @@
                         <TextBlock Text="Filtrar por equipe:" VerticalAlignment="Center" FontWeight="SemiBold"
                                    FontSize="14" Foreground="#2C3E50" Margin="0,0,4,0" />
                         <RadioButton GroupName="FiltroEquipe" Content="Todos" IsChecked="True"
-                                     Checked="FiltroEquipe_Checked" Tag="Todos" />
+                                     IsCheckedChanged="FiltroEquipe_Checked" Tag="Todos" />
                         <RadioButton GroupName="FiltroEquipe" Content="Vanguarda"
-                                     Checked="FiltroEquipe_Checked" Tag="Vanguarda" />
+                                     IsCheckedChanged="FiltroEquipe_Checked" Tag="Vanguarda" />
                         <RadioButton GroupName="FiltroEquipe" Content="Retaguarda"
-                                     Checked="FiltroEquipe_Checked" Tag="Retaguarda" />
+                                     IsCheckedChanged="FiltroEquipe_Checked" Tag="Retaguarda" />
                     </StackPanel>
                     <!-- Filtro de busca -->
                     <Border Grid.Row="1" Background="White" BorderBrush="#DDD" BorderThickness="2" CornerRadius="10" Margin="4,0,4,8">
@@ -156,7 +156,7 @@
                             <TextBox Grid.Column="1" Padding="8,12" Background="Transparent" BorderThickness="0"
                                      FontFamily="Arial" FontSize="14"
                                      Text="{Binding FiltroTexto, UpdateSourceTrigger=PropertyChanged}"
-                                     Watermark="Buscar por nome ou telefone..." />
+                                     PlaceholderText="Buscar por nome ou telefone..." />
                         </Grid>
                     </Border>
                     <!-- Lista filtrada com scroll -->
@@ -220,10 +220,10 @@
 
                                 <Grid ColumnDefinitions="2*,*" ColumnSpacing="10">
                                     <TextBox Grid.Column="0" Text="{Binding ResponsavelSelecionado.Nome, Mode=TwoWay}"
-                                             Watermark="Nome completo*" />
+                                             PlaceholderText="Nome completo*" />
                                     <TextBox Grid.Column="1"
                                              Text="{Binding ResponsavelSelecionado.NomeCracha, Mode=TwoWay}"
-                                             Watermark="Nome do crachá" />
+                                             PlaceholderText="Nome do crachá" />
                                 </Grid>
 
                                 <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
@@ -242,7 +242,7 @@
                                 <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
                                     <TextBox Grid.Column="0"
                                              Text="{Binding ResponsavelSelecionado.Profissao, Mode=TwoWay}"
-                                             Watermark="Profissão" />
+                                             PlaceholderText="Profissão" />
                                     <ComboBox Grid.Column="1"
                                               ItemTemplate="{DynamicResource EnumTemplate}"
                                               SelectedItem="{Binding ResponsavelSelecionado.Escolaridade, Mode=TwoWay}"
@@ -259,10 +259,10 @@
 
                                 <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
                                     <TextBox Grid.Column="0" Text="{Binding ResponsavelSelecionado.Email, Mode=TwoWay}"
-                                             Watermark="E-mail" />
+                                             PlaceholderText="E-mail" />
                                     <TextBox Grid.Column="1"
                                              Text="{Binding ResponsavelSelecionado.Telefones, Mode=TwoWay}"
-                                             Watermark="Telefones" />
+                                             PlaceholderText="Telefones" />
                                 </Grid>
 
                                 <ComboBox SelectedValue="{Binding ResponsavelSelecionado.CidadeId, Mode=TwoWay}"
@@ -291,7 +291,7 @@
                                               ItemsSource="{Binding EquipeOptions}" PlaceholderText="Equipe" />
                                     <TextBox Grid.Column="2"
                                              Text="{Binding ResponsavelSelecionado.EquipeFuncional, Mode=TwoWay}"
-                                             Watermark="Equipe funcional" />
+                                             PlaceholderText="Equipe funcional" />
                                 </Grid>
                                 <Grid RowDefinitions="Auto,Auto" ColumnSpacing="10">
                                     <TextBlock FontWeight="SemiBold" Text="Função" Foreground="#2C3E50" />
@@ -299,7 +299,7 @@
                                 </Grid>
 
                                 <TextBox Text="{Binding ResponsavelSelecionado.NomeCUR, Mode=TwoWay}"
-                                         Watermark="Nome do Cursilho que fez" />
+                                         PlaceholderText="Nome do Cursilho que fez" />
 
                                 <CheckBox IsChecked="{Binding ResponsavelSelecionado.EhResponsavelGrupo, Mode=TwoWay}"
                                           Content="É responsável de grupo" />

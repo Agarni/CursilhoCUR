@@ -154,7 +154,7 @@
                   <StackPanel>
                     <TextBlock Text="Descrição do Cursilho *" FontWeight="SemiBold" Margin="0,0,0,5" Foreground="#424242"/>
                     <TextBox Text="{Binding CursilhoSelecionado.DescricaoCursilho}" 
-                             Watermark="Ex: 91º Cursilho Feminino"
+                             PlaceholderText="Ex: 91º Cursilho Feminino"
                              Classes="modern"/>
                   </StackPanel>
 
@@ -162,7 +162,7 @@
                   <StackPanel>
                     <TextBlock Text="Tema do Cursilho *" FontWeight="SemiBold" Margin="0,0,0,5" Foreground="#424242"/>
                     <TextBox Text="{Binding CursilhoSelecionado.TemaCursilho}" 
-                             Watermark="Ex: Perseverança na Fé"
+                             PlaceholderText="Ex: Perseverança na Fé"
                              Classes="modern"/>
                   </StackPanel>
 
@@ -170,7 +170,7 @@
                   <StackPanel>
                     <TextBlock Text="Lema do Cursilho" FontWeight="SemiBold" Margin="0,0,0,5" Foreground="#424242"/>
                     <TextBox Text="{Binding CursilhoSelecionado.LemaCursilho}" 
-                             Watermark="Ex: Com Jesus, sempre em frente!"
+                             PlaceholderText="Ex: Com Jesus, sempre em frente!"
                              Classes="modern"/>
                   </StackPanel>
 

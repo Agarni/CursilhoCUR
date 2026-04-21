@@ -31,9 +31,9 @@
                 <Border Background="White" CornerRadius="12" Padding="32" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="400">
                     <StackPanel Spacing="16">
                         <TextBlock Text="Editar Cursilho" FontWeight="Bold" FontSize="18" HorizontalAlignment="Center"/>
-                        <TextBox Watermark="Descrição" Text="{Binding CursilhoSelecionado.DescricaoCursilho, Mode=TwoWay}"/>
-                        <TextBox Watermark="Tema" Text="{Binding CursilhoSelecionado.TemaCursilho, Mode=TwoWay}"/>
-                        <TextBox Watermark="Lema" Text="{Binding CursilhoSelecionado.LemaCursilho, Mode=TwoWay}"/>
+                        <TextBox PlaceholderText="Descrição" Text="{Binding CursilhoSelecionado.DescricaoCursilho, Mode=TwoWay}"/>
+                        <TextBox PlaceholderText="Tema" Text="{Binding CursilhoSelecionado.TemaCursilho, Mode=TwoWay}"/>
+                        <TextBox PlaceholderText="Lema" Text="{Binding CursilhoSelecionado.LemaCursilho, Mode=TwoWay}"/>
                         <controls:DateTimePicker SelectedDate="{Binding CursilhoSelecionado.DataInicioCUR, Mode=TwoWay}"/>
                         <controls:DateTimePicker SelectedDate="{Binding CursilhoSelecionado.DataFimCUR, Mode=TwoWay}"/>
                         <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Right">

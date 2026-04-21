@@ -47,7 +47,7 @@
                             Click="OnSelecionarArquivoClick" />
                     <TextBox Text="{Binding ArquivoSelecionado}"
                              IsReadOnly="True"
-                             Watermark="Nenhum arquivo selecionado..." />
+                             PlaceholderText="Nenhum arquivo selecionado..." />
                 </DockPanel>
             </StackPanel>
 

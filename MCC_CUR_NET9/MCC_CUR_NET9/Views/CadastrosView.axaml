@@ -390,7 +390,7 @@
                                     FontFamily="Arial"
                                     FontSize="14"
                                     Text="{Binding FiltroTexto}"
-                                    Watermark="Buscar por nome ou telefone..." />
+                                    PlaceholderText="Buscar por nome ou telefone..." />
                             </Grid>
                         </Border>
 

@@ -21,7 +21,7 @@
                     <TextBox Name="PART_TextBox"
                              Grid.Column="0"
                              Text="{TemplateBinding DateText}"
-                             Watermark="dd/MM/yyyy"
+                             PlaceholderText="dd/MM/yyyy"
                              VerticalContentAlignment="Center"
                              Padding="8,6"
                              BorderThickness="1,1,0,1"

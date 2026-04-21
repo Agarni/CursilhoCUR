@@ -141,7 +141,7 @@
             <StackPanel>
               <TextBlock Text="Nome do Grupo *" FontWeight="SemiBold" Margin="0,0,0,5" Foreground="#424242"/>
               <TextBox Text="{Binding GrupoSelecionado.Nome}" 
-                       Watermark="Digite o nome do grupo"
+                       PlaceholderText="Digite o nome do grupo"
                        Classes="modern"/>
             </StackPanel>
 

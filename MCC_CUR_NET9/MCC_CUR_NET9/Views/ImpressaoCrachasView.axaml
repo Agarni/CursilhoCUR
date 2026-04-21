@@ -164,7 +164,7 @@
                             <TextBox Grid.Column="0"
                                     Text="{Binding ArquivoImagem}"
                                     Margin="0,0,12,0"
-                                    Watermark="Clique em 'Procurar' para selecionar um arquivo..."
+                                    PlaceholderText="Clique em 'Procurar' para selecionar um arquivo..."
                                     Height="36"
                                     FontSize="14"
                                     FontFamily="Arial"

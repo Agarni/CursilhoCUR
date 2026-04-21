@@ -4,21 +4,21 @@
     
     <ScrollViewer>
         <StackPanel Margin="32" Spacing="24">
-            <!-- Título Principal -->
+            <!-- Tï¿½tulo Principal -->
             <Border Background="#E8F5E8" 
                     Padding="24" 
                     CornerRadius="12"
                     BorderBrush="#4CAF50"
                     BorderThickness="2">
                 <StackPanel>
-                    <TextBlock Text="??? Impressão de Crachás" 
+                    <TextBlock Text="??? Impressï¿½o de Crachï¿½s" 
                                FontSize="28" 
                                FontWeight="Bold"
                                HorizontalAlignment="Center"
                                Foreground="#2E7D32"
                                FontFamily="Segoe UI"
                                Margin="0,0,0,8"/>
-                    <TextBlock Text="Configure as opções de impressão dos crachás" 
+                    <TextBlock Text="Configure as opï¿½ï¿½es de impressï¿½o dos crachï¿½s" 
                                FontSize="16" 
                                HorizontalAlignment="Center"
                                Foreground="#455A64"
@@ -26,14 +26,14 @@
                 </StackPanel>
             </Border>
 
-            <!-- Opções de Impressão -->
+            <!-- Opï¿½ï¿½es de Impressï¿½o -->
             <Border Background="White" 
                     Padding="24" 
                     CornerRadius="12"
                     BorderBrush="#E0E0E0"
                     BorderThickness="1">
                 <StackPanel Spacing="16">
-                    <TextBlock Text="?? Selecionar Tipo de Crachá:" 
+                    <TextBlock Text="?? Selecionar Tipo de Crachï¿½:" 
                                FontWeight="Bold" 
                                FontSize="20"
                                Foreground="#212529"
@@ -46,7 +46,7 @@
                                         FontSize="16"
                                         FontWeight="SemiBold"
                                         FontFamily="Segoe UI"/>
-                            <RadioButton Content="?? Responsáveis (Equipe)" 
+                            <RadioButton Content="?? Responsï¿½veis (Equipe)" 
                                         IsChecked="{Binding ImprimeResponsaveis}" 
                                         FontSize="16"
                                         FontWeight="SemiBold"
@@ -56,14 +56,14 @@
                 </StackPanel>
             </Border>
 
-            <!-- Configurações de Cores -->
+            <!-- Configuraï¿½ï¿½es de Cores -->
             <Border Background="White" 
                     Padding="24" 
                     CornerRadius="12"
                     BorderBrush="#FF9800"
                     BorderThickness="1">
                 <StackPanel>
-                    <TextBlock Text="?? Personalização de Cores:" 
+                    <TextBlock Text="?? Personalizaï¿½ï¿½o de Cores:" 
                                FontWeight="Bold" 
                                FontSize="20"
                                Foreground="#E65100"
@@ -132,7 +132,7 @@
                 </StackPanel>
             </Border>
 
-            <!-- Seleção de Arquivo -->
+            <!-- Seleï¿½ï¿½o de Arquivo -->
             <Border Background="White" 
                     Padding="24" 
                     CornerRadius="12"
@@ -156,7 +156,7 @@
                             <TextBox Grid.Column="0"
                                     Text="{Binding ArquivoImagem}"
                                     Margin="0,0,16,0"
-                                    Watermark="?? Clique em 'Procurar' para selecionar um arquivo..."
+                                    PlaceholderText="?? Clique em 'Procurar' para selecionar um arquivo..."
                                     Height="40"
                                     FontSize="14"
                                     FontFamily="Segoe UI"
@@ -177,7 +177,7 @@
                 </StackPanel>
             </Border>
 
-            <!-- Botões de Ação Principal -->
+            <!-- Botï¿½es de Aï¿½ï¿½o Principal -->
             <Border Background="#E8F5E8" 
                     Padding="24" 
                     CornerRadius="12"
@@ -195,7 +195,7 @@
                                 HorizontalAlignment="Center" 
                                 Spacing="32">
                         <Button Command="{Binding ImprimeCrachasCommand}"
-                               Content="??? Gerar Crachás"
+                               Content="??? Gerar Crachï¿½s"
                                Padding="40,20"
                                FontSize="18"
                                FontWeight="Bold"
@@ -224,18 +224,18 @@
                     BorderBrush="#0288D1"
                     BorderThickness="1">
                 <StackPanel Spacing="8">
-                    <TextBlock Text="?? Informações Importantes:" 
+                    <TextBlock Text="?? Informaï¿½ï¿½es Importantes:" 
                                FontWeight="Bold" 
                                FontSize="16"
                                Foreground="#01579B"
                                FontFamily="Segoe UI"/>
-                    <TextBlock Text="• Os arquivos PDF serão salvos automaticamente" 
+                    <TextBlock Text="ï¿½ Os arquivos PDF serï¿½o salvos automaticamente" 
                                FontSize="14"
                                FontFamily="Segoe UI"/>
-                    <TextBlock Text="• Os relatórios abrem no visualizador padrão do sistema" 
+                    <TextBlock Text="ï¿½ Os relatï¿½rios abrem no visualizador padrï¿½o do sistema" 
                                FontSize="14"
                                FontFamily="Segoe UI"/>
-                    <TextBlock Text="• Configurações de cores são aplicadas automaticamente" 
+                    <TextBlock Text="ï¿½ Configuraï¿½ï¿½es de cores sï¿½o aplicadas automaticamente" 
                                FontSize="14"
                                FontFamily="Segoe UI"/>
                 </StackPanel>
