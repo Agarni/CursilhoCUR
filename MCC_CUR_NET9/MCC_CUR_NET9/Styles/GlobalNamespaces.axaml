@@ -1,6 +1,7 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
-                    xmlns:controls="using:MCC_CUR_NET9.Controls">
+                     xmlns:controls="using:MCC_CUR_NET9.Controls"
+                     x:CompileBindings="False">
   <!-- Add Resources Here -->
 </ResourceDictionary>

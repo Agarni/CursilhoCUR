@@ -1,6 +1,7 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:controls="clr-namespace:MCC_CUR_NET9.Controls">
+        xmlns:controls="clr-namespace:MCC_CUR_NET9.Controls"
+        x:CompileBindings="False">
 
     <Style Selector="controls|CustomCard">
         <Setter Property="Margin" Value="0" />

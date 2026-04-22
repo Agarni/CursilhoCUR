@@ -7,8 +7,8 @@ namespace MCC_CUR_NET9.Views.GED
     {
         public CursilhosView()
         {
-            InitializeComponent();
             DataContext = new CursilhosViewModel();
+            InitializeComponent();
         }
     }
 }

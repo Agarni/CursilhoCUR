@@ -3,6 +3,7 @@
              xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              xmlns:converters="using:MCC_CUR_NET9.Converters"
              x:Class="MCC_CUR_NET9.App"
+             x:CompileBindings="False"
              RequestedThemeVariant="Light">
 
     <Application.Resources>

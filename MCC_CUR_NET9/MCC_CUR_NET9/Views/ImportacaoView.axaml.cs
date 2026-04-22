@@ -9,8 +9,8 @@ public partial class ImportacaoView : UserControl
 {
     public ImportacaoView()
     {
-        InitializeComponent();
         DataContext = new ImportacaoViewModel();
+        InitializeComponent();
         this.AttachedToVisualTree += OnAttachedToVisualTree;
     }
 

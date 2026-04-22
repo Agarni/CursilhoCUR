@@ -7,7 +7,7 @@ public partial class ImpressaoCrachasView : UserControl
 {
     public ImpressaoCrachasView()
     {
-        InitializeComponent();
         DataContext = new FunctionalImpressaoCrachasViewModel();
+        InitializeComponent();
     }
 }

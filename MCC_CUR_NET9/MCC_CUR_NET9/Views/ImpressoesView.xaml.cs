@@ -7,7 +7,7 @@ public partial class ImpressoesView : UserControl
 {
     public ImpressoesView()
     {
-        InitializeComponent();
         DataContext = new FunctionalImpressoesViewModel();
+        InitializeComponent();
     }
 }

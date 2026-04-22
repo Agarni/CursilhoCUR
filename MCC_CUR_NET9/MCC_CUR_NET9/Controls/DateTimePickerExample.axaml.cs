@@ -9,10 +9,8 @@ public partial class DateTimePickerExample : UserControl
 {
     public DateTimePickerExample()
     {
-        InitializeComponent();
-        
-        // Define um DataContext de exemplo
         DataContext = new DateTimePickerExampleViewModel();
+        InitializeComponent();
     }
 }
 
