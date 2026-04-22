@@ -1,7 +1,10 @@
 ﻿<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MCC_CUR_NET9.ViewModels"
              x:Class="MCC_CUR_NET9.Views.ImpressoesView"
              x:Name="ImpressoesViewControl"
+             x:DataType="vm:FunctionalImpressoesViewModel"
+             x:CompileBindings="True"
              Background="#F8F9FA">
     
     <ScrollViewer>

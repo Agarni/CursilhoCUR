@@ -6,7 +6,9 @@
   xmlns:conv="clr-namespace:MCC_CUR_NET9.Converters"
   xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
   xmlns:models="using:MCC_CUR_NET9.Models"
-  xmlns:vm="using:MCC_CUR_NET9.ViewModels.GED">
+  xmlns:vm="using:MCC_CUR_NET9.ViewModels.GED"
+  x:DataType="vm:MensagensViewModel"
+  x:CompileBindings="True">
 
   <UserControl.Resources>
     <conv:BoolToStringConverter x:Key="BoolToStringConverter" />

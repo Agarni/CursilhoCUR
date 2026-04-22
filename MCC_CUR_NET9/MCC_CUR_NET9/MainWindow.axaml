@@ -5,6 +5,8 @@
         xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia" 
         xmlns:controls="using:MCC_CUR_NET9.Controls"
         x:Class="MCC_CUR_NET9.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        x:CompileBindings="True"
         Title="MCC CUR - Sistema de Gerenciamento de Cursilhos"
         Width="1400" Height="900"
         MinWidth="1200" MinHeight="800"
@@ -137,7 +139,7 @@
                                  SelectedItem="{Binding SelectedGedNavigationItem}"
                                  BorderThickness="1" CornerRadius="12" BorderBrush="#e4e6eff0">
                             <ListBox.ItemTemplate>
-                                <DataTemplate>
+                                <DataTemplate DataType="vm:MainWindowViewModel+GedNavigationItem">
                                     <StackPanel Orientation="Horizontal" Spacing="10">
                                         <materialIcons:MaterialIcon Kind="{Binding Icon}" Width="20" Height="20"/>
                                         <TextBlock Text="{Binding Label}" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>

@@ -2,7 +2,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:MCC_CUR_NET9.ViewModels"
              x:Class="MCC_CUR_NET9.Views.ImportacaoView"
-             x:DataType="vm:ImportacaoViewModel">
+             x:DataType="vm:ImportacaoViewModel"
+             x:CompileBindings="True">
 
     <Design.DataContext>
         <vm:ImportacaoViewModel />

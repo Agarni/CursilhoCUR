@@ -11,11 +11,15 @@ public partial class ImportacaoView : UserControl
     {
         InitializeComponent();
         DataContext = new ImportacaoViewModel();
-        this.AttachedToVisualTree += async (_, _) =>
+        this.AttachedToVisualTree += OnAttachedToVisualTree;
+    }
+
+    private async void OnAttachedToVisualTree(object? sender, Avalonia.VisualTreeAttachmentEventArgs e)
+    {
+        if (DataContext is ImportacaoViewModel vm)
         {
-            if (DataContext is ImportacaoViewModel vm)
-                await vm.CarregarCursilhos();
-        };
+            await vm.CarregarCursilhos();
+        }
     }
 
     private async void OnSelecionarArquivoClick(object? sender, RoutedEventArgs e)

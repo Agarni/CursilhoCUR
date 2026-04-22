@@ -7,10 +7,13 @@
     xmlns:controls="clr-namespace:MCC_CUR_NET9.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+    xmlns:models="using:MCC_CUR_NET9.Models"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:vm="clr-namespace:MCC_CUR_NET9.ViewModels.GED"
     d:DesignHeight="400"
     d:DesignWidth="600"
+    x:DataType="vm:ResponsaveisViewModel"
+    x:CompileBindings="True"
     mc:Ignorable="d">
 
     <!--  Recursos: conversores e templates  -->
@@ -20,11 +23,11 @@
         <conv:EnumDescriptionConverter x:Key="EnumDescriptionConverter" />
         <conv:EquipeToBackgroundConverter x:Key="EquipeToBackgroundConverter" />
         <conv:EquipeToForegroundConverter x:Key="EquipeToForegroundConverter" />
-        <DataTemplate x:Key="EnumTemplate">
+        <DataTemplate x:Key="EnumTemplate" DataType="x:Object">
             <TextBlock Text="{Binding Converter={StaticResource EnumDescriptionConverter}}" />
         </DataTemplate>
 
-        <DataTemplate x:Key="ResponsavelItemTemplate">
+        <DataTemplate x:Key="ResponsavelItemTemplate" DataType="models:Responsavel">
             <Border
                 Margin="1"
                 Padding="6,4"
@@ -92,13 +95,13 @@
                         <Button
                             Width="80"
                             Classes="AcrylicBlue"
-                            Command="{Binding DataContext.EditarCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                            Command="{Binding $parent[UserControl].((vm:ResponsaveisViewModel)DataContext).EditarCommand}"
                             CommandParameter="{Binding}">
                             Editar
                         </Button>
                         <Button
                             Classes="liquidglass"
-                            Command="{Binding DataContext.ExcluirCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                            Command="{Binding $parent[UserControl].((vm:ResponsaveisViewModel)DataContext).ExcluirCommand}"
                             CommandParameter="{Binding}">
                             <materialIcons:MaterialIcon
                                 Width="20"
@@ -312,7 +315,7 @@
                                         SelectedItem="{Binding GrupoSelecionadoResponsavel, Mode=TwoWay}"
                                         PlaceholderText="Selecione um grupo">
                                         <ComboBox.ItemTemplate>
-                                            <DataTemplate>
+                                            <DataTemplate DataType="models:Grupo">
                                                 <TextBlock Text="{Binding Nome}" />
                                             </DataTemplate>
                                         </ComboBox.ItemTemplate>

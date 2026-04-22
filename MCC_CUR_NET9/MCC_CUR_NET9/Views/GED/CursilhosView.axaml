@@ -11,7 +11,9 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d"
     d:DesignHeight="450"
-    d:DesignWidth="800">
+    d:DesignWidth="800"
+    x:DataType="vm:CursilhosViewModel"
+    x:CompileBindings="True">
 
   <Grid>
     <!-- Layout principal com o CustomCard -->
@@ -183,7 +185,7 @@
                               Classes="modern"
                               HorizontalAlignment="Stretch">
                       <ComboBox.ItemTemplate>
-                        <DataTemplate>
+                        <DataTemplate DataType="models:Cidade">
                           <TextBlock Text="{Binding NomeCidade}"/>
                         </DataTemplate>
                       </ComboBox.ItemTemplate>
@@ -209,7 +211,7 @@
                   <!-- Data Início Inscrições -->
                   <StackPanel Grid.Column="0">
                     <TextBlock Text="Início das Inscrições *" FontWeight="SemiBold" Margin="0,0,0,5" Foreground="#424242"/>
-                    <controls:DateTimePicker SelectedDate="{Binding CursilhoSelecionado.DataInicioInscricoes, Converter={StaticResource DateOnlyToDateTimeConverter}}"
+                    <controls:DateTimePicker SelectedDate="{Binding CursilhoSelecionado.DataInicioCUR, Converter={StaticResource DateOnlyToDateTimeConverter}}"
                                 Classes="modern"
                                 HorizontalAlignment="Stretch"/>
                   </StackPanel>
@@ -217,7 +219,7 @@
                   <!-- Data Fim Inscrições -->
                   <StackPanel Grid.Column="2">
                     <TextBlock Text="Fim das Inscrições *" FontWeight="SemiBold" Margin="0,0,0,5" Foreground="#424242"/>
-                    <controls:DateTimePicker SelectedDate="{Binding CursilhoSelecionado.DataFimInscricoes, Converter={StaticResource DateOnlyToDateTimeConverter}}"
+                    <controls:DateTimePicker SelectedDate="{Binding CursilhoSelecionado.DataFimCUR, Converter={StaticResource DateOnlyToDateTimeConverter}}"
                                 Classes="modern"
                                 HorizontalAlignment="Stretch"/>
                   </StackPanel>

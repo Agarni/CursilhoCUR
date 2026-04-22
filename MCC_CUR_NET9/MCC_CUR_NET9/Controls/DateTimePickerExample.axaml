@@ -4,7 +4,9 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:controls="using:MCC_CUR_NET9.Controls"
              mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="400"
-             x:Class="MCC_CUR_NET9.Controls.DateTimePickerExample">
+             x:Class="MCC_CUR_NET9.Controls.DateTimePickerExample"
+             x:DataType="controls:DateTimePickerExampleViewModel"
+             x:CompileBindings="True">
     
     <StackPanel Margin="20" Spacing="20">
         <TextBlock Text="Exemplo de uso do DateTimePicker *" 

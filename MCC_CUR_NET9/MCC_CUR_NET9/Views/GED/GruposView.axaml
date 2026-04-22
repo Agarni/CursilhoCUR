@@ -5,7 +5,9 @@
              xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
              xmlns:controls="clr-namespace:MCC_CUR_NET9.Controls"
              xmlns:conv="clr-namespace:MCC_CUR_NET9.Converters"
-             x:Class="MCC_CUR_NET9.Views.GED.GruposView">
+             x:Class="MCC_CUR_NET9.Views.GED.GruposView"
+             x:DataType="vm:GruposViewModel"
+             x:CompileBindings="True">
 
   <UserControl.Resources>
     <conv:NotNullConverter x:Key="NotNullConverter"/>
@@ -154,7 +156,7 @@
                         Classes="modern"
                         HorizontalAlignment="Stretch">
                 <ComboBox.ItemTemplate>
-                  <DataTemplate>
+                  <DataTemplate DataType="models:Cursilho">
                     <TextBlock Text="{Binding DescricaoCursilho}"/>
                   </DataTemplate>
                 </ComboBox.ItemTemplate>

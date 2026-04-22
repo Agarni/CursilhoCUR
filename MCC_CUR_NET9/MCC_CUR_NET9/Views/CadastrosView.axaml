@@ -10,6 +10,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:vm="clr-namespace:MCC_CUR_NET9.ViewModels"
     x:DataType="vm:CadastrosViewModel"
+    x:CompileBindings="True"
     Background="Transparent"
     mc:Ignorable="d">
     <Design.DataContext>
@@ -488,14 +489,14 @@
                                         Spacing="6">
                                         <Button
                                             Classes="AcrylicBlue"
-                                            Command="{Binding DataContext.EditarCursilhistaCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            Command="{Binding $parent[UserControl].((vm:CadastrosViewModel)DataContext).EditarCursilhistaCommand}"
                                             CommandParameter="{Binding}"
                                             ToolTip.Tip="Editar Cursilhista">
                                             Editar
                                         </Button>
                                         <Button
                                             Classes="liquidglass"
-                                            Command="{Binding DataContext.SolicitarExclusaoCursilhistaCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            Command="{Binding $parent[UserControl].((vm:CadastrosViewModel)DataContext).SolicitarExclusaoCursilhistaCommand}"
                                             CommandParameter="{Binding}"
                                             ToolTip.Tip="Excluir Cursilhista">
                                             <materialIcons:MaterialIcon

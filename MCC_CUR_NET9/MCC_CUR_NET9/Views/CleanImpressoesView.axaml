@@ -1,24 +1,27 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="MCC_CUR_NET9.Views.CleanImpressoesView">
+             xmlns:vm="using:MCC_CUR_NET9.ViewModels"
+             x:Class="MCC_CUR_NET9.Views.CleanImpressoesView"
+             x:DataType="vm:FunctionalImpressoesViewModel"
+             x:CompileBindings="True">
     
     <ScrollViewer>
         <StackPanel Margin="32" Spacing="24">
-            <!-- Título Principal -->
+            <!-- Tï¿½tulo Principal -->
             <Border Background="#E3F2FD" 
                     Padding="24" 
                     CornerRadius="12"
                     BorderBrush="#1976D2"
                     BorderThickness="2">
                 <StackPanel>
-                    <TextBlock Text="?? Relatórios e Impressões" 
+                    <TextBlock Text="?? Relatï¿½rios e Impressï¿½es" 
                                FontSize="28" 
                                FontWeight="Bold"
                                HorizontalAlignment="Center"
                                Foreground="#1565C0"
                                FontFamily="Segoe UI"
                                Margin="0,0,0,8"/>
-                    <TextBlock Text="Selecione o tipo de relatório que deseja gerar" 
+                    <TextBlock Text="Selecione o tipo de relatï¿½rio que deseja gerar" 
                                FontSize="16" 
                                HorizontalAlignment="Center"
                                Foreground="#455A64"
@@ -26,14 +29,14 @@
                 </StackPanel>
             </Border>
                        
-            <!-- Opções de Relatório -->
+            <!-- Opï¿½ï¿½es de Relatï¿½rio -->
             <Border Background="White" 
                     Padding="24" 
                     CornerRadius="12"
                     BorderBrush="#E0E0E0"
                     BorderThickness="1">
                 <StackPanel Spacing="20">
-                    <TextBlock Text="?? Escolha o Tipo de Relatório:" 
+                    <TextBlock Text="?? Escolha o Tipo de Relatï¿½rio:" 
                                FontWeight="Bold" 
                                FontSize="20"
                                Foreground="#212529"
@@ -43,7 +46,7 @@
                         <!-- Quadrante Options -->
                         <Border Background="#F8F9FA" Padding="16" CornerRadius="8">
                             <StackPanel Spacing="12">
-                                <TextBlock Text="?? RELATÓRIOS QUADRANTE" 
+                                <TextBlock Text="?? RELATï¿½RIOS QUADRANTE" 
                                           FontSize="16" 
                                           FontWeight="Bold" 
                                           Foreground="#495057"
@@ -59,7 +62,7 @@
                                             Margin="16,0,0,0"
                                             FontSize="15"
                                             FontFamily="Segoe UI"/>
-                                <RadioButton Content="?? Relatório por Grupos" 
+                                <RadioButton Content="?? Relatï¿½rio por Grupos" 
                                             IsChecked="{Binding QuadranteGrupos}" 
                                             Margin="16,0,0,0"
                                             FontSize="15"
@@ -86,7 +89,7 @@
                                             Margin="16,0,0,0"
                                             FontSize="15"
                                             FontFamily="Segoe UI"/>
-                                <RadioButton Content="??? Lista para Crachás de Identificação" 
+                                <RadioButton Content="??? Lista para Crachï¿½s de Identificaï¿½ï¿½o" 
                                             IsChecked="{Binding CursilhistasCracha}" 
                                             Margin="16,0,0,0"
                                             FontSize="15"
@@ -97,14 +100,14 @@
                 </StackPanel>
             </Border>
 
-            <!-- Descrição do Relatório -->
+            <!-- Descriï¿½ï¿½o do Relatï¿½rio -->
             <Border Background="#FFF3E0" 
                     Padding="24" 
                     CornerRadius="12"
                     BorderBrush="#FF9800"
                     BorderThickness="2">
                 <StackPanel>
-                    <TextBlock Text="?? Descrição Detalhada:" 
+                    <TextBlock Text="?? Descriï¿½ï¿½o Detalhada:" 
                                FontWeight="Bold" 
                                FontSize="20"
                                Foreground="#E65100"
@@ -120,14 +123,14 @@
                 </StackPanel>
             </Border>
 
-            <!-- Botões de Ação -->
+            <!-- Botï¿½es de Aï¿½ï¿½o -->
             <Border Background="#E8F5E8" 
                     Padding="24" 
                     CornerRadius="12"
                     BorderBrush="#4CAF50"
                     BorderThickness="1">
                 <StackPanel Spacing="16">
-                    <TextBlock Text="?? Ações Disponíveis:" 
+                    <TextBlock Text="?? Aï¿½ï¿½es Disponï¿½veis:" 
                                FontWeight="Bold" 
                                FontSize="18"
                                Foreground="#2E7D32"

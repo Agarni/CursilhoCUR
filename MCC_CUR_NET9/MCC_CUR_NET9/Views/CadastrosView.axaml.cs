@@ -1,22 +1,33 @@
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
 using MCC_CUR_NET9.ViewModels;
+using System.ComponentModel;
 
 namespace MCC_CUR_NET9.Views;
 
 public partial class CadastrosView : UserControl
 {
+    private bool _isConfigured;
+    private MainWindowViewModel? _mainVm;
+    private PropertyChangedEventHandler? _mainVmPropertyChangedHandler;
+
     public CadastrosView()
     {
+        // Garante DataContext tipado para compiled bindings desde a carga inicial
+        DataContext = new CadastrosViewModel();
         AvaloniaXamlLoader.Load(this);
         
         // Então tenta configurar o AppConfig quando a view estiver carregada
         this.Loaded += OnCadastrosViewLoaded;
+        this.Unloaded += OnCadastrosViewUnloaded;
     }
     
     private void OnCadastrosViewLoaded(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
-        CadastrosViewModel newVm;
+        if (_isConfigured)
+        {
+            return;
+        }
         
         // Agora o MainWindow deve estar completamente inicializado
         if (App.Current?.ApplicationLifetime is Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime desktop &&
@@ -28,11 +39,13 @@ public partial class CadastrosView : UserControl
             MainWindowViewModel.Config.CursilhoPadrao = mainVm.CursilhoPadrao;
             
             // Cria um novo ViewModel com o AppConfig correto
-            newVm = new CadastrosViewModel(MainWindowViewModel.Config);
+            var newVm = new CadastrosViewModel(MainWindowViewModel.Config);
+            newVm.CursilhoPadrao = mainVm.CursilhoPadrao;
             DataContext = newVm;
             
             // Escuta mudanças no CursilhoPadrao
-            mainVm.PropertyChanged += (s, e) =>
+            _mainVm = mainVm;
+            _mainVmPropertyChangedHandler = (s, e) =>
             {
                 if (e.PropertyName == nameof(mainVm.CursilhoPadrao))
                 {
@@ -40,14 +53,26 @@ public partial class CadastrosView : UserControl
                     newVm.CursilhoPadrao = mainVm.CursilhoPadrao;
                 }
             };
+            _mainVm.PropertyChanged += _mainVmPropertyChangedHandler;
+
+            _isConfigured = true;
             
             System.Diagnostics.Debug.WriteLine($"CadastrosView: AppConfig configurado com cursilho: {MainWindowViewModel.Config.CursilhoPadrao?.DescricaoCursilho ?? "NULL"}");
         }
         else
         {
-            System.Diagnostics.Debug.WriteLine("CadastrosView: MainWindowViewModel não disponível, criando VM sem AppConfig");
-            newVm = new CadastrosViewModel();
-            DataContext = newVm;
+            System.Diagnostics.Debug.WriteLine("CadastrosView: MainWindowViewModel não disponível, mantendo VM fallback");
+        }
+    }
+
+    private void OnCadastrosViewUnloaded(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        if (_mainVm != null && _mainVmPropertyChangedHandler != null)
+        {
+            _mainVm.PropertyChanged -= _mainVmPropertyChangedHandler;
+            _mainVmPropertyChangedHandler = null;
+            _mainVm = null;
+            _isConfigured = false;
         }
     }
 }

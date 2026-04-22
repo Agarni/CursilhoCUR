@@ -1,6 +1,9 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="MCC_CUR_NET9.Views.CleanImpressaoCrachasView">
+             xmlns:vm="using:MCC_CUR_NET9.ViewModels"
+             x:Class="MCC_CUR_NET9.Views.CleanImpressaoCrachasView"
+             x:DataType="vm:FunctionalImpressaoCrachasViewModel"
+             x:CompileBindings="True">
     
     <ScrollViewer>
         <StackPanel Margin="32" Spacing="24">

@@ -3,7 +3,9 @@
              xmlns:vm="clr-namespace:MCC_CUR_NET9.ViewModels.GED"
              xmlns:conv="clr-namespace:MCC_CUR_NET9.Converters"
              xmlns:controls="using:MCC_CUR_NET9.Controls"
-             x:Class="MCC_CUR_NET9.Views.GED.CursilhoView">
+             x:Class="MCC_CUR_NET9.Views.GED.CursilhoView"
+             x:DataType="vm:CursilhoViewModel"
+             x:CompileBindings="True">
     <UserControl.Resources>
         <conv:NotNullConverter x:Key="NotNullConverter"/>
     </UserControl.Resources>
