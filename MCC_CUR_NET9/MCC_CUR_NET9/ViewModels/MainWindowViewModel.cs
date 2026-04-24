@@ -4,6 +4,7 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using MCC_CUR_NET9.Models;
 using MCC_CUR_NET9.Dados;
+using MCC_CUR_NET9.Helpers;
 using Microsoft.EntityFrameworkCore;
 using System.IO;
 using System.Reflection;
@@ -13,11 +14,8 @@ namespace MCC_CUR_NET9.ViewModels;
 public partial class MainWindowViewModel : ObservableObject
 {
     public static Models.AppConfig Config { get; } = new Models.AppConfig();
-    
-    public string DatabasePath { get; } = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "MCC_CUR",
-        "cursilho.db");
+
+    public string DatabasePath => DatabaseSettings.Instance.CurrentDatabasePath;
 
     public string AppVersion { get; } = ResolveAppVersion();
 
@@ -77,9 +75,39 @@ public partial class MainWindowViewModel : ObservableObject
             }
         };
 
+        // Escuta a troca de caminho do banco para recarregar dados
+        DatabaseSettings.Instance.DatabasePathChanged += async (_, _) =>
+        {
+            OnPropertyChanged(nameof(DatabasePath));
+            await ReloadAsync();
+        };
+
         // Carrega cursilhos e define o padrão de forma assíncrona
         _ = InitializeAsync();
 
+        SelectedGedNavigationItem = GedNavigationItems.FirstOrDefault();
+    }
+
+    /// <summary>Força o recarregamento completo de todos os dados do banco.</summary>
+    public async Task ReloadAsync()
+    {
+        // Descarta views cacheadas do GED para forçar recriação com novo contexto
+        _responsaveisView = null;
+        _gruposView = null;
+        _mensagensView = null;
+        _cursilhosView = null;
+        GedContent = null;
+
+        CursilhoPadrao = null;
+        Cursilhos.Clear();
+
+        await LoadCursilhosFromDatabase();
+
+        if (CursilhoPadrao == null && Cursilhos.Count > 0)
+            CursilhoPadrao = Cursilhos.FirstOrDefault();
+
+        // Reseleciona primeiro item do GED
+        SelectedGedNavigationItem = null;
         SelectedGedNavigationItem = GedNavigationItems.FirstOrDefault();
     }
 

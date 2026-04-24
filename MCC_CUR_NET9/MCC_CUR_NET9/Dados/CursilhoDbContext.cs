@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using MCC_CUR_NET9.Helpers;
 using MCC_CUR_NET9.Models;
 
 namespace MCC_CUR_NET9.Dados;
@@ -14,11 +15,7 @@ public class CursilhoDbContext : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
-        var databasePath = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "MCC_CUR",
-            "cursilho.db"
-        );
+        var databasePath = DatabaseSettings.Instance.CurrentDatabasePath;
 
         // Garante que o diretório existe
         var directory = Path.GetDirectoryName(databasePath);

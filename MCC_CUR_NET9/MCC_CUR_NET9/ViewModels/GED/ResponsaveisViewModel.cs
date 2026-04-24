@@ -27,6 +27,13 @@ namespace MCC_CUR_NET9.ViewModels.GED
 
         partial void OnFiltroEquipeChanged(string value)
         {
+            var normalized = NormalizeFiltroEquipe(value);
+            if (!string.Equals(value, normalized, StringComparison.Ordinal))
+            {
+                filtroEquipe = normalized;
+                OnPropertyChanged(nameof(FiltroEquipe));
+            }
+
             OnPropertyChanged(nameof(ResponsaveisFiltrados));
         }
 
@@ -44,11 +51,34 @@ namespace MCC_CUR_NET9.ViewModels.GED
                     || (!string.IsNullOrEmpty(r.Nome) && r.Nome.Contains(FiltroTexto, StringComparison.OrdinalIgnoreCase))
                     || (!string.IsNullOrEmpty(r.Telefones) && r.Telefones.Contains(FiltroTexto, StringComparison.OrdinalIgnoreCase))
                 )
-                && (FiltroEquipe == "Todos"
-                    || (FiltroEquipe == "Vanguarda" && (r.Equipe == Equipe.Vanguarda || r.Equipe == Equipe.AuxiliarVanguarda))
-                    || (FiltroEquipe == "Retaguarda" && (r.Equipe == Equipe.Retaguarda || r.Equipe == Equipe.AuxiliarRetaguarda))
-                )
+                && MatchEquipeFilter(r)
             ).OrderBy(r => r.Nome);
+
+        private bool MatchEquipeFilter(Responsavel r)
+        {
+            var filter = NormalizeFiltroEquipe(FiltroEquipe);
+            return filter switch
+            {
+                "Vanguarda" => r.Equipe is Equipe.Vanguarda or Equipe.AuxiliarVanguarda,
+                "Retaguarda" => r.Equipe is Equipe.Retaguarda or Equipe.AuxiliarRetaguarda,
+                _ => true
+            };
+        }
+
+        private static string NormalizeFiltroEquipe(string? value)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                return "Todos";
+
+            if (value.Equals("Vanguarda", StringComparison.OrdinalIgnoreCase))
+                return "Vanguarda";
+
+            if (value.Equals("Retaguarda", StringComparison.OrdinalIgnoreCase))
+                return "Retaguarda";
+
+            return "Todos";
+        }
+
         private Cursilho? cursilhoPadrao;
         public Cursilho? CursilhoPadrao
         {

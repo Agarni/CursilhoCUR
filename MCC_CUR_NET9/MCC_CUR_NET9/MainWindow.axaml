@@ -182,6 +182,14 @@
                 </ScrollViewer>
             </TabItem>
 
+            <!-- Tab Configurações -->
+            <TabItem FontSize="16" FontWeight="SemiBold">
+                <TabItem.Header>
+                    <TextBlock Text="Configurações"/>
+                </TabItem.Header>
+                <views:ConfiguracoesView />
+            </TabItem>
+
             <TabItem FontSize="16" FontWeight="SemiBold">
                 <TabItem.Header>
                     <TextBlock Text="Sobre"/>

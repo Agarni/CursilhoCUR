@@ -13,8 +13,8 @@
     <Company>Movimento de Cursilhos de Cristandade</Company>
     <Copyright>MCC - Uso livre para a comunidade</Copyright>
     <Description>Sistema de Gerenciamento de Cursilhos de Cristandade</Description>
-    <AssemblyVersion>1.0.3</AssemblyVersion>
-    <FileVersion>1.0.3</FileVersion>
+    <AssemblyVersion>1.0.4</AssemblyVersion>
+    <FileVersion>1.0.4</FileVersion>
   </PropertyGroup>
 
   <ItemGroup>

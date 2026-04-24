@@ -83,7 +83,10 @@ namespace MCC_CUR_NET9.Views.GED
 
         private void FiltroEquipe_Checked(object? sender, RoutedEventArgs e)
         {
-            if (sender is RadioButton rb && rb.Tag is string tag && DataContext is ResponsaveisViewModel vm)
+                if (sender is RadioButton rb
+                    && rb.IsChecked == true
+                    && rb.Tag is string tag
+                    && DataContext is ResponsaveisViewModel vm)
             {
                 vm.FiltroEquipe = tag;
             }

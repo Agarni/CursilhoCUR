@@ -115,7 +115,8 @@ public class FinanceiroReport : BaseQuestPDFReport
                                             : $"{responsavel.Nome} ({responsavel.NomeCracha})";
 
                                         table.Cell().Border(1).Padding(3).Text(nome).FontSize(9);
-                                        table.Cell().Border(1).Padding(3).Text(responsavel.Equipe.ToString()).FontSize(9);
+                                        table.Cell().Border(1).Padding(3).Text(responsavel.Equipe is Equipe.Vanguarda or Equipe.AuxiliarVanguarda 
+                                            ? "Vanguarda" : "Retaguarda").FontSize(9);
                                     }
                                 });
                             }
