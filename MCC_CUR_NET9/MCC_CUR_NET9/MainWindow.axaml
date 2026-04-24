@@ -221,13 +221,9 @@
                                 BorderBrush="#E0E0E0"
                                 BorderThickness="1">
                             <StackPanel Orientation="Horizontal" Spacing="8">
-                                <TextBlock Text="Versão do sistema:"
+                                <TextBlock Text="{Binding AppVersion, StringFormat='Versão {0}'}"
                                            FontSize="14"
                                            FontWeight="SemiBold"
-                                           Foreground="#424242"
-                                           FontFamily="Arial" />
-                                <TextBlock Text="{Binding AppVersion}"
-                                           FontSize="14"
                                            Foreground="#1565C0"
                                            FontFamily="Consolas, Courier New" />
                             </StackPanel>
@@ -395,6 +391,18 @@
                 Background="#263238"
                 Padding="16,8">
             <DockPanel>
+                <Border DockPanel.Dock="Right"
+                        Background="#37474F"
+                        CornerRadius="12"
+                        Padding="12,6">
+                    <TextBlock Text="{Binding AppVersion, StringFormat='Versão {0}'}"
+                               HorizontalAlignment="Center"
+                               Foreground="#CFD8DC"
+                               FontSize="12"
+                               FontWeight="SemiBold"
+                               FontFamily="Arial" />
+                </Border>
+
                 <Border DockPanel.Dock="Left"
                         Background="#4CAF50"
                         CornerRadius="12"

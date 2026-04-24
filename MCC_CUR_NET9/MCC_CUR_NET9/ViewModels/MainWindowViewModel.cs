@@ -181,10 +181,26 @@ public partial class MainWindowViewModel : ObservableObject
         var fileVersion = assembly.GetCustomAttribute<AssemblyFileVersionAttribute>()?.Version;
         var informationalVersion = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion;
 
-        return !string.IsNullOrWhiteSpace(assemblyVersion)
-            ? assemblyVersion
-            : !string.IsNullOrWhiteSpace(fileVersion)
-                ? fileVersion
-                : informationalVersion ?? "não disponível";
+        return NormalizeVersion(fileVersion)
+               ?? NormalizeVersion(assemblyVersion)
+               ?? NormalizeVersion(informationalVersion)
+               ?? "não disponível";
+    }
+
+    private static string? NormalizeVersion(string? rawVersion)
+    {
+        if (string.IsNullOrWhiteSpace(rawVersion))
+            return null;
+
+        // Remove sufixos de metadados (ex.: +build) e prerelease (ex.: -beta)
+        var cleanVersion = rawVersion.Split('+')[0].Split('-')[0].Trim();
+
+        if (Version.TryParse(cleanVersion, out var parsedVersion))
+        {
+            var patch = parsedVersion.Build >= 0 ? parsedVersion.Build : 0;
+            return $"{parsedVersion.Major}.{parsedVersion.Minor}.{patch}";
+        }
+
+        return null;
     }
 }
