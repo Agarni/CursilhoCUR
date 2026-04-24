@@ -166,6 +166,7 @@ public class CandidatoService : ICandidatoService
                 Paroquia = candidato.Paroquia,
                 PastoralQueParticipa = candidato.PastoralQueParticipa,
                 RestricaoAlimentar = candidato.RestricaoAlimentar,
+                NumeroQuarto = candidato.NumeroQuarto,
                 NomePadrinho = candidato.NomePadrinho,
                 CURPadrinho = candidato.CURPadrinho,
                 PadrinhoTelefones = candidato.PadrinhoTelefones,
@@ -243,6 +244,7 @@ public class CandidatoService : ICandidatoService
             candidatoExistente.Paroquia = candidato.Paroquia;
             candidatoExistente.PastoralQueParticipa = candidato.PastoralQueParticipa;
             candidatoExistente.RestricaoAlimentar = candidato.RestricaoAlimentar;
+            candidatoExistente.NumeroQuarto = candidato.NumeroQuarto;
             candidatoExistente.NomePadrinho = candidato.NomePadrinho;
             candidatoExistente.CURPadrinho = candidato.CURPadrinho;
             candidatoExistente.PadrinhoTelefones = candidato.PadrinhoTelefones;

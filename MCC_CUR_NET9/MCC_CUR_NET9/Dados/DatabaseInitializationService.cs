@@ -75,6 +75,8 @@ public class DatabaseInitializationService
                     LemaCursilho = "Alegrai-vos sempre no Senhor",
                     DataInicioCUR = DateTime.Now.AddMonths(1).AddDays(-2),
                     DataFimCUR = DateTime.Now.AddMonths(1),
+                    TaxaResponsavel = 0,
+                    TaxaCursilhista = 0,
                     CidadeId = primeiraCidade?.CidadeId
                 },
             };

@@ -103,6 +103,8 @@ namespace MCC_CUR_NET9.ViewModels.GED
             {
                 DataInicioCUR = DateTime.Now,
                 DataFimCUR = DateTime.Now.AddDays(2),
+                TaxaResponsavel = 0,
+                TaxaCursilhista = 0,
                 CidadeId = cidadeId
             };
             
@@ -131,6 +133,8 @@ namespace MCC_CUR_NET9.ViewModels.GED
                 LemaCursilho = cursilho.LemaCursilho,
                 DataInicioCUR = cursilho.DataInicioCUR,
                 DataFimCUR = cursilho.DataFimCUR,
+                TaxaResponsavel = cursilho.TaxaResponsavel,
+                TaxaCursilhista = cursilho.TaxaCursilhista,
                 CidadeId = cursilho.CidadeId,
                 Cidade = CidadesDisponiveis.FirstOrDefault(c => c.CidadeId == cursilho.CidadeId)
             };
@@ -194,6 +198,8 @@ namespace MCC_CUR_NET9.ViewModels.GED
                         cursilhoExistente.LemaCursilho = CursilhoSelecionado.LemaCursilho;
                         cursilhoExistente.DataInicioCUR = CursilhoSelecionado.DataInicioCUR;
                         cursilhoExistente.DataFimCUR = CursilhoSelecionado.DataFimCUR;
+                        cursilhoExistente.TaxaResponsavel = CursilhoSelecionado.TaxaResponsavel;
+                        cursilhoExistente.TaxaCursilhista = CursilhoSelecionado.TaxaCursilhista;
                         cursilhoExistente.CidadeId = CursilhoSelecionado.CidadeId;
                         
                         System.Diagnostics.Debug.WriteLine("CursilhosViewModel: Salvando alterações no banco...");

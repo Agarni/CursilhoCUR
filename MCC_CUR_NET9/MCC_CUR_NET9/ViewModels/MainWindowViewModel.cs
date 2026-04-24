@@ -6,6 +6,7 @@ using MCC_CUR_NET9.Models;
 using MCC_CUR_NET9.Dados;
 using Microsoft.EntityFrameworkCore;
 using System.IO;
+using System.Reflection;
 
 namespace MCC_CUR_NET9.ViewModels;
 
@@ -17,6 +18,8 @@ public partial class MainWindowViewModel : ObservableObject
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
         "MCC_CUR",
         "cursilho.db");
+
+    public string AppVersion { get; } = ResolveAppVersion();
 
     [ObservableProperty]
     private ObservableCollection<Cursilho> cursilhos = new();
@@ -114,6 +117,8 @@ public partial class MainWindowViewModel : ObservableObject
                 LemaCursilho = "Com Cristo, tudo é possível!",
                 DataInicioCUR = DateTime.Now.Date,
                 DataFimCUR = DateTime.Now.Date.AddDays(2),
+                TaxaResponsavel = 0,
+                TaxaCursilhista = 0,
                 CidadeId = primeiraCidade?.CidadeId
             };
 
@@ -167,5 +172,19 @@ public partial class MainWindowViewModel : ObservableObject
         {
             System.Diagnostics.Debug.WriteLine($"Erro ao carregar cursilhos: {ex.Message}");
         }
+    }
+
+    private static string ResolveAppVersion()
+    {
+        var assembly = Assembly.GetExecutingAssembly();
+        var assemblyVersion = assembly.GetName().Version?.ToString();
+        var fileVersion = assembly.GetCustomAttribute<AssemblyFileVersionAttribute>()?.Version;
+        var informationalVersion = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion;
+
+        return !string.IsNullOrWhiteSpace(assemblyVersion)
+            ? assemblyVersion
+            : !string.IsNullOrWhiteSpace(fileVersion)
+                ? fileVersion
+                : informationalVersion ?? "não disponível";
     }
 }

@@ -126,6 +126,14 @@ public class CursilhoDbContext : DbContext
             .Property(c => c.DataFimCUR)
             .HasColumnType("datetime");
 
+        modelBuilder.Entity<Cursilho>()
+            .Property(c => c.TaxaResponsavel)
+            .HasPrecision(10, 2);
+
+        modelBuilder.Entity<Cursilho>()
+            .Property(c => c.TaxaCursilhista)
+            .HasPrecision(10, 2);
+
         modelBuilder.Entity<Responsavel>()
             .Property(r => r.DataNascimento)
             .HasColumnType("datetime");

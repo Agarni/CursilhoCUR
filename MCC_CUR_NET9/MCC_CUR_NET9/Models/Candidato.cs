@@ -56,6 +56,9 @@ public class Candidato
     [MaxLength(100)]
     [Display(Name = "Restrição alimentar")]
     public string? RestricaoAlimentar { get; set; }
+
+    [MaxLength(20)]
+    public string? NumeroQuarto { get; set; }
     
     [MaxLength(50)]
     public string? NomePadrinho { get; set; }
@@ -123,6 +126,7 @@ public class Candidato
             SacramentoOrdemMatrimonio = this.SacramentoOrdemMatrimonio,
             PastoralQueParticipa = this.PastoralQueParticipa,
             RestricaoAlimentar = this.RestricaoAlimentar,
+            NumeroQuarto = this.NumeroQuarto,
             NomePadrinho = this.NomePadrinho,
             CURPadrinho = this.CURPadrinho,
             PadrinhoTelefones = this.PadrinhoTelefones,

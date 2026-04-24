@@ -102,6 +102,18 @@
                                             FontSize="14"
                                             Foreground="#212529"
                                             FontFamily="Arial"/>
+                                <RadioButton Content="Relatório de Quartos" 
+                                            IsChecked="{Binding CursilhistasQuartos}" 
+                                            Margin="16,0,0,0"
+                                            FontSize="14"
+                                            Foreground="#212529"
+                                            FontFamily="Arial"/>
+                                <RadioButton Content="Relatório Financeiro por Cidade" 
+                                            IsChecked="{Binding FinanceiroCidade}" 
+                                            Margin="16,0,0,0"
+                                            FontSize="14"
+                                            Foreground="#212529"
+                                            FontFamily="Arial"/>
                             </StackPanel>
                         </Border>
                     </StackPanel>
@@ -157,7 +169,7 @@
                                IsVisible="{Binding !IsAnyCursilhistasSelected}"/>
 
                         <Button Command="{Binding ImprimirCursilhistasCommand}"
-                               Content="Gerar Cursilhistas PDF"
+                               Content="Gerar Relatório PDF"
                                Classes="Success"
                                Padding="24,16"
                                FontSize="16"

@@ -20,6 +20,11 @@ public class Cursilho
     
     public DateTime DataInicioCUR { get; set; }
     public DateTime DataFimCUR { get; set; }
+    [Column(TypeName = "decimal(10,2)")]
+    public decimal TaxaResponsavel { get; set; }
+
+    [Column(TypeName = "decimal(10,2)")]
+    public decimal TaxaCursilhista { get; set; }
     public int? CidadeId { get; set; }
 
     // Relacionamentos

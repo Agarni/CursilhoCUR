@@ -191,6 +191,22 @@
                       </ComboBox.ItemTemplate>
                     </ComboBox>
                   </StackPanel>
+
+                  <Grid ColumnDefinitions="*,20,*">
+                    <StackPanel Grid.Column="0">
+                      <TextBlock Text="Taxa do Responsável" FontWeight="SemiBold" Margin="0,0,0,5" Foreground="#424242"/>
+                      <TextBox Text="{Binding CursilhoSelecionado.TaxaResponsavel}"
+                               PlaceholderText="0,00"
+                               Classes="modern"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2">
+                      <TextBlock Text="Taxa do Cursilhista" FontWeight="SemiBold" Margin="0,0,0,5" Foreground="#424242"/>
+                      <TextBox Text="{Binding CursilhoSelecionado.TaxaCursilhista}"
+                               PlaceholderText="0,00"
+                               Classes="modern"/>
+                    </StackPanel>
+                  </Grid>
                 </StackPanel>
               </StackPanel>
 

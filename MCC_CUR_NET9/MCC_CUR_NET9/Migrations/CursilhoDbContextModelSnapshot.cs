@@ -15,7 +15,7 @@ namespace MCC_CUR_NET9.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.5");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.7");
 
             modelBuilder.Entity("MCC_CUR_NET9.Models.Candidato", b =>
                 {
@@ -60,6 +60,10 @@ namespace MCC_CUR_NET9.Migrations
 
                     b.Property<string>("NomePadrinho")
                         .HasMaxLength(50)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("NumeroQuarto")
+                        .HasMaxLength(20)
                         .HasColumnType("TEXT");
 
                     b.Property<int>("PadrinhoCidadeId")
@@ -162,6 +166,14 @@ namespace MCC_CUR_NET9.Migrations
                     b.Property<string>("LemaCursilho")
                         .HasMaxLength(300)
                         .HasColumnType("TEXT");
+
+                    b.Property<decimal>("TaxaCursilhista")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<decimal>("TaxaResponsavel")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
 
                     b.Property<string>("TemaCursilho")
                         .HasMaxLength(300)
