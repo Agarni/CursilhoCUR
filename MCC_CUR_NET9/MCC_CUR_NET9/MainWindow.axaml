@@ -400,6 +400,7 @@
                 Padding="16,8">
             <DockPanel>
                 <Border DockPanel.Dock="Right"
+                        Margin="4,0,0,0"
                         Background="#37474F"
                         CornerRadius="12"
                         Padding="12,6">

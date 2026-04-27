@@ -71,4 +71,7 @@ public enum TipoFuncao
     
     [Description("Diretor Espiritual")]
     DiretorEspiritual,
+    
+    [Description("Auxiliar Religioso (a)")]
+    AuxiliarReligioso,
 }

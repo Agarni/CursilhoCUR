@@ -32,13 +32,23 @@ public partial class FunctionalImpressoesViewModel : ObservableObject
     private bool cursilhistasCracha = false;
 
     [ObservableProperty]
+    private bool cursilhistasListaSimples = false;
+
+    [ObservableProperty]
     private bool cursilhistasQuartos = false;
+
+    [ObservableProperty]
+    private bool cursilhistasQuartosPorPagina = false;
 
     [ObservableProperty]
     private bool financeiroCidade = false;
 
+    [ObservableProperty]
+    private bool ordenarPorCidadeENome = false;
+
     public string CurrentDescription => GetCurrentDescription();
-    public bool IsAnyCursilhistasSelected => CursilhistasNormal || CursilhistasCracha || CursilhistasQuartos || FinanceiroCidade;
+    public bool IsAnyCursilhistasSelected => CursilhistasNormal || CursilhistasCracha || CursilhistasListaSimples || CursilhistasQuartos || CursilhistasQuartosPorPagina || FinanceiroCidade;
+    public bool IsOrdenacaoPorCidadeDisponivel => CursilhistasListaSimples;
 
     public FunctionalImpressoesViewModel()
     {
@@ -88,11 +98,33 @@ public partial class FunctionalImpressoesViewModel : ObservableObject
         Debug.WriteLine($"? Selecionado: Lista de Cursilhistas com Crachás");
     }
 
+    partial void OnCursilhistasListaSimplesChanged(bool value)
+    {
+        if (value)
+        {
+            ClearOtherSelections(nameof(CursilhistasListaSimples));
+        }
+        else
+        {
+            OrdenarPorCidadeENome = false;
+        }
+
+        UpdateProperties();
+        Debug.WriteLine("? Selecionado: Lista Simples de Cursilhistas");
+    }
+
     partial void OnCursilhistasQuartosChanged(bool value)
     {
         if (value) ClearOtherSelections(nameof(CursilhistasQuartos));
         UpdateProperties();
         Debug.WriteLine("? Selecionado: Relatório de Quartos");
+    }
+
+    partial void OnCursilhistasQuartosPorPaginaChanged(bool value)
+    {
+        if (value) ClearOtherSelections(nameof(CursilhistasQuartosPorPagina));
+        UpdateProperties();
+        Debug.WriteLine("? Selecionado: Relatório de Quartos (1 por página)");
     }
 
     partial void OnFinanceiroCidadeChanged(bool value)
@@ -102,10 +134,22 @@ public partial class FunctionalImpressoesViewModel : ObservableObject
         Debug.WriteLine("? Selecionado: Relatório Financeiro por Cidade");
     }
 
+    partial void OnOrdenarPorCidadeENomeChanged(bool value)
+    {
+        if (value && !CursilhistasListaSimples)
+        {
+            OrdenarPorCidadeENome = false;
+            return;
+        }
+
+        UpdateProperties();
+    }
+
     private void UpdateProperties()
     {
         OnPropertyChanged(nameof(CurrentDescription));
         OnPropertyChanged(nameof(IsAnyCursilhistasSelected));
+        OnPropertyChanged(nameof(IsOrdenacaoPorCidadeDisponivel));
     }
 
     private void ClearOtherSelections(string except)
@@ -116,7 +160,9 @@ public partial class FunctionalImpressoesViewModel : ObservableObject
         if (except != nameof(QuadranteCapas)) QuadranteCapas = false;
         if (except != nameof(CursilhistasNormal)) CursilhistasNormal = false;
         if (except != nameof(CursilhistasCracha)) CursilhistasCracha = false;
+        if (except != nameof(CursilhistasListaSimples)) CursilhistasListaSimples = false;
         if (except != nameof(CursilhistasQuartos)) CursilhistasQuartos = false;
+        if (except != nameof(CursilhistasQuartosPorPagina)) CursilhistasQuartosPorPagina = false;
         if (except != nameof(FinanceiroCidade)) FinanceiroCidade = false;
     }
 
@@ -134,8 +180,14 @@ public partial class FunctionalImpressoesViewModel : ObservableObject
             return "Gera lista completa de candidatos agrupados por grupos, com informações de nome, cidade, telefone, aniversário e email. Formato compacto para consulta.";
         if (CursilhistasCracha)
             return "Gera lista de candidatos com nomes de crachá ao invés de telefones, agrupados por grupos. Útil durante atividades para identificação rápida.";
+        if (CursilhistasListaSimples)
+            return OrdenarPorCidadeENome
+                ? "Gera uma listagem simples de cursilhistas, sem separação por grupos, com colunas Nome, Cidade e Anotações. Ordenação por cidade e nome."
+                : "Gera uma listagem simples de cursilhistas, sem separação por grupos, com colunas Nome, Cidade e Anotações. Ordenação alfabética por nome.";
         if (CursilhistasQuartos)
             return "Gera relatório de quartos dos cursilhistas com nome, cidade, grupo e telefone, agrupando os participantes por número do quarto.";
+        if (CursilhistasQuartosPorPagina)
+            return "Gera relatório em formato paisagem com um quarto por página, destacando o número do quarto no topo e listando os cursilhistas no formato Nome (Cidade).";
         if (FinanceiroCidade)
             return "Gera relatório financeiro agrupado por cidade com responsáveis e cursilhistas, exibindo totais de quantidade e valores por cidade com base nas taxas do cursilho.";
         
@@ -208,7 +260,9 @@ public partial class FunctionalImpressoesViewModel : ObservableObject
         try
         {
             var tipo = CursilhistasCracha ? "com Crachás"
+                : CursilhistasListaSimples ? (OrdenarPorCidadeENome ? "Simples (Cidade e Nome)" : "Simples (Alfabética)")
                 : CursilhistasQuartos ? "de Quartos"
+                : CursilhistasQuartosPorPagina ? "de Quartos por Página"
                 : FinanceiroCidade ? "Financeiro"
                 : "Normal";
             
@@ -229,8 +283,12 @@ public partial class FunctionalImpressoesViewModel : ObservableObject
             // Gerar PDF
             byte[] pdfBytes = FinanceiroCidade
                 ? _pdfService.GerarRelatorioFinanceiro(candidatos)
+                : CursilhistasQuartosPorPagina
+                    ? _pdfService.GerarRelatorioQuartosPorPagina(candidatos)
                 : CursilhistasQuartos
                     ? _pdfService.GerarRelatorioQuartos(candidatos)
+                : CursilhistasListaSimples
+                    ? _pdfService.GerarListaCursilhistasSimples(candidatos, OrdenarPorCidadeENome)
                     : _pdfService.GerarListaCursilhistas(candidatos, CursilhistasCracha);
             
             Debug.WriteLine($"?? PDF gerado: {pdfBytes.Length / 1024:F1} KB");
@@ -238,8 +296,12 @@ public partial class FunctionalImpressoesViewModel : ObservableObject
             // Salvar arquivo temporário
             var fileName = FinanceiroCidade
                 ? $"Financeiro_Cidade_{DateTime.Now:yyyyMMdd_HHmmss}.pdf"
+                : CursilhistasQuartosPorPagina
+                    ? $"Cursilhistas_Quartos_Por_Pagina_{DateTime.Now:yyyyMMdd_HHmmss}.pdf"
                 : CursilhistasQuartos
                     ? $"Cursilhistas_Quartos_{DateTime.Now:yyyyMMdd_HHmmss}.pdf"
+                    : CursilhistasListaSimples
+                        ? $"Cursilhistas_Lista_Simples_{(OrdenarPorCidadeENome ? "Cidade_Nome" : "Nome")}_{DateTime.Now:yyyyMMdd_HHmmss}.pdf"
                     : $"Cursilhistas_{(CursilhistasCracha ? "Cracha" : "Normal")}_{DateTime.Now:yyyyMMdd_HHmmss}.pdf";
             var tempPath = Path.Combine(Path.GetTempPath(), fileName);
             await File.WriteAllBytesAsync(tempPath, pdfBytes);

@@ -95,4 +95,3 @@ public class QuartosReport : BaseQuestPDFReport
         return document.GeneratePdf();
     }
 }
-

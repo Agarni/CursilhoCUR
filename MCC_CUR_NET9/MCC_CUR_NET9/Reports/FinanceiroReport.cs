@@ -18,9 +18,9 @@ public class FinanceiroReport : BaseQuestPDFReport
         var taxaCursilhista = cursilho?.TaxaCursilhista ?? 0m;
 
         var responsaveis = cursilho?.Responsaveis?
-            .Where(r => r.TipoFuncao != TipoFuncao.DiretorEspiritual)
+            .Where(r => r.TipoFuncao is not (TipoFuncao.DiretorEspiritual or TipoFuncao.AuxiliarReligioso))
             .OrderBy(r => r.Nome)
-            .ToList() ?? new List<Responsavel>();
+            .ToList() ?? [];
 
         var cidades = _candidatos
             .Select(c => string.IsNullOrWhiteSpace(c.CandidatoCidade?.NomeCidade) ? "Sem cidade" : c.CandidatoCidade!.NomeCidade)
@@ -82,7 +82,7 @@ public class FinanceiroReport : BaseQuestPDFReport
 
                         column.Item().PaddingTop(10).Column(section =>
                         {
-                            section.Item().Background(Colors.Blue.Lighten5).Padding(6).Text($"Cidade: {cidade}")
+                            section.Item().Background(Colors.Blue.Lighten5).Padding(6).Text(cidade)
                                 .FontSize(12).Bold().FontColor(Colors.Blue.Darken2);
 
                             section.Item().PaddingTop(4).Text("Responsáveis")
@@ -165,15 +165,15 @@ public class FinanceiroReport : BaseQuestPDFReport
                         });
                     }
 
+                    // Linha separadora elegante
+                    column.Item().PaddingBottom(8).LineHorizontal(1.5f).LineColor(Colors.Grey.Darken2);
+
                     // Totalizador Geral
                     var totalGeralValor = totalGeralValorResponsaveis + totalGeralValorCursilhistas;
-                    column.Item().PaddingTop(20).Column(geral =>
+                    column.Item().EnsureSpace(110).PaddingTop(20).Column(geral =>
                     {
-                        // Linha separadora elegante
-                        geral.Item().PaddingBottom(8).LineHorizontal(1.5f).LineColor(Colors.Grey.Darken2);
-
-                        geral.Item().PaddingBottom(6).Text("TOTALIZADOR GERAL")
-                            .FontSize(11).Bold().FontColor(Colors.Grey.Darken3).LetterSpacing(0.05f);
+                        geral.Item().Background(Colors.Grey.Lighten2).Padding(6).Text("TOTALIZADOR GERAL")
+                            .FontSize(12).Bold().FontColor(Colors.Grey.Darken3).AlignCenter().LetterSpacing(0.05f);
 
                         geral.Item().Table(table =>
                         {
