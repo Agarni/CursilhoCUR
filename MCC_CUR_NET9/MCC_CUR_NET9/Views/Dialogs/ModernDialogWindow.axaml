@@ -1,0 +1,76 @@
+<Window
+    x:Class="MCC_CUR_NET9.Views.Dialogs.ModernDialogWindow"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:dialogs="clr-namespace:MCC_CUR_NET9.Views.Dialogs"
+    x:DataType="dialogs:ModernDialogWindow"
+    x:CompileBindings="True"
+    mc:Ignorable="d"
+    Title=""
+    Background="Transparent"
+    TransparencyLevelHint="AcrylicBlur">
+
+    <Border
+        Padding="28"
+        Background="#FEFEFE"
+        CornerRadius="14"
+        BoxShadow="0 12 48 0.25 #00000040"
+        BorderBrush="#E8ECF0"
+        BorderThickness="1">
+        <StackPanel Spacing="18">
+            <!--  Ícone + Título  -->
+            <StackPanel Orientation="Horizontal" Spacing="14">
+                <Border
+                    x:Name="IconBorder"
+                    Width="44"
+                    Height="44"
+                    Background="#FFF3E0"
+                    CornerRadius="12">
+                    <TextBlock
+                        x:Name="IconText"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        FontSize="22"
+                        Text="?" />
+                </Border>
+                <TextBlock
+                    VerticalAlignment="Center"
+                    FontSize="17"
+                    FontWeight="Bold"
+                    Foreground="#1A1A2E"
+                    Text="{Binding Title}" />
+            </StackPanel>
+
+            <!--  Mensagem  -->
+            <TextBlock
+                Margin="58,4,0,0"
+                FontSize="14"
+                Foreground="#546E7A"
+                Text="{Binding Message}"
+                TextWrapping="Wrap"
+                MaxWidth="420"
+                LineHeight="20" />
+
+            <!--  Botões  -->
+            <StackPanel
+                Margin="0,12,0,0"
+                HorizontalAlignment="Right"
+                Orientation="Horizontal"
+                Spacing="12">
+                <Button
+                    x:Name="CancelButton"
+                    Classes="liquidglass"
+                    Click="OnCancelClick"
+                    Content="{Binding CancelText}"
+                    IsVisible="{Binding ShowCancel}" />
+                <Button
+                    x:Name="ConfirmButton"
+                    Classes="AcrylicBlue"
+                    Click="OnConfirmClick"
+                    Content="{Binding ConfirmText}" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

@@ -11,6 +11,7 @@ public static class ServiceLocator
         // Registra os serviços como singletons
         RegisterSingleton<ICidadeService>(new CidadeService());
         RegisterSingleton<ICandidatoService>(new CandidatoService());
+        RegisterSingleton<IDialogService>(new DialogService());
     }
 
     public static void RegisterSingleton<TInterface>(object implementation)

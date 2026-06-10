@@ -93,7 +93,6 @@
                         Orientation="Horizontal"
                         Spacing="8">
                         <Button
-                            Width="80"
                             Classes="AcrylicBlue"
                             Command="{Binding $parent[UserControl].((vm:ResponsaveisViewModel)DataContext).EditarCommand}"
                             CommandParameter="{Binding}">
@@ -192,299 +191,252 @@
             </controls:CustomCard.Footer>
         </controls:CustomCard>
 
-        <!--  Overlay: edição  -->
+        <!--  ═══════════════════════════════════════════════════  -->
+        <!--  CARD OVERLAY: Editar/Criar Responsável (moderno)    -->
+        <!--  ═══════════════════════════════════════════════════  -->
         <Border
             HorizontalAlignment="Stretch"
             VerticalAlignment="Stretch"
-            Background="#80000000"
+            Background="#60000000"
             IsVisible="{Binding ResponsavelSelecionado, Converter={StaticResource NotNullConverter}}"
             ZIndex="50">
-            <Grid>
-                <Border
-                    MinWidth="700"
-                    MaxWidth="1100"
-                    Margin="32"
-                    HorizontalAlignment="Center"
-                    VerticalAlignment="Stretch"
-                    Background="White"
-                    BoxShadow="0 8 32 0.3 #000000"
-                    CornerRadius="16">
-                    <Grid RowDefinitions="Auto,*,Auto">
-                        <Border
-                            Grid.Row="0"
-                            Padding="32,20"
-                            Background="#4CAF50"
-                            CornerRadius="16,16,0,0">
-                            <Grid ColumnDefinitions="*,Auto">
-                                <StackPanel Orientation="Horizontal" Spacing="12">
-                                    <materialIcons:MaterialIcon
-                                        Width="24"
-                                        Height="24"
-                                        VerticalAlignment="Center"
-                                        Kind="AccountCircle" />
-                                    <TextBlock
-                                        VerticalAlignment="Center"
-                                        FontFamily="Arial"
-                                        FontSize="20"
-                                        FontWeight="Bold"
-                                        Foreground="White"
-                                        Text="{Binding IsNovoResponsavel, Converter={StaticResource BoolToStringConverter}, ConverterParameter='Novo Responsável|Editar Responsável'}" />
-                                </StackPanel>
-                                <Button
-                                    Grid.Column="1"
-                                    Width="40"
-                                    Height="40"
+            <Border
+                MinWidth="720"
+                MaxWidth="1150"
+                Margin="32"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Stretch"
+                Background="#FFFFFF"
+                BorderBrush="#E8ECF0"
+                BorderThickness="1"
+                CornerRadius="16"
+                BoxShadow="0 12 48 0.25 #00000040">
+                <Grid RowDefinitions="Auto,*,Auto">
+                    <!--  Header  -->
+                    <Border
+                        Grid.Row="0"
+                        Padding="28,24"
+                        Background="White"
+                        BorderBrush="#E8ECF0"
+                        BorderThickness="0,0,0,1"
+                        CornerRadius="16,16,0,0">
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <Border
+                                Width="42"
+                                Height="42"
+                                Background="#E8F5E9"
+                                CornerRadius="12">
+                                <materialIcons:MaterialIcon
+                                    HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
-                                    Background="Transparent"
-                                    BorderThickness="0"
-                                    Command="{Binding CancelarCommand}"
-                                    CornerRadius="20"
-                                    FontSize="20"
-                                    Foreground="White">
-                                    <Button.Styles>
-                                        <Style Selector="Button:pointerover">
-                                            <Setter Property="Background" Value="#40FFFFFF" />
-                                        </Style>
-                                    </Button.Styles>
-                                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Text="✕" />
-                                </Button>
-                            </Grid>
-                        </Border>
+                                    Width="22"
+                                    Height="22"
+                                    Kind="AccountCircle"
+                                    Foreground="#2E7D32" />
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
+                                <TextBlock
+                                    FontSize="18"
+                                    FontWeight="Bold"
+                                    Foreground="#1A1A2E"
+                                    Text="{Binding IsNovoResponsavel, Converter={StaticResource BoolToStringConverter}, ConverterParameter='Novo Responsável|Editar Responsável'}" />
+                                <TextBlock
+                                    FontSize="12"
+                                    Foreground="#90A4AE"
+                                    Text="Preencha os dados do responsável" />
+                            </StackPanel>
+                            <Button
+                                Grid.Column="2"
+                                Width="36"
+                                Height="36"
+                                VerticalAlignment="Center"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Command="{Binding CancelarCommand}"
+                                CornerRadius="18"
+                                Foreground="#90A4AE">
+                                <TextBlock
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Text="✕"
+                                    FontSize="16" />
+                            </Button>
+                        </Grid>
+                    </Border>
 
-                        <ScrollViewer
-                            Grid.Row="1"
-                            MinHeight="0"
-                            Padding="32,4"
-                            VerticalAlignment="Stretch"
-                            HorizontalScrollBarVisibility="Disabled"
-                            VerticalScrollBarVisibility="Auto">
-                            <StackPanel Spacing="16">
-                                <Border
-                                    Padding="20"
-                                    Background="#F8F9FA"
-                                    BorderBrush="#E0E0E0"
-                                    BorderThickness="1"
-                                    CornerRadius="10">
-                                    <StackPanel Spacing="10">
-                                        <TextBlock FontSize="16" FontWeight="Bold" Foreground="#2E7D32" Text="Dados pessoais" />
-                                        <Grid ColumnDefinitions="2*,*" ColumnSpacing="10">
-                                            <TextBox Grid.Column="0" Text="{Binding ResponsavelSelecionado.Nome, Mode=TwoWay}" PlaceholderText="Nome completo*" />
-                                            <TextBox Grid.Column="1" Text="{Binding ResponsavelSelecionado.NomeCracha, Mode=TwoWay}" PlaceholderText="Nome do crachá" />
-                                        </Grid>
-
-                                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
-                                            <controls:DateTimePicker Grid.Column="0" SelectedDate="{Binding ResponsavelSelecionado.DataNascimento, Mode=TwoWay}" />
+                    <!--  Formulário  -->
+                    <ScrollViewer
+                        Grid.Row="1"
+                        MinHeight="0"
+                        Padding="28,8"
+                        VerticalAlignment="Stretch"
+                        HorizontalScrollBarVisibility="Disabled"
+                        VerticalScrollBarVisibility="Auto">
+                        <StackPanel Spacing="18">
+                            <!--  Dados pessoais  -->
+                            <Border Padding="22" Background="#F8FAFB" BorderBrush="#E0E4E8" BorderThickness="1" CornerRadius="12">
+                                <StackPanel Spacing="12">
+                                    <TextBlock FontSize="14" FontWeight="Bold" Foreground="#2E7D32" Text="📋 Dados pessoais" />
+                                    <Grid ColumnDefinitions="2*,*" ColumnSpacing="12">
+                                        <StackPanel Spacing="4">
+                                            <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="NOME COMPLETO*" />
+                                            <Border Background="White" BorderBrush="#E0E4E8" BorderThickness="1" CornerRadius="8">
+                                                <TextBox Padding="12,10" Background="Transparent" BorderThickness="0" FontSize="14" Text="{Binding ResponsavelSelecionado.Nome, Mode=TwoWay}" PlaceholderText="Nome completo" />
+                                            </Border>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Spacing="4">
+                                            <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="NOME DO CRACHÁ" />
+                                            <Border Background="White" BorderBrush="#E0E4E8" BorderThickness="1" CornerRadius="8">
+                                                <TextBox Padding="12,10" Background="Transparent" BorderThickness="0" FontSize="14" Text="{Binding ResponsavelSelecionado.NomeCracha, Mode=TwoWay}" />
+                                            </Border>
+                                        </StackPanel>
+                                    </Grid>
+                                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+                                        <StackPanel Grid.Column="0" Spacing="4">
+                                            <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="DATA NASCIMENTO" />
+                                            <controls:DateTimePicker SelectedDate="{Binding ResponsavelSelecionado.DataNascimento, Mode=TwoWay}" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Spacing="4">
+                                            <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="SEXO" />
                                             <ComboBox
-                                                Grid.Column="1"
                                                 ItemTemplate="{DynamicResource EnumTemplate}"
                                                 ItemsSource="{Binding SexoOptions}"
-                                                PlaceholderText="Sexo"
                                                 SelectedItem="{Binding ResponsavelSelecionado.SexoPessoa, Mode=TwoWay}" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2" Spacing="4">
+                                            <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="ESTADO CIVIL" />
                                             <ComboBox
-                                                Grid.Column="2"
                                                 ItemTemplate="{DynamicResource EnumTemplate}"
                                                 ItemsSource="{Binding EstadoCivilOptions}"
-                                                PlaceholderText="Estado civil"
                                                 SelectedItem="{Binding ResponsavelSelecionado.EstadoCivil, Mode=TwoWay}" />
-                                        </Grid>
-
-                                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
-                                            <TextBox Grid.Column="0" Text="{Binding ResponsavelSelecionado.Profissao, Mode=TwoWay}" PlaceholderText="Profissão" />
+                                        </StackPanel>
+                                    </Grid>
+                                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                                        <StackPanel Grid.Column="0" Spacing="4">
+                                            <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="PROFISSÃO" />
+                                            <Border Background="White" BorderBrush="#E0E4E8" BorderThickness="1" CornerRadius="8">
+                                                <TextBox Padding="12,10" Background="Transparent" BorderThickness="0" FontSize="14" Text="{Binding ResponsavelSelecionado.Profissao, Mode=TwoWay}" />
+                                            </Border>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Spacing="4">
+                                            <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="ESCOLARIDADE" />
                                             <ComboBox
-                                                Grid.Column="1"
                                                 ItemTemplate="{DynamicResource EnumTemplate}"
                                                 ItemsSource="{Binding EscolaridadeOptions}"
-                                                PlaceholderText="Escolaridade"
                                                 SelectedItem="{Binding ResponsavelSelecionado.Escolaridade, Mode=TwoWay}" />
-                                        </Grid>
-                                    </StackPanel>
-                                </Border>
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
 
-                                <Border
-                                    Padding="20"
-                                    Background="#F8F9FA"
-                                    BorderBrush="#E0E0E0"
-                                    BorderThickness="1"
-                                    CornerRadius="10">
-                                    <StackPanel Spacing="10">
-                                        <TextBlock FontSize="16" FontWeight="Bold" Foreground="#2E7D32" Text="Contato" />
-                                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
-                                            <TextBox Grid.Column="0" Text="{Binding ResponsavelSelecionado.Email, Mode=TwoWay}" PlaceholderText="E-mail" />
-                                            <TextBox Grid.Column="1" Text="{Binding ResponsavelSelecionado.Telefones, Mode=TwoWay}" PlaceholderText="Telefones" />
-                                        </Grid>
-
+                            <!--  Contato  -->
+                            <Border Padding="22" Background="#F8FAFB" BorderBrush="#E0E4E8" BorderThickness="1" CornerRadius="12">
+                                <StackPanel Spacing="12">
+                                    <TextBlock FontSize="14" FontWeight="Bold" Foreground="#1565C0" Text="📞 Contato" />
+                                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                                        <StackPanel Grid.Column="0" Spacing="4">
+                                            <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="E-MAIL" />
+                                            <Border Background="White" BorderBrush="#E0E4E8" BorderThickness="1" CornerRadius="8">
+                                                <TextBox Padding="12,10" Background="Transparent" BorderThickness="0" FontSize="14" Text="{Binding ResponsavelSelecionado.Email, Mode=TwoWay}" />
+                                            </Border>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Spacing="4">
+                                            <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="TELEFONES" />
+                                            <Border Background="White" BorderBrush="#E0E4E8" BorderThickness="1" CornerRadius="8">
+                                                <TextBox Padding="12,10" Background="Transparent" BorderThickness="0" FontSize="14" Text="{Binding ResponsavelSelecionado.Telefones, Mode=TwoWay}" />
+                                            </Border>
+                                        </StackPanel>
+                                    </Grid>
+                                    <StackPanel Spacing="4">
+                                        <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="CIDADE" />
                                         <ComboBox
                                             DisplayMemberBinding="{Binding NomeCidade}"
                                             ItemsSource="{Binding CidadesDisponiveis}"
-                                            PlaceholderText="Selecione a cidade"
                                             SelectedValue="{Binding ResponsavelSelecionado.CidadeId, Mode=TwoWay}"
                                             SelectedValueBinding="{Binding CidadeId}" />
                                     </StackPanel>
-                                </Border>
+                                </StackPanel>
+                            </Border>
 
-                                <Border
-                                    Padding="20"
-                                    Background="#F8F9FA"
-                                    BorderBrush="#E0E0E0"
-                                    BorderThickness="1"
-                                    CornerRadius="10">
-                                    <StackPanel Spacing="10">
-                                        <TextBlock FontSize="16" FontWeight="Bold" Foreground="#2E7D32" Text="Função e equipe" />
-                                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                            <!--  Função e equipe  -->
+                            <Border Padding="22" Background="#F8FAFB" BorderBrush="#E0E4E8" BorderThickness="1" CornerRadius="12">
+                                <StackPanel Spacing="12">
+                                    <TextBlock FontSize="14" FontWeight="Bold" Foreground="#EF6C00" Text="⚙ Função e equipe" />
+                                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+                                        <StackPanel Grid.Column="0" Spacing="4">
+                                            <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="TIPO DE FUNÇÃO" />
                                             <ComboBox
-                                                Grid.Column="0"
-                                                HorizontalAlignment="Stretch"
                                                 ItemTemplate="{DynamicResource EnumTemplate}"
                                                 ItemsSource="{Binding TipoFuncaoOptions}"
-                                                PlaceholderText="Tipo de função"
                                                 SelectedItem="{Binding ResponsavelSelecionado.TipoFuncao, Mode=TwoWay}" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Spacing="4">
+                                            <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="EQUIPE" />
                                             <ComboBox
-                                                Grid.Column="1"
-                                                HorizontalAlignment="Stretch"
                                                 ItemTemplate="{DynamicResource EnumTemplate}"
                                                 ItemsSource="{Binding EquipeOptions}"
-                                                PlaceholderText="Equipe"
                                                 SelectedItem="{Binding ResponsavelSelecionado.Equipe, Mode=TwoWay}" />
-                                            <TextBox Grid.Column="2" Text="{Binding ResponsavelSelecionado.EquipeFuncional, Mode=TwoWay}" PlaceholderText="Equipe funcional" />
-                                        </Grid>
-                                        <Grid RowDefinitions="Auto,Auto" ColumnSpacing="10">
-                                            <TextBlock FontWeight="SemiBold" Text="Função" Foreground="#2C3E50" />
-                                            <TextBox Grid.Row="1" Text="{Binding ResponsavelSelecionado.Funcao, Mode=TwoWay}" />
-                                        </Grid>
-
-                                        <TextBox Text="{Binding ResponsavelSelecionado.NomeCUR, Mode=TwoWay}" PlaceholderText="Nome do Cursilho que fez" />
-
-                                        <CheckBox IsChecked="{Binding ResponsavelSelecionado.EhResponsavelGrupo, Mode=TwoWay}" Content="É responsável de grupo" />
-
-                                        <StackPanel Spacing="4">
-                                            <TextBlock FontWeight="SemiBold" Text="Grupo associado" />
-                                            <ComboBox
-                                                HorizontalAlignment="Stretch"
-                                                ItemsSource="{Binding GruposParaResponsavel}"
-                                                PlaceholderText="Selecione um grupo"
-                                                SelectedItem="{Binding GrupoSelecionadoResponsavel, Mode=TwoWay}">
-                                                <ComboBox.ItemTemplate>
-                                                    <DataTemplate DataType="models:Grupo">
-                                                        <TextBlock Text="{Binding Nome}" />
-                                                    </DataTemplate>
-                                                </ComboBox.ItemTemplate>
-                                            </ComboBox>
                                         </StackPanel>
+                                        <StackPanel Grid.Column="2" Spacing="4">
+                                            <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="EQUIPE FUNCIONAL" />
+                                            <Border Background="White" BorderBrush="#E0E4E8" BorderThickness="1" CornerRadius="8">
+                                                <TextBox Padding="12,10" Background="Transparent" BorderThickness="0" FontSize="14" Text="{Binding ResponsavelSelecionado.EquipeFuncional, Mode=TwoWay}" />
+                                            </Border>
+                                        </StackPanel>
+                                    </Grid>
+                                    <StackPanel Spacing="4">
+                                        <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="FUNÇÃO" />
+                                        <Border Background="White" BorderBrush="#E0E4E8" BorderThickness="1" CornerRadius="8">
+                                            <TextBox Padding="12,10" Background="Transparent" BorderThickness="0" FontSize="14" Text="{Binding ResponsavelSelecionado.Funcao, Mode=TwoWay}" />
+                                        </Border>
                                     </StackPanel>
-                                </Border>
+                                    <StackPanel Spacing="4">
+                                        <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="NOME DO CURSILHO QUE FEZ" />
+                                        <Border Background="White" BorderBrush="#E0E4E8" BorderThickness="1" CornerRadius="8">
+                                            <TextBox Padding="12,10" Background="Transparent" BorderThickness="0" FontSize="14" Text="{Binding ResponsavelSelecionado.NomeCUR, Mode=TwoWay}" />
+                                        </Border>
+                                    </StackPanel>
+                                    <CheckBox IsChecked="{Binding ResponsavelSelecionado.EhResponsavelGrupo, Mode=TwoWay}" FontSize="14" Content="É responsável de grupo" />
+                                    <StackPanel Spacing="4">
+                                        <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="GRUPO ASSOCIADO" />
+                                        <ComboBox
+                                            ItemsSource="{Binding GruposParaResponsavel}"
+                                            SelectedItem="{Binding GrupoSelecionadoResponsavel, Mode=TwoWay}">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding Nome}" />
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                            <Border Height="24" />
+                        </StackPanel>
+                    </ScrollViewer>
 
-                                <Border Height="20" />
-                            </StackPanel>
-                        </ScrollViewer>
-
-                        <Border
-                            Grid.Row="2"
-                            Padding="32,24"
-                            Background="#F8F9FA"
-                            CornerRadius="0,0,16,16">
-                            <StackPanel
-                                HorizontalAlignment="Right"
-                                Orientation="Horizontal"
-                                Spacing="6">
-                                <Button Classes="liquidglass" Command="{Binding CancelarCommand}">
-                                    Cancelar
-                                </Button>
-                                <Button Classes="AcrylicBlue" Command="{Binding SalvarCommand}">
-                                    Salvar
-                                </Button>
-                            </StackPanel>
-                        </Border>
-                    </Grid>
-                </Border>
-            </Grid>
-        </Border>
-
-        <!--  Overlay: confirmação de exclusão  -->
-        <Border
-            HorizontalAlignment="Stretch"
-            VerticalAlignment="Stretch"
-            Background="#80000080"
-            IsVisible="{Binding ShowDeleteConfirm}"
-            ZIndex="60">
-            <Border
-                MinWidth="320"
-                MaxWidth="460"
-                Padding="20"
-                HorizontalAlignment="Center"
-                VerticalAlignment="Center"
-                Background="#FFFFFF"
-                CornerRadius="8">
-                <StackPanel Spacing="12">
-                    <TextBlock
-                        FontSize="16"
-                        FontWeight="Bold"
-                        Text="Confirma exclusão?"
-                        TextAlignment="Center" />
-                    <TextBlock
-                        FontSize="14"
-                        Foreground="#333"
-                        Text="{Binding PendingDeleteName}"
-                        TextAlignment="Center" />
-                    <TextBlock
-                        FontSize="12"
-                        Foreground="#666"
-                        Text="Deseja realmente excluir este responsável?"
-                        TextAlignment="Center" />
-                    <StackPanel
-                        HorizontalAlignment="Right"
-                        Orientation="Horizontal"
-                        Spacing="8">
-                        <Button
-                            MinWidth="88"
-                            Background="#d9534f"
-                            Command="{Binding ConfirmDeleteCommand}"
-                            Content="Excluir"
-                            Foreground="#fff" />
-                        <Button
-                            MinWidth="88"
-                            Command="{Binding CancelarCommand}"
-                            Content="Cancelar" />
-                    </StackPanel>
-                </StackPanel>
-            </Border>
-        </Border>
-
-        <!--  Overlay: exclusão bloqueada  -->
-        <Border
-            HorizontalAlignment="Stretch"
-            VerticalAlignment="Stretch"
-            Background="#80000080"
-            IsVisible="{Binding ShowDeleteBlocked, Mode=TwoWay}"
-            ZIndex="60">
-            <Border
-                MinWidth="320"
-                MaxWidth="520"
-                Padding="20"
-                HorizontalAlignment="Center"
-                VerticalAlignment="Center"
-                Background="#FFFFFF"
-                CornerRadius="8">
-                <StackPanel Spacing="12">
-                    <TextBlock
-                        FontSize="16"
-                        FontWeight="Bold"
-                        Text="Exclusão bloqueada"
-                        TextAlignment="Center" />
-                    <TextBlock
-                        FontSize="13"
-                        Foreground="#333"
-                        Text="{Binding DeleteBlockedMessage}"
-                        TextWrapping="Wrap" />
-                    <StackPanel
-                        HorizontalAlignment="Right"
-                        Orientation="Horizontal"
-                        Spacing="8">
-                        <Button
-                            MinWidth="88"
-                            Command="{Binding CancelarCommand}"
-                            Content="OK" />
-                    </StackPanel>
-                </StackPanel>
+                    <!--  Footer  -->
+                    <Border
+                        Grid.Row="2"
+                        Padding="28,20"
+                        Background="#FAFBFC"
+                        BorderBrush="#E8ECF0"
+                        BorderThickness="0,1,0,0"
+                        CornerRadius="0,0,16,16">
+                        <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" Spacing="12">
+                            <Button
+                                Classes="liquidglass"
+                                Command="{Binding CancelarCommand}">
+                                Cancelar
+                            </Button>
+                            <Button
+                                Classes="AcrylicBlue"
+                                Command="{Binding SalvarCommand}">
+                                Salvar
+                            </Button>
+                        </StackPanel>
+                    </Border>
+                </Grid>
             </Border>
         </Border>
 

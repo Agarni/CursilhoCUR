@@ -1,0 +1,175 @@
+<UserControl
+    x:Class="MCC_CUR_NET9.Views.Dialogs.ResponsavelDialogContent"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:cnv="clr-namespace:MCC_CUR_NET9.Converters"
+    xmlns:controls="clr-namespace:MCC_CUR_NET9.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="clr-namespace:MCC_CUR_NET9.ViewModels.GED"
+    x:DataType="vm:ResponsaveisViewModel"
+    x:CompileBindings="True"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <cnv:NotNullConverter x:Key="NotNullConverter" />
+        <cnv:EnumDescriptionConverter x:Key="EnumDescriptionConverter" />
+
+        <DataTemplate x:Key="EnumTemplate" DataType="x:Object">
+            <TextBlock Text="{Binding Converter={StaticResource EnumDescriptionConverter}}" />
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <!--  Diálogo de edição/criação de Responsável  -->
+    <Grid RowDefinitions="*,Auto" MinWidth="700" MaxWidth="1100">
+        <!--  Scroll do formulário  -->
+        <ScrollViewer
+            Grid.Row="0"
+            MinHeight="0"
+            Padding="32,4,32,28"
+            VerticalAlignment="Stretch"
+            HorizontalScrollBarVisibility="Disabled"
+            VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="16">
+                <!--  Dados pessoais  -->
+                <Border
+                    Padding="20"
+                    Background="#F8F9FA"
+                    BorderBrush="#E0E0E0"
+                    BorderThickness="1"
+                    CornerRadius="10">
+                    <StackPanel Spacing="10">
+                        <TextBlock FontSize="16" FontWeight="Bold" Foreground="#2E7D32" Text="Dados pessoais" />
+                        <Grid ColumnDefinitions="2*,*" ColumnSpacing="10">
+                            <TextBox Grid.Column="0" Text="{Binding ResponsavelSelecionado.Nome, Mode=TwoWay}" PlaceholderText="Nome completo*" />
+                            <TextBox Grid.Column="1" Text="{Binding ResponsavelSelecionado.NomeCracha, Mode=TwoWay}" PlaceholderText="Nome do crachá" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                            <controls:DateTimePicker Grid.Column="0" SelectedDate="{Binding ResponsavelSelecionado.DataNascimento, Mode=TwoWay}" />
+                            <ComboBox
+                                Grid.Column="1"
+                                ItemTemplate="{DynamicResource EnumTemplate}"
+                                ItemsSource="{Binding SexoOptions}"
+                                PlaceholderText="Sexo"
+                                SelectedItem="{Binding ResponsavelSelecionado.SexoPessoa, Mode=TwoWay}" />
+                            <ComboBox
+                                Grid.Column="2"
+                                ItemTemplate="{DynamicResource EnumTemplate}"
+                                ItemsSource="{Binding EstadoCivilOptions}"
+                                PlaceholderText="Estado civil"
+                                SelectedItem="{Binding ResponsavelSelecionado.EstadoCivil, Mode=TwoWay}" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <TextBox Grid.Column="0" Text="{Binding ResponsavelSelecionado.Profissao, Mode=TwoWay}" PlaceholderText="Profissão" />
+                            <ComboBox
+                                Grid.Column="1"
+                                ItemTemplate="{DynamicResource EnumTemplate}"
+                                ItemsSource="{Binding EscolaridadeOptions}"
+                                PlaceholderText="Escolaridade"
+                                SelectedItem="{Binding ResponsavelSelecionado.Escolaridade, Mode=TwoWay}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!--  Contato  -->
+                <Border
+                    Padding="20"
+                    Background="#F8F9FA"
+                    BorderBrush="#E0E0E0"
+                    BorderThickness="1"
+                    CornerRadius="10">
+                    <StackPanel Spacing="10">
+                        <TextBlock FontSize="16" FontWeight="Bold" Foreground="#2E7D32" Text="Contato" />
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <TextBox Grid.Column="0" Text="{Binding ResponsavelSelecionado.Email, Mode=TwoWay}" PlaceholderText="E-mail" />
+                            <TextBox Grid.Column="1" Text="{Binding ResponsavelSelecionado.Telefones, Mode=TwoWay}" PlaceholderText="Telefones" />
+                        </Grid>
+
+                        <ComboBox
+                            DisplayMemberBinding="{Binding NomeCidade}"
+                            ItemsSource="{Binding CidadesDisponiveis}"
+                            PlaceholderText="Selecione a cidade"
+                            SelectedValue="{Binding ResponsavelSelecionado.CidadeId, Mode=TwoWay}"
+                            SelectedValueBinding="{Binding CidadeId}" />
+                    </StackPanel>
+                </Border>
+
+                <!--  Função e equipe  -->
+                <Border
+                    Padding="20"
+                    Background="#F8F9FA"
+                    BorderBrush="#E0E0E0"
+                    BorderThickness="1"
+                    CornerRadius="10">
+                    <StackPanel Spacing="10">
+                        <TextBlock FontSize="16" FontWeight="Bold" Foreground="#2E7D32" Text="Função e equipe" />
+                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                            <ComboBox
+                                Grid.Column="0"
+                                HorizontalAlignment="Stretch"
+                                ItemTemplate="{DynamicResource EnumTemplate}"
+                                ItemsSource="{Binding TipoFuncaoOptions}"
+                                PlaceholderText="Tipo de função"
+                                SelectedItem="{Binding ResponsavelSelecionado.TipoFuncao, Mode=TwoWay}" />
+                            <ComboBox
+                                Grid.Column="1"
+                                HorizontalAlignment="Stretch"
+                                ItemTemplate="{DynamicResource EnumTemplate}"
+                                ItemsSource="{Binding EquipeOptions}"
+                                PlaceholderText="Equipe"
+                                SelectedItem="{Binding ResponsavelSelecionado.Equipe, Mode=TwoWay}" />
+                            <TextBox Grid.Column="2" Text="{Binding ResponsavelSelecionado.EquipeFuncional, Mode=TwoWay}" PlaceholderText="Equipe funcional" />
+                        </Grid>
+                        <Grid RowDefinitions="Auto,Auto" ColumnSpacing="10">
+                            <TextBlock FontWeight="SemiBold" Text="Função" Foreground="#2C3E50" />
+                            <TextBox Grid.Row="1" Text="{Binding ResponsavelSelecionado.Funcao, Mode=TwoWay}" />
+                        </Grid>
+
+                        <TextBox Text="{Binding ResponsavelSelecionado.NomeCUR, Mode=TwoWay}" PlaceholderText="Nome do Cursilho que fez" />
+
+                        <CheckBox IsChecked="{Binding ResponsavelSelecionado.EhResponsavelGrupo, Mode=TwoWay}" Content="É responsável de grupo" />
+
+                        <StackPanel Spacing="4">
+                            <TextBlock FontWeight="SemiBold" Text="Grupo associado" />
+                            <ComboBox
+                                HorizontalAlignment="Stretch"
+                                ItemsSource="{Binding GruposParaResponsavel}"
+                                PlaceholderText="Selecione um grupo"
+                                SelectedItem="{Binding GrupoSelecionadoResponsavel, Mode=TwoWay}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Nome}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Height="28" />
+            </StackPanel>
+        </ScrollViewer>
+
+        <!--  Footer com botões  -->
+        <Border
+            Grid.Row="2"
+            Padding="32,24"
+            Background="#F8F9FA">
+            <StackPanel
+                HorizontalAlignment="Right"
+                Orientation="Horizontal"
+                Spacing="6">
+                <Button
+                    Classes="liquidglass"
+                    Click="OnCancelarClick"
+                    Content="Cancelar" />
+                <Button
+                    Classes="AcrylicBlue"
+                    Click="OnSalvarClick"
+                    Content="Salvar" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

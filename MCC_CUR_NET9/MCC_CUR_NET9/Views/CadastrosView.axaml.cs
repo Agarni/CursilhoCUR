@@ -26,6 +26,9 @@ public partial class CadastrosView : UserControl
     {
         if (_isConfigured)
         {
+            // Ao retornar à aba, re-assina eventos do MainWindow e força bindings
+            ReattachMainWindowEvents();
+            ForceBindingsRefresh();
             return;
         }
         
@@ -67,12 +70,44 @@ public partial class CadastrosView : UserControl
 
     private void OnCadastrosViewUnloaded(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
+        // Apenas desassina eventos ao sair da árvore visual (troca de aba).
+        // NÃO reseta _isConfigured para preservar o ViewModel e estado dos popups.
         if (_mainVm != null && _mainVmPropertyChangedHandler != null)
         {
             _mainVm.PropertyChanged -= _mainVmPropertyChangedHandler;
             _mainVmPropertyChangedHandler = null;
             _mainVm = null;
-            _isConfigured = false;
         }
+    }
+
+    private void ReattachMainWindowEvents()
+    {
+        if (_mainVm == null && DataContext is CadastrosViewModel vm)
+        {
+            if (App.Current?.ApplicationLifetime is Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime desktop &&
+                desktop.MainWindow?.DataContext is MainWindowViewModel mainVm)
+            {
+                _mainVm = mainVm;
+                _mainVmPropertyChangedHandler = (s, e) =>
+                {
+                    if (e.PropertyName == nameof(mainVm.CursilhoPadrao))
+                    {
+                        MainWindowViewModel.Config.CursilhoPadrao = mainVm.CursilhoPadrao;
+                        vm.CursilhoPadrao = mainVm.CursilhoPadrao;
+                    }
+                };
+                _mainVm.PropertyChanged += _mainVmPropertyChangedHandler;
+            }
+        }
+    }
+
+    private void ForceBindingsRefresh()
+    {
+        // Toggle DataContext para forçar reavaliação de todos os bindings ao retornar à aba
+        var current = DataContext;
+        DataContext = null;
+        DataContext = current;
+        this.InvalidateMeasure();
+        this.InvalidateArrange();
     }
 }

@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using System.Windows.Input;
 using MCC_CUR_NET9.Models;
 using MCC_CUR_NET9.Services;
+using MCC_CUR_NET9.Views.Dialogs;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MCC_CUR_NET9.Converters;
@@ -131,8 +132,8 @@ namespace MCC_CUR_NET9.ViewModels.GED
     [ObservableProperty]
     private Grupo? grupoSelecionadoResponsavel;
 
-        private Responsavel? _pendingDelete;
         private readonly ICidadeService _cidadeService;
+        private readonly IDialogService _dialogService;
 
         // Opções para ComboBoxes
         public Array SexoOptions { get; } = EnumHelper.GetValues<Sexo>();
@@ -147,7 +148,6 @@ namespace MCC_CUR_NET9.ViewModels.GED
         public ICommand SalvarCommand { get; }
         public ICommand CancelarCommand { get; }
         public ICommand ExcluirCommand { get; }
-        public ICommand ConfirmDeleteCommand { get; }
 
     public ResponsaveisViewModel(Models.AppConfig? config = null)
         {
@@ -162,6 +162,7 @@ namespace MCC_CUR_NET9.ViewModels.GED
             };
             // Inicializa o serviço de cidades
             _cidadeService = ServiceLocator.GetService<ICidadeService>();
+            _dialogService = ServiceLocator.GetService<IDialogService>();
             // Carrega cidades disponíveis
             CidadesDisponiveis = _cidadeService.GetCidadesAtivas();
             // Assina eventos de mudança de cidades
@@ -174,8 +175,7 @@ namespace MCC_CUR_NET9.ViewModels.GED
             EditarCommand = new RelayCommand<Responsavel?>(ExecuteEditar);
             SalvarCommand = new RelayCommand(ExecuteSalvar);
             CancelarCommand = new RelayCommand(ExecuteCancelar);
-            ExcluirCommand = new RelayCommand<Responsavel?>(ExecuteExcluir);
-            ConfirmDeleteCommand = new RelayCommand(ExecuteConfirmDelete);
+            ExcluirCommand = new AsyncRelayCommand<Responsavel?>(ExecuteExcluirAsync);
             // Assina mudanças do cursilho padrão global
             if (appConfig != null)
             {
@@ -318,53 +318,38 @@ namespace MCC_CUR_NET9.ViewModels.GED
             // Atualiza lista filtrada para refletir edição
             OnPropertyChanged(nameof(ResponsaveisFiltrados));
 
-            // Fecha popup e limpa seleção
+            // Limpa seleção
             ResponsavelSelecionado = null;
             SelectedListItem = null;
         }
 
         private void ExecuteCancelar()
         {
-            // Fecha popups/overlays e limpa estado
+            // Limpa estado
             ResponsavelSelecionado = null;
             SelectedListItem = null;
             IsNovoResponsavel = false;
-            ShowDeleteConfirm = false;
-            ShowDeleteBlocked = false;
-            _pendingDelete = null;
             PendingDeleteName = string.Empty;
-            DeleteBlockedMessage = string.Empty;
             GrupoSelecionadoResponsavel = null;
         }
 
-        private void ExecuteExcluir(Responsavel? responsavel)
+        private async Task ExecuteExcluirAsync(Responsavel? responsavel)
         {
             if (responsavel == null)
                 return;
 
-
-            // Confirma exclusão
-            _pendingDelete = responsavel;
-            PendingDeleteName = responsavel.Nome ?? "Responsável";
-            ShowDeleteConfirm = true;
-        }
-
-        private void ExecuteConfirmDelete()
-        {
-            if (_pendingDelete != null && Responsaveis.Contains(_pendingDelete))
+            var result = await _dialogService.ShowConfirmDialogAsync(
+                "Confirma exclusão?",
+                $"Deseja realmente excluir o responsável \"{responsavel.Nome}\"?");
+            
+            if (result && Responsaveis.Contains(responsavel))
             {
                 // Remove do banco de dados
-                _ = Task.Run(async () => await DeleteResponsavelFromDatabaseAsync(_pendingDelete.Id));
+                _ = Task.Run(async () => await DeleteResponsavelFromDatabaseAsync(responsavel.Id));
                 
-                Responsaveis.Remove(_pendingDelete);
+                Responsaveis.Remove(responsavel);
+                OnPropertyChanged(nameof(ResponsaveisFiltrados));
             }
-
-            // Atualiza lista filtrada
-            OnPropertyChanged(nameof(ResponsaveisFiltrados));
-
-            _pendingDelete = null;
-            PendingDeleteName = string.Empty;
-            ShowDeleteConfirm = false;
         }
 
         private async void LoadResponsaveisFromDatabase()

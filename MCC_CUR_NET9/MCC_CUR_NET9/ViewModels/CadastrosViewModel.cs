@@ -6,6 +6,7 @@ using System.Collections.ObjectModel;
 using System.Diagnostics;
 using MCC_CUR_NET9.Converters;
 using MCC_CUR_NET9.Dados;
+using MCC_CUR_NET9.Views.Dialogs;
 using Microsoft.EntityFrameworkCore;
 
 namespace MCC_CUR_NET9.ViewModels;
@@ -15,6 +16,7 @@ public partial class CadastrosViewModel : ObservableObject
     private readonly AppConfig? appConfig;
     private readonly ICidadeService _cidadeService;
     private readonly ICandidatoService _candidatoService;
+    private readonly IDialogService _dialogService;
 
     public ObservableCollection<Cidade> Cidades { get; set; } = new();
     public ObservableCollection<Candidato> Cursilhistas { get; set; } = new();
@@ -130,6 +132,7 @@ public partial class CadastrosViewModel : ObservableObject
         appConfig = config;
         _cidadeService = ServiceLocator.GetService<ICidadeService>();
         _candidatoService = ServiceLocator.GetService<ICandidatoService>();
+        _dialogService = ServiceLocator.GetService<IDialogService>();
         
         Cidades = _cidadeService.GetCidadesAtivas();
         _cidadeService.CidadeChanged += OnCidadeServiceChanged;
@@ -214,7 +217,7 @@ public partial class CadastrosViewModel : ObservableObject
         TituloPopupCidade = $"Visualizar Cidade - {cidade.NomeCidade}";
         IsVisualizandoCidade = true;
         IsPopupCidadeVisible = true;
-        Debug.WriteLine($"??? Visualizando cidade: {cidade.NomeCidade}");
+        Debug.WriteLine($"👁 Visualizando cidade: {cidade.NomeCidade}");
     }
 
     [RelayCommand]
@@ -280,7 +283,7 @@ public partial class CadastrosViewModel : ObservableObject
         TituloPopupCursilhista = $"Editar Cursilhista - {cursilhista.Nome}";
         IsVisualizandoCursilhista = false;
         IsPopupCursilhistaVisible = true;
-        Debug.WriteLine($"?? Editando cursilhista: {cursilhista.Nome}");
+        Debug.WriteLine($"✓ Editando cursilhista: {cursilhista.Nome}");
     }
 
     [RelayCommand]
@@ -294,14 +297,13 @@ public partial class CadastrosViewModel : ObservableObject
         TituloPopupCursilhista = $"Visualizar Cursilhista - {cursilhista.Nome}";
         IsVisualizandoCursilhista = true;
         IsPopupCursilhistaVisible = true;
-        Debug.WriteLine($"??? Visualizando cursilhista: {cursilhista.Nome}");
+        Debug.WriteLine($"👁 Visualizando cursilhista: {cursilhista.Nome}");
     }
 
     [RelayCommand]
-    private void ExcluirCursilhista(Candidato? cursilhista)
+    private async Task ExcluirCursilhistaAsync(Candidato? cursilhista)
     {
-        // Este comando redireciona para SolicitarExclusaoCursilhista para manter compatibilidade
-        SolicitarExclusaoCursilhista(cursilhista);
+        await SolicitarExclusaoCursilhistaAsync(cursilhista);
     }
 
     [RelayCommand]
@@ -555,7 +557,7 @@ public partial class CadastrosViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private void SolicitarExclusaoCidade(Cidade? cidade)
+    private async Task SolicitarExclusaoCidadeAsync(Cidade? cidade)
     {
         if (cidade == null) return;
         
@@ -565,14 +567,22 @@ public partial class CadastrosViewModel : ObservableObject
         
         if (temCursilhista || temResponsavel)
         {
-            MensagemErroExclusaoCidade = "Não é possível excluir esta cidade pois possui cursilhistas ou responsáveis associados.";
+            await _dialogService.ShowMessageDialogAsync(
+                "Exclusão bloqueada",
+                "Não é possível excluir esta cidade pois possui cursilhistas ou responsáveis associados.");
             Debug.WriteLine($"✗ Não é possível excluir a cidade {cidade.NomeCidade} - possui dependências");
             return;
         }
         
-        CidadeParaExcluir = cidade;
-        IsConfirmandoExclusaoCidade = true;
-        Debug.WriteLine($"❓ Solicitando confirmação para exclusão da cidade: {cidade.NomeCidade}");
+        var result = await _dialogService.ShowConfirmDialogAsync(
+            "Confirma exclusão?",
+            $"Deseja realmente excluir a cidade \"{cidade.NomeCidade}\"?");
+        
+        if (result)
+        {
+            CidadeParaExcluir = cidade;
+            await ConfirmarExclusaoCidade();
+        }
     }
 
     [RelayCommand]
@@ -602,27 +612,24 @@ public partial class CadastrosViewModel : ObservableObject
         }
         finally
         {
-            IsConfirmandoExclusaoCidade = false;
             CidadeParaExcluir = null;
         }
     }
 
     [RelayCommand]
-    private void CancelarExclusaoCidade()
-    {
-        IsConfirmandoExclusaoCidade = false;
-        CidadeParaExcluir = null;
-        Debug.WriteLine("❌ Exclusão de cidade cancelada");
-    }
-
-    [RelayCommand]
-    private void SolicitarExclusaoCursilhista(Candidato? cursilhista)
+    private async Task SolicitarExclusaoCursilhistaAsync(Candidato? cursilhista)
     {
         if (cursilhista == null) return;
         
-        CursilhistaParaExcluir = cursilhista;
-        IsConfirmandoExclusaoCursilhista = true;
-        Debug.WriteLine($"❓ Solicitando confirmação para exclusão do cursilhista: {cursilhista.Nome}");
+        var result = await _dialogService.ShowConfirmDialogAsync(
+            "Confirma exclusão?",
+            $"Deseja realmente excluir o cursilhista \"{cursilhista.Nome}\"?");
+        
+        if (result)
+        {
+            CursilhistaParaExcluir = cursilhista;
+            await ConfirmarExclusaoCursilhista();
+        }
     }
 
     [RelayCommand]
@@ -652,16 +659,7 @@ public partial class CadastrosViewModel : ObservableObject
         }
         finally
         {
-            IsConfirmandoExclusaoCursilhista = false;
             CursilhistaParaExcluir = null;
         }
-    }
-
-    [RelayCommand]
-    private void CancelarExclusaoCursilhista()
-    {
-        IsConfirmandoExclusaoCursilhista = false;
-        CursilhistaParaExcluir = null;
-        Debug.WriteLine("❌ Exclusão de cursilhista cancelada");
     }
 }
