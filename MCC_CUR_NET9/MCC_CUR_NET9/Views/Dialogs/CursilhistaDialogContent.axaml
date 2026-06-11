@@ -14,7 +14,7 @@
     <UserControl.Resources>
         <cnv:EnumDescriptionConverter x:Key="EnumDescriptionConverter" />
 
-        <DataTemplate x:Key="EnumTemplate">
+        <DataTemplate x:Key="EnumTemplate" DataType="x:Object">
             <TextBlock Text="{Binding Converter={StaticResource EnumDescriptionConverter}}" />
         </DataTemplate>
     </UserControl.Resources>
@@ -198,7 +198,7 @@
 
         <!--  Footer com botões  -->
         <Border
-            Grid.Row="2"
+            Grid.Row="1"
             Padding="32,24"
             Background="#F8F9FA">
             <StackPanel

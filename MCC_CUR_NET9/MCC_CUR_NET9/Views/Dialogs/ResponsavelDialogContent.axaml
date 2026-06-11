@@ -32,14 +32,16 @@
             VerticalScrollBarVisibility="Auto">
             <StackPanel Spacing="16">
                 <!--  Dados pessoais  -->
-                <Border
+                <GroupBox
                     Padding="20"
                     Background="#F8F9FA"
                     BorderBrush="#E0E0E0"
                     BorderThickness="1"
                     CornerRadius="10">
-                    <StackPanel Spacing="10">
+                    <GroupBox.Header>
                         <TextBlock FontSize="16" FontWeight="Bold" Foreground="#2E7D32" Text="Dados pessoais" />
+                    </GroupBox.Header>
+                    <StackPanel Spacing="10">
                         <Grid ColumnDefinitions="2*,*" ColumnSpacing="10">
                             <TextBox Grid.Column="0" Text="{Binding ResponsavelSelecionado.Nome, Mode=TwoWay}" PlaceholderText="Nome completo*" />
                             <TextBox Grid.Column="1" Text="{Binding ResponsavelSelecionado.NomeCracha, Mode=TwoWay}" PlaceholderText="Nome do crachá" />
@@ -71,17 +73,19 @@
                                 SelectedItem="{Binding ResponsavelSelecionado.Escolaridade, Mode=TwoWay}" />
                         </Grid>
                     </StackPanel>
-                </Border>
+                </GroupBox>
 
                 <!--  Contato  -->
-                <Border
+                <GroupBox
                     Padding="20"
                     Background="#F8F9FA"
                     BorderBrush="#E0E0E0"
                     BorderThickness="1"
                     CornerRadius="10">
-                    <StackPanel Spacing="10">
+                    <GroupBox.Header>
                         <TextBlock FontSize="16" FontWeight="Bold" Foreground="#2E7D32" Text="Contato" />
+                    </GroupBox.Header>
+                    <StackPanel Spacing="10">
                         <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
                             <TextBox Grid.Column="0" Text="{Binding ResponsavelSelecionado.Email, Mode=TwoWay}" PlaceholderText="E-mail" />
                             <TextBox Grid.Column="1" Text="{Binding ResponsavelSelecionado.Telefones, Mode=TwoWay}" PlaceholderText="Telefones" />
@@ -94,17 +98,19 @@
                             SelectedValue="{Binding ResponsavelSelecionado.CidadeId, Mode=TwoWay}"
                             SelectedValueBinding="{Binding CidadeId}" />
                     </StackPanel>
-                </Border>
+                </GroupBox>
 
                 <!--  Função e equipe  -->
-                <Border
+                <GroupBox
                     Padding="20"
                     Background="#F8F9FA"
                     BorderBrush="#E0E0E0"
                     BorderThickness="1"
                     CornerRadius="10">
-                    <StackPanel Spacing="10">
+                    <GroupBox.Header>
                         <TextBlock FontSize="16" FontWeight="Bold" Foreground="#2E7D32" Text="Função e equipe" />
+                    </GroupBox.Header>
+                    <StackPanel Spacing="10">
                         <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
                             <ComboBox
                                 Grid.Column="0"
@@ -146,7 +152,7 @@
                             </ComboBox>
                         </StackPanel>
                     </StackPanel>
-                </Border>
+                </GroupBox>
 
                 <Border Height="28" />
             </StackPanel>

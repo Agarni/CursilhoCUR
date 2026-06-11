@@ -274,9 +274,13 @@
                         VerticalScrollBarVisibility="Auto">
                         <StackPanel Spacing="18">
                             <!--  Dados pessoais  -->
-                            <Border Padding="22" Background="#F8FAFB" BorderBrush="#E0E4E8" BorderThickness="1" CornerRadius="12">
+                            <GroupBox Padding="22" Background="#F8FAFB" BorderBrush="#E0E4E8" BorderThickness="1" CornerRadius="12">
+                                <GroupBox.Header>
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <TextBlock FontSize="14" FontWeight="Bold" Foreground="#2E7D32" Text="Dados pessoais" />
+                                    </StackPanel>
+                                </GroupBox.Header>
                                 <StackPanel Spacing="12">
-                                    <TextBlock FontSize="14" FontWeight="Bold" Foreground="#2E7D32" Text="📋 Dados pessoais" />
                                     <Grid ColumnDefinitions="2*,*" ColumnSpacing="12">
                                         <StackPanel Spacing="4">
                                             <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="NOME COMPLETO*" />
@@ -327,12 +331,16 @@
                                         </StackPanel>
                                     </Grid>
                                 </StackPanel>
-                            </Border>
+                            </GroupBox>
 
                             <!--  Contato  -->
-                            <Border Padding="22" Background="#F8FAFB" BorderBrush="#E0E4E8" BorderThickness="1" CornerRadius="12">
+                            <GroupBox Padding="22" Background="#F8FAFB" BorderBrush="#E0E4E8" BorderThickness="1" CornerRadius="12">
+                                <GroupBox.Header>
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <TextBlock FontSize="14" FontWeight="Bold" Foreground="#1565C0" Text="Contato" />
+                                    </StackPanel>
+                                </GroupBox.Header>
                                 <StackPanel Spacing="12">
-                                    <TextBlock FontSize="14" FontWeight="Bold" Foreground="#1565C0" Text="📞 Contato" />
                                     <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
                                         <StackPanel Grid.Column="0" Spacing="4">
                                             <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="E-MAIL" />
@@ -356,12 +364,16 @@
                                             SelectedValueBinding="{Binding CidadeId}" />
                                     </StackPanel>
                                 </StackPanel>
-                            </Border>
+                            </GroupBox>
 
                             <!--  Função e equipe  -->
-                            <Border Padding="22" Background="#F8FAFB" BorderBrush="#E0E4E8" BorderThickness="1" CornerRadius="12">
+                            <GroupBox Padding="22" Background="#F8FAFB" BorderBrush="#E0E4E8" BorderThickness="1" CornerRadius="12">
+                                <GroupBox.Header>
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <TextBlock FontSize="14" FontWeight="Bold" Foreground="#EF6C00" Text="Função e equipe" />
+                                    </StackPanel>
+                                </GroupBox.Header>
                                 <StackPanel Spacing="12">
-                                    <TextBlock FontSize="14" FontWeight="Bold" Foreground="#EF6C00" Text="⚙ Função e equipe" />
                                     <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
                                         <StackPanel Grid.Column="0" Spacing="4">
                                             <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="TIPO DE FUNÇÃO" />
@@ -407,10 +419,10 @@
                                                     <TextBlock Text="{Binding Nome}" />
                                                 </DataTemplate>
                                             </ComboBox.ItemTemplate>
-                                        </ComboBox>
+                                            </ComboBox>
                                     </StackPanel>
                                 </StackPanel>
-                            </Border>
+                            </GroupBox>
                             <Border Height="24" />
                         </StackPanel>
                     </ScrollViewer>

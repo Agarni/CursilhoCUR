@@ -34,12 +34,25 @@ namespace MCC_CUR_NET9.ViewModels.GED
         private string pendingDeleteName = string.Empty;
 
         [ObservableProperty]
+        private string deleteConfirmMessage = "Deseja realmente excluir o cursilho:";
+
+        [ObservableProperty]
+        private bool isCascadeDeleteConfirmationRequested;
+
+        public string DeleteConfirmButtonText => IsCascadeDeleteConfirmationRequested ? "Excluir tudo" : "Excluir";
+
+        [ObservableProperty]
         private bool isNovoCursilho;
 
         [ObservableProperty]
         private ObservableCollection<Cidade> cidadesDisponiveis = new();
 
         private Cursilho? _pendingDelete;
+
+        partial void OnIsCascadeDeleteConfirmationRequestedChanged(bool value)
+        {
+            OnPropertyChanged(nameof(DeleteConfirmButtonText));
+        }
 
         // Explicit ICommand properties
         public ICommand NovoCommand { get; }
@@ -148,6 +161,8 @@ namespace MCC_CUR_NET9.ViewModels.GED
                 return;
             }
 
+            var salvouComSucesso = false;
+
             try
             {
                 System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Iniciando salvamento...");
@@ -204,46 +219,45 @@ namespace MCC_CUR_NET9.ViewModels.GED
                         
                         System.Diagnostics.Debug.WriteLine("CursilhosViewModel: Salvando alterações no banco...");
                         await context.SaveChangesAsync();
-                        
-                        // Atualiza na lista local
-                        var idx = Cursilhos.IndexOf(SelectedListItem);
-                        if (idx >= 0)
-                        {
-                            Cursilhos[idx] = cursilhoExistente;
-                            System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Lista local atualizada na posição {idx}");
-                        }
-                        
                         System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Cursilho {cursilhoExistente.DescricaoCursilho} atualizado no banco com sucesso");
+                        salvouComSucesso = true;
                     }
                     else
                     {
                         System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Erro - Cursilho com ID {SelectedListItem.CursilhoId} não encontrado no banco");
+                        return;
                     }
                 }
                 else
                 {
                     // Novo cursilho - salva no banco
                     System.Diagnostics.Debug.WriteLine("CursilhosViewModel: Criando novo cursilho...");
-                    context.Cursilhos.Add(CursilhoSelecionado);
+
+                    // Salva uma entidade limpa (sem navegações) para evitar conflito de tracking com Cidade do ComboBox
+                    var novoCursilho = new Cursilho
+                    {
+                        DescricaoCursilho = CursilhoSelecionado.DescricaoCursilho,
+                        TemaCursilho = CursilhoSelecionado.TemaCursilho,
+                        LemaCursilho = CursilhoSelecionado.LemaCursilho,
+                        DataInicioCUR = CursilhoSelecionado.DataInicioCUR,
+                        DataFimCUR = CursilhoSelecionado.DataFimCUR,
+                        TaxaResponsavel = CursilhoSelecionado.TaxaResponsavel,
+                        TaxaCursilhista = CursilhoSelecionado.TaxaCursilhista,
+                        CidadeId = CursilhoSelecionado.CidadeId
+                    };
+                    context.Cursilhos.Add(novoCursilho);
                     
                     System.Diagnostics.Debug.WriteLine("CursilhosViewModel: Salvando novo cursilho no banco...");
                     await context.SaveChangesAsync();
                     
-                    System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Novo cursilho salvo com ID: {CursilhoSelecionado.CursilhoId}");
-                    
-                    // Adiciona na lista local
-                    Cursilhos.Add(CursilhoSelecionado);
-                    System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Cursilho adicionado à lista local. Total: {Cursilhos.Count}");
-                    
+                    System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Novo cursilho salvo com ID: {novoCursilho.CursilhoId}");
                     System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Novo cursilho {CursilhoSelecionado.DescricaoCursilho} salvo no banco com sucesso");
-                    
-                    // Notifica o MainWindow para atualizar o combobox
-                    await NotifyMainWindowCursilhoChanged();
+                    salvouComSucesso = true;
                 }
-                
-                // Notifica o MainWindow sobre mudanças nos cursilhos
-                if (SelectedListItem != null)
+
+                if (salvouComSucesso)
                 {
+                    await LoadCursilhosFromDatabaseAsync();
                     await NotifyMainWindowCursilhoChanged();
                 }
             }
@@ -252,12 +266,16 @@ namespace MCC_CUR_NET9.ViewModels.GED
                 System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Erro ao salvar cursilho: {ex.Message}");
                 System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Inner exception: {ex.InnerException?.Message}");
                 System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Stack trace: {ex.StackTrace}");
+                return;
             }
 
-            CursilhoSelecionado = null;
-            SelectedListItem = null;
-            IsNovoCursilho = false;
-            System.Diagnostics.Debug.WriteLine("CursilhosViewModel: Popup fechado e estados limpos");
+            if (salvouComSucesso)
+            {
+                CursilhoSelecionado = null;
+                SelectedListItem = null;
+                IsNovoCursilho = false;
+                System.Diagnostics.Debug.WriteLine("CursilhosViewModel: Popup fechado e estados limpos");
+            }
         }
 
         private void ExecuteCancelar()
@@ -269,6 +287,8 @@ namespace MCC_CUR_NET9.ViewModels.GED
             ShowDeleteBlocked = false;
             _pendingDelete = null;
             PendingDeleteName = string.Empty;
+            DeleteConfirmMessage = "Deseja realmente excluir o cursilho:";
+            IsCascadeDeleteConfirmationRequested = false;
             DeleteBlockedMessage = string.Empty;
         }
 
@@ -276,66 +296,81 @@ namespace MCC_CUR_NET9.ViewModels.GED
         {
             if (cursilho == null) return;
 
-            // Verifica vínculos que impedem exclusão
-            var vinculos = new List<string>();
-            if (cursilho.Grupos?.Count > 0)
-                vinculos.Add("grupos associados");
-            if (cursilho.Candidatos?.Count > 0)
-                vinculos.Add("candidatos associados");
-            if (cursilho.Responsaveis?.Count > 0)
-                vinculos.Add("responsáveis associados");
-
-            if (vinculos.Count > 0)
-            {
-                DeleteBlockedMessage = "Não é possível excluir: " + string.Join(", ", vinculos) + ".";
-                ShowDeleteBlocked = true;
-                return;
-            }
-
             _pendingDelete = cursilho;
             PendingDeleteName = cursilho.DescricaoCursilho;
+            DeleteConfirmMessage = "Deseja realmente excluir o cursilho:";
+            IsCascadeDeleteConfirmationRequested = false;
+            ShowDeleteBlocked = false;
+            DeleteBlockedMessage = string.Empty;
             ShowDeleteConfirm = true;
         }
 
         private async void ExecuteConfirmDelete()
         {
-            if (_pendingDelete != null && Cursilhos.Contains(_pendingDelete))
+            if (_pendingDelete == null || !Cursilhos.Contains(_pendingDelete))
             {
-                try
-                {
-                    System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Iniciando exclusão do cursilho ID: {_pendingDelete.CursilhoId}");
-                    
-                    // Remove do banco de dados
-                    using var context = new MCC_CUR_NET9.Dados.CursilhoDbContext();
-                    var cursilhoToDelete = await context.Cursilhos.FindAsync(_pendingDelete.CursilhoId);
-                    if (cursilhoToDelete != null)
-                    {
-                        context.Cursilhos.Remove(cursilhoToDelete);
-                        await context.SaveChangesAsync();
-                        System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Cursilho {cursilhoToDelete.DescricaoCursilho} excluído do banco com sucesso");
-                    }
-                    else
-                    {
-                        System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Cursilho com ID {_pendingDelete.CursilhoId} não encontrado no banco");
-                    }
-                    
-                    // Remove da lista local
-                    Cursilhos.Remove(_pendingDelete);
-                    System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Cursilho removido da lista local. Total: {Cursilhos.Count}");
-                    
-                    // Notifica o MainWindow para atualizar o combobox
-                    await NotifyMainWindowCursilhoChanged();
-                }
-                catch (Exception ex)
-                {
-                    System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Erro ao excluir cursilho: {ex.Message}");
-                    System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Inner exception: {ex.InnerException?.Message}");
-                }
+                return;
             }
 
-            _pendingDelete = null;
-            PendingDeleteName = string.Empty;
-            ShowDeleteConfirm = false;
+            try
+            {
+                System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Iniciando exclusão do cursilho ID: {_pendingDelete.CursilhoId}");
+
+                using var context = new MCC_CUR_NET9.Dados.CursilhoDbContext();
+                var cursilhoId = _pendingDelete.CursilhoId;
+                var cursilhoToDelete = await context.Cursilhos.FindAsync(cursilhoId);
+
+                if (cursilhoToDelete == null)
+                {
+                    ShowDeleteConfirm = false;
+                    DeleteBlockedMessage = "Cursilho não encontrado para exclusão.";
+                    ShowDeleteBlocked = true;
+                    return;
+                }
+
+                var gruposCount = await context.Grupos.CountAsync(g => g.CursilhoId == cursilhoId);
+                var candidatosCount = await context.Candidatos.CountAsync(c => c.CursilhoId == cursilhoId);
+                var responsaveisCount = await context.Responsaveis.CountAsync(r => r.CursilhoId == cursilhoId);
+                var totalRelacionados = gruposCount + candidatosCount + responsaveisCount;
+
+                if (totalRelacionados > 0 && !IsCascadeDeleteConfirmationRequested)
+                {
+                    DeleteConfirmMessage =
+                        $"Este cursilho possui {gruposCount} grupo(s), {candidatosCount} candidato(s) e {responsaveisCount} responsável(is) associado(s). Confirmar exclusão de todos os cadastros associados?";
+                    IsCascadeDeleteConfirmationRequested = true;
+                    return;
+                }
+
+                await using var transaction = await context.Database.BeginTransactionAsync();
+
+                if (totalRelacionados > 0)
+                {
+                    var responsaveis = await context.Responsaveis.Where(r => r.CursilhoId == cursilhoId).ToListAsync();
+                    var candidatos = await context.Candidatos.Where(c => c.CursilhoId == cursilhoId).ToListAsync();
+                    var grupos = await context.Grupos.Where(g => g.CursilhoId == cursilhoId).ToListAsync();
+
+                    context.Responsaveis.RemoveRange(responsaveis);
+                    context.Candidatos.RemoveRange(candidatos);
+                    context.Grupos.RemoveRange(grupos);
+                }
+
+                context.Cursilhos.Remove(cursilhoToDelete);
+                await context.SaveChangesAsync();
+                await transaction.CommitAsync();
+
+                Cursilhos.Remove(_pendingDelete);
+                await NotifyMainWindowCursilhoChanged();
+                ExecuteCancelar();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Erro ao excluir cursilho: {ex.Message}");
+                System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Inner exception: {ex.InnerException?.Message}");
+
+                ShowDeleteConfirm = false;
+                DeleteBlockedMessage = $"Erro ao excluir cursilho: {ex.Message}";
+                ShowDeleteBlocked = true;
+            }
         }
         
         private async Task NotifyMainWindowCursilhoChanged()

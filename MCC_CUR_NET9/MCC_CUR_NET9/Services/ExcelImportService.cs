@@ -2,6 +2,9 @@ using ClosedXML.Excel;
 using MCC_CUR_NET9.Dados;
 using MCC_CUR_NET9.Models;
 using Microsoft.EntityFrameworkCore;
+using System.Globalization;
+using System.Text;
+using System.Text.RegularExpressions;
 
 namespace MCC_CUR_NET9.Services;
 
@@ -31,24 +34,23 @@ public class ExcelImportService
         var gruposExistentes = await db.Grupos.Where(g => g.CursilhoId == cursilhoId).ToListAsync();
 
         // Importar candidatos
-        if (workbook.TryGetWorksheet("Fichas Candidatos", out var wsCandidatos))
+        if (TryGetWorksheetByCandidates(workbook, out var wsCandidatos, "Fichas Candidatos"))
         {
             await ImportarCandidatos(wsCandidatos, cursilhoId, db, cidadeDict, gruposExistentes, result);
         }
         else
         {
-            result.Erros.Add("Aba 'Fichas Candidatos' não encontrada no arquivo.");
+            result.Erros.Add($"Aba 'Fichas Candidatos' não encontrada no arquivo. Abas disponíveis: {string.Join(", ", workbook.Worksheets.Select(w => w.Name))}");
         }
 
         // Importar responsáveis
-        if (workbook.TryGetWorksheet("Fichas Responsveis", out var wsResponsaveis) ||
-            workbook.TryGetWorksheet("Fichas Responsáveis", out wsResponsaveis))
+        if (TryGetWorksheetByCandidates(workbook, out var wsResponsaveis, "Fichas Responsveis", "Fichas Responsáveis"))
         {
             await ImportarResponsaveis(wsResponsaveis, cursilhoId, db, cidadeDict, result);
         }
         else
         {
-            result.Erros.Add("Aba 'Fichas Responsáveis' não encontrada no arquivo.");
+            result.Erros.Add($"Aba 'Fichas Responsáveis' não encontrada no arquivo. Abas disponíveis: {string.Join(", ", workbook.Worksheets.Select(w => w.Name))}");
         }
 
         await db.SaveChangesAsync();
@@ -247,6 +249,67 @@ public class ExcelImportService
             _ => Equipe.Vanguarda
         };
     }
-}
 
+    private static bool TryGetWorksheetByCandidates(XLWorkbook workbook, out IXLWorksheet worksheet, params string[] candidateNames)
+    {
+        // 1) Tenta correspondência exata primeiro
+        foreach (var candidate in candidateNames)
+        {
+            if (workbook.TryGetWorksheet(candidate, out worksheet))
+            {
+                return true;
+            }
+        }
+
+        // 2) Tenta correspondência normalizada (acentos, espaços extras, pontuação, caixa)
+        var normalizedCandidates = candidateNames
+            .Select(NormalizeWorksheetName)
+            .Where(n => !string.IsNullOrWhiteSpace(n))
+            .ToHashSet(StringComparer.Ordinal);
+
+        foreach (var ws in workbook.Worksheets)
+        {
+            var normalizedWsName = NormalizeWorksheetName(ws.Name);
+            if (normalizedCandidates.Contains(normalizedWsName))
+            {
+                worksheet = ws;
+                return true;
+            }
+        }
+
+        worksheet = null!;
+        return false;
+    }
+
+    private static string NormalizeWorksheetName(string? name)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            return string.Empty;
+        }
+
+        var normalized = name.Trim().Replace("\u00a0", " ").Normalize(NormalizationForm.FormD);
+        var sb = new StringBuilder(normalized.Length);
+
+        foreach (var ch in normalized)
+        {
+            var category = CharUnicodeInfo.GetUnicodeCategory(ch);
+            if (category == UnicodeCategory.NonSpacingMark)
+            {
+                continue;
+            }
+
+            if (char.IsLetterOrDigit(ch))
+            {
+                sb.Append(char.ToUpperInvariant(ch));
+            }
+            else if (char.IsWhiteSpace(ch))
+            {
+                sb.Append(' ');
+            }
+        }
+
+        return Regex.Replace(sb.ToString(), "\\s+", " ").Trim();
+    }
+}
 

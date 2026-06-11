@@ -193,6 +193,18 @@ public partial class MainWindowViewModel : ObservableObject
             {
                 CursilhoPadrao = Cursilhos.FirstOrDefault(c => c.CursilhoId == cursilhoPadraoId.Value);
             }
+
+            // Se o padrão excluído não existir mais, seleciona o próximo disponível.
+            if (CursilhoPadrao == null && Cursilhos.Count > 0)
+            {
+                CursilhoPadrao = Cursilhos.First();
+            }
+
+            // Se não houver cursilhos, limpa o padrão para forçar refresh dos cadastros dependentes.
+            if (Cursilhos.Count == 0)
+            {
+                CursilhoPadrao = null;
+            }
             
             System.Diagnostics.Debug.WriteLine($"MainWindowViewModel: Carregados {cursilhos.Count} cursilhos do banco");
         }

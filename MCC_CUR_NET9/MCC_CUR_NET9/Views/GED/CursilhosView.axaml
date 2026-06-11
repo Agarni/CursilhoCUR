@@ -317,7 +317,7 @@
 
         <controls:CustomCard.Content>
           <StackPanel Margin="20,0,20,20" Spacing="10">
-            <TextBlock Text="Deseja realmente excluir o cursilho:" FontSize="14" Foreground="#424242"/>
+            <TextBlock Text="{Binding DeleteConfirmMessage}" FontSize="14" Foreground="#424242" TextWrapping="Wrap"/>
             <TextBlock Text="{Binding PendingDeleteName}" FontWeight="Bold" FontSize="14" Foreground="#212121"/>
           </StackPanel>
         </controls:CustomCard.Content>
@@ -330,7 +330,7 @@
             <Button Content="Cancelar" 
                     Command="{Binding CancelarCommand}"
                     Classes="tertiary"/>
-            <Button Content="Excluir" 
+            <Button Content="{Binding DeleteConfirmButtonText}" 
                     Command="{Binding ConfirmDeleteCommand}"
                     Classes="danger"/>
           </StackPanel>

@@ -10,6 +10,9 @@ namespace MCC_CUR_NET9.ViewModels;
 
 public partial class ImportacaoViewModel : ObservableObject
 {
+    private readonly ICidadeService _cidadeService;
+    private readonly ICandidatoService _candidatoService;
+
     [ObservableProperty] private ObservableCollection<Cursilho> _cursilhos = new();
     [ObservableProperty] private Cursilho? _cursilhoSelecionado;
     [ObservableProperty] private string? _arquivoSelecionado;
@@ -19,6 +22,8 @@ public partial class ImportacaoViewModel : ObservableObject
 
     public ImportacaoViewModel()
     {
+        _cidadeService = ServiceLocator.GetService<ICidadeService>();
+        _candidatoService = ServiceLocator.GetService<ICandidatoService>();
         _ = CarregarCursilhos();
     }
 
@@ -69,6 +74,16 @@ public partial class ImportacaoViewModel : ObservableObject
             LogMessages.Add($"✅ Responsáveis importados: {result.ResponsaveisImportados}");
             LogMessages.Add($"✅ Cidades criadas: {result.CidadesCriadas}");
 
+            // Atualiza listas e telas que dependem dos dados importados
+            await _cidadeService.RecarregarCidadesAsync();
+            await _candidatoService.RecarregarCandidatosAsync();
+
+            if (App.Current?.ApplicationLifetime is Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime desktop &&
+                desktop.MainWindow?.DataContext is MainWindowViewModel mainVm)
+            {
+                await mainVm.ReloadAsync();
+            }
+
             StatusMessage = $"Importação concluída! {result.CandidatosImportados} candidatos, {result.ResponsaveisImportados} responsáveis.";
         }
         catch (Exception ex)
@@ -82,4 +97,3 @@ public partial class ImportacaoViewModel : ObservableObject
         }
     }
 }
-

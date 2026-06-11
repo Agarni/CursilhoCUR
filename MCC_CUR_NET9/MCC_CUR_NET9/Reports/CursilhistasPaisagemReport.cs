@@ -1,4 +1,4 @@
-using QuestPDF.Fluent;
+Ôªøusing QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
 using MCC_CUR_NET9.Models;
@@ -30,11 +30,11 @@ public class CursilhistasPaisagemReport : BaseQuestPDFReport
                     if (_candidatos.Any())
                     {
                         var cursilho = _candidatos.First().Cursilho;
-                        var titulo = _imprimirCracha ? "QUADRANTE - CRACH¡S (Paisagem)" : "QUADRANTE - LISTA COMPLETA (Paisagem)";
+                        var titulo = _imprimirCracha ? "QUADRANTE - CRACH√ÅS (Paisagem)" : "QUADRANTE - LISTA COMPLETA (Paisagem)";
                         ComposeHeader(column, cursilho, titulo);
                     }
                     
-                    // EspaÁamento
+                    // EspaÔøΩamento
                     column.Item().PaddingVertical(10);
                     
                     // Agrupar por grupos
@@ -44,7 +44,7 @@ public class CursilhistasPaisagemReport : BaseQuestPDFReport
                     
                     foreach (var grupo in candidatosPorGrupo)
                     {
-                        // SeÁ„o do grupo com respons·veis
+                        // SeÔøΩÔøΩo do grupo com responsÔøΩveis
                         column.Item().PaddingTop(8).Row(row =>
                         {
                             row.RelativeItem().Background(Colors.Blue.Lighten4).Padding(8).Column(grupColumn =>
@@ -69,14 +69,14 @@ public class CursilhistasPaisagemReport : BaseQuestPDFReport
                                 columns.ConstantColumn(25); // #
                                 columns.RelativeColumn(3);  // Nome
                                 columns.RelativeColumn(2);  // Cidade
-                                columns.RelativeColumn(2);  // Telefone/Crach·
+                                columns.RelativeColumn(2);  // Telefone/Crach√°
                                 if (!_imprimirCracha)
                                 {
                                     columns.RelativeColumn(3);  // Email
                                 }
                                 columns.RelativeColumn(1);  // Idade
-                                columns.RelativeColumn(2);  // Profiss„o
-                                columns.RelativeColumn(2);  // ParÛquia
+                                columns.RelativeColumn(2);  // Profiss√£o
+                                columns.RelativeColumn(2);  // Par√≥quia
                                 columns.RelativeColumn(2);  // Padrinho
                             });
                             
@@ -90,7 +90,7 @@ public class CursilhistasPaisagemReport : BaseQuestPDFReport
                                 header.Cell().Border(1).Background(Colors.Grey.Lighten2)
                                     .Padding(3).Text("CIDADE").FontSize(8).Bold();
                                 header.Cell().Border(1).Background(Colors.Grey.Lighten2)
-                                    .Padding(3).Text(_imprimirCracha ? "CRACH¡" : "TELEFONE").FontSize(8).Bold();
+                                    .Padding(3).Text(_imprimirCracha ? "CRACH√Å" : "TELEFONE").FontSize(8).Bold();
                                 if (!_imprimirCracha)
                                 {
                                     header.Cell().Border(1).Background(Colors.Grey.Lighten2)
@@ -99,9 +99,9 @@ public class CursilhistasPaisagemReport : BaseQuestPDFReport
                                 header.Cell().Border(1).Background(Colors.Grey.Lighten2)
                                     .Padding(3).AlignCenter().Text("IDADE").FontSize(8).Bold();
                                 header.Cell().Border(1).Background(Colors.Grey.Lighten2)
-                                    .Padding(3).Text("PROFISS√O").FontSize(8).Bold();
+                                    .Padding(3).Text("PROFISS√ÉO").FontSize(8).Bold();
                                 header.Cell().Border(1).Background(Colors.Grey.Lighten2)
-                                    .Padding(3).Text("PAR”QUIA").FontSize(8).Bold();
+                                    .Padding(3).Text("PAR√ìQUIA").FontSize(8).Bold();
                                 header.Cell().Border(1).Background(Colors.Grey.Lighten2)
                                     .Padding(3).Text("PADRINHO").FontSize(8).Bold();
                             });
@@ -136,7 +136,7 @@ public class CursilhistasPaisagemReport : BaseQuestPDFReport
                             }
                         });
                         
-                        // EspaÁo entre grupos
+                        // EspaÔøΩo entre grupos
                         column.Item().PaddingBottom(10);
                     }
                 });

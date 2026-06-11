@@ -158,9 +158,7 @@
                 <TabItem.Header>
                     <TextBlock Text="Impressões" />
                 </TabItem.Header>
-                <ScrollViewer>
-                    <views:ImpressoesView />
-                </ScrollViewer>
+                <views:ImpressoesView />
             </TabItem>
 
             <TabItem FontSize="16" FontWeight="SemiBold">

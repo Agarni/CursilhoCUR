@@ -52,7 +52,9 @@ public partial class GruposViewModel : ObservableObject
     }
 
     public IEnumerable<Grupo> GruposFiltrados =>
-        Grupos.Where(g => CursilhoPadrao == null || g.CursilhoId == CursilhoPadrao.CursilhoId);
+        CursilhoPadrao == null
+            ? Enumerable.Empty<Grupo>()
+            : Grupos.Where(g => g.CursilhoId == CursilhoPadrao.CursilhoId);
 
     private Grupo? _pendingDelete;
 

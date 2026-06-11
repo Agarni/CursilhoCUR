@@ -21,7 +21,7 @@
     <UserControl.Resources>
         <cnv:EnumDescriptionConverter x:Key="EnumDescriptionConverter" />
 
-        <DataTemplate x:Key="EnumTemplate">
+        <DataTemplate x:Key="EnumTemplate" DataType="x:Object">
             <TextBlock Text="{Binding Converter={StaticResource EnumDescriptionConverter}}" />
         </DataTemplate>
     </UserControl.Resources>
@@ -672,7 +672,7 @@
                             </Style>
                         </TabControl.Styles>
 
-                        <TabItem Header="📋 Dados pessoais">
+                        <TabItem Header="Dados pessoais">
                             <ScrollViewer
                                 MinHeight="0"
                                 Padding="28,8"
@@ -791,7 +791,7 @@
                             </ScrollViewer>
                         </TabItem>
 
-                        <TabItem Header="🔗 GED">
+                        <TabItem Header="GED">
                             <ScrollViewer Padding="28,20,28,28">
                                 <StackPanel Spacing="16">
                                     <Border Padding="22" Background="#F8FAFB" BorderBrush="#E0E4E8" BorderThickness="1" CornerRadius="12">

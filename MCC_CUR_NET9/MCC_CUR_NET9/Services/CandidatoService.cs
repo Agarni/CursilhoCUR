@@ -10,6 +10,12 @@ public class CandidatoService : ICandidatoService
 {
     public event EventHandler<CandidatoChangedEventArgs>? CandidatoChanged;
 
+    public Task RecarregarCandidatosAsync()
+    {
+        CandidatoChanged?.Invoke(this, new CandidatoChangedEventArgs { Action = "Reload" });
+        return Task.CompletedTask;
+    }
+
     public ObservableCollection<Candidato> GetCandidatos()
     {
         try

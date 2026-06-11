@@ -50,7 +50,7 @@
                     Background="White"
                     BorderBrush="#E0E0E0"
                     BorderThickness="1"
-                    Classes.selected="{Binding $parent[UserControl].DataContext.SelectedListItem, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={Binding}}"
+                    Classes.selected="{Binding $parent[UserControl].((vm:MensagensViewModel)DataContext).SelectedListItem, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={Binding}}"
                     CornerRadius="8">
 
                     <Grid>
@@ -107,7 +107,7 @@
                         Grid.Column="3"
                         Margin="0,0,10,0"
                         Classes="AcrylicBlue"
-                        Command="{Binding $parent[UserControl].DataContext.EditarCommand}"
+                        Command="{Binding $parent[UserControl].((vm:MensagensViewModel)DataContext).EditarCommand}"
                         CommandParameter="{Binding}">
                         Editar
                       </Button>
@@ -115,7 +115,7 @@
                       <Button
                         Grid.Column="4"
                         Classes="liquidglass"
-                        Command="{Binding $parent[UserControl].DataContext.ExcluirCommand}"
+                        Command="{Binding $parent[UserControl].((vm:MensagensViewModel)DataContext).ExcluirCommand}"
                         CommandParameter="{Binding}">
                         <materialIcons:MaterialIcon
                                 Width="20"

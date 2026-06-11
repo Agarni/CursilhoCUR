@@ -151,8 +151,8 @@ public partial class CadastrosViewModel : ObservableObject
             {
                 if (e.PropertyName == nameof(appConfig.CursilhoPadrao))
                 {
-                    OnPropertyChanged(nameof(CursilhoPadrao));
-                    AtualizarCursilhistasFiltrados();
+                    // Mantém a seleção local sincronizada e dispara todos os refreshes dependentes
+                    CursilhoPadrao = appConfig.CursilhoPadrao;
                 }
             };
         }
@@ -479,7 +479,7 @@ public partial class CadastrosViewModel : ObservableObject
         {
             if (CursilhoPadrao == null)
             {
-                return GruposDisponiveis;
+                return Enumerable.Empty<Grupo>();
             }
 
             return GruposDisponiveis.Where(g => g.CursilhoId == CursilhoPadrao.CursilhoId);
@@ -488,9 +488,16 @@ public partial class CadastrosViewModel : ObservableObject
 
     private void FiltrarCursilhistasPorCidade(Cidade cidade)
     {
+        if (CursilhoPadrao == null)
+        {
+            CursilhistasFiltrados.Clear();
+            Debug.WriteLine("?? Nenhum cursilho padrão definido; lista de cursilhistas limpa");
+            return;
+        }
+
         var filtrados = Cursilhistas
             .Where(c => c.CandidatoCidade?.CidadeId == cidade.CidadeId)
-            .Where(c => appConfig?.CursilhoPadrao == null || c.CursilhoId == appConfig.CursilhoPadrao.CursilhoId)
+            .Where(c => c.CursilhoId == CursilhoPadrao.CursilhoId)
             .ToList();
         if (!string.IsNullOrWhiteSpace(FiltroTexto))
         {
@@ -509,15 +516,19 @@ public partial class CadastrosViewModel : ObservableObject
 
     private void AtualizarCursilhistasFiltrados()
     {
+        if (CursilhoPadrao == null)
+        {
+            CursilhistasFiltrados.Clear();
+            Debug.WriteLine("?? Nenhum cursilho padrão definido; lista de cursilhistas limpa");
+            return;
+        }
+
         IEnumerable<Candidato> query = Cursilhistas;
         if (CidadeSelecionada != null && !MostrandoTodos)
         {
             query = query.Where(c => c.CandidatoCidade?.CidadeId == CidadeSelecionada.CidadeId);
         }
-        if (CursilhoPadrao != null)
-        {
-            query = query.Where(c => c.CursilhoId == CursilhoPadrao.CursilhoId);
-        }
+        query = query.Where(c => c.CursilhoId == CursilhoPadrao.CursilhoId);
         if (!string.IsNullOrWhiteSpace(FiltroTexto))
         {
             query = query.Where(c => c.Nome.Contains(FiltroTexto, StringComparison.OrdinalIgnoreCase) ||

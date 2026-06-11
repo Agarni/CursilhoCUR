@@ -7,6 +7,7 @@ public interface ICandidatoService
 {
     ObservableCollection<Candidato> GetCandidatos();
     ObservableCollection<Candidato> GetCandidatosPorCursilho(int cursilhoId);
+    Task RecarregarCandidatosAsync();
     Task<bool> AdicionarCandidatoAsync(Candidato candidato);
     Task<bool> AtualizarCandidatoAsync(Candidato candidato);
     Task<bool> RemoverCandidatoAsync(int candidatoId);

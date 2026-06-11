@@ -46,14 +46,16 @@ namespace MCC_CUR_NET9.ViewModels.GED
         private readonly Models.AppConfig? appConfig;
 
         public IEnumerable<Responsavel> ResponsaveisFiltrados =>
-            Responsaveis.Where(r =>
-                (CursilhoPadrao == null || r.CursilhoId == CursilhoPadrao.CursilhoId)
-                && (string.IsNullOrWhiteSpace(FiltroTexto)
-                    || (!string.IsNullOrEmpty(r.Nome) && r.Nome.Contains(FiltroTexto, StringComparison.OrdinalIgnoreCase))
-                    || (!string.IsNullOrEmpty(r.Telefones) && r.Telefones.Contains(FiltroTexto, StringComparison.OrdinalIgnoreCase))
-                )
-                && MatchEquipeFilter(r)
-            ).OrderBy(r => r.Nome);
+            CursilhoPadrao == null
+                ? Enumerable.Empty<Responsavel>()
+                : Responsaveis.Where(r =>
+                    r.CursilhoId == CursilhoPadrao.CursilhoId
+                    && (string.IsNullOrWhiteSpace(FiltroTexto)
+                        || (!string.IsNullOrEmpty(r.Nome) && r.Nome.Contains(FiltroTexto, StringComparison.OrdinalIgnoreCase))
+                        || (!string.IsNullOrEmpty(r.Telefones) && r.Telefones.Contains(FiltroTexto, StringComparison.OrdinalIgnoreCase))
+                    )
+                    && MatchEquipeFilter(r)
+                ).OrderBy(r => r.Nome);
 
         private bool MatchEquipeFilter(Responsavel r)
         {
@@ -125,9 +127,10 @@ namespace MCC_CUR_NET9.ViewModels.GED
     private static readonly Grupo _nenhumGrupo = new Grupo { GrupoId = 0, Nome = "— Nenhum grupo —" };
 
     public IEnumerable<Grupo> GruposParaResponsavel =>
-        Enumerable.Repeat(_nenhumGrupo, 1)
-            .Concat(GruposDisponiveis.Where(g =>
-                CursilhoPadrao == null || g.CursilhoId == CursilhoPadrao.CursilhoId));
+        CursilhoPadrao == null
+            ? Enumerable.Repeat(_nenhumGrupo, 1)
+            : Enumerable.Repeat(_nenhumGrupo, 1)
+                .Concat(GruposDisponiveis.Where(g => g.CursilhoId == CursilhoPadrao.CursilhoId));
 
     [ObservableProperty]
     private Grupo? grupoSelecionadoResponsavel;
@@ -183,7 +186,7 @@ namespace MCC_CUR_NET9.ViewModels.GED
                 {
                     if (e.PropertyName == nameof(appConfig.CursilhoPadrao))
                     {
-                        OnPropertyChanged(nameof(ResponsaveisFiltrados));
+                        CursilhoPadrao = appConfig.CursilhoPadrao;
                     }
                 };
             }
