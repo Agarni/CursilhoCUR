@@ -1,10 +1,12 @@
 using System.Collections.ObjectModel;
 using System.Windows.Input;
 using MCC_CUR_NET9.Models;
+using MCC_CUR_NET9.Messages;
 using MCC_CUR_NET9.Services;
 using MCC_CUR_NET9.Views.Dialogs;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
 using MCC_CUR_NET9.Converters;
 using MCC_CUR_NET9.Dados;
 using Microsoft.EntityFrameworkCore;
@@ -167,6 +169,11 @@ namespace MCC_CUR_NET9.ViewModels.GED
             SalvarCommand = new RelayCommand(ExecuteSalvar);
             CancelarCommand = new RelayCommand(ExecuteCancelar);
             ExcluirCommand = new AsyncRelayCommand<Responsavel?>(ExecuteExcluirAsync);
+            // Registra para mensagens de mudança de cursilho
+            WeakReferenceMessenger.Default.Register<CursilhoPadraoChangedMessage>(this, (r, m) =>
+            {
+                CursilhoPadrao = m.Value;
+            });
             // Assina mudanças do cursilho padrão global
             if (appConfig != null)
             {

@@ -1,8 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MCC_CUR_NET9.Models;
-using MCC_CUR_NET9.Dados;
-using Microsoft.EntityFrameworkCore;
+using MCC_CUR_NET9.Services;
 using System.Collections.ObjectModel;
 using System.Windows.Input;
 
@@ -10,6 +9,8 @@ namespace MCC_CUR_NET9.ViewModels.GED;
 
 public partial class MensagensViewModel : BaseGedCrudViewModel<Mensagem>
 {
+    private readonly IMensagemService _mensagemService;
+
     [ObservableProperty]
     private ObservableCollection<Mensagem> mensagens = new();
 
@@ -32,6 +33,8 @@ public partial class MensagensViewModel : BaseGedCrudViewModel<Mensagem>
 
     public MensagensViewModel()
     {
+        _mensagemService = ServiceLocator.GetService<IMensagemService>();
+
         // Inicializa comandos
         NovoCommand = new RelayCommand(ExecuteNovo);
         EditarCommand = new RelayCommand<Mensagem?>(ExecuteEditar);
@@ -140,17 +143,11 @@ public partial class MensagensViewModel : BaseGedCrudViewModel<Mensagem>
     {
         try
         {
-            using var context = new CursilhoDbContext();
-            
-            var mensagens = await context.Mensagens
-                .OrderBy(m => m.NomeMensagem)
-                .ToListAsync();
+            var mensagens = await _mensagemService.GetAllMensagensAsync();
 
             Mensagens.Clear();
             foreach (var mensagem in mensagens)
-            {
                 Mensagens.Add(mensagem);
-            }
         }
         catch (Exception ex)
         {
@@ -162,19 +159,7 @@ public partial class MensagensViewModel : BaseGedCrudViewModel<Mensagem>
     {
         try
         {
-            using var context = new CursilhoDbContext();
-            
-            if (mensagem.MensagemId == 0)
-            {
-                context.Mensagens.Add(mensagem);
-            }
-            else
-            {
-                context.Mensagens.Update(mensagem);
-            }
-            
-            await context.SaveChangesAsync();
-            
+            await _mensagemService.SaveMensagemAsync(mensagem);
             LoadMensagensFromDatabaseAsync();
         }
         catch (Exception ex)
@@ -187,16 +172,8 @@ public partial class MensagensViewModel : BaseGedCrudViewModel<Mensagem>
     {
         try
         {
-            using var context = new CursilhoDbContext();
-            
-            var mensagemToDelete = await context.Mensagens.FindAsync(mensagem.MensagemId);
-            if (mensagemToDelete != null)
-            {
-                context.Mensagens.Remove(mensagemToDelete);
-                await context.SaveChangesAsync();
-                
-                Mensagens.Remove(mensagem);
-            }
+            await _mensagemService.DeleteMensagemAsync(mensagem.MensagemId);
+            Mensagens.Remove(mensagem);
         }
         catch (Exception ex)
         {

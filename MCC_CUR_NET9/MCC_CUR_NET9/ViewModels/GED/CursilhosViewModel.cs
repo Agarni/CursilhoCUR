@@ -1,9 +1,11 @@
 using System.Collections.ObjectModel;
 using System.Windows.Input;
 using MCC_CUR_NET9.Models;
+using MCC_CUR_NET9.Messages;
 using MCC_CUR_NET9.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.EntityFrameworkCore;
 
 namespace MCC_CUR_NET9.ViewModels.GED
@@ -245,7 +247,7 @@ namespace MCC_CUR_NET9.ViewModels.GED
                 if (salvouComSucesso)
                 {
                     await LoadCursilhosFromDatabaseAsync();
-                    await NotifyMainWindowCursilhoChanged();
+                    WeakReferenceMessenger.Default.Send(new DatabaseChangedMessage());
                 }
             }
             catch (Exception ex)
@@ -342,7 +344,7 @@ namespace MCC_CUR_NET9.ViewModels.GED
                 await transaction.CommitAsync();
 
                 Cursilhos.Remove(_pendingDelete);
-                await NotifyMainWindowCursilhoChanged();
+                WeakReferenceMessenger.Default.Send(new DatabaseChangedMessage());
                 ExecuteCancelar();
             }
             catch (Exception ex)
@@ -353,32 +355,6 @@ namespace MCC_CUR_NET9.ViewModels.GED
                 ShowDeleteConfirm = false;
                 DeleteBlockedMessage = $"Erro ao excluir cursilho: {ex.Message}";
                 ShowDeleteBlocked = true;
-            }
-        }
-        
-        private async Task NotifyMainWindowCursilhoChanged()
-        {
-            try
-            {
-                // Busca o MainWindowViewModel para atualizar a lista de cursilhos
-                if (App.Current?.ApplicationLifetime is Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime desktop &&
-                    desktop.MainWindow?.DataContext is MCC_CUR_NET9.ViewModels.MainWindowViewModel mainVm)
-                {
-                    System.Diagnostics.Debug.WriteLine("CursilhosViewModel: Notificando MainWindow sobre mudanças...");
-                    
-                    // Recarrega a lista de cursilhos no MainWindow
-                    await mainVm.LoadCursilhosFromDatabase();
-                    
-                    System.Diagnostics.Debug.WriteLine("CursilhosViewModel: MainWindow atualizado com sucesso");
-                }
-                else
-                {
-                    System.Diagnostics.Debug.WriteLine("CursilhosViewModel: Não foi possível acessar MainWindowViewModel");
-                }
-            }
-            catch (Exception ex)
-            {
-                System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Erro ao notificar MainWindow: {ex.Message}");
             }
         }
     }

@@ -1,8 +1,10 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Messaging;
 using MCC_CUR_NET9.Views.GED;
 using System.Collections.ObjectModel;
 using System.Linq;
 using MCC_CUR_NET9.Models;
+using MCC_CUR_NET9.Messages;
 using MCC_CUR_NET9.Dados;
 using MCC_CUR_NET9.Helpers;
 using Microsoft.EntityFrameworkCore;
@@ -28,6 +30,7 @@ public partial class MainWindowViewModel : ObservableObject
     partial void OnCursilhoPadraoChanged(Cursilho? value)
     {
         Config.CursilhoPadrao = value;
+        WeakReferenceMessenger.Default.Send(new CursilhoPadraoChangedMessage(value));
     }
     public class GedNavigationItem
     {
@@ -84,6 +87,12 @@ public partial class MainWindowViewModel : ObservableObject
 
         // Carrega cursilhos e define o padrão de forma assíncrona
         _ = InitializeAsync();
+
+        // Registra para receber mensagens de reload
+        WeakReferenceMessenger.Default.Register<DatabaseChangedMessage>(this, async (r, m) =>
+        {
+            await ReloadAsync();
+        });
 
         SelectedGedNavigationItem = GedNavigationItems.FirstOrDefault();
     }

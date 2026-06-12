@@ -1,8 +1,10 @@
 using System.Collections.ObjectModel;
 using MCC_CUR_NET9.Models;
+using MCC_CUR_NET9.Messages;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using MCC_CUR_NET9.Dados;
+using CommunityToolkit.Mvvm.Messaging;
+using MCC_CUR_NET9.Services;
 using Microsoft.EntityFrameworkCore;
 
 namespace MCC_CUR_NET9.ViewModels.GED;
@@ -38,6 +40,7 @@ public partial class GruposViewModel : BaseGedCrudViewModel<Grupo>
             : Grupos.Where(g => g.CursilhoId == CursilhoPadrao.CursilhoId);
 
     private readonly AppConfig? _appConfig;
+    private readonly IGrupoService _grupoService;
 
     public GruposViewModel() : this(null)
     {
@@ -46,6 +49,12 @@ public partial class GruposViewModel : BaseGedCrudViewModel<Grupo>
     public GruposViewModel(AppConfig? config)
     {
         _appConfig = config;
+        _grupoService = ServiceLocator.GetService<IGrupoService>();
+
+        WeakReferenceMessenger.Default.Register<CursilhoPadraoChangedMessage>(this, (r, m) =>
+        {
+            CursilhoPadrao = m.Value;
+        });
 
         if (_appConfig != null)
         {
@@ -183,35 +192,22 @@ public partial class GruposViewModel : BaseGedCrudViewModel<Grupo>
         try
         {
             System.Diagnostics.Debug.WriteLine("LoadDataFromDatabase: Iniciando carregamento");
-            using var context = new CursilhoDbContext();
-            
-            // Carrega cursilhos disponíveis
+
+            using var context = new MCC_CUR_NET9.Dados.CursilhoDbContext();
             var cursilhos = await context.Cursilhos
                 .Include(c => c.Cidade)
                 .OrderBy(c => c.DescricaoCursilho)
                 .ToListAsync();
 
-            System.Diagnostics.Debug.WriteLine($"LoadDataFromDatabase: Encontrados {cursilhos.Count} cursilhos");
-
             CursilhosDisponiveis.Clear();
             foreach (var cursilho in cursilhos)
-            {
                 CursilhosDisponiveis.Add(cursilho);
-            }
 
-            // Carrega grupos existentes
-            var grupos = await context.Grupos
-                .Include(g => g.Cursilho)
-                .OrderBy(g => g.Nome)
-                .ToListAsync();
-
-            System.Diagnostics.Debug.WriteLine($"LoadDataFromDatabase: Encontrados {grupos.Count} grupos");
+            var grupos = await _grupoService.GetAllGruposAsync();
 
             Grupos.Clear();
             foreach (var grupo in grupos)
-            {
                 Grupos.Add(grupo);
-            }
 
             OnPropertyChanged(nameof(GruposFiltrados));
             System.Diagnostics.Debug.WriteLine("LoadDataFromDatabase: Carregamento concluído");
@@ -226,20 +222,7 @@ public partial class GruposViewModel : BaseGedCrudViewModel<Grupo>
     {
         try
         {
-            using var context = new CursilhoDbContext();
-            
-            if (grupo.GrupoId == 0)
-            {
-                // Novo grupo
-                context.Grupos.Add(grupo);
-            }
-            else
-            {
-                // Grupo existente
-                context.Grupos.Update(grupo);
-            }
-
-            await context.SaveChangesAsync();
+            await _grupoService.SaveGrupoAsync(grupo);
         }
         catch (Exception ex)
         {
@@ -251,13 +234,7 @@ public partial class GruposViewModel : BaseGedCrudViewModel<Grupo>
     {
         try
         {
-            using var context = new CursilhoDbContext();
-            var grupo = await context.Grupos.FindAsync(grupoId);
-            if (grupo != null)
-            {
-                context.Grupos.Remove(grupo);
-                await context.SaveChangesAsync();
-            }
+            await _grupoService.DeleteGrupoAsync(grupoId);
         }
         catch (Exception ex)
         {

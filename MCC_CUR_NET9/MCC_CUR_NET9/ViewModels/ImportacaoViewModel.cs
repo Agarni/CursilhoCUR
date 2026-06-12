@@ -1,7 +1,9 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
 using MCC_CUR_NET9.Dados;
+using MCC_CUR_NET9.Messages;
 using MCC_CUR_NET9.Models;
 using MCC_CUR_NET9.Services;
 using Microsoft.EntityFrameworkCore;
@@ -78,11 +80,7 @@ public partial class ImportacaoViewModel : ObservableObject
             await _cidadeService.RecarregarCidadesAsync();
             await _candidatoService.RecarregarCandidatosAsync();
 
-            if (App.Current?.ApplicationLifetime is Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime desktop &&
-                desktop.MainWindow?.DataContext is MainWindowViewModel mainVm)
-            {
-                await mainVm.ReloadAsync();
-            }
+            WeakReferenceMessenger.Default.Send(new DatabaseChangedMessage());
 
             StatusMessage = $"Importação concluída! {result.CandidatosImportados} candidatos, {result.ResponsaveisImportados} responsáveis.";
         }

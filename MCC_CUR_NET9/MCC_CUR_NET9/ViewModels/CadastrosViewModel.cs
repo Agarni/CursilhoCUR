@@ -1,6 +1,8 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
 using MCC_CUR_NET9.Models;
+using MCC_CUR_NET9.Messages;
 using MCC_CUR_NET9.Services;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
@@ -17,6 +19,7 @@ public partial class CadastrosViewModel : ObservableObject
     private readonly ICidadeService _cidadeService;
     private readonly ICandidatoService _candidatoService;
     private readonly IDialogService _dialogService;
+    private readonly IGrupoService _grupoService;
 
     public ObservableCollection<Cidade> Cidades { get; set; } = new();
     public ObservableCollection<Candidato> Cursilhistas { get; set; } = new();
@@ -133,7 +136,8 @@ public partial class CadastrosViewModel : ObservableObject
         _cidadeService = ServiceLocator.GetService<ICidadeService>();
         _candidatoService = ServiceLocator.GetService<ICandidatoService>();
         _dialogService = ServiceLocator.GetService<IDialogService>();
-        
+        _grupoService = ServiceLocator.GetService<IGrupoService>();
+
         Cidades = _cidadeService.GetCidadesAtivas();
         _cidadeService.CidadeChanged += OnCidadeServiceChanged;
         
@@ -145,6 +149,12 @@ public partial class CadastrosViewModel : ObservableObject
         SexoValues = Enum.GetValues(typeof(Sexo));
         AtualizarCursilhistasFiltrados();
         
+        // Registra para mensagens de mudança de cursilho
+        WeakReferenceMessenger.Default.Register<CursilhoPadraoChangedMessage>(this, (r, m) =>
+        {
+            CursilhoPadrao = m.Value;
+        });
+
         if (appConfig != null)
         {
             appConfig.PropertyChanged += (s, e) =>
@@ -453,17 +463,11 @@ public partial class CadastrosViewModel : ObservableObject
     {
         try
         {
-            using var context = new CursilhoDbContext();
-            var grupos = context.Grupos
-                .Include(g => g.Cursilho)
-                .OrderBy(g => g.Nome)
-                .ToList();
+            var grupos = _grupoService.GetAllGrupos();
 
             GruposDisponiveis.Clear();
             foreach (var grupo in grupos)
-            {
                 GruposDisponiveis.Add(grupo);
-            }
 
             OnPropertyChanged(nameof(GruposDoCursilhoAtual));
         }
