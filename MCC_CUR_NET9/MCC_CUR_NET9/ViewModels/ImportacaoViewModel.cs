@@ -61,7 +61,7 @@ public partial class ImportacaoViewModel : ObservableObject
 
         try
         {
-            var service = new ExcelImportService();
+            var service = ServiceLocator.GetService<ExcelImportService>();
             var result = await service.ImportarAsync(ArquivoSelecionado, CursilhoSelecionado.CursilhoId);
 
             foreach (var aviso in result.Avisos)

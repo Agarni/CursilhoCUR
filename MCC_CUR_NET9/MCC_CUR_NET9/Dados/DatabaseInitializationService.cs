@@ -5,16 +5,14 @@ namespace MCC_CUR_NET9.Dados;
 
 public class DatabaseInitializationService
 {
-    public static async Task InitializeDatabaseAsync()
+    public static async Task InitializeDatabaseAsync(IDbContextFactory<CursilhoDbContext> contextFactory)
     {
         System.Diagnostics.Debug.WriteLine("DatabaseInitializationService: Iniciando inicialização do banco");
-        using var context = new CursilhoDbContext();
-        
-        // Aplica migrations pendentes
+        using var context = await contextFactory.CreateDbContextAsync();
+
         await context.Database.MigrateAsync();
         System.Diagnostics.Debug.WriteLine("DatabaseInitializationService: Migrations aplicadas");
-        
-        // Executa carga inicial se necessário
+
         await SeedDataAsync(context);
         System.Diagnostics.Debug.WriteLine("DatabaseInitializationService: Inicialização concluída");
     }

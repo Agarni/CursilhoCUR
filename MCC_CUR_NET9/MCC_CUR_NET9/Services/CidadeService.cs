@@ -20,11 +20,13 @@ public interface ICidadeService
 public class CidadeService : ICidadeService
 {
     private readonly ObservableCollection<Cidade> _cidades;
+    private readonly IDbContextFactory<CursilhoDbContext> _contextFactory;
     
     public event EventHandler<CidadeChangedEventArgs>? CidadeChanged;
 
-    public CidadeService()
+    public CidadeService(IDbContextFactory<CursilhoDbContext> contextFactory)
     {
+        _contextFactory = contextFactory;
         _cidades = new ObservableCollection<Cidade>();
         _ = Task.Run(LoadCidadesFromDatabase);
     }
@@ -33,7 +35,7 @@ public class CidadeService : ICidadeService
     {
         try
         {
-            using var context = new CursilhoDbContext();
+            using var context = await _contextFactory.CreateDbContextAsync();
             var cidades = await context.Cidades
                 .Where(c => c.CidadeAtiva)
                 .OrderBy(c => c.NomeCidade)
@@ -60,7 +62,6 @@ public class CidadeService : ICidadeService
 
     public ObservableCollection<Cidade> GetCidadesAtivas()
     {
-        // Retorna sempre a mesma instância para que as mudanças sejam refletidas automaticamente
         return _cidades;
     }
 
@@ -68,7 +69,7 @@ public class CidadeService : ICidadeService
     {
         try
         {
-            using var context = new CursilhoDbContext();
+            using var context = await _contextFactory.CreateDbContextAsync();
             return await context.Cidades.FindAsync(cidadeId);
         }
         catch
@@ -81,15 +82,13 @@ public class CidadeService : ICidadeService
     {
         try
         {
-            using var context = new CursilhoDbContext();
+            using var context = await _contextFactory.CreateDbContextAsync();
             
             context.Cidades.Add(cidade);
             await context.SaveChangesAsync();
             
-            // Adiciona à lista local
             _cidades.Add(cidade);
             
-            // Notifica mudança
             CidadeChanged?.Invoke(this, new CidadeChangedEventArgs 
             { 
                 Cidade = cidade, 
@@ -109,12 +108,11 @@ public class CidadeService : ICidadeService
     {
         try
         {
-            using var context = new CursilhoDbContext();
+            using var context = await _contextFactory.CreateDbContextAsync();
             
             context.Cidades.Update(cidade);
             await context.SaveChangesAsync();
             
-            // Atualiza na lista local
             var cidadeExistente = _cidades.FirstOrDefault(c => c.CidadeId == cidade.CidadeId);
             if (cidadeExistente != null)
             {
@@ -122,7 +120,6 @@ public class CidadeService : ICidadeService
                 _cidades[index] = cidade;
             }
             
-            // Notifica mudança
             CidadeChanged?.Invoke(this, new CidadeChangedEventArgs 
             { 
                 Cidade = cidade, 
@@ -142,7 +139,7 @@ public class CidadeService : ICidadeService
     {
         try
         {
-            using var context = new CursilhoDbContext();
+            using var context = await _contextFactory.CreateDbContextAsync();
             
             var cidade = await context.Cidades.FindAsync(cidadeId);
             if (cidade == null)
@@ -151,14 +148,12 @@ public class CidadeService : ICidadeService
             context.Cidades.Remove(cidade);
             await context.SaveChangesAsync();
             
-            // Remove da lista local
             var cidadeLocal = _cidades.FirstOrDefault(c => c.CidadeId == cidadeId);
             if (cidadeLocal != null)
             {
                 _cidades.Remove(cidadeLocal);
             }
             
-            // Notifica mudança
             CidadeChanged?.Invoke(this, new CidadeChangedEventArgs 
             { 
                 Cidade = cidade, 
@@ -178,7 +173,7 @@ public class CidadeService : ICidadeService
     {
         try
         {
-            using var context = new CursilhoDbContext();
+            using var context = await _contextFactory.CreateDbContextAsync();
             
             var cidade = await context.Cidades.FindAsync(cidadeId);
             if (cidade == null)
@@ -188,14 +183,12 @@ public class CidadeService : ICidadeService
             context.Cidades.Update(cidade);
             await context.SaveChangesAsync();
             
-            // Remove da lista local (pois só mostra ativas)
             var cidadeLocal = _cidades.FirstOrDefault(c => c.CidadeId == cidadeId);
             if (cidadeLocal != null)
             {
                 _cidades.Remove(cidadeLocal);
             }
             
-            // Notifica mudança
             CidadeChanged?.Invoke(this, new CidadeChangedEventArgs 
             { 
                 Cidade = cidade, 

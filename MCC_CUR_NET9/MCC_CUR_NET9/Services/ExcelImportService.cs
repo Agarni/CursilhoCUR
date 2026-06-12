@@ -19,21 +19,25 @@ public class ImportResult
 
 public class ExcelImportService
 {
+    private readonly IDbContextFactory<CursilhoDbContext> _contextFactory;
+
+    public ExcelImportService(IDbContextFactory<CursilhoDbContext> contextFactory)
+    {
+        _contextFactory = contextFactory;
+    }
+
     public async Task<ImportResult> ImportarAsync(string filePath, int cursilhoId)
     {
         var result = new ImportResult();
 
         using var workbook = new XLWorkbook(filePath);
-        await using var db = new CursilhoDbContext();
+        await using var db = await _contextFactory.CreateDbContextAsync();
 
-        // Cache de cidades existentes
         var cidadesExistentes = await db.Cidades.ToListAsync();
         var cidadeDict = cidadesExistentes.ToDictionary(c => c.NomeCidade.Trim().ToUpperInvariant(), c => c);
 
-        // Cache de grupos existentes para o cursilho
         var gruposExistentes = await db.Grupos.Where(g => g.CursilhoId == cursilhoId).ToListAsync();
 
-        // Importar candidatos
         if (TryGetWorksheetByCandidates(workbook, out var wsCandidatos, "Fichas Candidatos"))
         {
             await ImportarCandidatos(wsCandidatos, cursilhoId, db, cidadeDict, gruposExistentes, result);
@@ -43,7 +47,6 @@ public class ExcelImportService
             result.Erros.Add($"Aba 'Fichas Candidatos' não encontrada no arquivo. Abas disponíveis: {string.Join(", ", workbook.Worksheets.Select(w => w.Name))}");
         }
 
-        // Importar responsáveis
         if (TryGetWorksheetByCandidates(workbook, out var wsResponsaveis, "Fichas Responsveis", "Fichas Responsáveis"))
         {
             await ImportarResponsaveis(wsResponsaveis, cursilhoId, db, cidadeDict, result);

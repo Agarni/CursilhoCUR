@@ -13,11 +13,17 @@ public class CursilhoDbContext : DbContext
     public DbSet<Candidato> Candidatos { get; set; }
     public DbSet<Grupo> Grupos { get; set; }
 
+    public CursilhoDbContext() { }
+
+    public CursilhoDbContext(DbContextOptions<CursilhoDbContext> options) : base(options) { }
+
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
+        if (optionsBuilder.IsConfigured)
+            return;
+
         var databasePath = DatabaseSettings.Instance.CurrentDatabasePath;
 
-        // Garante que o diretório existe
         var directory = Path.GetDirectoryName(databasePath);
         if (!string.IsNullOrEmpty(directory) && !Directory.Exists(directory))
         {

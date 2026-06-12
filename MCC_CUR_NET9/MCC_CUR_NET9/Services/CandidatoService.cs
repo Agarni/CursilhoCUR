@@ -8,6 +8,13 @@ namespace MCC_CUR_NET9.Services;
 
 public class CandidatoService : ICandidatoService
 {
+    private readonly IDbContextFactory<CursilhoDbContext> _contextFactory;
+
+    public CandidatoService(IDbContextFactory<CursilhoDbContext> contextFactory)
+    {
+        _contextFactory = contextFactory;
+    }
+
     public event EventHandler<CandidatoChangedEventArgs>? CandidatoChanged;
 
     public Task RecarregarCandidatosAsync()
@@ -20,7 +27,7 @@ public class CandidatoService : ICandidatoService
     {
         try
         {
-            using var context = new CursilhoDbContext();
+            using var context = _contextFactory.CreateDbContext();
             var candidatos = context.Candidatos
                 .Include(c => c.CandidatoCidade)
                 .Include(c => c.PadrinhoCidade)
@@ -44,7 +51,7 @@ public class CandidatoService : ICandidatoService
     {
         try
         {
-            using var context = new CursilhoDbContext();
+            using var context = _contextFactory.CreateDbContext();
             var candidatos = context.Candidatos
                 .Include(c => c.CandidatoCidade)
                 .Include(c => c.PadrinhoCidade)
@@ -75,9 +82,8 @@ public class CandidatoService : ICandidatoService
             Debug.WriteLine($"🔍 CursilhoId: {candidato.CursilhoId}");
             Debug.WriteLine($"🔍 GrupoId: {candidato.GrupoId}");
             
-            using var context = new CursilhoDbContext();
+            using var context = await _contextFactory.CreateDbContextAsync();
             
-            // Valida que os IDs das entidades relacionadas existem
             if (candidato.CandidatoCidadeId <= 0)
             {
                 Debug.WriteLine("✗ CandidatoCidadeId é obrigatório");
@@ -139,7 +145,6 @@ public class CandidatoService : ICandidatoService
                 candidato.CursilhoId = grupoSelecionado.CursilhoId;
             }
             
-            // Para GrupoId, se for 0, busca o primeiro grupo do cursilho
             int grupoId = candidato.GrupoId;
             if (grupoId <= 0 && candidato.CursilhoId > 0)
             {
@@ -151,13 +156,11 @@ public class CandidatoService : ICandidatoService
             }
             else if (grupoId <= 0)
             {
-                // Se não tem cursilho também, usa o primeiro grupo disponível
                 var primeiroGrupo = await context.Grupos.FirstOrDefaultAsync();
                 grupoId = primeiroGrupo?.GrupoId ?? 1;
                 Debug.WriteLine($"⚠️ GrupoId e CursilhoId não especificados, usando grupo padrão {grupoId}");
             }
             
-            // Cria um novo candidato apenas com os dados necessários
             var novoCandidato = new Candidato
             {
                 Nome = candidato.Nome,
@@ -215,7 +218,7 @@ public class CandidatoService : ICandidatoService
     {
         try
         {
-            using var context = new CursilhoDbContext();
+            using var context = await _contextFactory.CreateDbContextAsync();
             
             var candidatoExistente = await context.Candidatos.FindAsync(candidato.Id);
             if (candidatoExistente == null)
@@ -237,7 +240,6 @@ public class CandidatoService : ICandidatoService
                 return false;
             }
             
-            // Atualiza os campos
             candidatoExistente.Nome = candidato.Nome;
             candidatoExistente.NomeCracha = candidato.NomeCracha;
             candidatoExistente.DataNascimento = candidato.DataNascimento;
@@ -282,7 +284,7 @@ public class CandidatoService : ICandidatoService
     {
         try
         {
-            using var context = new CursilhoDbContext();
+            using var context = await _contextFactory.CreateDbContextAsync();
             
             var candidato = await context.Candidatos.FindAsync(candidatoId);
             if (candidato == null)
@@ -309,7 +311,7 @@ public class CandidatoService : ICandidatoService
     {
         try
         {
-            using var context = new CursilhoDbContext();
+            using var context = await _contextFactory.CreateDbContextAsync();
             
             var candidato = await context.Candidatos
                 .Include(c => c.CandidatoCidade)
