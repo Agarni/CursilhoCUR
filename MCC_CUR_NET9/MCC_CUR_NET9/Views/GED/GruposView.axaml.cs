@@ -1,5 +1,5 @@
 using Avalonia.Controls;
-using MCC_CUR_NET9.ViewModels.Cadastros;
+using MCC_CUR_NET9.ViewModels.GED;
 using System.ComponentModel;
 
 namespace MCC_CUR_NET9.Views.GED

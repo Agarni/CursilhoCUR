@@ -28,6 +28,7 @@ public static class DependencyInjection
         services.AddSingleton<ICandidatoService, CandidatoService>();
         services.AddSingleton<IDialogService, DialogService>();
         services.AddSingleton<IPdfReportService, PdfReportService>();
+        services.AddSingleton<IPdfExportService, PdfExportService>();
         services.AddTransient<ExcelImportService>();
 
         // ViewModels que o App resolve diretamente

@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace MCC_CUR_NET9.ViewModels.GED;
 
-public partial class GruposViewModel : ObservableObject
+public partial class GruposViewModel : BaseGedCrudViewModel<Grupo>
 {
     [ObservableProperty]
     private ObservableCollection<Grupo> grupos = new();
@@ -19,36 +19,17 @@ public partial class GruposViewModel : ObservableObject
     private Grupo? selectedListItem;
 
     [ObservableProperty]
-    private bool showDeleteConfirm;
-
-    [ObservableProperty]
-    private bool showDeleteBlocked;
-
-    [ObservableProperty]
-    private string deleteBlockedMessage = string.Empty;
-
-    [ObservableProperty]
-    private string pendingDeleteName = string.Empty;
-
-    [ObservableProperty]
     private bool isNovoGrupo;
 
     [ObservableProperty]
     private ObservableCollection<Cursilho> cursilhosDisponiveis = new();
 
+    [ObservableProperty]
     private Cursilho? cursilhoPadrao;
-    public Cursilho? CursilhoPadrao
+
+    partial void OnCursilhoPadraoChanged(Cursilho? value)
     {
-        get => cursilhoPadrao;
-        set
-        {
-            if (cursilhoPadrao != value)
-            {
-                cursilhoPadrao = value;
-                OnPropertyChanged(nameof(CursilhoPadrao));
-                OnPropertyChanged(nameof(GruposFiltrados));
-            }
-        }
+        OnPropertyChanged(nameof(GruposFiltrados));
     }
 
     public IEnumerable<Grupo> GruposFiltrados =>
@@ -56,12 +37,29 @@ public partial class GruposViewModel : ObservableObject
             ? Enumerable.Empty<Grupo>()
             : Grupos.Where(g => g.CursilhoId == CursilhoPadrao.CursilhoId);
 
-    private Grupo? _pendingDelete;
+    private readonly AppConfig? _appConfig;
 
-    public GruposViewModel()
+    public GruposViewModel() : this(null)
     {
+    }
+
+    public GruposViewModel(AppConfig? config)
+    {
+        _appConfig = config;
+
+        if (_appConfig != null)
+        {
+            CursilhoPadrao = _appConfig.CursilhoPadrao;
+            _appConfig.PropertyChanged += (s, e) =>
+            {
+                if (e.PropertyName == nameof(_appConfig.CursilhoPadrao))
+                {
+                    CursilhoPadrao = _appConfig.CursilhoPadrao;
+                }
+            };
+        }
+
         System.Diagnostics.Debug.WriteLine("GruposViewModel: Construtor iniciado");
-        // Carrega dados do banco de dados
         LoadDataFromDatabase();
         System.Diagnostics.Debug.WriteLine("GruposViewModel: Construtor finalizado");
     }
@@ -134,11 +132,7 @@ public partial class GruposViewModel : ObservableObject
         GrupoSelecionado = null;
         SelectedListItem = null;
         IsNovoGrupo = false;
-        ShowDeleteConfirm = false;
-        ShowDeleteBlocked = false;
-        _pendingDelete = null;
-        PendingDeleteName = string.Empty;
-        DeleteBlockedMessage = string.Empty;
+        ResetCrudState();
     }
 
     [RelayCommand]

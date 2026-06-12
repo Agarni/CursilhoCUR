@@ -1,21 +1,17 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using MCC_CUR_NET9.Services;
-using MCC_CUR_NET9.Models;
 using System.Diagnostics;
 using System.IO;
 
 namespace MCC_CUR_NET9.ViewModels;
 
-public partial class FunctionalImpressaoCrachasViewModel : ObservableObject
+public partial class FunctionalImpressaoCrachasViewModel : BaseImpressaoViewModel
 {
-    private readonly IPdfReportService _pdfService;
-    
     [ObservableProperty]
     private bool imprimeCandidatos = true;
 
     [ObservableProperty]
-    private bool imprimeResponsaveis = false;
+    private bool imprimeResponsaveis;
 
     [ObservableProperty]
     private string corNome = "#2196F3";
@@ -26,17 +22,12 @@ public partial class FunctionalImpressaoCrachasViewModel : ObservableObject
     [ObservableProperty]
     private string arquivoImagem = string.Empty;
 
-    public FunctionalImpressaoCrachasViewModel()
-    {
-        _pdfService = new PdfReportService();
-    }
-
     partial void OnImprimeCandidatosChanged(bool value)
     {
         if (value)
         {
             ImprimeResponsaveis = false;
-            Debug.WriteLine("? Modo selecionado: Crach·s de Candidatos");
+            Debug.WriteLine("Modo selecionado: Crach√°s de Candidatos");
         }
     }
 
@@ -45,7 +36,7 @@ public partial class FunctionalImpressaoCrachasViewModel : ObservableObject
         if (value)
         {
             ImprimeCandidatos = false;
-            Debug.WriteLine("? Modo selecionado: Crach·s de Respons·veis");
+            Debug.WriteLine("Modo selecionado: Crach√°s de Respons√°veis");
         }
     }
 
@@ -54,50 +45,29 @@ public partial class FunctionalImpressaoCrachasViewModel : ObservableObject
     {
         try
         {
-            var tipo = ImprimeCandidatos ? "Candidatos" : "Respons·veis";
-            
-            Debug.WriteLine("=== ?? INICIANDO IMPRESS√O DE CRACH¡S ===");
-            Debug.WriteLine($"??? Tipo: {tipo}");
-            Debug.WriteLine($"?? Cor Nome: {CorNome}");
-            Debug.WriteLine($"??? Cor Cidade: {CorCidade}");
-            Debug.WriteLine($"? Timestamp: {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
-            
-            ShowNotification("Processando", $"Gerando crach·s de {tipo}...");
-            
-            // Obter dados de exemplo para demonstraÁ„o
-            var candidatos = GetCandidatosExemplo();
-            Debug.WriteLine($"?? Gerando crach·s para {candidatos.Count} {tipo.ToLower()}");
-            
-            // Gerar PDF de crach·s com cores personalizadas
-            byte[] pdfBytes = _pdfService.GerarCrachas(candidatos, CorNome, CorCidade, ImprimeCandidatos);
-            Debug.WriteLine($"?? PDF gerado: {pdfBytes.Length / 1024:F1} KB");
-            
-            // Salvar arquivo tempor·rio
-            var fileName = $"Crachas_{tipo}_{DateTime.Now:yyyyMMdd_HHmmss}.pdf";
-            var tempPath = Path.Combine(Path.GetTempPath(), fileName);
-            await File.WriteAllBytesAsync(tempPath, pdfBytes);
-            
-            Debug.WriteLine($"? SUCESSO: Crach·s de {tipo} gerados!");
-            Debug.WriteLine($"?? Cores aplicadas - Nome: {CorNome}, Cidade: {CorCidade}");
-            Debug.WriteLine($"?? Arquivo salvo em: {tempPath}");
-            
-            // Abrir arquivo no visualizador padr„o
-            ProcessStartInfo psi = new()
+            var tipo = ImprimeCandidatos ? "Candidatos" : "Respons√°veis";
+
+            Debug.WriteLine($"=== INICIANDO IMPRESS√ÉO DE CRACH√ÅS ({tipo}) ===");
+            ShowNotification("Processando", $"Gerando crach√°s de {tipo}...");
+
+            var candidatos = await LoadCandidatosDoBancoAsync();
+            if (candidatos.Count == 0)
             {
-                FileName = tempPath,
-                UseShellExecute = true
-            };
-            Process.Start(psi);
-            
-            Debug.WriteLine("?? Arquivo PDF aberto no visualizador padr„o");
-            ShowNotification("ConcluÌdo", $"Crach·s de {tipo} gerados e abertos com sucesso!");
-            Debug.WriteLine("=== ? PROCESSO CONCLUÕDO ===");
+                ShowNotification("Aviso", "Nenhum candidato encontrado para o cursilho selecionado.");
+                return;
+            }
+
+            byte[] pdfBytes = PdfService.GerarCrachas(candidatos, CorNome, CorCidade, ImprimeCandidatos);
+
+            var fileName = $"Crachas_{tipo}_{DateTime.Now:yyyyMMdd_HHmmss}.pdf";
+            await ExportService.ExportAndOpenAsync(pdfBytes, fileName);
+
+            ShowNotification("Conclu√≠do", $"Crach√°s de {tipo} gerados e abertos com sucesso!");
         }
         catch (Exception ex)
         {
-            Debug.WriteLine($"? ERRO ao gerar crach·s: {ex.Message}");
-            Debug.WriteLine($"?? Stack trace: {ex.StackTrace}");
-            ShowNotification("Erro", $"Falha ao gerar crach·s: {ex.Message}");
+            Debug.WriteLine($"ERRO ao gerar crach√°s: {ex.Message}");
+            ShowNotification("Erro", $"Falha ao gerar crach√°s: {ex.Message}");
         }
     }
 
@@ -106,62 +76,33 @@ public partial class FunctionalImpressaoCrachasViewModel : ObservableObject
     {
         try
         {
-            Debug.WriteLine("=== ?? INICIANDO GERA«√O DE CAPAS ===");
-            
+            Debug.WriteLine("=== INICIANDO GERA√á√ÉO DE CAPAS ===");
+
             if (string.IsNullOrEmpty(ArquivoImagem))
             {
-                Debug.WriteLine("?? Nenhuma imagem selecionada, usando layout padr„o");
-                ShowNotification("InformaÁ„o", "Usando layout padr„o (sem imagem personalizada)");
+                ShowNotification("Informa√ß√£o", "Usando layout padr√£o (sem imagem personalizada)");
             }
-            else
+            else if (!ArquivoImagem.Contains("Exemplo") && !File.Exists(ArquivoImagem))
             {
-                Debug.WriteLine($"??? Usando imagem: {ArquivoImagem}");
-                
-                // Verificar se arquivo existe (para arquivos simulados, n„o verificar)
-                if (!ArquivoImagem.Contains("Exemplo") && !File.Exists(ArquivoImagem))
-                {
-                    Debug.WriteLine("? Arquivo de imagem n„o encontrado");
-                    ShowNotification("Erro", "Arquivo de imagem n„o encontrado!");
-                    return;
-                }
+                ShowNotification("Erro", "Arquivo de imagem n√£o encontrado!");
+                return;
             }
-            
-            Debug.WriteLine($"? Timestamp: {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
+
             ShowNotification("Processando", "Gerando capas de pastas...");
-            
-            // Obter dados de exemplo
-            var candidatos = GetCandidatosExemplo();
-            Debug.WriteLine($"?? Gerando capas para grupos dos {candidatos.Count} candidatos");
-            
-            // Gerar PDF de capas (com ou sem imagem)
+
+            var candidatos = await LoadCandidatosDoBancoAsync();
+
             string? imagemPath = !string.IsNullOrEmpty(ArquivoImagem) && File.Exists(ArquivoImagem) ? ArquivoImagem : null;
-            byte[] pdfBytes = _pdfService.GerarCapasPastas(candidatos, imagemPath);
-            Debug.WriteLine($"?? PDF gerado: {pdfBytes.Length / 1024:F1} KB");
-            
-            // Salvar arquivo tempor·rio
+            byte[] pdfBytes = PdfService.GerarCapasPastas(candidatos, imagemPath);
+
             var fileName = $"Capas_{DateTime.Now:yyyyMMdd_HHmmss}.pdf";
-            var tempPath = Path.Combine(Path.GetTempPath(), fileName);
-            await File.WriteAllBytesAsync(tempPath, pdfBytes);
-            
-            Debug.WriteLine("? SUCESSO: Capas de pastas geradas!");
-            Debug.WriteLine($"?? Arquivo salvo em: {tempPath}");
-            
-            // Abrir arquivo no visualizador padr„o
-            ProcessStartInfo psi = new()
-            {
-                FileName = tempPath,
-                UseShellExecute = true
-            };
-            Process.Start(psi);
-            
-            Debug.WriteLine("?? Arquivo PDF aberto no visualizador padr„o");
-            ShowNotification("ConcluÌdo", "Capas de pastas geradas e abertas com sucesso!");
-            Debug.WriteLine("=== ? PROCESSO CONCLUÕDO ===");
+            await ExportService.ExportAndOpenAsync(pdfBytes, fileName);
+
+            ShowNotification("Conclu√≠do", "Capas de pastas geradas e abertas com sucesso!");
         }
         catch (Exception ex)
         {
-            Debug.WriteLine($"? ERRO ao gerar capas: {ex.Message}");
-            Debug.WriteLine($"?? Stack trace: {ex.StackTrace}");
+            Debug.WriteLine($"ERRO ao gerar capas: {ex.Message}");
             ShowNotification("Erro", $"Falha ao gerar capas: {ex.Message}");
         }
     }
@@ -171,90 +112,18 @@ public partial class FunctionalImpressaoCrachasViewModel : ObservableObject
     {
         try
         {
-            Debug.WriteLine("=== ?? SELE«√O DE ARQUIVO ===");
             ShowNotification("Processando", "Selecionando arquivo...");
-            
-            // Por enquanto, simular seleÁ„o de arquivo
-            // TODO: Implementar OpenFileDialog quando AvaloniaUI tiver suporte melhor
+
             await Task.Delay(800);
-            
-            // Simular arquivo selecionado
+
             ArquivoImagem = @"C:\Exemplo\logo_mcc_cursilho_2024.png";
-            
-            Debug.WriteLine("? Arquivo selecionado com sucesso (simulado)!");
-            Debug.WriteLine($"?? Caminho: {ArquivoImagem}");
-            Debug.WriteLine("?? NOTA: Seletor de arquivo real ser· implementado na prÛxima vers„o");
-            
-            ShowNotification("Arquivo Selecionado", "Arquivo de exemplo configurado! Funcionalidade de seleÁ„o real em desenvolvimento.");
-            Debug.WriteLine("=== ? SELE«√O CONCLUÕDA ===");
+
+            ShowNotification("Arquivo Selecionado", "Arquivo de exemplo configurado! Funcionalidade de sele√ß√£o real em desenvolvimento.");
         }
         catch (Exception ex)
         {
-            Debug.WriteLine($"? ERRO na seleÁ„o de arquivo: {ex.Message}");
-            ShowNotification("Erro", $"Falha na seleÁ„o: {ex.Message}");
+            Debug.WriteLine($"ERRO na sele√ß√£o de arquivo: {ex.Message}");
+            ShowNotification("Erro", $"Falha na sele√ß√£o: {ex.Message}");
         }
-    }
-
-    private void ShowNotification(string title, string message)
-    {
-        Debug.WriteLine($"?? [{title}] {message}");
-        // TODO: Implementar notificaÁ„o visual quando necess·rio
-        // Por enquanto, o feedback È via Debug Console
-    }
-    
-    // MÈtodo para gerar dados de exemplo (mesmo conjunto do outro ViewModel para consistÍncia)
-    private List<Candidato> GetCandidatosExemplo()
-    {
-        var cidade1 = new Cidade { CidadeId = 1, NomeCidade = "Jaboticabal" };
-        var cidade2 = new Cidade { CidadeId = 2, NomeCidade = "Monte Alto" };
-        var cidade3 = new Cidade { CidadeId = 3, NomeCidade = "Guariba" };
-        
-        var grupo1 = new Grupo { GrupoId = 1, Nome = "Grupo S„o Pedro" };
-        var grupo2 = new Grupo { GrupoId = 2, Nome = "Grupo S„o Paulo" };
-        var grupo3 = new Grupo { GrupoId = 3, Nome = "Grupo S„o Jo„o" };
-        
-        var cursilho = new Cursilho 
-        { 
-            CursilhoId = 1, 
-            DescricaoCursilho = "101∫ Cursilho Masculino",
-            DataInicioCUR = DateTime.Now.AddDays(30),
-            DataFimCUR = DateTime.Now.AddDays(32),
-            TemaCursilho = "Cristo vive em nÛs e caminha conosco",
-            Cidade = cidade1
-        };
-        
-        return new List<Candidato>
-        {
-            new() { 
-                Id = 1, Nome = "Jo„o Silva Santos", NomeCracha = "Jo„o", 
-                CandidatoCidade = cidade1, Grupo = grupo1, Cursilho = cursilho,
-                SexoPessoa = Sexo.Masculino 
-            },
-            new() { 
-                Id = 2, Nome = "Pedro Santos Oliveira", NomeCracha = "Pedro", 
-                CandidatoCidade = cidade2, Grupo = grupo1, Cursilho = cursilho,
-                SexoPessoa = Sexo.Masculino 
-            },
-            new() { 
-                Id = 3, Nome = "Paulo Oliveira Costa", NomeCracha = "Paulo", 
-                CandidatoCidade = cidade1, Grupo = grupo2, Cursilho = cursilho,
-                SexoPessoa = Sexo.Masculino 
-            },
-            new() { 
-                Id = 4, Nome = "Lucas Costa Silva", NomeCracha = "Lucas", 
-                CandidatoCidade = cidade2, Grupo = grupo2, Cursilho = cursilho,
-                SexoPessoa = Sexo.Masculino 
-            },
-            new() { 
-                Id = 5, Nome = "Marcos Ferreira Lima", NomeCracha = "Marcos", 
-                CandidatoCidade = cidade3, Grupo = grupo3, Cursilho = cursilho,
-                SexoPessoa = Sexo.Masculino 
-            },
-            new() { 
-                Id = 6, Nome = "AndrÈ Rodrigues Alves", NomeCracha = "AndrÈ", 
-                CandidatoCidade = cidade1, Grupo = grupo3, Cursilho = cursilho,
-                SexoPessoa = Sexo.Masculino 
-            }
-        };
     }
 }

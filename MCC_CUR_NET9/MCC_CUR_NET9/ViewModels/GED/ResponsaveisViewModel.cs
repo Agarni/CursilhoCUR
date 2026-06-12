@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace MCC_CUR_NET9.ViewModels.GED
 {
-    public partial class ResponsaveisViewModel : ObservableObject
+    public partial class ResponsaveisViewModel : BaseGedCrudViewModel<Responsavel>
     {
         // Filtro de busca
         [ObservableProperty]
@@ -104,18 +104,6 @@ namespace MCC_CUR_NET9.ViewModels.GED
 
     [ObservableProperty]
     private Responsavel? selectedListItem;
-
-    [ObservableProperty]
-    private bool showDeleteConfirm;
-
-    [ObservableProperty]
-    private bool showDeleteBlocked;
-
-    [ObservableProperty]
-    private string deleteBlockedMessage = string.Empty;
-
-    [ObservableProperty]
-    private string pendingDeleteName = string.Empty;
 
     [ObservableProperty]
     private bool isNovoResponsavel;
@@ -328,12 +316,11 @@ namespace MCC_CUR_NET9.ViewModels.GED
 
         private void ExecuteCancelar()
         {
-            // Limpa estado
             ResponsavelSelecionado = null;
             SelectedListItem = null;
             IsNovoResponsavel = false;
-            PendingDeleteName = string.Empty;
             GrupoSelecionadoResponsavel = null;
+            ResetCrudState();
         }
 
         private async Task ExecuteExcluirAsync(Responsavel? responsavel)

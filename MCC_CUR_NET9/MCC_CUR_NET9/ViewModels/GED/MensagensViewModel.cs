@@ -8,7 +8,7 @@ using System.Windows.Input;
 
 namespace MCC_CUR_NET9.ViewModels.GED;
 
-public partial class MensagensViewModel : ObservableObject
+public partial class MensagensViewModel : BaseGedCrudViewModel<Mensagem>
 {
     [ObservableProperty]
     private ObservableCollection<Mensagem> mensagens = new();
@@ -20,21 +20,7 @@ public partial class MensagensViewModel : ObservableObject
     private Mensagem? selectedListItem;
 
     [ObservableProperty]
-    private bool showDeleteConfirm;
-
-    [ObservableProperty]
-    private bool showDeleteBlocked;
-
-    [ObservableProperty]
-    private string deleteBlockedMessage = string.Empty;
-
-    [ObservableProperty]
-    private string pendingDeleteName = string.Empty;
-
-    [ObservableProperty]
     private bool isNovaMensagem;
-
-    private Mensagem? _pendingDelete;
 
     // Explicit ICommand properties
     public ICommand NovoCommand { get; }
@@ -60,7 +46,6 @@ public partial class MensagensViewModel : ObservableObject
 
     private void ExecuteNovo()
     {
-        // Garante que apenas o editor esteja aberto
         ShowDeleteConfirm = false;
         ShowDeleteBlocked = false;
         SelectedListItem = null;
@@ -76,7 +61,6 @@ public partial class MensagensViewModel : ObservableObject
     {
         if (mensagem == null) return;
 
-        // Garante que apenas o editor esteja aberto
         ShowDeleteConfirm = false;
         ShowDeleteBlocked = false;
 
@@ -98,11 +82,9 @@ public partial class MensagensViewModel : ObservableObject
 
         if (!IsNovaMensagem && SelectedListItem != null)
         {
-            // Editando existente - copia ID do original
             MensagemSelecionada.MensagemId = SelectedListItem.MensagemId;
         }
 
-        // Salva no banco de dados
         SaveMensagemToDatabaseAsync(MensagemSelecionada);
 
         MensagemSelecionada = null;
@@ -115,23 +97,17 @@ public partial class MensagensViewModel : ObservableObject
         MensagemSelecionada = null;
         SelectedListItem = null;
         IsNovaMensagem = false;
-        ShowDeleteConfirm = false;
-        ShowDeleteBlocked = false;
-        _pendingDelete = null;
-        PendingDeleteName = string.Empty;
-        DeleteBlockedMessage = string.Empty;
+        ResetCrudState();
     }
 
     private void ExecuteExcluir(Mensagem? mensagem)
     {
         if (mensagem == null) return;
 
-        // Garante que apenas o popup de exclusão ou bloqueio esteja aberto
         MensagemSelecionada = null;
         ShowDeleteConfirm = false;
         ShowDeleteBlocked = false;
 
-        // Verifica vínculos que impedem exclusão
         var vinculos = new List<string>();
         if (mensagem.Responsaveis?.Count > 0)
             vinculos.Add("responsáveis associados");
@@ -190,18 +166,15 @@ public partial class MensagensViewModel : ObservableObject
             
             if (mensagem.MensagemId == 0)
             {
-                // Nova mensagem
                 context.Mensagens.Add(mensagem);
             }
             else
             {
-                // Atualizar existente
                 context.Mensagens.Update(mensagem);
             }
             
             await context.SaveChangesAsync();
             
-            // Recarrega lista
             LoadMensagensFromDatabaseAsync();
         }
         catch (Exception ex)
@@ -222,7 +195,6 @@ public partial class MensagensViewModel : ObservableObject
                 context.Mensagens.Remove(mensagemToDelete);
                 await context.SaveChangesAsync();
                 
-                // Remove da lista local
                 Mensagens.Remove(mensagem);
             }
         }

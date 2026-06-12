@@ -1,147 +1,68 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using MCC_CUR_NET9.Dados;
-using MCC_CUR_NET9.Services;
 using MCC_CUR_NET9.Models;
-using Microsoft.EntityFrameworkCore;
 using System.Diagnostics;
-using System.IO;
 
 namespace MCC_CUR_NET9.ViewModels;
 
-public partial class FunctionalImpressoesViewModel : ObservableObject
+public partial class FunctionalImpressoesViewModel : BaseImpressaoViewModel
 {
-    private readonly IPdfReportService _pdfService;
-    
     [ObservableProperty]
     private bool quadranteNormal = true;
 
     [ObservableProperty]
-    private bool quadranteCapas = false;
+    private bool quadranteCapas;
 
     [ObservableProperty]
-    private bool quadrantePaisagem = false;
+    private bool quadrantePaisagem;
 
     [ObservableProperty]
-    private bool quadranteGrupos = false;
+    private bool quadranteGrupos;
 
     [ObservableProperty]
-    private bool cursilhistasNormal = false;
+    private bool cursilhistasNormal;
 
     [ObservableProperty]
-    private bool cursilhistasCracha = false;
+    private bool cursilhistasCracha;
 
     [ObservableProperty]
-    private bool cursilhistasListaSimples = false;
+    private bool cursilhistasListaSimples;
 
     [ObservableProperty]
-    private bool cursilhistasQuartos = false;
+    private bool cursilhistasQuartos;
 
     [ObservableProperty]
-    private bool cursilhistasQuartosPorPagina = false;
+    private bool cursilhistasQuartosPorPagina;
 
     [ObservableProperty]
-    private bool financeiroCidade = false;
+    private bool financeiroCidade;
 
     [ObservableProperty]
-    private bool ordenarPorCidadeENome = false;
+    private bool ordenarPorCidadeENome;
 
     public string CurrentDescription => GetCurrentDescription();
     public bool IsAnyCursilhistasSelected => CursilhistasNormal || CursilhistasCracha || CursilhistasListaSimples || CursilhistasQuartos || CursilhistasQuartosPorPagina || FinanceiroCidade;
     public bool IsOrdenacaoPorCidadeDisponivel => CursilhistasListaSimples;
 
-    public FunctionalImpressoesViewModel()
-    {
-        // Inicializar serviço de PDF
-        _pdfService = new PdfReportService();
-    }
-
-    partial void OnQuadranteNormalChanged(bool value)
-    {
-        if (value) ClearOtherSelections(nameof(QuadranteNormal));
-        UpdateProperties();
-        Debug.WriteLine($"? Selecionado: Quadrante Normal");
-    }
-
-    partial void OnQuadrantePaisagemChanged(bool value)
-    {
-        if (value) ClearOtherSelections(nameof(QuadrantePaisagem));
-        UpdateProperties();
-        Debug.WriteLine($"? Selecionado: Quadrante Paisagem");
-    }
-
-    partial void OnQuadranteGruposChanged(bool value)
-    {
-        if (value) ClearOtherSelections(nameof(QuadranteGrupos));
-        UpdateProperties();
-        Debug.WriteLine($"? Selecionado: Relatório por Grupos");
-    }
-
-    partial void OnQuadranteCapasChanged(bool value)
-    {
-        if (value) ClearOtherSelections(nameof(QuadranteCapas));
-        UpdateProperties();
-        Debug.WriteLine($"? Selecionado: Capas de Pastas");
-    }
-
-    partial void OnCursilhistasNormalChanged(bool value)
-    {
-        if (value) ClearOtherSelections(nameof(CursilhistasNormal));
-        UpdateProperties();
-        Debug.WriteLine($"? Selecionado: Lista de Cursilhistas Normal");
-    }
-
-    partial void OnCursilhistasCrachaChanged(bool value)
-    {
-        if (value) ClearOtherSelections(nameof(CursilhistasCracha));
-        UpdateProperties();
-        Debug.WriteLine($"? Selecionado: Lista de Cursilhistas com Crachás");
-    }
-
+    partial void OnQuadranteNormalChanged(bool value) { if (value) ClearOtherSelections(nameof(QuadranteNormal)); UpdateProperties(); }
+    partial void OnQuadrantePaisagemChanged(bool value) { if (value) ClearOtherSelections(nameof(QuadrantePaisagem)); UpdateProperties(); }
+    partial void OnQuadranteGruposChanged(bool value) { if (value) ClearOtherSelections(nameof(QuadranteGrupos)); UpdateProperties(); }
+    partial void OnQuadranteCapasChanged(bool value) { if (value) ClearOtherSelections(nameof(QuadranteCapas)); UpdateProperties(); }
+    partial void OnCursilhistasNormalChanged(bool value) { if (value) ClearOtherSelections(nameof(CursilhistasNormal)); UpdateProperties(); }
+    partial void OnCursilhistasCrachaChanged(bool value) { if (value) ClearOtherSelections(nameof(CursilhistasCracha)); UpdateProperties(); }
     partial void OnCursilhistasListaSimplesChanged(bool value)
     {
-        if (value)
-        {
-            ClearOtherSelections(nameof(CursilhistasListaSimples));
-        }
-        else
-        {
-            OrdenarPorCidadeENome = false;
-        }
-
+        if (value) ClearOtherSelections(nameof(CursilhistasListaSimples));
+        else OrdenarPorCidadeENome = false;
         UpdateProperties();
-        Debug.WriteLine("? Selecionado: Lista Simples de Cursilhistas");
     }
-
-    partial void OnCursilhistasQuartosChanged(bool value)
-    {
-        if (value) ClearOtherSelections(nameof(CursilhistasQuartos));
-        UpdateProperties();
-        Debug.WriteLine("? Selecionado: Relatório de Quartos");
-    }
-
-    partial void OnCursilhistasQuartosPorPaginaChanged(bool value)
-    {
-        if (value) ClearOtherSelections(nameof(CursilhistasQuartosPorPagina));
-        UpdateProperties();
-        Debug.WriteLine("? Selecionado: Relatório de Quartos (1 por página)");
-    }
-
-    partial void OnFinanceiroCidadeChanged(bool value)
-    {
-        if (value) ClearOtherSelections(nameof(FinanceiroCidade));
-        UpdateProperties();
-        Debug.WriteLine("? Selecionado: Relatório Financeiro por Cidade");
-    }
+    partial void OnCursilhistasQuartosChanged(bool value) { if (value) ClearOtherSelections(nameof(CursilhistasQuartos)); UpdateProperties(); }
+    partial void OnCursilhistasQuartosPorPaginaChanged(bool value) { if (value) ClearOtherSelections(nameof(CursilhistasQuartosPorPagina)); UpdateProperties(); }
+    partial void OnFinanceiroCidadeChanged(bool value) { if (value) ClearOtherSelections(nameof(FinanceiroCidade)); UpdateProperties(); }
 
     partial void OnOrdenarPorCidadeENomeChanged(bool value)
     {
-        if (value && !CursilhistasListaSimples)
-        {
-            OrdenarPorCidadeENome = false;
-            return;
-        }
-
+        if (value && !CursilhistasListaSimples) { OrdenarPorCidadeENome = false; return; }
         UpdateProperties();
     }
 
@@ -190,7 +111,7 @@ public partial class FunctionalImpressoesViewModel : ObservableObject
             return "Gera relatório em formato paisagem com um quarto por página, destacando o número do quarto no topo e listando os cursilhistas no formato Nome (Cidade).";
         if (FinanceiroCidade)
             return "Gera relatório financeiro agrupado por cidade com responsáveis e cursilhistas, exibindo totais de quantidade e valores por cidade com base nas taxas do cursilho.";
-        
+
         return "Selecione uma opção acima para ver a descrição detalhada do relatório que será gerado.";
     }
 
@@ -200,56 +121,33 @@ public partial class FunctionalImpressoesViewModel : ObservableObject
         try
         {
             var tipo = QuadrantePaisagem ? "Paisagem" : QuadranteGrupos ? "Grupos" : QuadranteCapas ? "Capas" : "Normal";
-            
-            Debug.WriteLine("=== ?? INICIANDO GERAÇÃO DE RELATÓRIO QUADRANTE ===");
-            Debug.WriteLine($"?? Tipo selecionado: {tipo}");
-            Debug.WriteLine($"? Timestamp: {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
-            
+
+            Debug.WriteLine($"=== INICIANDO GERAÇÃO DE RELATÓRIO QUADRANTE ({tipo}) ===");
             ShowNotification("Processando", $"Gerando relatório {tipo}...");
-            
+
             var candidatos = await LoadCandidatosDoBancoAsync();
             if (candidatos.Count == 0)
             {
                 ShowNotification("Aviso", "Nenhum candidato encontrado para o cursilho selecionado.");
                 return;
             }
-            Debug.WriteLine($"?? Carregados {candidatos.Count} candidatos para o relatório");
-            
-            // Gerar PDF com base no tipo selecionado
+
             byte[] pdfBytes = tipo switch
             {
-                "Paisagem" => _pdfService.GerarQuadrantePaisagem(candidatos),
-                "Grupos" => _pdfService.GerarRelatorioGrupos(candidatos),
-                "Capas" => _pdfService.GerarCapasPastas(candidatos),
-                _ => _pdfService.GerarListaCursilhistas(candidatos)
+                "Paisagem" => PdfService.GerarQuadrantePaisagem(candidatos),
+                "Grupos" => PdfService.GerarRelatorioGrupos(candidatos),
+                "Capas" => PdfService.GerarCapasPastas(candidatos),
+                _ => PdfService.GerarListaCursilhistas(candidatos)
             };
-            
-            Debug.WriteLine($"?? PDF gerado: {pdfBytes.Length / 1024:F1} KB");
-            
-            // Salvar arquivo temporário
+
             var fileName = $"Quadrante_{tipo}_{DateTime.Now:yyyyMMdd_HHmmss}.pdf";
-            var tempPath = Path.Combine(Path.GetTempPath(), fileName);
-            await File.WriteAllBytesAsync(tempPath, pdfBytes);
-            
-            Debug.WriteLine($"? SUCESSO: Relatório Quadrante {tipo} gerado!");
-            Debug.WriteLine($"?? Arquivo salvo em: {tempPath}");
-            
-            // Abrir arquivo no visualizador padrão
-            ProcessStartInfo psi = new()
-            {
-                FileName = tempPath,
-                UseShellExecute = true
-            };
-            Process.Start(psi);
-            
-            Debug.WriteLine("?? Arquivo PDF aberto no visualizador padrão");
+            await ExportService.ExportAndOpenAsync(pdfBytes, fileName);
+
             ShowNotification("Concluído", $"Relatório {tipo} gerado e aberto com sucesso!");
-            Debug.WriteLine("=== ? PROCESSO CONCLUÍDO ===");
         }
         catch (Exception ex)
         {
-            Debug.WriteLine($"? ERRO ao gerar relatório: {ex.Message}");
-            Debug.WriteLine($"?? Stack trace: {ex.StackTrace}");
+            Debug.WriteLine($"ERRO ao gerar relatório: {ex.Message}");
             ShowNotification("Erro", $"Falha ao gerar relatório: {ex.Message}");
         }
     }
@@ -265,106 +163,44 @@ public partial class FunctionalImpressoesViewModel : ObservableObject
                 : CursilhistasQuartosPorPagina ? "de Quartos por Página"
                 : FinanceiroCidade ? "Financeiro"
                 : "Normal";
-            
-            Debug.WriteLine("=== ?? INICIANDO GERAÇÃO DE LISTA DE CURSILHISTAS ===");
-            Debug.WriteLine($"?? Tipo selecionado: {tipo}");
-            Debug.WriteLine($"? Timestamp: {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
-            
+
             ShowNotification("Processando", $"Gerando lista de cursilhistas {tipo}...");
-            
+
             var candidatos = await LoadCandidatosDoBancoAsync();
             if (candidatos.Count == 0)
             {
                 ShowNotification("Aviso", "Nenhum candidato encontrado para o cursilho selecionado.");
                 return;
             }
-            Debug.WriteLine($"?? Carregados {candidatos.Count} candidatos para a lista");
-            
-            // Gerar PDF
+
             byte[] pdfBytes = FinanceiroCidade
-                ? _pdfService.GerarRelatorioFinanceiro(candidatos)
+                ? PdfService.GerarRelatorioFinanceiro(candidatos)
                 : CursilhistasQuartosPorPagina
-                    ? _pdfService.GerarRelatorioQuartosPorPagina(candidatos)
+                    ? PdfService.GerarRelatorioQuartosPorPagina(candidatos)
                 : CursilhistasQuartos
-                    ? _pdfService.GerarRelatorioQuartos(candidatos)
+                    ? PdfService.GerarRelatorioQuartos(candidatos)
                 : CursilhistasListaSimples
-                    ? _pdfService.GerarListaCursilhistasSimples(candidatos, OrdenarPorCidadeENome)
-                    : _pdfService.GerarListaCursilhistas(candidatos, CursilhistasCracha);
-            
-            Debug.WriteLine($"?? PDF gerado: {pdfBytes.Length / 1024:F1} KB");
-            
-            // Salvar arquivo temporário
+                    ? PdfService.GerarListaCursilhistasSimples(candidatos, OrdenarPorCidadeENome)
+                    : PdfService.GerarListaCursilhistas(candidatos, CursilhistasCracha);
+
             var fileName = FinanceiroCidade
                 ? $"Financeiro_Cidade_{DateTime.Now:yyyyMMdd_HHmmss}.pdf"
                 : CursilhistasQuartosPorPagina
                     ? $"Cursilhistas_Quartos_Por_Pagina_{DateTime.Now:yyyyMMdd_HHmmss}.pdf"
                 : CursilhistasQuartos
                     ? $"Cursilhistas_Quartos_{DateTime.Now:yyyyMMdd_HHmmss}.pdf"
-                    : CursilhistasListaSimples
-                        ? $"Cursilhistas_Lista_Simples_{(OrdenarPorCidadeENome ? "Cidade_Nome" : "Nome")}_{DateTime.Now:yyyyMMdd_HHmmss}.pdf"
+                : CursilhistasListaSimples
+                    ? $"Cursilhistas_Lista_Simples_{(OrdenarPorCidadeENome ? "Cidade_Nome" : "Nome")}_{DateTime.Now:yyyyMMdd_HHmmss}.pdf"
                     : $"Cursilhistas_{(CursilhistasCracha ? "Cracha" : "Normal")}_{DateTime.Now:yyyyMMdd_HHmmss}.pdf";
-            var tempPath = Path.Combine(Path.GetTempPath(), fileName);
-            await File.WriteAllBytesAsync(tempPath, pdfBytes);
-            
-            Debug.WriteLine($"? SUCESSO: Lista de Cursilhistas {tipo} gerada!");
-            Debug.WriteLine($"?? Arquivo salvo em: {tempPath}");
-            
-            // Abrir arquivo no visualizador padrão
-            ProcessStartInfo psi = new()
-            {
-                FileName = tempPath,
-                UseShellExecute = true
-            };
-            Process.Start(psi);
-            
-            Debug.WriteLine("?? Arquivo PDF aberto no visualizador padrão");
+
+            await ExportService.ExportAndOpenAsync(pdfBytes, fileName);
+
             ShowNotification("Concluído", $"Lista de Cursilhistas {tipo} gerada e aberta com sucesso!");
-            Debug.WriteLine("=== ? PROCESSO CONCLUÍDO ===");
         }
         catch (Exception ex)
         {
-            Debug.WriteLine($"? ERRO ao gerar lista: {ex.Message}");
-            Debug.WriteLine($"?? Stack trace: {ex.StackTrace}");
+            Debug.WriteLine($"ERRO ao gerar lista: {ex.Message}");
             ShowNotification("Erro", $"Falha ao gerar lista: {ex.Message}");
         }
-    }
-
-    private void ShowNotification(string title, string message)
-    {
-        Debug.WriteLine($"?? [{title}] {message}");
-        // TODO: Implementar notificação visual quando necessário
-        // Por enquanto, o feedback é via Debug Console
-    }
-    
-    private async Task<List<Candidato>> LoadCandidatosDoBancoAsync()
-    {
-        using var context = new CursilhoDbContext();
-
-        var cursilhoPadraoId = MainWindowViewModel.Config.CursilhoPadrao?.CursilhoId;
-
-        IQueryable<Candidato> query = context.Candidatos
-            .AsNoTrackingWithIdentityResolution()
-            .Include(c => c.Cursilho)
-                .ThenInclude(cursilho => cursilho.Cidade)
-            .Include(c => c.Cursilho)
-                .ThenInclude(cursilho => cursilho.Responsaveis)
-                    .ThenInclude(responsavel => responsavel.Cidade)
-            .Include(c => c.Grupo)
-                .ThenInclude(grupo => grupo.Responsaveis)
-            .Include(c => c.CandidatoCidade);
-
-        if (cursilhoPadraoId.HasValue)
-        {
-            query = query.Where(c => c.CursilhoId == cursilhoPadraoId.Value);
-        }
-
-        var candidatos = await query
-            .OrderBy(c => c.Grupo.Nome)
-            .ThenBy(c => c.Nome)
-            .ToListAsync();
-
-        Debug.WriteLine($"?? Carregados {candidatos.Count} candidatos do banco para geração de relatório");
-
-        return candidatos;
     }
 }

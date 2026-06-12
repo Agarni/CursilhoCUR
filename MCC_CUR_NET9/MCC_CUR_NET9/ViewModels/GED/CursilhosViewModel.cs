@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace MCC_CUR_NET9.ViewModels.GED
 {
-    public partial class CursilhosViewModel : ObservableObject
+    public partial class CursilhosViewModel : BaseGedCrudViewModel<Cursilho>
     {
         private readonly ICidadeService _cidadeService;
 
@@ -18,20 +18,8 @@ namespace MCC_CUR_NET9.ViewModels.GED
         [ObservableProperty]
         private Cursilho? cursilhoSelecionado;
 
-        [ObservableProperty]
-        private Cursilho? selectedListItem;
-
-        [ObservableProperty]
-        private bool showDeleteConfirm;
-
-        [ObservableProperty]
-        private bool showDeleteBlocked;
-
-        [ObservableProperty]
-        private string deleteBlockedMessage = string.Empty;
-
-        [ObservableProperty]
-        private string pendingDeleteName = string.Empty;
+    [ObservableProperty]
+    private Cursilho? selectedListItem;
 
         [ObservableProperty]
         private string deleteConfirmMessage = "Deseja realmente excluir o cursilho:";
@@ -47,7 +35,6 @@ namespace MCC_CUR_NET9.ViewModels.GED
         [ObservableProperty]
         private ObservableCollection<Cidade> cidadesDisponiveis = new();
 
-        private Cursilho? _pendingDelete;
 
         partial void OnIsCascadeDeleteConfirmationRequestedChanged(bool value)
         {
@@ -280,16 +267,12 @@ namespace MCC_CUR_NET9.ViewModels.GED
 
         private void ExecuteCancelar()
         {
-            CursilhoSelecionado = null;
-            SelectedListItem = null;
-            IsNovoCursilho = false;
-            ShowDeleteConfirm = false;
-            ShowDeleteBlocked = false;
-            _pendingDelete = null;
-            PendingDeleteName = string.Empty;
-            DeleteConfirmMessage = "Deseja realmente excluir o cursilho:";
-            IsCascadeDeleteConfirmationRequested = false;
-            DeleteBlockedMessage = string.Empty;
+        CursilhoSelecionado = null;
+        SelectedListItem = null;
+        IsNovoCursilho = false;
+        DeleteConfirmMessage = "Deseja realmente excluir o cursilho:";
+        IsCascadeDeleteConfirmationRequested = false;
+        ResetCrudState();
         }
 
         private void ExecuteExcluir(Cursilho? cursilho)
