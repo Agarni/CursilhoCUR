@@ -168,33 +168,6 @@ public static class GeneralConverters
     public static readonly TituloConverter Titulo = new();
     public static readonly CidadeComCursilhistasConverter CidadeComCursilhistas = new();
     public static readonly ItemSelectedConverter ItemSelected = new();
-    public static readonly EnumToDescriptionConverter EnumToDescription = new();
-}
-
-// Converter para enums com descrição
-public class EnumToDescriptionConverter : IValueConverter
-{
-    public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
-    {
-        if (value == null)
-            return null;
-
-        if (value.GetType().IsEnum)
-        {
-            var fieldInfo = value.GetType().GetField(value.ToString() ?? "");
-            if (fieldInfo != null)
-            {
-                var descriptionAttribute = fieldInfo.GetCustomAttribute<DescriptionAttribute>();
-                return descriptionAttribute?.Description ?? value.ToString();
-            }
-        }
-        return value.ToString();
-    }
-
-    public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
-    {
-        throw new NotImplementedException();
-    }
 }
 
 // Helper para obter valores de enum com suas descrições

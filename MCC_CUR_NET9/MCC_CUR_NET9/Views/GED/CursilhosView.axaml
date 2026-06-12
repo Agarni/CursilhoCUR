@@ -283,12 +283,16 @@
                       HorizontalAlignment="Right" 
                       Spacing="10" 
                       Margin="20,0,20,20">
-            <Button Content="Cancelar" 
-                    Command="{Binding CancelarCommand}"
-                    Classes="tertiary"/>
-            <Button Content="Salvar" 
-                    Command="{Binding SalvarCommand}"
-                    Classes="primary"/>
+            <Button
+                                Classes="liquidglass"
+                                Command="{Binding CancelarCommand}">
+                                Cancelar
+                            </Button>
+                            <Button
+                                Classes="AcrylicBlue"
+                                Command="{Binding SalvarCommand}">
+                                Salvar
+                            </Button>
           </StackPanel>
         </controls:CustomCard.Footer>
       </controls:CustomCard>
