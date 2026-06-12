@@ -162,11 +162,11 @@ namespace MCC_CUR_NET9.ViewModels.GED
             _cidadeService.CidadeChanged += OnCidadeChanged;
             // Carrega dados do banco de dados
             CarregarGruposDisponiveis();
-            LoadResponsaveisFromDatabase();
+            _ = LoadResponsaveisFromDatabaseAsync();
             // Inicializa comandos explicitamente
             NovoCommand = new RelayCommand(ExecuteNovo);
             EditarCommand = new RelayCommand<Responsavel?>(ExecuteEditar);
-            SalvarCommand = new RelayCommand(ExecuteSalvar);
+            SalvarCommand = new AsyncRelayCommand(ExecuteSalvarAsync);
             CancelarCommand = new RelayCommand(ExecuteCancelar);
             ExcluirCommand = new AsyncRelayCommand<Responsavel?>(ExecuteExcluirAsync);
             // Registra para mensagens de mudança de cursilho
@@ -288,37 +288,23 @@ namespace MCC_CUR_NET9.ViewModels.GED
                 : _nenhumGrupo;
         }
 
-        private void ExecuteSalvar()
+        private async Task ExecuteSalvarAsync()
         {
             if (ResponsavelSelecionado == null)
                 return;
 
-            // Verifica se é edição (SelectedListItem não é null) ou novo registro
-            if (SelectedListItem != null)
-            {
-                // Editando existente -> substituir na coleção para notificar UI
-                var idx = Responsaveis.IndexOf(SelectedListItem);
-                if (idx >= 0)
-                {
-                    ResponsavelSelecionado.Id = SelectedListItem.Id; // manter Id original
-                    Responsaveis[idx] = ResponsavelSelecionado;
-                }
-            }
-            else
-            {
-                // Novo responsável -> adicionar à coleção temporariamente
-                Responsaveis.Add(ResponsavelSelecionado);
-            }
+            // Salva no banco de dados primeiro
+            await SaveResponsavelToDatabaseAsync(ResponsavelSelecionado);
 
-            // Salva no banco de dados
-            _ = Task.Run(async () => await SaveResponsavelToDatabaseAsync(ResponsavelSelecionado));
-
-            // Atualiza lista filtrada para refletir edição
-            OnPropertyChanged(nameof(ResponsaveisFiltrados));
+            // Recarrega dados do banco para obter navigation properties (Cidade, etc.) e Ids corretos
+            await LoadResponsaveisFromDatabaseAsync();
 
             // Limpa seleção
             ResponsavelSelecionado = null;
             SelectedListItem = null;
+            IsNovoResponsavel = false;
+            GrupoSelecionadoResponsavel = null;
+            ResetCrudState();
         }
 
         private void ExecuteCancelar()
@@ -349,7 +335,7 @@ namespace MCC_CUR_NET9.ViewModels.GED
             }
         }
 
-        private async void LoadResponsaveisFromDatabase()
+        private async Task LoadResponsaveisFromDatabaseAsync()
         {
             try
             {
