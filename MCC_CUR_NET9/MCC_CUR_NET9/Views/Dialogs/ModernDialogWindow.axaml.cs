@@ -1,8 +1,11 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using Avalonia.Media;
+using Material.Icons;
+using Material.Icons.Avalonia;
 
 namespace MCC_CUR_NET9.Views.Dialogs;
 
@@ -54,24 +57,69 @@ public partial class ModernDialogWindow : Window
     }
 
     private readonly TaskCompletionSource<bool> _tcs = new();
+    private bool _mouseDownForWindowMoving;
+    private PointerPoint _originalPoint;
 
     public Task<bool> Result => _tcs.Task;
 
     public ModernDialogWindow()
     {
-        InitializeComponent();
+        AvaloniaXamlLoader.Load(this);
         DataContext = this;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         ShowInTaskbar = false;
         CanResize = false;
         SizeToContent = SizeToContent.WidthAndHeight;
-        MinWidth = 360;
-        MaxWidth = 520;
+        MinWidth = 380;
+        MaxWidth = 540;
+        UpdateIconDisplay();
     }
 
-    private void InitializeComponent()
+    protected override void OnOpened(EventArgs e)
     {
-        AvaloniaXamlLoader.Load(this);
+        base.OnOpened(e);
+        this.FindControl<Button>("ConfirmButton")?.Focus();
+    }
+
+    private void UpdateIconDisplay()
+    {
+        var iconBorder = this.FindControl<Border>("IconBorder");
+        var iconControl = this.FindControl<MaterialIcon>("DialogIconControl");
+        if (iconBorder == null || iconControl == null) return;
+
+        var (kind, bgColor, fgColor) = DialogIcon switch
+        {
+            ModernDialogIcon.Warning => (MaterialIconKind.Warning, Color.Parse("#40FF9800"), Color.Parse("#F57C00")),
+            ModernDialogIcon.Error => (MaterialIconKind.AlertCircle, Color.Parse("#40F44336"), Color.Parse("#D32F2F")),
+            ModernDialogIcon.Question => (MaterialIconKind.HelpCircle, Color.Parse("#401565C0"), Color.Parse("#1565C0")),
+            ModernDialogIcon.Success => (MaterialIconKind.CheckCircle, Color.Parse("#404CAF50"), Color.Parse("#388E3C")),
+            _ => (MaterialIconKind.Information, Color.Parse("#401565C0"), Color.Parse("#1565C0"))
+        };
+
+        iconControl.Kind = kind;
+        iconControl.Foreground = new SolidColorBrush(fgColor);
+        iconBorder.Background = new SolidColorBrush(bgColor);
+    }
+
+    private void HeaderBorder_OnPointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (WindowState == WindowState.Maximized || WindowState == WindowState.FullScreen) return;
+        _mouseDownForWindowMoving = true;
+        _originalPoint = e.GetCurrentPoint(this);
+    }
+
+    private void HeaderBorder_OnPointerMoved(object? sender, PointerEventArgs e)
+    {
+        if (!_mouseDownForWindowMoving) return;
+        var currentPoint = e.GetCurrentPoint(this);
+        Position = new PixelPoint(
+            Position.X + (int)(currentPoint.Position.X - _originalPoint.Position.X),
+            Position.Y + (int)(currentPoint.Position.Y - _originalPoint.Position.Y));
+    }
+
+    private void HeaderBorder_OnPointerReleased(object? sender, PointerReleasedEventArgs e)
+    {
+        _mouseDownForWindowMoving = false;
     }
 
     private void OnConfirmClick(object? sender, RoutedEventArgs e)
@@ -84,6 +132,13 @@ public partial class ModernDialogWindow : Window
     {
         _tcs.TrySetResult(false);
         Close();
+    }
+
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+        if (change.Property == DialogIconProperty)
+            UpdateIconDisplay();
     }
 
     protected override void OnClosed(EventArgs e)

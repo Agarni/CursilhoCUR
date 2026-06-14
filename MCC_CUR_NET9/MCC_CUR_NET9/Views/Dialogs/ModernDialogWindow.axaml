@@ -1,76 +1,124 @@
-<Window
-    x:Class="MCC_CUR_NET9.Views.Dialogs.ModernDialogWindow"
-    xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:dialogs="clr-namespace:MCC_CUR_NET9.Views.Dialogs"
-    x:DataType="dialogs:ModernDialogWindow"
-    x:CompileBindings="True"
-    mc:Ignorable="d"
-    Title=""
-    Background="Transparent"
-    TransparencyLevelHint="AcrylicBlur">
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:dialogs="clr-namespace:MCC_CUR_NET9.Views.Dialogs"
+        xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+        x:Class="MCC_CUR_NET9.Views.Dialogs.ModernDialogWindow"
+        x:DataType="dialogs:ModernDialogWindow"
+        x:CompileBindings="True"
+        mc:Ignorable="d"
+        Title=""
+        Background="White"
+        ExtendClientAreaToDecorationsHint="True"
+        WindowDecorations="None"
+        FontFamily="Arial">
+    <Border BorderBrush="#1565C0"
+            BorderThickness="1">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
 
-    <Border
-        Padding="28"
-        Background="#FEFEFE"
-        CornerRadius="14"
-        BoxShadow="0 12 48 0.25 #00000040"
-        BorderBrush="#E8ECF0"
-        BorderThickness="1">
-        <StackPanel Spacing="18">
-            <!--  Ícone + Título  -->
-            <StackPanel Orientation="Horizontal" Spacing="14">
-                <Border
-                    x:Name="IconBorder"
-                    Width="44"
-                    Height="44"
-                    Background="#FFF3E0"
-                    CornerRadius="12">
-                    <TextBlock
-                        x:Name="IconText"
-                        HorizontalAlignment="Center"
-                        VerticalAlignment="Center"
-                        FontSize="22"
-                        Text="?" />
+        <!-- Header igual ao MainWindow -->
+        <Border x:Name="HeaderBorder"
+                Grid.Row="0"
+                Background="#1565C0"
+                Padding="20,14"
+                PointerPressed="HeaderBorder_OnPointerPressed"
+                PointerMoved="HeaderBorder_OnPointerMoved"
+                PointerReleased="HeaderBorder_OnPointerReleased">
+            <DockPanel>
+                <Border DockPanel.Dock="Left"
+                        Background="White"
+                        CornerRadius="20"
+                        Width="40" Height="40"
+                        Margin="0,0,14,0">
+                    <materialIcons:MaterialIcon Kind="Church"
+                                                Width="24" Height="24"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                Foreground="#1565C0"/>
                 </Border>
-                <TextBlock
-                    VerticalAlignment="Center"
-                    FontSize="17"
-                    FontWeight="Bold"
-                    Foreground="#1A1A2E"
-                    Text="{Binding Title}" />
-            </StackPanel>
+                <Button DockPanel.Dock="Right"
+                        x:Name="CloseButton"
+                        Click="OnCancelClick"
+                        Background="Transparent"
+                        Foreground="White"
+                        BorderThickness="0"
+                        CornerRadius="6"
+                        Width="32" Height="32"
+                        Padding="0"
+                        FontSize="16"
+                        Cursor="Hand"
+                        HorizontalContentAlignment="Center"
+                        VerticalContentAlignment="Center"
+                        Content="✕" />
+                <TextBlock Text="{Binding Title}"
+                           VerticalAlignment="Center"
+                           FontSize="17"
+                           FontWeight="Bold"
+                           Foreground="White" />
+            </DockPanel>
+        </Border>
 
-            <!--  Mensagem  -->
-            <TextBlock
-                Margin="58,4,0,0"
-                FontSize="14"
-                Foreground="#546E7A"
-                Text="{Binding Message}"
-                TextWrapping="Wrap"
-                MaxWidth="420"
-                LineHeight="20" />
+        <!-- Conteúdo -->
+        <Border Grid.Row="1"
+                Background="White"
+                Padding="28,22">
+            <StackPanel Spacing="20">
+                <StackPanel Orientation="Horizontal" Spacing="16">
+                    <Border x:Name="IconBorder"
+                            Width="48" Height="48"
+                            CornerRadius="12"
+                            Background="#E3F2FD">
+                        <materialIcons:MaterialIcon x:Name="DialogIconControl"
+                                                    Kind="Information"
+                                                    Width="28" Height="28"
+                                                    Foreground="#1565C0"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center" />
+                    </Border>
+                    <TextBlock Text="{Binding Message}"
+                               FontSize="15"
+                               Foreground="#424242"
+                               TextWrapping="Wrap"
+                               MaxWidth="380"
+                               VerticalAlignment="Center"
+                               LineHeight="22" />
+                </StackPanel>
 
-            <!--  Botões  -->
-            <StackPanel
-                Margin="0,12,0,0"
-                HorizontalAlignment="Right"
-                Orientation="Horizontal"
-                Spacing="12">
-                <Button
-                    x:Name="CancelButton"
-                    Classes="liquidglass"
-                    Click="OnCancelClick"
-                    Content="{Binding CancelText}"
-                    IsVisible="{Binding ShowCancel}" />
-                <Button
-                    x:Name="ConfirmButton"
-                    Classes="AcrylicBlue"
-                    Click="OnConfirmClick"
-                    Content="{Binding ConfirmText}" />
+                <StackPanel HorizontalAlignment="Right"
+                            Orientation="Horizontal"
+                            Spacing="12">
+                    <Button x:Name="CancelButton"
+                            Click="OnCancelClick"
+                            Content="{Binding CancelText}"
+                            IsVisible="{Binding ShowCancel}"
+                            Background="Transparent"
+                            Foreground="#1565C0"
+                            BorderBrush="#1565C0"
+                            BorderThickness="1.5"
+                            CornerRadius="8"
+                            Padding="20,10"
+                            FontSize="14"
+                            FontWeight="SemiBold"
+                            Cursor="Hand" />
+                    <Button x:Name="ConfirmButton"
+                            Click="OnConfirmClick"
+                            Content="{Binding ConfirmText}"
+                            Background="#1565C0"
+                            Foreground="White"
+                            BorderThickness="0"
+                            CornerRadius="8"
+                            Padding="20,10"
+                            FontSize="14"
+                            FontWeight="SemiBold"
+                            Cursor="Hand" />
+                </StackPanel>
             </StackPanel>
-        </StackPanel>
+        </Border>
+    </Grid>
     </Border>
 </Window>

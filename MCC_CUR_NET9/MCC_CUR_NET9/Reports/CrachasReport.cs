@@ -1,4 +1,4 @@
-using QuestPDF.Fluent;
+ï»¿using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
 using MCC_CUR_NET9.Models;
@@ -34,21 +34,21 @@ public class CrachasReport : BaseQuestPDFReport
                     if (_candidatos.Any())
                     {
                         var cursilho = _candidatos.First().Cursilho;
-                        var titulo = _imprimeCandidatos ? "CRACHÁS DOS CANDIDATOS" : "CRACHÁS DOS RESPONSÁVEIS";
+                        var titulo = _imprimeCandidatos ? "CRACHÃS DOS CANDIDATOS" : "CRACHÃS DOS RESPONSÃVEIS";
                         ComposeHeader(column, cursilho, titulo);
                     }
                     
-                    // Espaçamento
+                    // Espaï¿½amento
                     column.Item().PaddingVertical(15);
                     
-                    // Instruções de impressão
+                    // Instruï¿½ï¿½es de impressï¿½o
                     column.Item().Background(Colors.Yellow.Lighten4).Border(1).BorderColor(Colors.Orange.Medium)
-                        .Padding(10).Text("INSTRUÇÕES: Imprima em papel cartão ou papel fotográfico. Recorte nas linhas e plastifique se necessário.")
+                        .Padding(10).Text("INSTRUÃ‡Ã•ES: Imprima em papel cartÃ£o ou papel fotogrÃ¡fico. Recorte nas linhas e plastifique se necessÃ¡rio.")
                         .FontSize(10).Italic();
                     
                     column.Item().PaddingVertical(10);
                     
-                    // Grid de crachás (3 colunas x várias linhas)
+                    // Grid de crachï¿½s (3 colunas x vï¿½rias linhas)
                     column.Item().Table(table =>
                     {
                         table.ColumnsDefinition(columns =>
@@ -63,7 +63,7 @@ public class CrachasReport : BaseQuestPDFReport
                         {
                             table.Cell().Border(2).BorderColor(Colors.Grey.Medium).Padding(12).Height(120).Column(crachaColumn =>
                             {
-                                // Logo/Símbolo no topo
+                                // Logo/Sï¿½mbolo no topo
                                 crachaColumn.Item().AlignCenter().Text("?")
                                     .FontSize(20).FontColor(Colors.Blue.Darken2);
                                 
@@ -83,7 +83,7 @@ public class CrachasReport : BaseQuestPDFReport
                                     .FontSize(12).Bold()
                                     .FontColor(GetColorFromHex(_corCidade));
                                 
-                                // Grupo (se não for #Sem Grupo#)
+                                // Grupo (se nï¿½o for #Sem Grupo#)
                                 if (candidato.Grupo != null && !candidato.Grupo.Nome.Contains("#"))
                                 {
                                     crachaColumn.Item().PaddingTop(8).AlignCenter()
@@ -91,7 +91,7 @@ public class CrachasReport : BaseQuestPDFReport
                                         .FontSize(10).FontColor(Colors.Grey.Darken1);
                                 }
                                 
-                                // Rodapé do crachá
+                                // Rodapï¿½ do crachï¿½
                                 crachaColumn.Item().AlignBottom().AlignCenter()
                                     .Text("MCC")
                                     .FontSize(8).FontColor(Colors.Blue.Darken1).Bold();
@@ -99,17 +99,17 @@ public class CrachasReport : BaseQuestPDFReport
                             
                             contador++;
                             
-                            // Nova linha a cada 3 crachás
+                            // Nova linha a cada 3 crachï¿½s
                             if (contador % 3 == 0 && contador < _candidatos.Count)
                             {
-                                // As próximas células serão automaticamente na próxima linha
+                                // As prï¿½ximas cï¿½lulas serï¿½o automaticamente na prï¿½xima linha
                             }
                         }
                         
-                        // Completar linha se necessário
+                        // Completar linha se necessï¿½rio
                         while (contador % 3 != 0)
                         {
-                            table.Cell().Border(1).BorderColor(Colors.Grey.Lighten2); // Célula vazia
+                            table.Cell().Border(1).BorderColor(Colors.Grey.Lighten2); // Cï¿½lula vazia
                             contador++;
                         }
                     });

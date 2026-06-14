@@ -30,6 +30,7 @@ public partial class MainWindowViewModel : ObservableObject
     partial void OnCursilhoPadraoChanged(Cursilho? value)
     {
         Config.CursilhoPadrao = value;
+        DatabaseSettings.Instance.CursilhoPadraoId = value?.CursilhoId;
         WeakReferenceMessenger.Default.Send(new CursilhoPadraoChangedMessage(value));
     }
     public class GedNavigationItem
@@ -183,7 +184,7 @@ public partial class MainWindowViewModel : ObservableObject
         try
         {
             // Guarda o ID do cursilho padrão selecionado antes de recarregar
-            var cursilhoPadraoId = CursilhoPadrao?.CursilhoId;
+            var cursilhoPadraoId = CursilhoPadrao?.CursilhoId ?? DatabaseSettings.Instance.CursilhoPadraoId;
             
             using var context = new CursilhoDbContext();
             var cursilhos = await context.Cursilhos

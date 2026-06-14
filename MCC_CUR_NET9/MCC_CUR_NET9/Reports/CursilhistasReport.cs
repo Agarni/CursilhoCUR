@@ -48,14 +48,14 @@ public class CursilhistasReport : BaseQuestPDFReport
                     // Agrupar por grupos
                     var candidatosPorGrupo = _candidatos
                         .GroupBy(c => c.Grupo?.Nome ?? "Sem Grupo")
-                        .OrderBy(g => g.Key.Contains("#") ? "zzz" : g.Key);
+                        .OrderBy(g => g.Key.Contains('#') ? "zzz" : g.Key);
                     
                     foreach (var grupo in candidatosPorGrupo)
                     {
                         column.Item().EnsureSpace(110).Column(grupoSection =>
                         {
                             // Nome do grupo
-                            if (!grupo.Key.Contains("#"))
+                            if (!grupo.Key.Contains('#'))
                             {
                                 grupoSection.Item().PaddingTop(10).Text(grupo.Key)
                                     .FontSize(14).Bold().FontColor(Colors.Blue.Darken2);
@@ -72,10 +72,7 @@ public class CursilhistasReport : BaseQuestPDFReport
                                     columns.RelativeColumn(3);  // Nome
                                     columns.RelativeColumn(2);  // Cidade
                                     columns.RelativeColumn(2);  // Telefone/Crachá
-                                    // if (!_imprimirCracha)
-                                    // {
-                                    //     columns.RelativeColumn(2);  // Email
-                                    // }
+                                    columns.RelativeColumn();
                                 });
 
                                 table.Header(header =>
@@ -86,11 +83,8 @@ public class CursilhistasReport : BaseQuestPDFReport
                                         .Padding(5).Text("CIDADE").FontSize(10).Bold();
                                     header.Cell().Border(1).Background(Colors.Grey.Lighten3)
                                         .Padding(5).Text(_imprimirCracha ? "CRACHÁ" : "TELEFONE").FontSize(10).Bold();
-                                    // if (!_imprimirCracha)
-                                    // {
-                                    //     header.Cell().Border(1).Background(Colors.Grey.Lighten3)
-                                    //         .Padding(5).Text("EMAIL").FontSize(10).Bold();
-                                    // }
+                                    header.Cell().Border(1).Background(Colors.Grey.Lighten3)
+                                        .Padding(5).Text("ANIVERS.").FontSize(10).Bold().AlignCenter();
                                 });
 
                                 foreach (var candidato in grupo.OrderBy(c => c.Nome))
@@ -105,11 +99,10 @@ public class CursilhistasReport : BaseQuestPDFReport
                                         .Text(candidato.CandidatoCidade?.NomeCidade ?? "").FontSize(9);
                                     table.Cell().Border(1).Padding(3)
                                         .Text(_imprimirCracha ? (candidato.NomeCracha ?? "") : (candidato.Telefones ?? "")).FontSize(9);
-                                    // if (!_imprimirCracha)
-                                    // {
-                                    //     table.Cell().Border(1).Padding(3)
-                                    //         .Text(candidato.Email ?? "").FontSize(8);
-                                    // }
+                                    table.Cell().Border(1).AlignCenter().Padding(3)
+                                        .Text(candidato.DataNascimento > DateTime.MinValue 
+                                            ? candidato.DataNascimento.ToString("dd/MM")
+                                            : string.Empty).FontSize(9);
                                 }
 
                             });

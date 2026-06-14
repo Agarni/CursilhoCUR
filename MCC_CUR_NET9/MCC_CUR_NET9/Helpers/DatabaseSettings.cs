@@ -27,6 +27,19 @@ public class DatabaseSettings
 
     // ─── Estado ──────────────────────────────────────────────────────────────
     private string _customDatabasePath = string.Empty;
+    private int? _cursilhoPadraoId;
+    public int? CursilhoPadraoId
+    {
+        get => _cursilhoPadraoId;
+        set
+        {
+            if (_cursilhoPadraoId != value)
+            {
+                _cursilhoPadraoId = value;
+                SaveSettings();
+            }
+        }
+    }
 
     /// <summary>Caminho efetivo usado para conectar ao banco.</summary>
     public string CurrentDatabasePath =>
@@ -70,6 +83,7 @@ public class DatabaseSettings
             var json = File.ReadAllText(SettingsFilePath);
             var settingsData = JsonSerializer.Deserialize<SettingsData>(json);
             _customDatabasePath = settingsData?.CustomDatabasePath ?? string.Empty;
+            _cursilhoPadraoId = settingsData?.CursilhoPadraoId;
         }
         catch
         {
@@ -83,7 +97,7 @@ public class DatabaseSettings
         try
         {
             EnsureAppDataDir();
-            var settingsData = new SettingsData { CustomDatabasePath = _customDatabasePath };
+            var settingsData = new SettingsData { CustomDatabasePath = _customDatabasePath, CursilhoPadraoId = CursilhoPadraoId };
             var json = JsonSerializer.Serialize(settingsData, new JsonSerializerOptions { WriteIndented = true });
             File.WriteAllText(SettingsFilePath, json);
         }
@@ -103,6 +117,7 @@ public class DatabaseSettings
     private class SettingsData
     {
         public string? CustomDatabasePath { get; set; }
+        public int? CursilhoPadraoId { get; set; }
     }
 }
 
