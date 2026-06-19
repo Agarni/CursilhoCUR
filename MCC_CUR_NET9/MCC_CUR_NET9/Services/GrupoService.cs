@@ -54,10 +54,30 @@ public class GrupoService : IGrupoService
     {
         using var context = await _contextFactory.CreateDbContextAsync();
 
+        var cursilhoId = grupo.CursilhoId;
+
+        if (grupo.Cursilho != null && grupo.CursilhoId == 0)
+            cursilhoId = grupo.Cursilho.CursilhoId;
+
         if (grupo.GrupoId == 0)
-            context.Grupos.Add(grupo);
+        {
+            var novoGrupo = new Grupo
+            {
+                Nome = grupo.Nome,
+                CursilhoId = cursilhoId
+            };
+
+            context.Grupos.Add(novoGrupo);
+        }
         else
-            context.Grupos.Update(grupo);
+        {
+            var grupoExistente = await context.Grupos.FindAsync(grupo.GrupoId);
+            if (grupoExistente == null)
+                throw new InvalidOperationException($"Grupo com ID {grupo.GrupoId} não encontrado.");
+
+            grupoExistente.Nome = grupo.Nome;
+            grupoExistente.CursilhoId = cursilhoId;
+        }
 
         await context.SaveChangesAsync();
     }

@@ -32,6 +32,7 @@ public partial class GruposViewModel : BaseGedCrudViewModel<Grupo>
     partial void OnCursilhoPadraoChanged(Cursilho? value)
     {
         OnPropertyChanged(nameof(GruposFiltrados));
+        AplicarCursilhoPadraoAoGrupoSelecionado();
     }
 
     public IEnumerable<Grupo> GruposFiltrados =>
@@ -80,13 +81,7 @@ public partial class GruposViewModel : BaseGedCrudViewModel<Grupo>
         SelectedListItem = null;
         IsNovoGrupo = true;
         GrupoSelecionado = new Grupo();
-        
-        // Define o cursilho padrão automaticamente se estiver definido
-        if (CursilhoPadrao != null)
-        {
-            GrupoSelecionado.CursilhoId = CursilhoPadrao.CursilhoId;
-            GrupoSelecionado.Cursilho = CursilhoPadrao;
-        }
+        AplicarCursilhoPadraoAoGrupoSelecionado();
         System.Diagnostics.Debug.WriteLine($"GruposViewModel: Novo grupo criado, IsNovoGrupo={IsNovoGrupo}");
     }
 
@@ -114,9 +109,18 @@ public partial class GruposViewModel : BaseGedCrudViewModel<Grupo>
         try
         {
             System.Diagnostics.Debug.WriteLine($"GruposViewModel: Salvando grupo '{GrupoSelecionado.Nome}'");
+
+            var grupoParaSalvar = new Grupo
+            {
+                GrupoId = GrupoSelecionado.GrupoId,
+                Nome = GrupoSelecionado.Nome,
+                CursilhoId = GrupoSelecionado.CursilhoId != 0
+                    ? GrupoSelecionado.CursilhoId
+                    : GrupoSelecionado.Cursilho?.CursilhoId ?? 0
+            };
             
             // Salva no banco de dados primeiro
-            await SaveGrupoToDatabaseAsync(GrupoSelecionado);
+            await SaveGrupoToDatabaseAsync(grupoParaSalvar);
             
             System.Diagnostics.Debug.WriteLine("GruposViewModel: Grupo salvo no banco, atualizando UI");
             
@@ -203,6 +207,8 @@ public partial class GruposViewModel : BaseGedCrudViewModel<Grupo>
             foreach (var cursilho in cursilhos)
                 CursilhosDisponiveis.Add(cursilho);
 
+            AplicarCursilhoPadraoAoGrupoSelecionado();
+
             var grupos = await _grupoService.GetAllGruposAsync();
 
             Grupos.Clear();
@@ -240,5 +246,17 @@ public partial class GruposViewModel : BaseGedCrudViewModel<Grupo>
         {
             System.Diagnostics.Debug.WriteLine($"Erro ao excluir grupo: {ex.Message}");
         }
+    }
+
+    private void AplicarCursilhoPadraoAoGrupoSelecionado()
+    {
+        if (GrupoSelecionado == null || CursilhoPadrao == null)
+            return;
+
+        var cursilhoSelecionado = CursilhosDisponiveis.FirstOrDefault(c => c.CursilhoId == CursilhoPadrao.CursilhoId)
+            ?? CursilhoPadrao;
+
+        GrupoSelecionado.CursilhoId = cursilhoSelecionado.CursilhoId;
+        GrupoSelecionado.Cursilho = cursilhoSelecionado;
     }
 }

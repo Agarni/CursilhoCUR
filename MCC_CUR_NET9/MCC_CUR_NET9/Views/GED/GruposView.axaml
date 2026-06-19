@@ -24,13 +24,8 @@
       
       <!-- Header do Card -->
       <controls:CustomCard.Header>
-        <Grid Margin="20,20,20,0">
-          <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto"/>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="Auto"/>
-          </Grid.ColumnDefinitions>
-          
+        <Grid Margin="20,20,20,0" ColumnDefinitions="Auto,*,Auto">
+
           <StackPanel Grid.Column="0" Orientation="Horizontal">
             <materialIcons:MaterialIcon Kind="AccountGroup" Margin="0,0,10,0" Width="24" Height="24" Foreground="#1976D2"/>
             <TextBlock Text="Grupos" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" Foreground="#1976D2"/>
