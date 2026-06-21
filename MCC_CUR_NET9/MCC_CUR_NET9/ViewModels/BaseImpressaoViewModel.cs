@@ -54,4 +54,29 @@ public abstract partial class BaseImpressaoViewModel : ObservableObject
 
         return candidatos;
     }
+
+    protected async Task<List<Responsavel>> LoadResponsaveisDoBancoAsync()
+    {
+        using var context = new CursilhoDbContext();
+
+        var cursilhoPadraoId = MainWindowViewModel.Config.CursilhoPadrao?.CursilhoId;
+
+        IQueryable<Responsavel> query = context.Responsaveis
+            .AsNoTrackingWithIdentityResolution()
+            .Include(r => r.Cursilho)
+            .Include(r => r.Cidade);
+
+        if (cursilhoPadraoId.HasValue)
+        {
+            query = query.Where(r => r.CursilhoId == cursilhoPadraoId.Value);
+        }
+
+        var responsaveis = await query
+            .OrderBy(r => r.Nome)
+            .ToListAsync();
+
+        Debug.WriteLine($"Carregados {responsaveis.Count} responsáveis do banco para geração de relatório");
+
+        return responsaveis;
+    }
 }

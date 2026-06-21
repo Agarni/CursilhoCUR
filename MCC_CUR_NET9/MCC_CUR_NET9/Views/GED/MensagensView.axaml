@@ -39,97 +39,59 @@
 
       <!--  Content do Card  -->
       <controls:CustomCard.Content>
-        <Grid Margin="20,0,20,20">
-          <ScrollViewer>
-            <ItemsControl ItemsSource="{Binding Mensagens}">
-              <ItemsControl.ItemTemplate>
+          <Grid Margin="20,0,20,20">
+            <ListBox ItemsSource="{Binding Mensagens}"
+                     SelectedItem="{Binding SelectedListItem, Mode=TwoWay}">
+              <ListBox.ItemTemplate>
                 <DataTemplate DataType="models:Mensagem">
-                  <Border
-                    Margin="0,5"
-                    Padding="15"
-                    Background="White"
-                    BorderBrush="#E0E0E0"
-                    BorderThickness="1"
-                    Classes.selected="{Binding $parent[UserControl].((vm:MensagensViewModel)DataContext).SelectedListItem, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={Binding}}"
-                    CornerRadius="8">
+                  <Border Margin="1,4" Padding="6,4" Background="Transparent" CornerRadius="8">
+                    <Grid VerticalAlignment="Center" ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10">
+                      <Border Width="42" Height="42" Background="#E8F1FB" CornerRadius="12">
+                        <materialIcons:MaterialIcon
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center"
+                          Width="22"
+                          Height="22"
+                          Foreground="#1976D2"
+                          Kind="{Binding EhMeditacao, Converter={StaticResource BoolToIconConverter}}" />
+                      </Border>
 
-                    <Grid>
-                      <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="Auto" />
-                      </Grid.ColumnDefinitions>
-
-                      <materialIcons:MaterialIcon
-                        Grid.Column="0"
-                        Width="20"
-                        Height="20"
-                        Margin="0,0,15,0"
-                        VerticalAlignment="Center"
-                        Foreground="#757575"
-                        Kind="{Binding EhMeditacao, Converter={StaticResource BoolToIconConverter}}" />
-
-                      <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                        <TextBlock
-                          FontSize="14"
-                          FontWeight="SemiBold"
-                          Foreground="#212121"
-                          Text="{Binding NomeMensagem}" />
-                        <StackPanel Orientation="Horizontal" Spacing="10">
-                          <TextBlock
-                            FontSize="12"
-                            Foreground="#757575"
-                            Text="{Binding EhMeditacao, Converter={StaticResource BoolToStringConverter}, ConverterParameter='Meditação|Mensagem'}" />
-                          <TextBlock
-                            FontSize="12"
-                            Foreground="#757575"
-                            Text="•" />
-                          <TextBlock
-                            FontSize="12"
-                            Foreground="{Binding MensagemAtiva, Converter={StaticResource BoolToStringConverter}, ConverterParameter='#4CAF50|#F44336'}"
-                            Text="{Binding MensagemAtiva, Converter={StaticResource BoolToStringConverter}, ConverterParameter='Ativa|Inativa'}" />
-                        </StackPanel>
+                      <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                        <TextBlock FontSize="15"
+                                   FontWeight="SemiBold"
+                                   Foreground="#2C3E50"
+                                   Text="{Binding NomeMensagem}" />
+                        <TextBlock FontSize="12"
+                                   Foreground="#7F8C8D"
+                                   Text="{Binding EhMeditacao, Converter={StaticResource BoolToStringConverter}, ConverterParameter='Meditação|Mensagem'}" />
+                        <TextBlock FontSize="11" Foreground="#90A4AE">
+                          <Run Text="Status: " />
+                          <Run Text="{Binding MensagemAtiva, Converter={StaticResource BoolToStringConverter}, ConverterParameter='Ativa|Inativa'}" />
+                        </TextBlock>
                       </StackPanel>
 
-                      <!--  Status visual  -->
-                      <Border
-                        Grid.Column="2"
-                        Width="8"
-                        Height="8"
-                        Margin="0,0,15,0"
-                        VerticalAlignment="Center"
-                        Background="{Binding MensagemAtiva, Converter={StaticResource BoolToStringConverter}, ConverterParameter='#4CAF50|#F44336'}"
-                        CornerRadius="4" />
-
-                      <Button
-                        Grid.Column="3"
-                        Margin="0,0,10,0"
-                        Classes="AcrylicBlue"
-                        Command="{Binding $parent[UserControl].((vm:MensagensViewModel)DataContext).EditarCommand}"
-                        CommandParameter="{Binding}">
+                      <Button Grid.Column="2"
+                              Classes="AcrylicBlue"
+                              Command="{Binding $parent[UserControl].((vm:MensagensViewModel)DataContext).EditarCommand}"
+                              CommandParameter="{Binding}">
                         Editar
                       </Button>
 
-                      <Button
-                        Grid.Column="4"
-                        Classes="liquidglass"
-                        Command="{Binding $parent[UserControl].((vm:MensagensViewModel)DataContext).ExcluirCommand}"
-                        CommandParameter="{Binding}">
-                        <materialIcons:MaterialIcon
-                                Width="20"
-                                Height="20"
-                                Kind="TrashCanOutline" />
+                      <Button Grid.Column="3"
+                              Classes="liquidglass"
+                              Command="{Binding $parent[UserControl].((vm:MensagensViewModel)DataContext).ExcluirCommand}"
+                              CommandParameter="{Binding}">
+                        <materialIcons:MaterialIcon Width="20"
+                                                    Height="20"
+                                                    Kind="TrashCanOutline" />
                       </Button>
                     </Grid>
                   </Border>
                 </DataTemplate>
-              </ItemsControl.ItemTemplate>
-            </ItemsControl>
-          </ScrollViewer>
-        </Grid>
-      </controls:CustomCard.Content>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </Grid>
+        </controls:CustomCard.Content>
 
       <!--  Footer  -->
       <controls:CustomCard.Footer>

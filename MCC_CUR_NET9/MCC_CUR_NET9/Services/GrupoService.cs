@@ -85,6 +85,11 @@ public class GrupoService : IGrupoService
     public async Task DeleteGrupoAsync(int grupoId)
     {
         using var context = await _contextFactory.CreateDbContextAsync();
+
+        var candidatosVinculados = await context.Candidatos.AnyAsync(c => c.GrupoId == grupoId);
+        if (candidatosVinculados)
+            throw new InvalidOperationException("Não é possível excluir: há candidatos associados a este grupo.");
+
         var grupo = await context.Grupos.FindAsync(grupoId);
         if (grupo != null)
         {

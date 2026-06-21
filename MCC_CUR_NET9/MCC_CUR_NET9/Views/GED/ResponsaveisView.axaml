@@ -408,7 +408,13 @@
                                             <TextBox Padding="12,10" Background="Transparent" BorderThickness="0" FontSize="14" Text="{Binding ResponsavelSelecionado.NomeCUR, Mode=TwoWay}" />
                                         </Border>
                                     </StackPanel>
-                                    <CheckBox IsChecked="{Binding ResponsavelSelecionado.EhResponsavelGrupo, Mode=TwoWay}" FontSize="14" Content="É responsável de grupo" />
+                                    <CheckBox IsChecked="{Binding ResponsavelSelecionado.EhResponsavelGrupo, Mode=TwoWay}" FontSize="14" Content="Coordenador(a) de grupo" />
+                                    <StackPanel Spacing="4">
+                                        <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="NÚMERO DO QUARTO" />
+                                        <Border Background="White" BorderBrush="#E0E4E8" BorderThickness="1" CornerRadius="8">
+                                            <TextBox Padding="12,10" Background="Transparent" BorderThickness="0" FontSize="14" Text="{Binding ResponsavelSelecionado.NumeroQuarto, Mode=TwoWay}" />
+                                        </Border>
+                                    </StackPanel>
                                     <StackPanel Spacing="4">
                                         <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="GRUPO ASSOCIADO" />
                                         <ComboBox

@@ -280,7 +280,8 @@ namespace MCC_CUR_NET9.ViewModels.GED
                 MensagemId = responsavel.MensagemId,
                 GrupoId = responsavel.GrupoId,
                 CidadeId = responsavel.CidadeId,
-                EhResponsavelGrupo = responsavel.EhResponsavelGrupo
+                EhResponsavelGrupo = responsavel.EhResponsavelGrupo,
+                NumeroQuarto = responsavel.NumeroQuarto
             };
 
             GrupoSelecionadoResponsavel = responsavel.GrupoId.HasValue
@@ -422,7 +423,8 @@ namespace MCC_CUR_NET9.ViewModels.GED
                     MensagemId = responsavel.MensagemId,
                     GrupoId = responsavel.GrupoId,
                     CidadeId = responsavel.CidadeId,
-                    EhResponsavelGrupo = responsavel.EhResponsavelGrupo
+                    EhResponsavelGrupo = responsavel.EhResponsavelGrupo,
+                    NumeroQuarto = responsavel.NumeroQuarto
                 };
                 
                 if (responsavelToSave.Id == 0)

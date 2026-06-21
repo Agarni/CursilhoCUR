@@ -173,12 +173,16 @@ public partial class FunctionalImpressoesViewModel : BaseImpressaoViewModel
                 return;
             }
 
+            var responsaveis = (CursilhistasQuartos || CursilhistasQuartosPorPagina)
+                ? await LoadResponsaveisDoBancoAsync()
+                : new List<Responsavel>();
+
             byte[] pdfBytes = FinanceiroCidade
                 ? PdfService.GerarRelatorioFinanceiro(candidatos)
                 : CursilhistasQuartosPorPagina
-                    ? PdfService.GerarRelatorioQuartosPorPagina(candidatos)
+                    ? PdfService.GerarRelatorioQuartosPorPagina(candidatos, responsaveis)
                 : CursilhistasQuartos
-                    ? PdfService.GerarRelatorioQuartos(candidatos)
+                    ? PdfService.GerarRelatorioQuartos(candidatos, responsaveis)
                 : CursilhistasListaSimples
                     ? PdfService.GerarListaCursilhistasSimples(candidatos, OrdenarPorCidadeENome)
                     : PdfService.GerarListaCursilhistas(candidatos, CursilhistasCracha);

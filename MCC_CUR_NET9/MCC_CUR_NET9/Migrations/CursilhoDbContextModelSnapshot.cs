@@ -287,6 +287,10 @@ namespace MCC_CUR_NET9.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("NumeroQuarto")
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Profissao")
                         .HasMaxLength(50)
                         .HasColumnType("TEXT");

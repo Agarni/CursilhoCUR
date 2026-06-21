@@ -54,6 +54,9 @@ public class Responsavel
     public int CidadeId { get; set; }
     public bool EhResponsavelGrupo { get; set; }
 
+    [MaxLength(20)]
+    public string? NumeroQuarto { get; set; }
+
     // Relacionamentos
     public virtual Cursilho Cursilho { get; set; } = null!;
     public virtual Mensagem Mensagem { get; set; } = null!;

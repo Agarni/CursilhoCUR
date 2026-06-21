@@ -29,6 +29,7 @@ public partial class GruposViewModel : BaseGedCrudViewModel<Grupo>
     [ObservableProperty]
     private Cursilho? cursilhoPadrao;
 
+    private readonly IDialogService _dialogService;
     partial void OnCursilhoPadraoChanged(Cursilho? value)
     {
         OnPropertyChanged(nameof(GruposFiltrados));
@@ -51,6 +52,7 @@ public partial class GruposViewModel : BaseGedCrudViewModel<Grupo>
     {
         _appConfig = config;
         _grupoService = ServiceLocator.GetService<IGrupoService>();
+        _dialogService = ServiceLocator.GetService<IDialogService>() ?? throw new InvalidOperationException("DialogService não encontrado");
 
         WeakReferenceMessenger.Default.Register<CursilhoPadraoChangedMessage>(this, (r, m) =>
         {
@@ -70,7 +72,7 @@ public partial class GruposViewModel : BaseGedCrudViewModel<Grupo>
         }
 
         System.Diagnostics.Debug.WriteLine("GruposViewModel: Construtor iniciado");
-        LoadDataFromDatabase();
+        _ = LoadDataFromDatabaseAsync();
         System.Diagnostics.Debug.WriteLine("GruposViewModel: Construtor finalizado");
     }
 
@@ -125,7 +127,7 @@ public partial class GruposViewModel : BaseGedCrudViewModel<Grupo>
             System.Diagnostics.Debug.WriteLine("GruposViewModel: Grupo salvo no banco, atualizando UI");
             
             // Recarrega dados do banco para garantir sincronização
-            LoadDataFromDatabase();
+            await LoadDataFromDatabaseAsync();
 
             GrupoSelecionado = null;
             SelectedListItem = null;
@@ -149,49 +151,36 @@ public partial class GruposViewModel : BaseGedCrudViewModel<Grupo>
     }
 
     [RelayCommand]
-    private void Excluir(Grupo? grupo)
+    private async Task Excluir(Grupo? grupo)
     {
         if (grupo == null) return;
 
-        // Verifica v�nculos que impedem exclus�o
-        var vinculos = new List<string>();
-        if (grupo.Responsaveis?.Count > 0)
-            vinculos.Add("respons�veis associados");
-        if (grupo.Candidatos?.Count > 0)
-            vinculos.Add("candidatos associados");
+        var confirmou = await _dialogService.ShowConfirmDialogAsync(
+            "Confirma exclusão?",
+            $"Deseja realmente excluir o grupo \"{grupo.Nome}\"?");
 
-        if (vinculos.Count > 0)
-        {
-            DeleteBlockedMessage = "N�o � poss�vel excluir: " + string.Join(", ", vinculos) + ".";
-            ShowDeleteBlocked = true;
+        if (!confirmou)
             return;
-        }
 
-        _pendingDelete = grupo;
-        PendingDeleteName = grupo.Nome;
-        ShowDeleteConfirm = true;
-    }
-
-    [RelayCommand]
-    private void ConfirmDelete()
-    {
-        if (_pendingDelete != null && Grupos.Contains(_pendingDelete))
+        try
         {
-            // Remove do banco de dados
-            _ = Task.Run(async () => await DeleteGrupoFromDatabaseAsync(_pendingDelete.GrupoId));
-            
-            Grupos.Remove(_pendingDelete);
+            await DeleteGrupoFromDatabaseAsync(grupo.GrupoId);
+            await LoadDataFromDatabaseAsync();
+
+            if (SelectedListItem?.GrupoId == grupo.GrupoId)
+                SelectedListItem = null;
         }
-
-        // Atualiza a lista filtrada
-        OnPropertyChanged(nameof(GruposFiltrados));
-
-        _pendingDelete = null;
-        PendingDeleteName = string.Empty;
-        ShowDeleteConfirm = false;
+        catch (InvalidOperationException ex)
+        {
+            await _dialogService.ShowWarningDialogAsync("Exclusão impedida", ex.Message);
+        }
+        catch (Exception ex)
+        {
+            await _dialogService.ShowErrorDialogAsync("Erro ao excluir grupo", ex.Message);
+        }
     }
 
-    private async void LoadDataFromDatabase()
+    private async Task LoadDataFromDatabaseAsync()
     {
         try
         {
@@ -238,14 +227,7 @@ public partial class GruposViewModel : BaseGedCrudViewModel<Grupo>
 
     private async Task DeleteGrupoFromDatabaseAsync(int grupoId)
     {
-        try
-        {
-            await _grupoService.DeleteGrupoAsync(grupoId);
-        }
-        catch (Exception ex)
-        {
-            System.Diagnostics.Debug.WriteLine($"Erro ao excluir grupo: {ex.Message}");
-        }
+        await _grupoService.DeleteGrupoAsync(grupoId);
     }
 
     private void AplicarCursilhoPadraoAoGrupoSelecionado()

@@ -11,8 +11,8 @@ public interface IPdfReportService
     byte[] GerarQuadrantePaisagem(List<Candidato> candidatos, bool imprimirCracha = false);
     byte[] GerarRelatorioGrupos(List<Candidato> candidatos);
     byte[] GerarCapasPastas(List<Candidato> candidatos, string? imagemPath = null);
-    byte[] GerarRelatorioQuartos(List<Candidato> candidatos);
-    byte[] GerarRelatorioQuartosPorPagina(List<Candidato> candidatos);
+    byte[] GerarRelatorioQuartos(List<Candidato> candidatos, List<Responsavel> responsaveis);
+    byte[] GerarRelatorioQuartosPorPagina(List<Candidato> candidatos, List<Responsavel> responsaveis);
     byte[] GerarRelatorioFinanceiro(List<Candidato> candidatos);
     byte[] GerarListaCursilhistasSimples(List<Candidato> candidatos, bool ordenarPorCidadeENome = false);
 }
@@ -55,15 +55,15 @@ public class PdfReportService : IPdfReportService
         return report.GeneratePDF();
     }
 
-    public byte[] GerarRelatorioQuartos(List<Candidato> candidatos)
+    public byte[] GerarRelatorioQuartos(List<Candidato> candidatos, List<Responsavel> responsaveis)
     {
-        var report = new QuartosReport(candidatos);
+        var report = new QuartosReport(candidatos, responsaveis);
         return report.GeneratePDF();
     }
 
-    public byte[] GerarRelatorioQuartosPorPagina(List<Candidato> candidatos)
+    public byte[] GerarRelatorioQuartosPorPagina(List<Candidato> candidatos, List<Responsavel> responsaveis)
     {
-        var report = new QuartosPorPaginaReport(candidatos);
+        var report = new QuartosPorPaginaReport(candidatos, responsaveis);
         return report.GeneratePDF();
     }
 

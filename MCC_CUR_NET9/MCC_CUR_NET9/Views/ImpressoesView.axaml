@@ -169,25 +169,18 @@
         <Border Grid.Row="1"
                 VerticalAlignment="Bottom"
                 Background="White" 
-                Padding="20" 
+                Padding="15" 
                 CornerRadius="8"
                 BorderBrush="#DEE2E6"
                 BorderThickness="1">
-            <StackPanel Spacing="16">
-                <TextBlock Text="Ações Disponíveis:" 
-                           FontWeight="Bold" 
-                           FontSize="16"
-                           Foreground="#212529"
-                           FontFamily="Arial"
-                           HorizontalAlignment="Center"/>
-                
+            <StackPanel Spacing="10">
                 <StackPanel Orientation="Horizontal" 
                             HorizontalAlignment="Center" 
                             Spacing="20">
                     <Button Command="{Binding ImprimirQuadranteCommand}"
                            Content="Gerar Quadrante PDF"
                            Classes="Primary"
-                           Padding="24,16"
+                           Padding="24,12"
                            FontSize="16"
                            FontFamily="Arial"
                            IsVisible="{Binding !IsAnyCursilhistasSelected}"/>
@@ -195,7 +188,7 @@
                     <Button Command="{Binding ImprimirCursilhistasCommand}"
                            Content="Gerar Relatório PDF"
                            Classes="Success"
-                           Padding="24,16"
+                           Padding="24,12"
                            FontSize="16"
                            FontFamily="Arial"
                            IsVisible="{Binding IsAnyCursilhistasSelected}"/>

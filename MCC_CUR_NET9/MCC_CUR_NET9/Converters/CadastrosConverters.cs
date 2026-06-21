@@ -54,6 +54,19 @@ public class NotNullConverter : IValueConverter
     }
 }
 
+public class BoolNegationConverter : IValueConverter
+{
+    public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        return value is bool boolValue && !boolValue;
+    }
+
+    public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        throw new NotImplementedException();
+    }
+}
+
 public class TituloConverter : IValueConverter
 {
     public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
@@ -165,6 +178,7 @@ public static class GeneralConverters
     public static readonly BoolToColorConverter BoolToColor = new();
     public static readonly BoolToFontWeightConverter BoolToFontWeight = new();
     public static readonly NotNullConverter NotNull = new();
+    public static readonly BoolNegationConverter BoolNegation = new();
     public static readonly TituloConverter Titulo = new();
     public static readonly CidadeComCursilhistasConverter CidadeComCursilhistas = new();
     public static readonly ItemSelectedConverter ItemSelected = new();
@@ -218,7 +232,20 @@ public class BoolToStringConverter : IValueConverter
 
     public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
-        throw new NotImplementedException();
+        if (parameter is string paramString)
+        {
+            var options = paramString.Split('|');
+            if (options.Length == 2 && value is string text)
+            {
+                if (string.Equals(text, options[0], StringComparison.OrdinalIgnoreCase))
+                    return true;
+
+                if (string.Equals(text, options[1], StringComparison.OrdinalIgnoreCase))
+                    return false;
+            }
+        }
+
+        return value is bool boolValue && boolValue;
     }
 }
 

@@ -1,39 +1,57 @@
 using MCC_CUR_NET9.Models;
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
-using QuestPDF.Infrastructure;
 
 namespace MCC_CUR_NET9.Reports;
 
 public class QuartosPorPaginaReport : BaseQuestPDFReport
 {
-    public QuartosPorPaginaReport(List<Candidato> candidatos) : base(candidatos)
+    private readonly List<Responsavel> _responsaveis;
+
+    public QuartosPorPaginaReport(List<Candidato> candidatos, List<Responsavel> responsaveis) : base(candidatos)
     {
+        _responsaveis = responsaveis ?? new List<Responsavel>();
     }
+
+    private record QuartoEntry(string Nome, string? NomeCidade, string? NumeroQuarto);
 
     public override byte[] GeneratePDF()
     {
-        var cursilho = _candidatos.FirstOrDefault()?.Cursilho;
+        var cursilho = _candidatos.FirstOrDefault()?.Cursilho
+            ?? _responsaveis.FirstOrDefault()?.Cursilho;
         var logoBytes = MCC_CUR_NET9.Helpers.Helpers.LoadLogoBytes();
 
-        var candidatosPorQuarto = _candidatos
-            .Where(c => !string.IsNullOrWhiteSpace(c.NumeroQuarto))
-            .OrderBy(c => ParseQuartoOrMax(c.NumeroQuarto))
-            .ThenBy(c => c.NumeroQuarto)
-            .ThenBy(c => c.Nome)
-            .GroupBy(c => c.NumeroQuarto!.Trim())
+        var entries = new List<QuartoEntry>();
+
+        foreach (var c in _candidatos)
+        {
+            if (!string.IsNullOrWhiteSpace(c.NumeroQuarto))
+                entries.Add(new QuartoEntry(c.Nome, c.CandidatoCidade?.NomeCidade, c.NumeroQuarto!.Trim()));
+        }
+
+        foreach (var r in _responsaveis)
+        {
+            if (!string.IsNullOrWhiteSpace(r.NumeroQuarto))
+                entries.Add(new QuartoEntry(r.Nome, r.Cidade?.NomeCidade, r.NumeroQuarto!.Trim()));
+        }
+
+        var quartos = entries
+            .OrderBy(e => ParseQuartoOrMax(e.NumeroQuarto))
+            .ThenBy(e => e.NumeroQuarto)
+            .ThenBy(e => e.Nome)
+            .GroupBy(e => e.NumeroQuarto!)
             .ToList();
 
         var document = Document.Create(container =>
         {
-            if (!candidatosPorQuarto.Any())
+            if (!quartos.Any())
             {
                 container.Page(page =>
                 {
                     page.Size(PageSizes.A4.Landscape());
                     page.Margin(20);
 
-                    page.Header().AlignCenter().Text("Nenhum cursilhista com quarto definido.")
+                    page.Header().AlignCenter().Text("Nenhum registro com quarto definido.")
                         .FontSize(16).Bold().FontColor(Colors.Grey.Darken2);
 
                     page.Footer().AlignCenter().Text(cursilho?.DescricaoCursilho ?? "Cursilho não informado")
@@ -43,7 +61,7 @@ public class QuartosPorPaginaReport : BaseQuestPDFReport
                 return;
             }
 
-            foreach (var grupo in candidatosPorQuarto)
+            foreach (var grupo in quartos)
             {
                 container.Page(page =>
                 {
@@ -77,15 +95,15 @@ public class QuartosPorPaginaReport : BaseQuestPDFReport
 
                     page.Content().PaddingTop(12).AlignMiddle().AlignCenter().Column(content =>
                     {
-                        foreach (var candidato in grupo.OrderBy(c => c.Nome))
+                        foreach (var entry in grupo.OrderBy(e => e.Nome))
                         {
-                            var nome = string.IsNullOrWhiteSpace(candidato.Nome)
+                            var nome = string.IsNullOrWhiteSpace(entry.Nome)
                                 ? "Sem nome"
-                                : candidato.Nome.Trim();
+                                : entry.Nome.Trim();
 
-                            var cidade = string.IsNullOrWhiteSpace(candidato.CandidatoCidade?.NomeCidade)
+                            var cidade = string.IsNullOrWhiteSpace(entry.NomeCidade)
                                 ? "Sem cidade"
-                                : candidato.CandidatoCidade!.NomeCidade.Trim();
+                                : entry.NomeCidade!.Trim();
 
                             content.Item().AlignCenter().PaddingBottom(12).Text($"{nome} ({cidade})")
                                 .FontSize(24).Bold().FontColor(Colors.Grey.Darken3);
@@ -112,6 +130,3 @@ public class QuartosPorPaginaReport : BaseQuestPDFReport
             : int.MaxValue;
     }
 }
-
-
-
