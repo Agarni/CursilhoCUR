@@ -214,7 +214,7 @@
                                                 BorderThickness="0"
                                                 FontSize="14"
                                                 PlaceholderText="Digite o nome do grupo"
-                                                Text="{Binding GrupoSelecionado.Nome, Mode=TwoWay}" />
+                                                Text="{Binding GrupoParaEdicao.Nome, Mode=TwoWay}" />
                                         </Border>
                                     </StackPanel>
 
@@ -226,13 +226,13 @@
                                                     Padding="12,10"
                                                     FontSize="14"
                                                     Foreground="#2C3E50"
-                                                    Text="{Binding CursilhoPadrao.DescricaoCursilho, FallbackValue='Cursilho padrão'}" />
+                                                    Text="{Binding NomeCursilhoPadrao}" />
                                             </Border>
                                         </Border>
                                         <ComboBox
                                             IsVisible="{Binding IsNovoGrupo, Converter={StaticResource BoolNegationConverter}}"
                                             ItemsSource="{Binding CursilhosDisponiveis}"
-                                            SelectedItem="{Binding GrupoSelecionado.Cursilho, Mode=TwoWay}"
+                                            SelectedItem="{Binding GrupoParaEdicao.Cursilho, Mode=TwoWay}"
                                             HorizontalAlignment="Stretch">
                                             <ComboBox.ItemTemplate>
                                                 <DataTemplate DataType="models:Cursilho">

@@ -20,6 +20,12 @@ namespace MCC_CUR_NET9.ViewModels.GED
         [ObservableProperty]
         private Cursilho? cursilhoSelecionado;
 
+        private readonly Cursilho cursilhoVazio = new();
+        public Cursilho CursilhoParaEdicao => CursilhoSelecionado ?? cursilhoVazio;
+
+        partial void OnCursilhoSelecionadoChanged(Cursilho? value) =>
+            OnPropertyChanged(nameof(CursilhoParaEdicao));
+
     [ObservableProperty]
     private Cursilho? selectedListItem;
 
@@ -49,7 +55,6 @@ namespace MCC_CUR_NET9.ViewModels.GED
         public ICommand SalvarCommand { get; }
         public ICommand CancelarCommand { get; }
         public ICommand ExcluirCommand { get; }
-        public ICommand ConfirmDeleteCommand { get; }
 
         public CursilhosViewModel()
         {
@@ -66,8 +71,7 @@ namespace MCC_CUR_NET9.ViewModels.GED
             EditarCommand = new RelayCommand<Cursilho?>(ExecuteEditar);
             SalvarCommand = new RelayCommand(ExecuteSalvar);
             CancelarCommand = new RelayCommand(ExecuteCancelar);
-            ExcluirCommand = new RelayCommand<Cursilho?>(ExecuteExcluir);
-            ConfirmDeleteCommand = new RelayCommand(ExecuteConfirmDelete);
+            ExcluirCommand = new AsyncRelayCommand<Cursilho?>(ExecuteExcluirAsync);
         }
 
         private async Task LoadCursilhosFromDatabaseAsync()
@@ -277,39 +281,21 @@ namespace MCC_CUR_NET9.ViewModels.GED
         ResetCrudState();
         }
 
-        private void ExecuteExcluir(Cursilho? cursilho)
+        private async Task ExecuteExcluirAsync(Cursilho? cursilho)
         {
             if (cursilho == null) return;
 
-            _pendingDelete = cursilho;
-            PendingDeleteName = cursilho.DescricaoCursilho;
-            DeleteConfirmMessage = "Deseja realmente excluir o cursilho:";
-            IsCascadeDeleteConfirmationRequested = false;
-            ShowDeleteBlocked = false;
-            DeleteBlockedMessage = string.Empty;
-            ShowDeleteConfirm = true;
-        }
-
-        private async void ExecuteConfirmDelete()
-        {
-            if (_pendingDelete == null || !Cursilhos.Contains(_pendingDelete))
-            {
-                return;
-            }
+            var dialog = ServiceLocator.GetService<IDialogService>();
+            if (!await dialog.ShowConfirmDialogAsync("Confirma exclusão?", $"Deseja realmente excluir o cursilho \"{cursilho.DescricaoCursilho}\"?")) return;
 
             try
             {
-                System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Iniciando exclusão do cursilho ID: {_pendingDelete.CursilhoId}");
-
                 using var context = new MCC_CUR_NET9.Dados.CursilhoDbContext();
-                var cursilhoId = _pendingDelete.CursilhoId;
+                var cursilhoId = cursilho.CursilhoId;
                 var cursilhoToDelete = await context.Cursilhos.FindAsync(cursilhoId);
-
                 if (cursilhoToDelete == null)
                 {
-                    ShowDeleteConfirm = false;
-                    DeleteBlockedMessage = "Cursilho não encontrado para exclusão.";
-                    ShowDeleteBlocked = true;
+                    await dialog.ShowWarningDialogAsync("Exclusão impedida", "Cursilho não encontrado para exclusão.");
                     return;
                 }
 
@@ -317,14 +303,10 @@ namespace MCC_CUR_NET9.ViewModels.GED
                 var candidatosCount = await context.Candidatos.CountAsync(c => c.CursilhoId == cursilhoId);
                 var responsaveisCount = await context.Responsaveis.CountAsync(r => r.CursilhoId == cursilhoId);
                 var totalRelacionados = gruposCount + candidatosCount + responsaveisCount;
-
-                if (totalRelacionados > 0 && !IsCascadeDeleteConfirmationRequested)
-                {
-                    DeleteConfirmMessage =
-                        $"Este cursilho possui {gruposCount} grupo(s), {candidatosCount} candidato(s) e {responsaveisCount} responsável(is) associado(s). Confirmar exclusão de todos os cadastros associados?";
-                    IsCascadeDeleteConfirmationRequested = true;
-                    return;
-                }
+                if (totalRelacionados > 0 && !await dialog.ShowConfirmDialogAsync(
+                    "Confirmar exclusão dos cadastros associados",
+                    $"Este cursilho possui {gruposCount} grupo(s), {candidatosCount} candidato(s) e {responsaveisCount} responsável(is) associado(s). Confirmar exclusão de todos os cadastros associados?",
+                    "Excluir tudo")) return;
 
                 await using var transaction = await context.Database.BeginTransactionAsync();
 
@@ -343,7 +325,7 @@ namespace MCC_CUR_NET9.ViewModels.GED
                 await context.SaveChangesAsync();
                 await transaction.CommitAsync();
 
-                Cursilhos.Remove(_pendingDelete);
+                Cursilhos.Remove(cursilho);
                 WeakReferenceMessenger.Default.Send(new DatabaseChangedMessage());
                 ExecuteCancelar();
             }
@@ -352,9 +334,7 @@ namespace MCC_CUR_NET9.ViewModels.GED
                 System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Erro ao excluir cursilho: {ex.Message}");
                 System.Diagnostics.Debug.WriteLine($"CursilhosViewModel: Inner exception: {ex.InnerException?.Message}");
 
-                ShowDeleteConfirm = false;
-                DeleteBlockedMessage = $"Erro ao excluir cursilho: {ex.Message}";
-                ShowDeleteBlocked = true;
+                await dialog.ShowErrorDialogAsync("Erro ao excluir cursilho", ex.Message);
             }
         }
     }

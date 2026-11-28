@@ -114,213 +114,59 @@
       </controls:CustomCard.Footer>
     </controls:CustomCard>
 
-    <!--  Popup de Edição/Inclusão  -->
-    <Border
-      Background="#80000000"
-      IsVisible="{Binding MensagemSelecionada, Converter={x:Static ObjectConverters.IsNotNull}}"
-      ZIndex="1000">
-
-      <controls:CustomCard
-        Width="500"
-        HorizontalAlignment="Center"
-        VerticalAlignment="Center"
-        BorderThickness="2"
-        BoxShadow="0 8 32 0 #60000000">
-
-        <controls:CustomCard.Header>
-          <Grid Margin="20,20,20,0">
-            <StackPanel Orientation="Horizontal">
-              <materialIcons:MaterialIcon
-                Width="20"
-                Height="20"
-                Margin="0,0,10,0"
-                Foreground="#1976D2"
-                Kind="MessageText" />
-              <TextBlock
-                VerticalAlignment="Center"
-                FontSize="16"
-                FontWeight="Bold"
-                Foreground="#1976D2"
-                Text="{Binding IsNovaMensagem, Converter={StaticResource BoolToStringConverter}, ConverterParameter='Nova Mensagem|Editar Mensagem'}" />
+    <!-- Formulário no mesmo padrão dos demais cadastros -->
+    <Border Background="#60000000"
+            IsVisible="{Binding MensagemSelecionada, Converter={x:Static ObjectConverters.IsNotNull}}"
+            ZIndex="1000">
+      <Border MinWidth="480" MaxWidth="760" Margin="32"
+              HorizontalAlignment="Center" VerticalAlignment="Center"
+              Background="White" BorderBrush="#E8ECF0" BorderThickness="1"
+              CornerRadius="16" BoxShadow="0 12 48 0.25 #00000040">
+        <Grid RowDefinitions="Auto,*,Auto">
+          <Border Grid.Row="0" Padding="28,24" Background="White" BorderBrush="#E8ECF0"
+                  BorderThickness="0,0,0,1" CornerRadius="16,16,0,0">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <Border Width="42" Height="42" Background="#E8F1FB" CornerRadius="12">
+                <materialIcons:MaterialIcon Width="22" Height="22" HorizontalAlignment="Center"
+                                            VerticalAlignment="Center" Foreground="#1976D2" Kind="MessageText" />
+              </Border>
+              <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
+                <TextBlock FontSize="18" FontWeight="Bold" Foreground="#1A1A2E"
+                           Text="{Binding IsNovaMensagem, Converter={StaticResource BoolToStringConverter}, ConverterParameter='Nova Mensagem/Meditação|Editar Mensagem/Meditação'}" />
+                <TextBlock FontSize="12" Foreground="#90A4AE" Text="Preencha os dados da mensagem ou meditação" />
+              </StackPanel>
+              <Button Grid.Column="2" Width="36" Height="36" VerticalAlignment="Center"
+                      Background="Transparent" BorderThickness="0" CornerRadius="18"
+                      Foreground="#90A4AE" Command="{Binding CancelarCommand}" Content="✕" />
+            </Grid>
+          </Border>
+          <ScrollViewer Grid.Row="1" MinHeight="0" Padding="28,16" VerticalScrollBarVisibility="Auto">
+            <GroupBox Padding="22" Background="#F8FAFB" BorderBrush="#E0E4E8" BorderThickness="1" CornerRadius="12">
+              <GroupBox.Header><TextBlock FontSize="14" FontWeight="Bold" Foreground="#1565C0" Text="Informações básicas" /></GroupBox.Header>
+              <StackPanel Spacing="12">
+                <StackPanel Spacing="4">
+                  <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="NOME DA MENSAGEM OU MEDITAÇÃO *" />
+                  <Border Background="White" BorderBrush="#E0E4E8" BorderThickness="1" CornerRadius="8">
+                    <TextBox Padding="12,10" Background="Transparent" BorderThickness="0" FontSize="14"
+                             Text="{Binding MensagemParaEdicao.NomeMensagem, Mode=TwoWay}"
+                             PlaceholderText="Digite o nome" />
+                  </Border>
+                </StackPanel>
+                <CheckBox Content="É uma meditação" IsChecked="{Binding MensagemParaEdicao.EhMeditacao, Mode=TwoWay}" />
+                <CheckBox Content="Mensagem ativa" IsChecked="{Binding MensagemParaEdicao.MensagemAtiva, Mode=TwoWay}" />
+              </StackPanel>
+            </GroupBox>
+          </ScrollViewer>
+          <Border Grid.Row="2" Padding="28,20" Background="#FAFBFC" BorderBrush="#E8ECF0"
+                  BorderThickness="0,1,0,0" CornerRadius="0,0,16,16">
+            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" Spacing="10">
+              <Button Classes="tertiary" Command="{Binding CancelarCommand}" Content="Cancelar" />
+              <Button Classes="AcrylicBlue" Command="{Binding SalvarCommand}" Content="Salvar" />
             </StackPanel>
-          </Grid>
-        </controls:CustomCard.Header>
-
-        <controls:CustomCard.Content>
-          <StackPanel Margin="20,0,20,20" Spacing="15">
-
-            <!--  Nome da Mensagem  -->
-            <StackPanel>
-              <TextBlock
-                Margin="0,0,0,5"
-                FontWeight="SemiBold"
-                Foreground="#424242"
-                Text="Nome da Mensagem *" />
-              <TextBox
-                Classes="modern"
-                Text="{Binding MensagemSelecionada.NomeMensagem}"
-                PlaceholderText="Digite o nome da mensagem" />
-            </StackPanel>
-
-            <!--  Configurações  -->
-            <StackPanel Spacing="10">
-              <TextBlock
-                FontWeight="SemiBold"
-                Foreground="#424242"
-                Text="Configurações" />
-
-              <CheckBox
-                Margin="10,0,0,0"
-                Content="É uma meditação"
-                IsChecked="{Binding MensagemSelecionada.EhMeditacao}" />
-
-              <CheckBox
-                Margin="10,0,0,0"
-                Content="Mensagem ativa"
-                IsChecked="{Binding MensagemSelecionada.MensagemAtiva}" />
-            </StackPanel>
-
-          </StackPanel>
-        </controls:CustomCard.Content>
-
-        <controls:CustomCard.Footer>
-          <StackPanel
-            Margin="20,0,20,20"
-            HorizontalAlignment="Right"
-            Orientation="Horizontal"
-            Spacing="10">
-            <Button
-              Classes="tertiary"
-              Command="{Binding CancelarCommand}"
-              Content="Cancelar" />
-            <Button
-              Classes="primary"
-              Command="{Binding SalvarCommand}"
-              Content="Salvar" />
-          </StackPanel>
-        </controls:CustomCard.Footer>
-      </controls:CustomCard>
+          </Border>
+        </Grid>
+      </Border>
     </Border>
 
-    <!--  Popup de Confirmação de Exclusão  -->
-    <Border
-      Background="#80000000"
-      IsVisible="{Binding ShowDeleteConfirm}"
-      ZIndex="1001">
-
-      <controls:CustomCard
-        Width="400"
-        HorizontalAlignment="Center"
-        VerticalAlignment="Center"
-        BorderThickness="2"
-        BoxShadow="0 8 32 0 #60000000">
-
-        <controls:CustomCard.Header>
-          <Grid Margin="20,20,20,0">
-            <StackPanel Orientation="Horizontal">
-              <materialIcons:MaterialIcon
-                Width="20"
-                Height="20"
-                Margin="0,0,10,0"
-                Foreground="#F44336"
-                Kind="Alert" />
-              <TextBlock
-                VerticalAlignment="Center"
-                FontSize="16"
-                FontWeight="Bold"
-                Foreground="#F44336"
-                Text="Confirmar Exclusão" />
-            </StackPanel>
-          </Grid>
-        </controls:CustomCard.Header>
-
-        <controls:CustomCard.Content>
-          <StackPanel Margin="20,0,20,20" Spacing="10">
-            <TextBlock
-              FontSize="14"
-              Foreground="#424242"
-              Text="Deseja realmente excluir a mensagem:" />
-            <TextBlock
-              FontSize="14"
-              FontWeight="Bold"
-              Foreground="#212121"
-              Text="{Binding PendingDeleteName}" />
-          </StackPanel>
-        </controls:CustomCard.Content>
-
-        <controls:CustomCard.Footer>
-          <StackPanel
-            Margin="20,0,20,20"
-            HorizontalAlignment="Right"
-            Orientation="Horizontal"
-            Spacing="10">
-            <Button
-              Classes="tertiary"
-              Command="{Binding CancelarCommand}"
-              Content="Cancelar" />
-            <Button
-              Classes="danger"
-              Command="{Binding ConfirmDeleteCommand}"
-              Content="Excluir" />
-          </StackPanel>
-        </controls:CustomCard.Footer>
-      </controls:CustomCard>
-    </Border>
-
-    <!--  Popup de Exclusão Bloqueada  -->
-    <Border
-      Background="#80000000"
-      IsVisible="{Binding ShowDeleteBlocked}"
-      ZIndex="1002">
-
-      <controls:CustomCard
-        Width="400"
-        HorizontalAlignment="Center"
-        VerticalAlignment="Center"
-        BorderThickness="2"
-        BoxShadow="0 8 32 0 #60000000">
-
-        <controls:CustomCard.Header>
-          <Grid Margin="20,20,20,0">
-            <StackPanel Orientation="Horizontal">
-              <materialIcons:MaterialIcon
-                Width="20"
-                Height="20"
-                Margin="0,0,10,0"
-                Foreground="#FF9800"
-                Kind="HelpCircle" />
-              <TextBlock
-                VerticalAlignment="Center"
-                FontSize="16"
-                FontWeight="Bold"
-                Foreground="#FF9800"
-                Text="Exclusão Impedida" />
-            </StackPanel>
-          </Grid>
-        </controls:CustomCard.Header>
-
-        <controls:CustomCard.Content>
-          <StackPanel Margin="20,0,20,20" Spacing="10">
-            <TextBlock
-              FontSize="14"
-              Foreground="#424242"
-              Text="{Binding DeleteBlockedMessage}" />
-          </StackPanel>
-        </controls:CustomCard.Content>
-
-        <controls:CustomCard.Footer>
-          <StackPanel
-            Margin="20,0,20,20"
-            HorizontalAlignment="Right"
-            Orientation="Horizontal">
-            <Button
-              Classes="primary"
-              Command="{Binding CancelarCommand}"
-              Content="Entendi" />
-          </StackPanel>
-        </controls:CustomCard.Footer>
-      </controls:CustomCard>
-    </Border>
-
-  </Grid>
+    </Grid>
 </UserControl>

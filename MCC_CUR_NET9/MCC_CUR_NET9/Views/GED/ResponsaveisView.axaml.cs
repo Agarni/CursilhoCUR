@@ -27,7 +27,8 @@ namespace MCC_CUR_NET9.Views.GED
         {
             if (_isConfigured)
             {
-                ForceBindingsRefresh();
+                if (DataContext is ResponsaveisViewModel viewModel)
+                    viewModel.AtualizarResponsaveisFiltrados();
                 return;
             }
 
@@ -48,13 +49,16 @@ namespace MCC_CUR_NET9.Views.GED
             }
         }
 
-        private void ForceBindingsRefresh()
+        private void EditarResponsavel_Click(object? sender, RoutedEventArgs e)
         {
-            var current = DataContext;
-            DataContext = null;
-            DataContext = current;
-            this.InvalidateMeasure();
-            this.InvalidateArrange();
+            if (DataContext is ResponsaveisViewModel vm && sender is Button { DataContext: Models.Responsavel responsavel })
+                vm.EditarCommand.Execute(responsavel);
+        }
+
+        private void ExcluirResponsavel_Click(object? sender, RoutedEventArgs e)
+        {
+            if (DataContext is ResponsaveisViewModel vm && sender is Button { DataContext: Models.Responsavel responsavel })
+                vm.ExcluirCommand.Execute(responsavel);
         }
     }
 }

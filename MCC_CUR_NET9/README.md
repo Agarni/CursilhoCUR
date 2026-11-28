@@ -169,3 +169,7 @@ Para contribuir com o projeto:
 4. Adicionar testes automatizados
 5. Documentação completa da API
 6. Tutoriais de uso
+
+## Documentacao atual
+
+Consulte [DOCUMENTACAO_ATUAL.md](DOCUMENTACAO_ATUAL.md) para os ajustes recentes e proximos passos.

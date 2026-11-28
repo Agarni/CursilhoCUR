@@ -24,6 +24,7 @@ public partial class CadastrosViewModel : ObservableObject
     public ObservableCollection<Cidade> Cidades { get; set; } = new();
     public ObservableCollection<Candidato> Cursilhistas { get; set; } = new();
     public ObservableCollection<Candidato> CursilhistasFiltrados { get; set; } = new();
+    public void AtualizarListagem() => AtualizarCursilhistasFiltrados();
     public ObservableCollection<Grupo> GruposDisponiveis { get; set; } = new();
     
     [ObservableProperty]
@@ -35,9 +36,13 @@ public partial class CadastrosViewModel : ObservableObject
 
     partial void OnCidadeSelecionadaChanged(Cidade? value)
     {
+        OnPropertyChanged(nameof(NomeCidadeSelecionada));
         MostrandoTodos = value == null;
         AtualizarCursilhistasFiltrados();
     }
+
+    public string NomeCidadeSelecionada => CidadeSelecionada?.NomeCidade ?? string.Empty;
+    public string NomeGrupoSelecionadoParaEdicao => GrupoSelecionadoParaEdicao?.Nome ?? string.Empty;
     
     [ObservableProperty]
     private Candidato? cursilhistaSelecionado;
@@ -55,6 +60,7 @@ public partial class CadastrosViewModel : ObservableObject
 
     partial void OnGrupoSelecionadoParaEdicaoChanged(Grupo? value)
     {
+        OnPropertyChanged(nameof(NomeGrupoSelecionadoParaEdicao));
         if (CursilhistaParaEdicao == null)
         {
             return;

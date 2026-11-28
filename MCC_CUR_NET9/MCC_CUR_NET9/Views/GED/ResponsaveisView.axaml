@@ -94,14 +94,12 @@
                         Spacing="8">
                         <Button
                             Classes="AcrylicBlue"
-                            Command="{Binding $parent[UserControl].((vm:ResponsaveisViewModel)DataContext).EditarCommand}"
-                            CommandParameter="{Binding}">
+                            Click="EditarResponsavel_Click">
                             Editar
                         </Button>
                         <Button
                             Classes="liquidglass"
-                            Command="{Binding $parent[UserControl].((vm:ResponsaveisViewModel)DataContext).ExcluirCommand}"
-                            CommandParameter="{Binding}">
+                            Click="ExcluirResponsavel_Click">
                             <materialIcons:MaterialIcon
                                 Width="20"
                                 Height="20"
@@ -285,41 +283,41 @@
                                         <StackPanel Spacing="4">
                                             <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="NOME COMPLETO*" />
                                             <Border Background="White" BorderBrush="#E0E4E8" BorderThickness="1" CornerRadius="8">
-                                                <TextBox Padding="12,10" Background="Transparent" BorderThickness="0" FontSize="14" Text="{Binding ResponsavelSelecionado.Nome, Mode=TwoWay}" PlaceholderText="Nome completo" />
+                                                <TextBox Padding="12,10" Background="Transparent" BorderThickness="0" FontSize="14" Text="{Binding ResponsavelParaEdicao.Nome, Mode=TwoWay}" PlaceholderText="Nome completo" />
                                             </Border>
                                         </StackPanel>
                                         <StackPanel Grid.Column="1" Spacing="4">
                                             <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="NOME DO CRACHÁ" />
                                             <Border Background="White" BorderBrush="#E0E4E8" BorderThickness="1" CornerRadius="8">
-                                                <TextBox Padding="12,10" Background="Transparent" BorderThickness="0" FontSize="14" Text="{Binding ResponsavelSelecionado.NomeCracha, Mode=TwoWay}" />
+                                                <TextBox Padding="12,10" Background="Transparent" BorderThickness="0" FontSize="14" Text="{Binding ResponsavelParaEdicao.NomeCracha, Mode=TwoWay}" />
                                             </Border>
                                         </StackPanel>
                                     </Grid>
                                     <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
                                         <StackPanel Grid.Column="0" Spacing="4">
                                             <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="DATA NASCIMENTO" />
-                                            <controls:DateTimePicker SelectedDate="{Binding ResponsavelSelecionado.DataNascimento, Mode=TwoWay}" />
+                                            <controls:DateTimePicker SelectedDate="{Binding ResponsavelParaEdicao.DataNascimento, Mode=TwoWay}" />
                                         </StackPanel>
                                         <StackPanel Grid.Column="1" Spacing="4">
                                             <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="SEXO" />
                                             <ComboBox
                                                 ItemTemplate="{DynamicResource EnumTemplate}"
                                                 ItemsSource="{Binding SexoOptions}"
-                                                SelectedItem="{Binding ResponsavelSelecionado.SexoPessoa, Mode=TwoWay}" />
+                                                SelectedItem="{Binding ResponsavelParaEdicao.SexoPessoa, Mode=TwoWay}" />
                                         </StackPanel>
                                         <StackPanel Grid.Column="2" Spacing="4">
                                             <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="ESTADO CIVIL" />
                                             <ComboBox
                                                 ItemTemplate="{DynamicResource EnumTemplate}"
                                                 ItemsSource="{Binding EstadoCivilOptions}"
-                                                SelectedItem="{Binding ResponsavelSelecionado.EstadoCivil, Mode=TwoWay}" />
+                                                SelectedItem="{Binding ResponsavelParaEdicao.EstadoCivil, Mode=TwoWay}" />
                                         </StackPanel>
                                     </Grid>
                                     <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
                                         <StackPanel Grid.Column="0" Spacing="4">
                                             <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="PROFISSÃO" />
                                             <Border Background="White" BorderBrush="#E0E4E8" BorderThickness="1" CornerRadius="8">
-                                                <TextBox Padding="12,10" Background="Transparent" BorderThickness="0" FontSize="14" Text="{Binding ResponsavelSelecionado.Profissao, Mode=TwoWay}" />
+                                                <TextBox Padding="12,10" Background="Transparent" BorderThickness="0" FontSize="14" Text="{Binding ResponsavelParaEdicao.Profissao, Mode=TwoWay}" />
                                             </Border>
                                         </StackPanel>
                                         <StackPanel Grid.Column="1" Spacing="4">
@@ -327,7 +325,7 @@
                                             <ComboBox
                                                 ItemTemplate="{DynamicResource EnumTemplate}"
                                                 ItemsSource="{Binding EscolaridadeOptions}"
-                                                SelectedItem="{Binding ResponsavelSelecionado.Escolaridade, Mode=TwoWay}" />
+                                                SelectedItem="{Binding ResponsavelParaEdicao.Escolaridade, Mode=TwoWay}" />
                                         </StackPanel>
                                     </Grid>
                                 </StackPanel>
@@ -345,13 +343,13 @@
                                         <StackPanel Grid.Column="0" Spacing="4">
                                             <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="E-MAIL" />
                                             <Border Background="White" BorderBrush="#E0E4E8" BorderThickness="1" CornerRadius="8">
-                                                <TextBox Padding="12,10" Background="Transparent" BorderThickness="0" FontSize="14" Text="{Binding ResponsavelSelecionado.Email, Mode=TwoWay}" />
+                                                <TextBox Padding="12,10" Background="Transparent" BorderThickness="0" FontSize="14" Text="{Binding ResponsavelParaEdicao.Email, Mode=TwoWay}" />
                                             </Border>
                                         </StackPanel>
                                         <StackPanel Grid.Column="1" Spacing="4">
                                             <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="TELEFONES" />
                                             <Border Background="White" BorderBrush="#E0E4E8" BorderThickness="1" CornerRadius="8">
-                                                <TextBox Padding="12,10" Background="Transparent" BorderThickness="0" FontSize="14" Text="{Binding ResponsavelSelecionado.Telefones, Mode=TwoWay}" />
+                                                <TextBox Padding="12,10" Background="Transparent" BorderThickness="0" FontSize="14" Text="{Binding ResponsavelParaEdicao.Telefones, Mode=TwoWay}" />
                                             </Border>
                                         </StackPanel>
                                     </Grid>
@@ -360,7 +358,7 @@
                                         <ComboBox
                                             DisplayMemberBinding="{Binding NomeCidade}"
                                             ItemsSource="{Binding CidadesDisponiveis}"
-                                            SelectedValue="{Binding ResponsavelSelecionado.CidadeId, Mode=TwoWay}"
+                                            SelectedValue="{Binding ResponsavelParaEdicao.CidadeId, Mode=TwoWay}"
                                             SelectedValueBinding="{Binding CidadeId}" />
                                     </StackPanel>
                                 </StackPanel>
@@ -380,39 +378,39 @@
                                             <ComboBox
                                                 ItemTemplate="{DynamicResource EnumTemplate}"
                                                 ItemsSource="{Binding TipoFuncaoOptions}"
-                                                SelectedItem="{Binding ResponsavelSelecionado.TipoFuncao, Mode=TwoWay}" />
+                                                SelectedItem="{Binding ResponsavelParaEdicao.TipoFuncao, Mode=TwoWay}" />
                                         </StackPanel>
                                         <StackPanel Grid.Column="1" Spacing="4">
                                             <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="EQUIPE" />
                                             <ComboBox
                                                 ItemTemplate="{DynamicResource EnumTemplate}"
                                                 ItemsSource="{Binding EquipeOptions}"
-                                                SelectedItem="{Binding ResponsavelSelecionado.Equipe, Mode=TwoWay}" />
+                                                SelectedItem="{Binding ResponsavelParaEdicao.Equipe, Mode=TwoWay}" />
                                         </StackPanel>
                                         <StackPanel Grid.Column="2" Spacing="4">
                                             <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="EQUIPE FUNCIONAL" />
                                             <Border Background="White" BorderBrush="#E0E4E8" BorderThickness="1" CornerRadius="8">
-                                                <TextBox Padding="12,10" Background="Transparent" BorderThickness="0" FontSize="14" Text="{Binding ResponsavelSelecionado.EquipeFuncional, Mode=TwoWay}" />
+                                                <TextBox Padding="12,10" Background="Transparent" BorderThickness="0" FontSize="14" Text="{Binding ResponsavelParaEdicao.EquipeFuncional, Mode=TwoWay}" />
                                             </Border>
                                         </StackPanel>
                                     </Grid>
                                     <StackPanel Spacing="4">
                                         <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="FUNÇÃO" />
                                         <Border Background="White" BorderBrush="#E0E4E8" BorderThickness="1" CornerRadius="8">
-                                            <TextBox Padding="12,10" Background="Transparent" BorderThickness="0" FontSize="14" Text="{Binding ResponsavelSelecionado.Funcao, Mode=TwoWay}" />
+                                            <TextBox Padding="12,10" Background="Transparent" BorderThickness="0" FontSize="14" Text="{Binding ResponsavelParaEdicao.Funcao, Mode=TwoWay}" />
                                         </Border>
                                     </StackPanel>
                                     <StackPanel Spacing="4">
                                         <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="NOME DO CURSILHO QUE FEZ" />
                                         <Border Background="White" BorderBrush="#E0E4E8" BorderThickness="1" CornerRadius="8">
-                                            <TextBox Padding="12,10" Background="Transparent" BorderThickness="0" FontSize="14" Text="{Binding ResponsavelSelecionado.NomeCUR, Mode=TwoWay}" />
+                                            <TextBox Padding="12,10" Background="Transparent" BorderThickness="0" FontSize="14" Text="{Binding ResponsavelParaEdicao.NomeCUR, Mode=TwoWay}" />
                                         </Border>
                                     </StackPanel>
-                                    <CheckBox IsChecked="{Binding ResponsavelSelecionado.EhResponsavelGrupo, Mode=TwoWay}" FontSize="14" Content="Coordenador(a) de grupo" />
+                                    <CheckBox IsChecked="{Binding ResponsavelParaEdicao.EhResponsavelGrupo, Mode=TwoWay}" FontSize="14" Content="Coordenador(a) de grupo" />
                                     <StackPanel Spacing="4">
                                         <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="NÚMERO DO QUARTO" />
                                         <Border Background="White" BorderBrush="#E0E4E8" BorderThickness="1" CornerRadius="8">
-                                            <TextBox Padding="12,10" Background="Transparent" BorderThickness="0" FontSize="14" Text="{Binding ResponsavelSelecionado.NumeroQuarto, Mode=TwoWay}" />
+                                            <TextBox Padding="12,10" Background="Transparent" BorderThickness="0" FontSize="14" Text="{Binding ResponsavelParaEdicao.NumeroQuarto, Mode=TwoWay}" />
                                         </Border>
                                     </StackPanel>
                                     <StackPanel Spacing="4">

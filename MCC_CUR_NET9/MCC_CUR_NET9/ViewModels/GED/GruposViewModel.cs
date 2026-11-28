@@ -17,6 +17,12 @@ public partial class GruposViewModel : BaseGedCrudViewModel<Grupo>
     [ObservableProperty]
     private Grupo? grupoSelecionado;
 
+    private readonly Grupo grupoVazio = new();
+    public Grupo GrupoParaEdicao => GrupoSelecionado ?? grupoVazio;
+
+    partial void OnGrupoSelecionadoChanged(Grupo? value) =>
+        OnPropertyChanged(nameof(GrupoParaEdicao));
+
     [ObservableProperty]
     private Grupo? selectedListItem;
 
@@ -29,9 +35,12 @@ public partial class GruposViewModel : BaseGedCrudViewModel<Grupo>
     [ObservableProperty]
     private Cursilho? cursilhoPadrao;
 
+    public string NomeCursilhoPadrao => CursilhoPadrao?.DescricaoCursilho ?? "Cursilho padrão";
+
     private readonly IDialogService _dialogService;
     partial void OnCursilhoPadraoChanged(Cursilho? value)
     {
+        OnPropertyChanged(nameof(NomeCursilhoPadrao));
         OnPropertyChanged(nameof(GruposFiltrados));
         AplicarCursilhoPadraoAoGrupoSelecionado();
     }

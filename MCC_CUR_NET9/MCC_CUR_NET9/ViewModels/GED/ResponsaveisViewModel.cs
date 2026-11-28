@@ -59,6 +59,8 @@ namespace MCC_CUR_NET9.ViewModels.GED
                     && MatchEquipeFilter(r)
                 ).OrderBy(r => r.Nome);
 
+        public void AtualizarResponsaveisFiltrados() => OnPropertyChanged(nameof(ResponsaveisFiltrados));
+
         private bool MatchEquipeFilter(Responsavel r)
         {
             var filter = NormalizeFiltroEquipe(FiltroEquipe);
@@ -103,6 +105,13 @@ namespace MCC_CUR_NET9.ViewModels.GED
 
     [ObservableProperty]
     private Responsavel? responsavelSelecionado;
+
+    // O formulário permanece na árvore visual mesmo quando está fechado.
+    private readonly Responsavel responsavelVazio = new();
+    public Responsavel ResponsavelParaEdicao => ResponsavelSelecionado ?? responsavelVazio;
+
+    partial void OnResponsavelSelecionadoChanged(Responsavel? value) =>
+        OnPropertyChanged(nameof(ResponsavelParaEdicao));
 
     [ObservableProperty]
     private Responsavel? selectedListItem;

@@ -318,7 +318,7 @@
                             FontFamily="Arial"
                             FontSize="12"
                             Foreground="#666"
-                            Text="{Binding CidadeSelecionada.NomeCidade}" />
+                            Text="{Binding NomeCidadeSelecionada}" />
                     </Grid>
                 </Border>
 
@@ -418,15 +418,13 @@
                                         Spacing="6">
                                         <Button
                                             Classes="AcrylicBlue"
-                                            Command="{Binding $parent[UserControl].((vm:CadastrosViewModel)DataContext).EditarCursilhistaCommand}"
-                                            CommandParameter="{Binding}"
+                                            Click="EditarCursilhista_Click"
                                             ToolTip.Tip="Editar Cursilhista">
                                             Editar
                                         </Button>
                                         <Button
                                             Classes="liquidglass"
-                                            Command="{Binding $parent[UserControl].((vm:CadastrosViewModel)DataContext).SolicitarExclusaoCursilhistaCommand}"
-                                            CommandParameter="{Binding}"
+                                            Click="ExcluirCursilhista_Click"
                                             ToolTip.Tip="Excluir Cursilhista">
                                             <materialIcons:MaterialIcon
                                                 Width="20"
@@ -822,7 +820,7 @@
                                     <Border Padding="22" Background="White" BorderBrush="#E0E4E8" BorderThickness="1" CornerRadius="12">
                                         <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
                                             <TextBlock VerticalAlignment="Center" FontWeight="SemiBold" FontSize="14" Foreground="#546E7A" Text="Grupo selecionado:" />
-                                            <TextBlock Grid.Column="1" VerticalAlignment="Center" FontSize="14" Foreground="#1B5E20" FontWeight="SemiBold" Text="{Binding GrupoSelecionadoParaEdicao.Nome}" />
+                                            <TextBlock Grid.Column="1" VerticalAlignment="Center" FontSize="14" Foreground="#1B5E20" FontWeight="SemiBold" Text="{Binding NomeGrupoSelecionadoParaEdicao}" />
                                         </Grid>
                                     </Border>
                                 </StackPanel>

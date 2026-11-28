@@ -17,6 +17,12 @@ public partial class MensagensViewModel : BaseGedCrudViewModel<Mensagem>
     [ObservableProperty]
     private Mensagem? mensagemSelecionada;
 
+    private readonly Mensagem mensagemVazia = new();
+    public Mensagem MensagemParaEdicao => MensagemSelecionada ?? mensagemVazia;
+
+    partial void OnMensagemSelecionadaChanged(Mensagem? value) =>
+        OnPropertyChanged(nameof(MensagemParaEdicao));
+
     [ObservableProperty]
     private Mensagem? selectedListItem;
 
@@ -29,7 +35,6 @@ public partial class MensagensViewModel : BaseGedCrudViewModel<Mensagem>
     public ICommand SalvarCommand { get; }
     public ICommand CancelarCommand { get; }
     public ICommand ExcluirCommand { get; }
-    public ICommand ConfirmDeleteCommand { get; }
 
     public MensagensViewModel()
     {
@@ -38,13 +43,12 @@ public partial class MensagensViewModel : BaseGedCrudViewModel<Mensagem>
         // Inicializa comandos
         NovoCommand = new RelayCommand(ExecuteNovo);
         EditarCommand = new RelayCommand<Mensagem?>(ExecuteEditar);
-        SalvarCommand = new RelayCommand(ExecuteSalvar);
+        SalvarCommand = new AsyncRelayCommand(ExecuteSalvarAsync);
         CancelarCommand = new RelayCommand(ExecuteCancelar);
-        ExcluirCommand = new RelayCommand<Mensagem?>(ExecuteExcluir);
-        ConfirmDeleteCommand = new RelayCommand(ExecuteConfirmDelete);
+        ExcluirCommand = new AsyncRelayCommand<Mensagem?>(ExecuteExcluirAsync);
 
         // Carrega dados do banco de dados
-        LoadMensagensFromDatabaseAsync();
+        _ = LoadMensagensFromDatabaseAsync();
     }
 
     private void ExecuteNovo()
@@ -79,16 +83,32 @@ public partial class MensagensViewModel : BaseGedCrudViewModel<Mensagem>
         };
     }
 
-    private void ExecuteSalvar()
+    private async Task ExecuteSalvarAsync()
     {
         if (MensagemSelecionada == null) return;
+
+        if (string.IsNullOrWhiteSpace(MensagemSelecionada.NomeMensagem))
+        {
+            await ServiceLocator.GetService<IDialogService>().ShowWarningDialogAsync("Campo obrigatório", "Informe o nome da mensagem ou meditação.");
+            return;
+        }
 
         if (!IsNovaMensagem && SelectedListItem != null)
         {
             MensagemSelecionada.MensagemId = SelectedListItem.MensagemId;
         }
 
-        SaveMensagemToDatabaseAsync(MensagemSelecionada);
+        try
+        {
+            MensagemSelecionada.NomeMensagem = MensagemSelecionada.NomeMensagem.Trim();
+            await _mensagemService.SaveMensagemAsync(MensagemSelecionada);
+            await LoadMensagensFromDatabaseAsync();
+        }
+        catch (Exception ex)
+        {
+            await ServiceLocator.GetService<IDialogService>().ShowErrorDialogAsync("Erro ao salvar", ex.Message);
+            return;
+        }
 
         MensagemSelecionada = null;
         SelectedListItem = null;
@@ -103,43 +123,29 @@ public partial class MensagensViewModel : BaseGedCrudViewModel<Mensagem>
         ResetCrudState();
     }
 
-    private void ExecuteExcluir(Mensagem? mensagem)
+    private async Task ExecuteExcluirAsync(Mensagem? mensagem)
     {
         if (mensagem == null) return;
-
-        MensagemSelecionada = null;
-        ShowDeleteConfirm = false;
-        ShowDeleteBlocked = false;
-
-        var vinculos = new List<string>();
+        var dialog = ServiceLocator.GetService<IDialogService>();
         if (mensagem.Responsaveis?.Count > 0)
-            vinculos.Add("responsáveis associados");
-
-        if (vinculos.Count > 0)
         {
-            DeleteBlockedMessage = "Não é possível excluir: " + string.Join(", ", vinculos) + ".";
-            ShowDeleteBlocked = true;
+            await dialog.ShowWarningDialogAsync("Exclusão impedida", "Não é possível excluir: existem responsáveis associados.");
             return;
         }
 
-        _pendingDelete = mensagem;
-        PendingDeleteName = mensagem.NomeMensagem;
-        ShowDeleteConfirm = true;
-    }
-
-    private void ExecuteConfirmDelete()
-    {
-        if (_pendingDelete != null)
+        if (!await dialog.ShowConfirmDialogAsync("Confirma exclusão?", $"Deseja realmente excluir a mensagem ou meditação \"{mensagem.NomeMensagem}\"?")) return;
+        try
         {
-            DeleteMensagemFromDatabaseAsync(_pendingDelete);
+            await _mensagemService.DeleteMensagemAsync(mensagem.MensagemId);
+            Mensagens.Remove(mensagem);
         }
-
-        _pendingDelete = null;
-        PendingDeleteName = string.Empty;
-        ShowDeleteConfirm = false;
+        catch (Exception ex)
+        {
+            await dialog.ShowErrorDialogAsync("Erro ao excluir mensagem", ex.Message);
+        }
     }
 
-    private async void LoadMensagensFromDatabaseAsync()
+    private async Task LoadMensagensFromDatabaseAsync()
     {
         try
         {
@@ -155,29 +161,4 @@ public partial class MensagensViewModel : BaseGedCrudViewModel<Mensagem>
         }
     }
 
-    private async void SaveMensagemToDatabaseAsync(Mensagem mensagem)
-    {
-        try
-        {
-            await _mensagemService.SaveMensagemAsync(mensagem);
-            LoadMensagensFromDatabaseAsync();
-        }
-        catch (Exception ex)
-        {
-            System.Diagnostics.Debug.WriteLine($"Erro ao salvar mensagem: {ex.Message}");
-        }
-    }
-
-    private async void DeleteMensagemFromDatabaseAsync(Mensagem mensagem)
-    {
-        try
-        {
-            await _mensagemService.DeleteMensagemAsync(mensagem.MensagemId);
-            Mensagens.Remove(mensagem);
-        }
-        catch (Exception ex)
-        {
-            System.Diagnostics.Debug.WriteLine($"Erro ao excluir mensagem: {ex.Message}");
-        }
-    }
 }

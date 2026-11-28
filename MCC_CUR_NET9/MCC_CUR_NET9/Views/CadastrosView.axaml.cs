@@ -20,7 +20,8 @@ public partial class CadastrosView : UserControl
     {
         if (_isConfigured)
         {
-            ForceBindingsRefresh();
+            if (DataContext is CadastrosViewModel viewModel)
+                viewModel.AtualizarListagem();
             return;
         }
 
@@ -30,12 +31,15 @@ public partial class CadastrosView : UserControl
         _isConfigured = true;
     }
 
-    private void ForceBindingsRefresh()
+    private void EditarCursilhista_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
-        var current = DataContext;
-        DataContext = null;
-        DataContext = current;
-        this.InvalidateMeasure();
-        this.InvalidateArrange();
+        if (DataContext is CadastrosViewModel vm && sender is Button { DataContext: Models.Candidato candidato })
+            vm.EditarCursilhistaCommand.Execute(candidato);
+    }
+
+    private void ExcluirCursilhista_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        if (DataContext is CadastrosViewModel vm && sender is Button { DataContext: Models.Candidato candidato })
+            vm.SolicitarExclusaoCursilhistaCommand.Execute(candidato);
     }
 }
