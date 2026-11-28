@@ -15,6 +15,7 @@ Este documento reúne os ajustes recentes nas telas de cadastro e GED. Para inst
 - As taxas são verificadas antes da gravação: valores inválidos, negativos, com mais de duas casas decimais ou acima do limite são recusados.
 - Ao abrir os formulários de cadastro, a rolagem retorna ao início e a primeira aba é selecionada. Após salvar um cursilho, a navegação permanece na seção que estava aberta.
 - Foram removidas mensagens de depuração rotineiras, preservando o registro de falhas para diagnóstico.
+- A aplicação e as verificações usam .NET 11. As dependências diretas foram atualizadas; a migração e a geração de PDF são verificadas com dados temporários.
 
 ## Validação
 

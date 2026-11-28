@@ -13,7 +13,6 @@ PROJECT_DIR="$ROOT_DIR/MCC_CUR_NET9"
 CSPROJ="$PROJECT_DIR/MCC_CUR_NET9.csproj"
 APP_NAME="MCC CUR"
 IDENTIFIER="com.mcc.cur"
-TFM="net10.0"
 
 # Extrair versão do .csproj (AssemblyVersion)
 VERSION=$(grep '<AssemblyVersion>' "$CSPROJ" | head -1 | sed 's/.*<AssemblyVersion>\(.*\)<\/AssemblyVersion>.*/\1/' | tr -d ' ')
@@ -104,7 +103,7 @@ cat > "$APP_BUNDLE/Contents/Info.plist" << PLIST
     <key>CFBundleIconFile</key>
     <string>AppIcon</string>
     <key>LSMinimumSystemVersion</key>
-    <string>11.0</string>
+    <string>15.0</string>
     <key>NSHighResolutionCapable</key>
     <true/>
     <key>NSHumanReadableCopyright</key>

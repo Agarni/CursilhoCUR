@@ -10,7 +10,11 @@ OUTPUT_DIR="$(cd "$(dirname "$0")" && pwd)"
 APP_NAME="MCC CUR"
 APP_BUNDLE="$OUTPUT_DIR/$APP_NAME.app"
 IDENTIFIER="com.mcc.cur"
-TFM="net10.0"
+TFM=$(dotnet msbuild "$PROJECT_DIR/MCC_CUR_NET9.csproj" -nologo -getProperty:TargetFramework)
+if [ -z "$TFM" ]; then
+    echo "Não foi possível identificar o framework do projeto."
+    exit 1
+fi
 
 echo "🔨 Compilando projeto ($CONFIG)..."
 dotnet build "$PROJECT_DIR/MCC_CUR_NET9.csproj" -c "$CONFIG"
@@ -50,7 +54,7 @@ cat > "$APP_BUNDLE/Contents/Info.plist" << PLIST
     <key>CFBundleIconFile</key>
     <string>AppIcon</string>
     <key>LSMinimumSystemVersion</key>
-    <string>10.15</string>
+    <string>15.0</string>
     <key>NSHighResolutionCapable</key>
     <true/>
     <key>NSHumanReadableCopyright</key>

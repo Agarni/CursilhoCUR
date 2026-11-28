@@ -2,8 +2,9 @@
 
 ## Requisitos e execução
 
-- SDK .NET 10 e um ambiente gráfico compatível com Avalonia.
+- SDK .NET 11 e um ambiente gráfico compatível com Avalonia.
 - Acesso às dependências NuGet na primeira restauração.
+- Para os pacotes macOS, a versão mínima indicada é macOS 15, conforme o suporte do .NET 11.
 
 Na raiz do projeto, execute:
 
@@ -26,7 +27,7 @@ Em Relatórios e Impressões, escolha o tipo de relatório e gere o PDF. Existem
 dotnet run --project testes/MCC_CUR.Verificacoes/MCC_CUR.Verificacoes.csproj
 ```
 
-As verificações usam um banco temporário e cobrem a proteção de mensagens vinculadas, exclusão sem vínculos, limites de cadastro, datas e taxas. A interface e os PDFs ainda exigem conferência visual.
+As verificações usam bancos temporários e cobrem a proteção de mensagens vinculadas, exclusão sem vínculos, limites de cadastro, datas, taxas, atualização de um banco anterior e geração de um PDF. A interface e a aparência dos PDFs ainda exigem conferência visual.
 
 ## Documentos históricos
 
