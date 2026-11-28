@@ -207,3 +207,10 @@ MigrationBackup/
 # User-specific files
 appsettings.Development.json
 appsettings.local.json
+.DS_Store
+
+# Artefatos locais da aplicacao atual e da estrutura anterior
+/dist/
+/publish/
+/MCC_CUR_NET9/
+*.lscache

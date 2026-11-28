@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/CursilhoCUR/CursilhoCUR.csproj" />
+  <Project Path="tests/CursilhoCUR.Verificacoes/CursilhoCUR.Verificacoes.csproj" />
+</Solution>

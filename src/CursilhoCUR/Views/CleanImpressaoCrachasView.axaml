@@ -1,0 +1,248 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:CursilhoCUR.ViewModels"
+             x:Class="CursilhoCUR.Views.CleanImpressaoCrachasView"
+             x:DataType="vm:FunctionalImpressaoCrachasViewModel"
+             x:CompileBindings="True">
+    
+    <ScrollViewer>
+        <StackPanel Margin="32" Spacing="24">
+            <!-- T�tulo Principal -->
+            <Border Background="#E8F5E8" 
+                    Padding="24" 
+                    CornerRadius="12"
+                    BorderBrush="#4CAF50"
+                    BorderThickness="2">
+                <StackPanel>
+                    <TextBlock Text="??? Impress�o de Crach�s" 
+                               FontSize="28" 
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"
+                               Foreground="#2E7D32"
+                               FontFamily="Segoe UI"
+                               Margin="0,0,0,8"/>
+                    <TextBlock Text="Configure as op��es de impress�o dos crach�s" 
+                               FontSize="16" 
+                               HorizontalAlignment="Center"
+                               Foreground="#455A64"
+                               FontFamily="Segoe UI"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Op��es de Impress�o -->
+            <Border Background="White" 
+                    Padding="24" 
+                    CornerRadius="12"
+                    BorderBrush="#E0E0E0"
+                    BorderThickness="1">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="?? Selecionar Tipo de Crach�:" 
+                               FontWeight="Bold" 
+                               FontSize="20"
+                               Foreground="#212529"
+                               FontFamily="Segoe UI"/>
+                               
+                    <Border Background="#F5F5F5" Padding="20" CornerRadius="8">
+                        <StackPanel Orientation="Horizontal" Spacing="48" HorizontalAlignment="Center">
+                            <RadioButton Content="?? Candidatos (Cursilhistas)" 
+                                        IsChecked="{Binding ImprimeCandidatos}" 
+                                        FontSize="16"
+                                        FontWeight="SemiBold"
+                                        FontFamily="Segoe UI"/>
+                            <RadioButton Content="?? Respons�veis (Equipe)" 
+                                        IsChecked="{Binding ImprimeResponsaveis}" 
+                                        FontSize="16"
+                                        FontWeight="SemiBold"
+                                        FontFamily="Segoe UI"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <!-- Configura��es de Cores -->
+            <Border Background="White" 
+                    Padding="24" 
+                    CornerRadius="12"
+                    BorderBrush="#FF9800"
+                    BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="?? Personaliza��o de Cores:" 
+                               FontWeight="Bold" 
+                               FontSize="20"
+                               Foreground="#E65100"
+                               FontFamily="Segoe UI"
+                               Margin="0,0,0,20"/>
+                    
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="20"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <Border Grid.Column="0" Background="#F3E5F5" Padding="16" CornerRadius="8">
+                            <StackPanel Spacing="12">
+                                <TextBlock Text="?? Cor do Nome:" 
+                                           FontWeight="SemiBold" 
+                                           FontSize="16"
+                                           FontFamily="Segoe UI"/>
+                                <Border Background="{Binding CorNome}" 
+                                       Height="48" 
+                                       CornerRadius="8"
+                                       BorderBrush="#1976D2" 
+                                       BorderThickness="2">
+                                    <TextBlock Text="EXEMPLO NOME" 
+                                              HorizontalAlignment="Center" 
+                                              VerticalAlignment="Center"
+                                              Foreground="White"
+                                              FontWeight="Bold"
+                                              FontSize="14"
+                                              FontFamily="Segoe UI"/>
+                                </Border>
+                                <TextBlock Text="{Binding CorNome}" 
+                                          HorizontalAlignment="Center"
+                                          FontSize="12"
+                                          FontFamily="Consolas"/>
+                            </StackPanel>
+                        </Border>
+                        
+                        <Border Grid.Column="2" Background="#E8F5E8" Padding="16" CornerRadius="8">
+                            <StackPanel Spacing="12">
+                                <TextBlock Text="??? Cor da Cidade:" 
+                                           FontWeight="SemiBold" 
+                                           FontSize="16"
+                                           FontFamily="Segoe UI"/>
+                                <Border Background="{Binding CorCidade}" 
+                                       Height="48" 
+                                       CornerRadius="8"
+                                       BorderBrush="#388E3C" 
+                                       BorderThickness="2">
+                                    <TextBlock Text="EXEMPLO CIDADE" 
+                                              HorizontalAlignment="Center" 
+                                              VerticalAlignment="Center"
+                                              Foreground="White"
+                                              FontWeight="Bold"
+                                              FontSize="14"
+                                              FontFamily="Segoe UI"/>
+                                </Border>
+                                <TextBlock Text="{Binding CorCidade}" 
+                                          HorizontalAlignment="Center"
+                                          FontSize="12"
+                                          FontFamily="Consolas"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Sele��o de Arquivo -->
+            <Border Background="White" 
+                    Padding="24" 
+                    CornerRadius="12"
+                    BorderBrush="#9C27B0"
+                    BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="??? Imagem para Capas de Pasta:" 
+                               FontWeight="Bold" 
+                               FontSize="20"
+                               Foreground="#7B1FA2"
+                               FontFamily="Segoe UI"
+                               Margin="0,0,0,16"/>
+                    
+                    <Border Background="#F3E5F5" Padding="16" CornerRadius="8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <TextBox Grid.Column="0"
+                                    Text="{Binding ArquivoImagem}"
+                                    Margin="0,0,16,0"
+                                    PlaceholderText="?? Clique em 'Procurar' para selecionar um arquivo..."
+                                    Height="40"
+                                    FontSize="14"
+                                    FontFamily="Segoe UI"
+                                    Padding="12"/>
+                            
+                            <Button Grid.Column="1"
+                                   Command="{Binding LocalizarArquivoCommand}"
+                                   Content="?? Procurar Arquivo"
+                                   Padding="20,12"
+                                   Background="#9C27B0"
+                                   Foreground="White"
+                                   CornerRadius="8"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   FontFamily="Segoe UI"/>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <!-- Bot�es de A��o Principal -->
+            <Border Background="#E8F5E8" 
+                    Padding="24" 
+                    CornerRadius="12"
+                    BorderBrush="#4CAF50"
+                    BorderThickness="2">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="?? Gerar Arquivos:" 
+                               FontWeight="Bold" 
+                               FontSize="20"
+                               Foreground="#2E7D32"
+                               FontFamily="Segoe UI"
+                               HorizontalAlignment="Center"/>
+                    
+                    <StackPanel Orientation="Horizontal" 
+                                HorizontalAlignment="Center" 
+                                Spacing="32">
+                        <Button Command="{Binding ImprimeCrachasCommand}"
+                               Content="??? Gerar Crach�s"
+                               Padding="40,20"
+                               FontSize="18"
+                               FontWeight="Bold"
+                               Background="#1976D2"
+                               Foreground="White"
+                               CornerRadius="10"
+                               FontFamily="Segoe UI"/>
+                        
+                        <Button Command="{Binding ImprimeCapasCommand}"
+                               Content="?? Gerar Capas"
+                               Padding="40,20"
+                               FontSize="18"
+                               FontWeight="Bold"
+                               Background="#388E3C"
+                               Foreground="White"
+                               CornerRadius="10"
+                               FontFamily="Segoe UI"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Status/Info -->
+            <Border Background="#E1F5FE" 
+                    Padding="20" 
+                    CornerRadius="8"
+                    BorderBrush="#0288D1"
+                    BorderThickness="1">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="?? Informa��es Importantes:" 
+                               FontWeight="Bold" 
+                               FontSize="16"
+                               Foreground="#01579B"
+                               FontFamily="Segoe UI"/>
+                    <TextBlock Text="� Os arquivos PDF ser�o salvos automaticamente" 
+                               FontSize="14"
+                               FontFamily="Segoe UI"/>
+                    <TextBlock Text="� Os relat�rios abrem no visualizador padr�o do sistema" 
+                               FontSize="14"
+                               FontFamily="Segoe UI"/>
+                    <TextBlock Text="� Configura��es de cores s�o aplicadas automaticamente" 
+                               FontSize="14"
+                               FontFamily="Segoe UI"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

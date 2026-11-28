@@ -1,0 +1,173 @@
+<UserControl
+  x:Class="CursilhoCUR.Views.GED.MensagensView"
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:controls="clr-namespace:CursilhoCUR.Controls"
+  xmlns:conv="clr-namespace:CursilhoCUR.Converters"
+  xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+  xmlns:models="using:CursilhoCUR.Models"
+  xmlns:vm="using:CursilhoCUR.ViewModels.GED"
+  x:DataType="vm:MensagensViewModel"
+  x:CompileBindings="True">
+
+  <UserControl.Resources>
+    <conv:BoolToStringConverter x:Key="BoolToStringConverter" />
+    <conv:BoolToIconConverter x:Key="BoolToIconConverter" />
+  </UserControl.Resources>
+
+  <Grid>
+    <!--  Layout principal com o CustomCard  -->
+    <controls:CustomCard
+      Padding="0"
+      BorderBrush="#909ca8ff"
+      BorderThickness="0.5"
+      ContentBackground="#FFFFFF"
+      CornerRadius="12"
+      FooterBackground="#F8F9FA"
+      HasShadow="True"
+      HeaderBackground="#2196F3">
+
+      <!--  Header do Card  -->
+      <controls:CustomCard.Header>
+        <TextBlock
+          VerticalAlignment="Center"
+          FontSize="20"
+          FontWeight="Bold"
+          Foreground="White"
+          Text="Cadastro de Mensagens/Meditações" />
+      </controls:CustomCard.Header>
+
+      <!--  Content do Card  -->
+      <controls:CustomCard.Content>
+          <Grid Margin="20,0,20,20">
+            <ListBox ItemsSource="{Binding Mensagens}"
+                     SelectedItem="{Binding SelectedListItem, Mode=TwoWay}">
+              <ListBox.ItemTemplate>
+                <DataTemplate DataType="models:Mensagem">
+                  <Border Margin="1,4" Padding="6,4" Background="Transparent" CornerRadius="8">
+                    <Grid VerticalAlignment="Center" ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10">
+                      <Border Width="42" Height="42" Background="#E8F1FB" CornerRadius="12">
+                        <materialIcons:MaterialIcon
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center"
+                          Width="22"
+                          Height="22"
+                          Foreground="#1976D2"
+                          Kind="{Binding EhMeditacao, Converter={StaticResource BoolToIconConverter}}" />
+                      </Border>
+
+                      <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                        <TextBlock FontSize="15"
+                                   FontWeight="SemiBold"
+                                   Foreground="#2C3E50"
+                                   Text="{Binding NomeMensagem}" />
+                        <TextBlock FontSize="12"
+                                   Foreground="#7F8C8D"
+                                   Text="{Binding EhMeditacao, Converter={StaticResource BoolToStringConverter}, ConverterParameter='Meditação|Mensagem'}" />
+                        <TextBlock FontSize="11" Foreground="#90A4AE">
+                          <Run Text="Status: " />
+                          <Run Text="{Binding MensagemAtiva, Converter={StaticResource BoolToStringConverter}, ConverterParameter='Ativa|Inativa'}" />
+                        </TextBlock>
+                      </StackPanel>
+
+                      <Button Grid.Column="2"
+                              Classes="AcrylicBlue"
+                              Command="{Binding $parent[UserControl].((vm:MensagensViewModel)DataContext).EditarCommand}"
+                              CommandParameter="{Binding}">
+                        Editar
+                      </Button>
+
+                      <Button Grid.Column="3"
+                              Classes="liquidglass"
+                              Command="{Binding $parent[UserControl].((vm:MensagensViewModel)DataContext).ExcluirCommand}"
+                              CommandParameter="{Binding}">
+                        <materialIcons:MaterialIcon Width="20"
+                                                    Height="20"
+                                                    Kind="TrashCanOutline" />
+                      </Button>
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </Grid>
+        </controls:CustomCard.Content>
+
+      <!--  Footer  -->
+      <controls:CustomCard.Footer>
+        <Button
+          Width="300"
+          HorizontalAlignment="Center"
+          Classes="AcrylicBlue"
+          Command="{Binding NovoCommand}">
+          <StackPanel
+            HorizontalAlignment="Center"
+            Orientation="Horizontal"
+            Spacing="6">
+            <materialIcons:MaterialIcon
+              Width="30"
+              Height="30"
+              Kind="MessagePlus" />
+            <TextBlock VerticalAlignment="Center" Text="Nova Mensagem/meditação" />
+          </StackPanel>
+        </Button>
+      </controls:CustomCard.Footer>
+    </controls:CustomCard>
+
+    <!-- Formulário no mesmo padrão dos demais cadastros -->
+    <Border Background="#60000000"
+            controls:PopupInicio.Ativo="True"
+            IsVisible="{Binding MensagemSelecionada, Converter={x:Static ObjectConverters.IsNotNull}}"
+            ZIndex="1000">
+      <Border MinWidth="480" MaxWidth="760" Margin="32"
+              HorizontalAlignment="Center" VerticalAlignment="Center"
+              Background="White" BorderBrush="#E8ECF0" BorderThickness="1"
+              CornerRadius="16" BoxShadow="0 12 48 0.25 #00000040">
+        <Grid RowDefinitions="Auto,*,Auto">
+          <Border Grid.Row="0" Padding="28,24" Background="White" BorderBrush="#E8ECF0"
+                  BorderThickness="0,0,0,1" CornerRadius="16,16,0,0">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+              <Border Width="42" Height="42" Background="#E8F1FB" CornerRadius="12">
+                <materialIcons:MaterialIcon Width="22" Height="22" HorizontalAlignment="Center"
+                                            VerticalAlignment="Center" Foreground="#1976D2" Kind="MessageText" />
+              </Border>
+              <StackPanel Grid.Column="1" Margin="16,0,0,0" VerticalAlignment="Center">
+                <TextBlock FontSize="18" FontWeight="Bold" Foreground="#1A1A2E"
+                           Text="{Binding IsNovaMensagem, Converter={StaticResource BoolToStringConverter}, ConverterParameter='Nova Mensagem/Meditação|Editar Mensagem/Meditação'}" />
+                <TextBlock FontSize="12" Foreground="#90A4AE" Text="Preencha os dados da mensagem ou meditação" />
+              </StackPanel>
+              <Button Grid.Column="2" Width="36" Height="36" VerticalAlignment="Center"
+                      Background="Transparent" BorderThickness="0" CornerRadius="18"
+                      Foreground="#90A4AE" Command="{Binding CancelarCommand}" Content="✕" />
+            </Grid>
+          </Border>
+          <ScrollViewer Grid.Row="1" MinHeight="0" Padding="28,16" VerticalScrollBarVisibility="Auto">
+            <GroupBox Padding="22" Background="#F8FAFB" BorderBrush="#E0E4E8" BorderThickness="1" CornerRadius="12">
+              <GroupBox.Header><TextBlock FontSize="14" FontWeight="Bold" Foreground="#1565C0" Text="Informações básicas" /></GroupBox.Header>
+              <StackPanel Spacing="12">
+                <StackPanel Spacing="4">
+                  <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="NOME DA MENSAGEM OU MEDITAÇÃO *" />
+                  <Border Background="White" BorderBrush="#E0E4E8" BorderThickness="1" CornerRadius="8">
+                    <TextBox Padding="12,10" Background="Transparent" BorderThickness="0" FontSize="14"
+                             Text="{Binding MensagemParaEdicao.NomeMensagem, Mode=TwoWay}"
+                             PlaceholderText="Digite o nome" />
+                  </Border>
+                </StackPanel>
+                <CheckBox Content="É uma meditação" IsChecked="{Binding MensagemParaEdicao.EhMeditacao, Mode=TwoWay}" />
+                <CheckBox Content="Mensagem ativa" IsChecked="{Binding MensagemParaEdicao.MensagemAtiva, Mode=TwoWay}" />
+              </StackPanel>
+            </GroupBox>
+          </ScrollViewer>
+          <Border Grid.Row="2" Padding="28,20" Background="#FAFBFC" BorderBrush="#E8ECF0"
+                  BorderThickness="0,1,0,0" CornerRadius="0,0,16,16">
+            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" Spacing="10">
+              <Button Classes="tertiary" Command="{Binding CancelarCommand}" Content="Cancelar" />
+              <Button Classes="AcrylicBlue" Command="{Binding SalvarCommand}" Content="Salvar" />
+            </StackPanel>
+          </Border>
+        </Grid>
+      </Border>
+    </Border>
+
+    </Grid>
+</UserControl>

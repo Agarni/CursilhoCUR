@@ -1,0 +1,199 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:CursilhoCUR.ViewModels"
+             x:Class="CursilhoCUR.Views.ImpressoesView"
+             x:Name="ImpressoesViewControl"
+             x:DataType="vm:FunctionalImpressoesViewModel"
+             x:CompileBindings="True"
+             Background="#F8F9FA">
+    
+    <Grid RowDefinitions="*,Auto">
+        <ScrollViewer Grid.Row="0">
+            <StackPanel Margin="24" Spacing="20">
+                <!-- Título da Seção -->
+                <Border Background="#E3F2FD" 
+                        Padding="24" 
+                        CornerRadius="8"
+                        BorderBrush="#1976D2"
+                        BorderThickness="2">
+                    <StackPanel>
+                        <TextBlock Text="Relatórios e Impressões" 
+                                   FontSize="24" 
+                                   FontWeight="Bold"
+                                   HorizontalAlignment="Center"
+                                   Foreground="#1565C0"
+                                   FontFamily="Arial"
+                                   Margin="0,0,0,8"/>
+                        <TextBlock Text="Selecione o tipo de relatório que deseja gerar" 
+                                   FontSize="16" 
+                                   HorizontalAlignment="Center"
+                                   Foreground="#37474F"
+                                   FontFamily="Arial"/>
+                    </StackPanel>
+                </Border>
+                           
+                <!-- Opções de Relatório -->
+                <Border Background="White" 
+                        Padding="24" 
+                        CornerRadius="8"
+                        BorderBrush="#DEE2E6"
+                        BorderThickness="1">
+                    <StackPanel Spacing="16">
+                        <TextBlock Text="Tipo de Relatório:" 
+                                   FontWeight="Bold" 
+                                   FontSize="18"
+                                   Foreground="#212529"
+                                   FontFamily="Arial"/>
+                        
+                        <StackPanel Spacing="12">
+                            <!-- Grupo Quadrante -->
+                            <Border Background="#F8F9FA" Padding="16" CornerRadius="4">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Text="QUADRANTE" 
+                                              FontSize="14" 
+                                              FontWeight="Bold" 
+                                              Foreground="#6C757D" 
+                                              FontFamily="Arial"/>
+                                    
+                                    <RadioButton Content="Quadrante Normal (Retrato)" 
+                                                IsChecked="{Binding QuadranteNormal}" 
+                                                Margin="16,0,0,0"
+                                                FontSize="14"
+                                                Foreground="#212529"
+                                                FontFamily="Arial"/>
+                                    <RadioButton Content="Quadrante Paisagem (Horizontal)" 
+                                                IsChecked="{Binding QuadrantePaisagem}" 
+                                                Margin="16,0,0,0"
+                                                FontSize="14"
+                                                Foreground="#212529"
+                                                FontFamily="Arial"/>
+                                    <RadioButton Content="Relatório por Grupos" 
+                                                IsChecked="{Binding QuadranteGrupos}" 
+                                                Margin="16,0,0,0"
+                                                FontSize="14"
+                                                Foreground="#212529"
+                                                FontFamily="Arial"/>
+                                    <RadioButton Content="Capas de Pastas" 
+                                                IsChecked="{Binding QuadranteCapas}" 
+                                                Margin="16,0,0,0"
+                                                FontSize="14"
+                                                Foreground="#212529"
+                                                FontFamily="Arial"/>
+                                </StackPanel>
+                            </Border>
+                            
+                            <!-- Grupo Cursilhistas -->
+                            <Border Background="#F1F8E9" Padding="16" CornerRadius="4">
+                                <StackPanel Spacing="8">
+                                    <TextBlock Text="CURSILHISTAS" 
+                                              FontSize="14" 
+                                              FontWeight="Bold" 
+                                              Foreground="#33691E" 
+                                              FontFamily="Arial"/>
+                                    
+                                    <RadioButton Content="Lista de Cursilhistas" 
+                                                IsChecked="{Binding CursilhistasNormal}" 
+                                                Margin="16,0,0,0"
+                                                FontSize="14"
+                                                Foreground="#212529"
+                                                FontFamily="Arial"/>
+                                    <RadioButton Content="Lista com Crachás" 
+                                                IsChecked="{Binding CursilhistasCracha}" 
+                                                Margin="16,0,0,0"
+                                                FontSize="14"
+                                                Foreground="#212529"
+                                                FontFamily="Arial"/>
+                                    <RadioButton Content="Lista Simples (Nome, Cidade e Anotações)"
+                                                IsChecked="{Binding CursilhistasListaSimples}"
+                                                Margin="16,0,0,0"
+                                                FontSize="14"
+                                                Foreground="#212529"
+                                                FontFamily="Arial"/>
+                                    <CheckBox Content="Ordenar por cidade e nome"
+                                              IsChecked="{Binding OrdenarPorCidadeENome}"
+                                              IsVisible="{Binding IsOrdenacaoPorCidadeDisponivel}"
+                                              Margin="32,2,0,0"
+                                              FontSize="13"
+                                              Foreground="#37474F"
+                                              FontFamily="Arial"/>
+                                    <RadioButton Content="Relatório de Quartos" 
+                                                IsChecked="{Binding CursilhistasQuartos}" 
+                                                Margin="16,0,0,0"
+                                                FontSize="14"
+                                                Foreground="#212529"
+                                                FontFamily="Arial"/>
+                                     <RadioButton Content="Porta dos Quartos" 
+                                                 IsChecked="{Binding CursilhistasQuartosPorPagina}" 
+                                                 Margin="16,0,0,0"
+                                                 FontSize="14"
+                                                 Foreground="#212529"
+                                                 FontFamily="Arial"/>
+                                    <RadioButton Content="Relatório Financeiro por Cidade" 
+                                                IsChecked="{Binding FinanceiroCidade}" 
+                                                Margin="16,0,0,0"
+                                                FontSize="14"
+                                                Foreground="#212529"
+                                                FontFamily="Arial"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Descrição do Relatório -->
+                <Border Background="#FFF8E1" 
+                        Padding="20" 
+                        CornerRadius="8"
+                        BorderBrush="#FFC107"
+                        BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="Descrição:" 
+                                   FontWeight="Bold" 
+                                   FontSize="16"
+                                   Foreground="#E65100"
+                                   FontFamily="Arial"
+                                   Margin="0,0,0,12"/>
+                        
+                        <TextBlock Text="{Binding CurrentDescription}" 
+                                   FontSize="15" 
+                                   TextWrapping="Wrap"
+                                   Foreground="#424242"
+                                   FontFamily="Arial"
+                                   LineHeight="24"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Botões de Ação -->
+        <Border Grid.Row="1"
+                VerticalAlignment="Bottom"
+                Background="White" 
+                Padding="15" 
+                CornerRadius="8"
+                BorderBrush="#DEE2E6"
+                BorderThickness="1">
+            <StackPanel Spacing="10">
+                <StackPanel Orientation="Horizontal" 
+                            HorizontalAlignment="Center" 
+                            Spacing="20">
+                    <Button Command="{Binding ImprimirQuadranteCommand}"
+                           Content="Gerar Quadrante PDF"
+                           Classes="Primary"
+                           Padding="24,12"
+                           FontSize="16"
+                           FontFamily="Arial"
+                           IsVisible="{Binding !IsAnyCursilhistasSelected}"/>
+
+                    <Button Command="{Binding ImprimirCursilhistasCommand}"
+                           Content="Gerar Relatório PDF"
+                           Classes="Success"
+                           Padding="24,12"
+                           FontSize="16"
+                           FontFamily="Arial"
+                           IsVisible="{Binding IsAnyCursilhistasSelected}"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

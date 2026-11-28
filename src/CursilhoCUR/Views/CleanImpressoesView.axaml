@@ -1,0 +1,169 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:CursilhoCUR.ViewModels"
+             x:Class="CursilhoCUR.Views.CleanImpressoesView"
+             x:DataType="vm:FunctionalImpressoesViewModel"
+             x:CompileBindings="True">
+    
+    <ScrollViewer>
+        <StackPanel Margin="32" Spacing="24">
+            <!-- T�tulo Principal -->
+            <Border Background="#E3F2FD" 
+                    Padding="24" 
+                    CornerRadius="12"
+                    BorderBrush="#1976D2"
+                    BorderThickness="2">
+                <StackPanel>
+                    <TextBlock Text="?? Relat�rios e Impress�es" 
+                               FontSize="28" 
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"
+                               Foreground="#1565C0"
+                               FontFamily="Segoe UI"
+                               Margin="0,0,0,8"/>
+                    <TextBlock Text="Selecione o tipo de relat�rio que deseja gerar" 
+                               FontSize="16" 
+                               HorizontalAlignment="Center"
+                               Foreground="#455A64"
+                               FontFamily="Segoe UI"/>
+                </StackPanel>
+            </Border>
+                       
+            <!-- Op��es de Relat�rio -->
+            <Border Background="White" 
+                    Padding="24" 
+                    CornerRadius="12"
+                    BorderBrush="#E0E0E0"
+                    BorderThickness="1">
+                <StackPanel Spacing="20">
+                    <TextBlock Text="?? Escolha o Tipo de Relat�rio:" 
+                               FontWeight="Bold" 
+                               FontSize="20"
+                               Foreground="#212529"
+                               FontFamily="Segoe UI"/>
+                    
+                    <StackPanel Spacing="16">
+                        <!-- Quadrante Options -->
+                        <Border Background="#F8F9FA" Padding="16" CornerRadius="8">
+                            <StackPanel Spacing="12">
+                                <TextBlock Text="?? RELAT�RIOS QUADRANTE" 
+                                          FontSize="16" 
+                                          FontWeight="Bold" 
+                                          Foreground="#495057"
+                                          FontFamily="Segoe UI"/>
+                                
+                                <RadioButton Content="?? Quadrante Normal (Retrato)" 
+                                            IsChecked="{Binding QuadranteNormal}" 
+                                            Margin="16,0,0,0"
+                                            FontSize="15"
+                                            FontFamily="Segoe UI"/>
+                                <RadioButton Content="?? Quadrante Paisagem (Horizontal)" 
+                                            IsChecked="{Binding QuadrantePaisagem}" 
+                                            Margin="16,0,0,0"
+                                            FontSize="15"
+                                            FontFamily="Segoe UI"/>
+                                <RadioButton Content="?? Relat�rio por Grupos" 
+                                            IsChecked="{Binding QuadranteGrupos}" 
+                                            Margin="16,0,0,0"
+                                            FontSize="15"
+                                            FontFamily="Segoe UI"/>
+                                <RadioButton Content="?? Capas de Pastas Personalizadas" 
+                                            IsChecked="{Binding QuadranteCapas}" 
+                                            Margin="16,0,0,0"
+                                            FontSize="15"
+                                            FontFamily="Segoe UI"/>
+                            </StackPanel>
+                        </Border>
+                        
+                        <!-- Cursilhistas Options -->
+                        <Border Background="#F1F8E9" Padding="16" CornerRadius="8">
+                            <StackPanel Spacing="12">
+                                <TextBlock Text="?? LISTAS DE CURSILHISTAS" 
+                                          FontSize="16" 
+                                          FontWeight="Bold" 
+                                          Foreground="#33691E"
+                                          FontFamily="Segoe UI"/>
+                                
+                                <RadioButton Content="?? Lista Completa de Cursilhistas" 
+                                            IsChecked="{Binding CursilhistasNormal}" 
+                                            Margin="16,0,0,0"
+                                            FontSize="15"
+                                            FontFamily="Segoe UI"/>
+                                <RadioButton Content="??? Lista para Crach�s de Identifica��o" 
+                                            IsChecked="{Binding CursilhistasCracha}" 
+                                            Margin="16,0,0,0"
+                                            FontSize="15"
+                                            FontFamily="Segoe UI"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Descri��o do Relat�rio -->
+            <Border Background="#FFF3E0" 
+                    Padding="24" 
+                    CornerRadius="12"
+                    BorderBrush="#FF9800"
+                    BorderThickness="2">
+                <StackPanel>
+                    <TextBlock Text="?? Descri��o Detalhada:" 
+                               FontWeight="Bold" 
+                               FontSize="20"
+                               Foreground="#E65100"
+                               FontFamily="Segoe UI"
+                               Margin="0,0,0,16"/>
+                    
+                    <TextBlock Text="{Binding CurrentDescription}" 
+                               FontSize="16" 
+                               TextWrapping="Wrap"
+                               Foreground="#BF360C"
+                               LineHeight="24"
+                               FontFamily="Segoe UI"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Bot�es de A��o -->
+            <Border Background="#E8F5E8" 
+                    Padding="24" 
+                    CornerRadius="12"
+                    BorderBrush="#4CAF50"
+                    BorderThickness="1">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="?? A��es Dispon�veis:" 
+                               FontWeight="Bold" 
+                               FontSize="18"
+                               Foreground="#2E7D32"
+                               FontFamily="Segoe UI"
+                               HorizontalAlignment="Center"/>
+                    
+                    <StackPanel Orientation="Horizontal" 
+                                HorizontalAlignment="Center" 
+                                Spacing="24">
+                        <Button Command="{Binding ImprimirQuadranteCommand}"
+                               Content="?? Gerar Quadrante PDF"
+                               Padding="32,16"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               Background="#1976D2"
+                               Foreground="White"
+                               CornerRadius="8"
+                               FontFamily="Segoe UI"
+                               IsVisible="{Binding !IsAnyCursilhistasSelected}"/>
+
+                        <Button Command="{Binding ImprimirCursilhistasCommand}"
+                               Content="?? Gerar Lista Cursilhistas PDF"
+                               Padding="32,16"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               Background="#388E3C"
+                               Foreground="White"
+                               CornerRadius="8"
+                               FontFamily="Segoe UI"
+                               IsVisible="{Binding IsAnyCursilhistasSelected}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
