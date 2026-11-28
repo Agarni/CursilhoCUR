@@ -212,5 +212,5 @@ appsettings.local.json
 # Artefatos locais da aplicacao atual e da estrutura anterior
 /dist/
 /publish/
-/MCC_CUR_NET9/
+/CursilhoCUR_arquivos_anteriores/
 *.lscache
