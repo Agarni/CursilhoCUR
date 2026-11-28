@@ -222,7 +222,7 @@ namespace MCC_CUR_NET9.ViewModels.GED
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"Erro ao carregar grupos: {ex.Message}");
+                System.Diagnostics.Trace.TraceError($"Erro ao carregar grupos: {ex.Message}");
             }
         }
 
@@ -238,25 +238,20 @@ namespace MCC_CUR_NET9.ViewModels.GED
             if (CursilhoPadrao != null)
             {
                 ResponsavelSelecionado.CursilhoId = CursilhoPadrao.CursilhoId;
-                System.Diagnostics.Debug.WriteLine($"ExecuteNovo: CursilhoId definido como {CursilhoPadrao.CursilhoId} ({CursilhoPadrao.DescricaoCursilho})");
             }
             else
             {
-                System.Diagnostics.Debug.WriteLine("ExecuteNovo: ERRO - CursilhoPadrao é null!");
             }
             
             // Configura uma cidade padrão se disponível
             if (CidadesDisponiveis.Any())
             {
                 ResponsavelSelecionado.CidadeId = CidadesDisponiveis.First().CidadeId;
-                System.Diagnostics.Debug.WriteLine($"ExecuteNovo: CidadeId definido como {CidadesDisponiveis.First().CidadeId} ({CidadesDisponiveis.First().NomeCidade})");
             }
             else
             {
-                System.Diagnostics.Debug.WriteLine("ExecuteNovo: ERRO - Nenhuma cidade disponível!");
             }
             
-            System.Diagnostics.Debug.WriteLine($"ExecuteNovo: Responsável criado - CursilhoId: {ResponsavelSelecionado.CursilhoId}, CidadeId: {ResponsavelSelecionado.CidadeId}");
         }
 
         private void ExecuteEditar(Responsavel? responsavel)
@@ -304,7 +299,8 @@ namespace MCC_CUR_NET9.ViewModels.GED
                 return;
 
             // Salva no banco de dados primeiro
-            await SaveResponsavelToDatabaseAsync(ResponsavelSelecionado);
+            if (!await SaveResponsavelToDatabaseAsync(ResponsavelSelecionado))
+                return;
 
             // Recarrega dados do banco para obter navigation properties (Cidade, etc.) e Ids corretos
             await LoadResponsaveisFromDatabaseAsync();
@@ -369,46 +365,54 @@ namespace MCC_CUR_NET9.ViewModels.GED
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"Erro ao carregar responsáveis: {ex.Message}");
+                System.Diagnostics.Trace.TraceError($"Erro ao carregar responsáveis: {ex.Message}");
             }
         }
 
-        private async Task SaveResponsavelToDatabaseAsync(Responsavel responsavel)
+        private async Task<bool> SaveResponsavelToDatabaseAsync(Responsavel responsavel)
         {
             try
             {
                 using var context = new CursilhoDbContext();
                 
                 // Validações antes de salvar
-                System.Diagnostics.Debug.WriteLine($"Validando responsável antes de salvar...");
-                System.Diagnostics.Debug.WriteLine($"Nome: {responsavel.Nome}");
-                System.Diagnostics.Debug.WriteLine($"CursilhoId: {responsavel.CursilhoId}");
-                System.Diagnostics.Debug.WriteLine($"CidadeId: {responsavel.CidadeId}");
                 
                 // Verifica se o Nome está preenchido (obrigatório)
                 if (string.IsNullOrWhiteSpace(responsavel.Nome))
                 {
-                    System.Diagnostics.Debug.WriteLine("Erro: Nome é obrigatório");
-                    return;
+                    await _dialogService.ShowWarningDialogAsync("Campo obrigatório", "Informe o nome do responsável.");
+                    return false;
                 }
                 
+                responsavel.Nome = responsavel.Nome.Trim();
+                var erro = ValidacaoCadastro.PrimeiroErro(responsavel);
+                if (erro != null)
+                {
+                    await _dialogService.ShowWarningDialogAsync("Dados inválidos", erro);
+                    return false;
+                }
+                if (responsavel.DataNascimento is { } nascimento && (nascimento == default || nascimento.Date > DateTime.Today))
+                {
+                    await _dialogService.ShowWarningDialogAsync("Data inválida", "Informe uma data de nascimento válida que não esteja no futuro.");
+                    return false;
+                }
+
                 // Verifica se CursilhoId existe
                 var cursilhoExists = await context.Cursilhos.AnyAsync(c => c.CursilhoId == responsavel.CursilhoId);
                 if (!cursilhoExists)
                 {
-                    System.Diagnostics.Debug.WriteLine($"Erro: CursilhoId {responsavel.CursilhoId} não existe na tabela Cursilhos");
-                    return;
+                    await _dialogService.ShowWarningDialogAsync("Cursilho inválido", "Selecione um cursilho válido para o responsável.");
+                    return false;
                 }
                 
                 // Verifica se CidadeId existe
                 var cidadeExists = await context.Cidades.AnyAsync(c => c.CidadeId == responsavel.CidadeId);
                 if (!cidadeExists)
                 {
-                    System.Diagnostics.Debug.WriteLine($"Erro: CidadeId {responsavel.CidadeId} não existe na tabela Cidades");
-                    return;
+                    await _dialogService.ShowWarningDialogAsync("Cidade inválida", "Selecione uma cidade válida para o responsável.");
+                    return false;
                 }
                 
-                System.Diagnostics.Debug.WriteLine("Validações passaram, salvando...");
                 
                 // Limpa relacionamentos para evitar problemas de tracking
                 var responsavelToSave = new Responsavel
@@ -440,23 +444,23 @@ namespace MCC_CUR_NET9.ViewModels.GED
                 {
                     // Novo responsável
                     context.Responsaveis.Add(responsavelToSave);
-                    System.Diagnostics.Debug.WriteLine($"Salvando novo responsável: {responsavelToSave.Nome}, CidadeId: {responsavelToSave.CidadeId}, CursilhoId: {responsavelToSave.CursilhoId}");
                 }
                 else
                 {
                     // Responsável existente
                     context.Responsaveis.Update(responsavelToSave);
-                    System.Diagnostics.Debug.WriteLine($"Atualizando responsável: {responsavelToSave.Nome}, Id: {responsavelToSave.Id}");
                 }
 
                 await context.SaveChangesAsync();
-                System.Diagnostics.Debug.WriteLine($"Responsável salvo com sucesso no banco");
+                return true;
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"Erro ao salvar responsável: {ex.Message}");
-                System.Diagnostics.Debug.WriteLine($"Inner exception: {ex.InnerException?.Message}");
-                System.Diagnostics.Debug.WriteLine($"Stack trace: {ex.StackTrace}");
+                System.Diagnostics.Trace.TraceError($"Erro ao salvar responsável: {ex.Message}");
+                System.Diagnostics.Trace.TraceError($"Inner exception: {ex.InnerException?.Message}");
+                System.Diagnostics.Trace.TraceError($"Stack trace: {ex.StackTrace}");
+                await _dialogService.ShowErrorDialogAsync("Erro ao salvar responsável", ex.Message);
+                return false;
             }
         }
 
@@ -474,7 +478,7 @@ namespace MCC_CUR_NET9.ViewModels.GED
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"Erro ao excluir responsável: {ex.Message}");
+                System.Diagnostics.Trace.TraceError($"Erro ao excluir responsável: {ex.Message}");
             }
         }
     }

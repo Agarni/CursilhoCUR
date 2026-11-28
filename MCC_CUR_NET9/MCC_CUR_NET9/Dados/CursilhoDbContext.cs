@@ -122,6 +122,14 @@ public class CursilhoDbContext : DbContext
     {
         // Configurações específicas para tipos de dados
         modelBuilder.Entity<Cursilho>()
+            .Property(c => c.DataInicioInscricoes)
+            .HasColumnType("datetime");
+
+        modelBuilder.Entity<Cursilho>()
+            .Property(c => c.DataFimInscricoes)
+            .HasColumnType("datetime");
+
+        modelBuilder.Entity<Cursilho>()
             .Property(c => c.DataInicioCUR)
             .HasColumnType("datetime");
 

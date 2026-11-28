@@ -93,6 +93,14 @@ public partial class MensagensViewModel : BaseGedCrudViewModel<Mensagem>
             return;
         }
 
+        MensagemSelecionada.NomeMensagem = MensagemSelecionada.NomeMensagem.Trim();
+        var erro = ValidacaoCadastro.PrimeiroErro(MensagemSelecionada);
+        if (erro != null)
+        {
+            await ServiceLocator.GetService<IDialogService>().ShowWarningDialogAsync("Dados inválidos", erro);
+            return;
+        }
+
         if (!IsNovaMensagem && SelectedListItem != null)
         {
             MensagemSelecionada.MensagemId = SelectedListItem.MensagemId;
@@ -127,17 +135,20 @@ public partial class MensagensViewModel : BaseGedCrudViewModel<Mensagem>
     {
         if (mensagem == null) return;
         var dialog = ServiceLocator.GetService<IDialogService>();
-        if (mensagem.Responsaveis?.Count > 0)
-        {
-            await dialog.ShowWarningDialogAsync("Exclusão impedida", "Não é possível excluir: existem responsáveis associados.");
-            return;
-        }
-
-        if (!await dialog.ShowConfirmDialogAsync("Confirma exclusão?", $"Deseja realmente excluir a mensagem ou meditação \"{mensagem.NomeMensagem}\"?")) return;
         try
         {
+            if (await _mensagemService.PossuiResponsaveisAsync(mensagem.MensagemId))
+            {
+                await dialog.ShowWarningDialogAsync("Exclusão impedida", "Não é possível excluir: existem responsáveis associados.");
+                return;
+            }
+            if (!await dialog.ShowConfirmDialogAsync("Confirma exclusão?", $"Deseja realmente excluir a mensagem ou meditação \"{mensagem.NomeMensagem}\"?")) return;
             await _mensagemService.DeleteMensagemAsync(mensagem.MensagemId);
             Mensagens.Remove(mensagem);
+        }
+        catch (InvalidOperationException ex)
+        {
+            await dialog.ShowWarningDialogAsync("Exclusão impedida", ex.Message);
         }
         catch (Exception ex)
         {
@@ -157,7 +168,7 @@ public partial class MensagensViewModel : BaseGedCrudViewModel<Mensagem>
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"Erro ao carregar mensagens: {ex.Message}");
+            System.Diagnostics.Trace.TraceError($"Erro ao carregar mensagens: {ex.Message}");
         }
     }
 

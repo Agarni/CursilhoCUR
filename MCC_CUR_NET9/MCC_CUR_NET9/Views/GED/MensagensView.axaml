@@ -116,6 +116,7 @@
 
     <!-- Formulário no mesmo padrão dos demais cadastros -->
     <Border Background="#60000000"
+            controls:PopupInicio.Ativo="True"
             IsVisible="{Binding MensagemSelecionada, Converter={x:Static ObjectConverters.IsNotNull}}"
             ZIndex="1000">
       <Border MinWidth="480" MaxWidth="760" Margin="32"

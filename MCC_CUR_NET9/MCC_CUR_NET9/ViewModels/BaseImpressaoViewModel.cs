@@ -20,7 +20,6 @@ public abstract partial class BaseImpressaoViewModel : ObservableObject
 
     protected void ShowNotification(string title, string message)
     {
-        Debug.WriteLine($"[{title}] {message}");
     }
 
     protected async Task<List<Candidato>> LoadCandidatosDoBancoAsync()
@@ -50,7 +49,6 @@ public abstract partial class BaseImpressaoViewModel : ObservableObject
             .ThenBy(c => c.Nome)
             .ToListAsync();
 
-        Debug.WriteLine($"Carregados {candidatos.Count} candidatos do banco para geração de relatório");
 
         return candidatos;
     }
@@ -75,7 +73,6 @@ public abstract partial class BaseImpressaoViewModel : ObservableObject
             .OrderBy(r => r.Nome)
             .ToListAsync();
 
-        Debug.WriteLine($"Carregados {responsaveis.Count} responsáveis do banco para geração de relatório");
 
         return responsaveis;
     }

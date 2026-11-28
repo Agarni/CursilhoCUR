@@ -1,4 +1,4 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MCC_CUR_NET9.Models;
 using System.Diagnostics;
@@ -122,7 +122,6 @@ public partial class FunctionalImpressoesViewModel : BaseImpressaoViewModel
         {
             var tipo = QuadrantePaisagem ? "Paisagem" : QuadranteGrupos ? "Grupos" : QuadranteCapas ? "Capas" : "Normal";
 
-            Debug.WriteLine($"=== INICIANDO GERAÇÃO DE RELATÓRIO QUADRANTE ({tipo}) ===");
             ShowNotification("Processando", $"Gerando relatório {tipo}...");
 
             var candidatos = await LoadCandidatosDoBancoAsync();
@@ -147,7 +146,7 @@ public partial class FunctionalImpressoesViewModel : BaseImpressaoViewModel
         }
         catch (Exception ex)
         {
-            Debug.WriteLine($"ERRO ao gerar relatório: {ex.Message}");
+            System.Diagnostics.Trace.TraceError($"ERRO ao gerar relatório: {ex.Message}");
             ShowNotification("Erro", $"Falha ao gerar relatório: {ex.Message}");
         }
     }
@@ -203,7 +202,7 @@ public partial class FunctionalImpressoesViewModel : BaseImpressaoViewModel
         }
         catch (Exception ex)
         {
-            Debug.WriteLine($"ERRO ao gerar lista: {ex.Message}");
+            System.Diagnostics.Trace.TraceError($"ERRO ao gerar lista: {ex.Message}");
             ShowNotification("Erro", $"Falha ao gerar lista: {ex.Message}");
         }
     }

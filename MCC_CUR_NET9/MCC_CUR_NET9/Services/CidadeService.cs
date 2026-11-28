@@ -47,11 +47,10 @@ public class CidadeService : ICidadeService
                 _cidades.Add(cidade);
             }
 
-            System.Diagnostics.Debug.WriteLine($"CidadeService: Carregadas {_cidades.Count} cidades do banco");
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"CidadeService: Erro ao carregar cidades: {ex.Message}");
+            System.Diagnostics.Trace.TraceError($"CidadeService: Erro ao carregar cidades: {ex.Message}");
         }
     }
 
@@ -99,7 +98,7 @@ public class CidadeService : ICidadeService
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"CidadeService: Erro ao adicionar cidade: {ex.Message}");
+            System.Diagnostics.Trace.TraceError($"CidadeService: Erro ao adicionar cidade: {ex.Message}");
             return false;
         }
     }
@@ -130,7 +129,7 @@ public class CidadeService : ICidadeService
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"CidadeService: Erro ao atualizar cidade: {ex.Message}");
+            System.Diagnostics.Trace.TraceError($"CidadeService: Erro ao atualizar cidade: {ex.Message}");
             return false;
         }
     }
@@ -164,7 +163,7 @@ public class CidadeService : ICidadeService
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"CidadeService: Erro ao remover cidade: {ex.Message}");
+            System.Diagnostics.Trace.TraceError($"CidadeService: Erro ao remover cidade: {ex.Message}");
             return false;
         }
     }
@@ -199,7 +198,7 @@ public class CidadeService : ICidadeService
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"CidadeService: Erro ao desativar cidade: {ex.Message}");
+            System.Diagnostics.Trace.TraceError($"CidadeService: Erro ao desativar cidade: {ex.Message}");
             return false;
         }
     }

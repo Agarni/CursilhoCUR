@@ -131,6 +131,7 @@
             HorizontalAlignment="Stretch"
             VerticalAlignment="Stretch"
             Background="#60000000"
+            controls:PopupInicio.Ativo="True"
             IsVisible="{Binding CursilhoSelecionado, Converter={StaticResource NotNullConverter}}"
             ZIndex="50">
             <Border
@@ -272,7 +273,7 @@
                                                     BorderThickness="0"
                                                     FontSize="14"
                                                     PlaceholderText="0,00"
-                                                    Text="{Binding CursilhoParaEdicao.TaxaResponsavel, Mode=TwoWay}" />
+                                                    Text="{Binding TaxaResponsavelTexto, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                                             </Border>
                                         </StackPanel>
 
@@ -285,7 +286,7 @@
                                                     BorderThickness="0"
                                                     FontSize="14"
                                                     PlaceholderText="0,00"
-                                                    Text="{Binding CursilhoParaEdicao.TaxaCursilhista, Mode=TwoWay}" />
+                                                    Text="{Binding TaxaCursilhistaTexto, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                                             </Border>
                                         </StackPanel>
                                     </Grid>
@@ -300,14 +301,16 @@
                                     <StackPanel Grid.Column="0" Spacing="4">
                                         <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="INÍCIO DAS INSCRIÇÕES *" />
                                         <controls:DateTimePicker
-                                            SelectedDate="{Binding CursilhoParaEdicao.DataInicioCUR, Mode=TwoWay}"
+                                            AllowEmpty="True"
+                                            SelectedDate="{Binding CursilhoParaEdicao.DataInicioInscricoes, Mode=TwoWay}"
                                             HorizontalAlignment="Stretch" />
                                     </StackPanel>
 
                                     <StackPanel Grid.Column="2" Spacing="4">
                                         <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#90A4AE" Text="FIM DAS INSCRIÇÕES *" />
                                         <controls:DateTimePicker
-                                            SelectedDate="{Binding CursilhoParaEdicao.DataFimCUR, Mode=TwoWay}"
+                                            AllowEmpty="True"
+                                            SelectedDate="{Binding CursilhoParaEdicao.DataFimInscricoes, Mode=TwoWay}"
                                             HorizontalAlignment="Stretch" />
                                     </StackPanel>
                                 </Grid>

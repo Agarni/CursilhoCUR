@@ -15,7 +15,6 @@ public class PdfExportService : IPdfExportService
         var tempPath = Path.Combine(Path.GetTempPath(), fileName);
         await File.WriteAllBytesAsync(tempPath, pdfBytes);
 
-        Debug.WriteLine($"PDF salvo em: {tempPath}");
 
         ProcessStartInfo psi = new()
         {
@@ -24,6 +23,5 @@ public class PdfExportService : IPdfExportService
         };
         Process.Start(psi);
 
-        Debug.WriteLine("Arquivo PDF aberto no visualizador padrão");
     }
 }

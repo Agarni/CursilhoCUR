@@ -18,6 +18,8 @@ public class Cursilho
     [MaxLength(300)]
     public string? LemaCursilho { get; set; }
     
+    public DateTime? DataInicioInscricoes { get; set; }
+    public DateTime? DataFimInscricoes { get; set; }
     public DateTime DataInicioCUR { get; set; }
     public DateTime DataFimCUR { get; set; }
     [Column(TypeName = "decimal(10,2)")]

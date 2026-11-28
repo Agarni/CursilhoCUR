@@ -27,7 +27,6 @@ public partial class FunctionalImpressaoCrachasViewModel : BaseImpressaoViewMode
         if (value)
         {
             ImprimeResponsaveis = false;
-            Debug.WriteLine("Modo selecionado: Crachás de Candidatos");
         }
     }
 
@@ -36,7 +35,6 @@ public partial class FunctionalImpressaoCrachasViewModel : BaseImpressaoViewMode
         if (value)
         {
             ImprimeCandidatos = false;
-            Debug.WriteLine("Modo selecionado: Crachás de Responsáveis");
         }
     }
 
@@ -47,7 +45,6 @@ public partial class FunctionalImpressaoCrachasViewModel : BaseImpressaoViewMode
         {
             var tipo = ImprimeCandidatos ? "Candidatos" : "Responsáveis";
 
-            Debug.WriteLine($"=== INICIANDO IMPRESSÃO DE CRACHÁS ({tipo}) ===");
             ShowNotification("Processando", $"Gerando crachás de {tipo}...");
 
             var candidatos = await LoadCandidatosDoBancoAsync();
@@ -66,7 +63,7 @@ public partial class FunctionalImpressaoCrachasViewModel : BaseImpressaoViewMode
         }
         catch (Exception ex)
         {
-            Debug.WriteLine($"ERRO ao gerar crachás: {ex.Message}");
+            System.Diagnostics.Trace.TraceError($"ERRO ao gerar crachás: {ex.Message}");
             ShowNotification("Erro", $"Falha ao gerar crachás: {ex.Message}");
         }
     }
@@ -76,7 +73,6 @@ public partial class FunctionalImpressaoCrachasViewModel : BaseImpressaoViewMode
     {
         try
         {
-            Debug.WriteLine("=== INICIANDO GERAÇÃO DE CAPAS ===");
 
             if (string.IsNullOrEmpty(ArquivoImagem))
             {
@@ -102,7 +98,7 @@ public partial class FunctionalImpressaoCrachasViewModel : BaseImpressaoViewMode
         }
         catch (Exception ex)
         {
-            Debug.WriteLine($"ERRO ao gerar capas: {ex.Message}");
+            System.Diagnostics.Trace.TraceError($"ERRO ao gerar capas: {ex.Message}");
             ShowNotification("Erro", $"Falha ao gerar capas: {ex.Message}");
         }
     }
@@ -122,7 +118,7 @@ public partial class FunctionalImpressaoCrachasViewModel : BaseImpressaoViewMode
         }
         catch (Exception ex)
         {
-            Debug.WriteLine($"ERRO na seleção de arquivo: {ex.Message}");
+            System.Diagnostics.Trace.TraceError($"ERRO na seleção de arquivo: {ex.Message}");
             ShowNotification("Erro", $"Falha na seleção: {ex.Message}");
         }
     }

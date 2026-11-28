@@ -80,20 +80,16 @@ public partial class GruposViewModel : BaseGedCrudViewModel<Grupo>
             };
         }
 
-        System.Diagnostics.Debug.WriteLine("GruposViewModel: Construtor iniciado");
         _ = LoadDataFromDatabaseAsync();
-        System.Diagnostics.Debug.WriteLine("GruposViewModel: Construtor finalizado");
     }
 
     [RelayCommand]
     private void Novo()
     {
-        System.Diagnostics.Debug.WriteLine("GruposViewModel: Comando Novo executado");
         SelectedListItem = null;
         IsNovoGrupo = true;
         GrupoSelecionado = new Grupo();
         AplicarCursilhoPadraoAoGrupoSelecionado();
-        System.Diagnostics.Debug.WriteLine($"GruposViewModel: Novo grupo criado, IsNovoGrupo={IsNovoGrupo}");
     }
 
     [RelayCommand]
@@ -117,9 +113,21 @@ public partial class GruposViewModel : BaseGedCrudViewModel<Grupo>
     {
         if (GrupoSelecionado == null) return;
 
+        GrupoSelecionado.Nome = GrupoSelecionado.Nome.Trim();
+        var erro = ValidacaoCadastro.PrimeiroErro(GrupoSelecionado);
+        if (erro != null)
+        {
+            await _dialogService.ShowWarningDialogAsync("Dados inválidos", erro);
+            return;
+        }
+        if (GrupoSelecionado.CursilhoId <= 0 && GrupoSelecionado.Cursilho?.CursilhoId is not > 0)
+        {
+            await _dialogService.ShowWarningDialogAsync("Campo obrigatório", "Selecione um cursilho para o grupo.");
+            return;
+        }
+
         try
         {
-            System.Diagnostics.Debug.WriteLine($"GruposViewModel: Salvando grupo '{GrupoSelecionado.Nome}'");
 
             var grupoParaSalvar = new Grupo
             {
@@ -133,7 +141,6 @@ public partial class GruposViewModel : BaseGedCrudViewModel<Grupo>
             // Salva no banco de dados primeiro
             await SaveGrupoToDatabaseAsync(grupoParaSalvar);
             
-            System.Diagnostics.Debug.WriteLine("GruposViewModel: Grupo salvo no banco, atualizando UI");
             
             // Recarrega dados do banco para garantir sincronização
             await LoadDataFromDatabaseAsync();
@@ -142,11 +149,10 @@ public partial class GruposViewModel : BaseGedCrudViewModel<Grupo>
             SelectedListItem = null;
             IsNovoGrupo = false;
             
-            System.Diagnostics.Debug.WriteLine("GruposViewModel: Salvamento concluído");
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"GruposViewModel: Erro ao salvar grupo: {ex.Message}");
+            await _dialogService.ShowErrorDialogAsync("Erro ao salvar grupo", ex.Message);
         }
     }
 
@@ -193,7 +199,6 @@ public partial class GruposViewModel : BaseGedCrudViewModel<Grupo>
     {
         try
         {
-            System.Diagnostics.Debug.WriteLine("LoadDataFromDatabase: Iniciando carregamento");
 
             using var context = new MCC_CUR_NET9.Dados.CursilhoDbContext();
             var cursilhos = await context.Cursilhos
@@ -214,25 +219,14 @@ public partial class GruposViewModel : BaseGedCrudViewModel<Grupo>
                 Grupos.Add(grupo);
 
             OnPropertyChanged(nameof(GruposFiltrados));
-            System.Diagnostics.Debug.WriteLine("LoadDataFromDatabase: Carregamento concluído");
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"Erro ao carregar dados: {ex.Message}");
+            System.Diagnostics.Trace.TraceError($"Erro ao carregar dados: {ex.Message}");
         }
     }
 
-    private async Task SaveGrupoToDatabaseAsync(Grupo grupo)
-    {
-        try
-        {
-            await _grupoService.SaveGrupoAsync(grupo);
-        }
-        catch (Exception ex)
-        {
-            System.Diagnostics.Debug.WriteLine($"Erro ao salvar grupo: {ex.Message}");
-        }
-    }
+    private Task SaveGrupoToDatabaseAsync(Grupo grupo) => _grupoService.SaveGrupoAsync(grupo);
 
     private async Task DeleteGrupoFromDatabaseAsync(int grupoId)
     {

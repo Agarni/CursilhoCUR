@@ -196,6 +196,7 @@
             HorizontalAlignment="Stretch"
             VerticalAlignment="Stretch"
             Background="#60000000"
+            controls:PopupInicio.Ativo="True"
             IsVisible="{Binding ResponsavelSelecionado, Converter={StaticResource NotNullConverter}}"
             ZIndex="50">
             <Border

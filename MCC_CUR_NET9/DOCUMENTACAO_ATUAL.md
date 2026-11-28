@@ -1,6 +1,6 @@
 # Estado atual dos cadastros e próximos passos
 
-Este documento reúne os ajustes recentes nas telas de cadastro e GED. Os demais arquivos Markdown da raiz registram etapas anteriores da migração e podem conter informações ou pendências já superadas.
+Este documento reúne os ajustes recentes nas telas de cadastro e GED. Para instalação e uso, consulte o [guia atual](GUIA_ATUAL.md). Os demais arquivos Markdown da raiz registram etapas anteriores da migração e podem conter informações ou pendências já superadas.
 
 ## Ajustes nas telas
 
@@ -9,15 +9,19 @@ Este documento reúne os ajustes recentes nas telas de cadastro e GED. Os demais
 - Os botões de edição e exclusão das listas de cursilhistas e responsáveis encaminham o registro selecionado aos comandos correspondentes. A atualização das listas não troca mais temporariamente o contexto de dados da tela.
 - O formulário de mensagens e meditações segue o padrão visual dos demais cadastros. O nome é obrigatório e falhas ao salvar são apresentadas ao usuário, mantendo o formulário aberto.
 - As confirmações e mensagens de erro na exclusão de cursilhos e mensagens usam o serviço de diálogos compartilhado. Quando um cursilho possui grupos, candidatos ou responsáveis associados, é solicitada uma confirmação adicional antes da exclusão dos registros relacionados.
+- Os cadastros apresentam mensagens para campos obrigatórios e limites definidos nos modelos. Cursilhos verificam a ordem das datas e taxas negativas; cursilhistas e responsáveis verificam a data de nascimento. Uma falha de validação ou de salvamento mantém o formulário aberto.
+- Os períodos de inscrição e do cursilho têm datas independentes; as inscrições devem terminar antes do início do cursilho. Em registros anteriores à atualização, as datas de inscrição permanecem vazias até serem informadas na edição.
+- A exclusão de mensagens consulta os responsáveis associados no banco e é impedida enquanto houver vínculos.
+- As taxas são verificadas antes da gravação: valores inválidos, negativos, com mais de duas casas decimais ou acima do limite são recusados.
+- Ao abrir os formulários de cadastro, a rolagem retorna ao início e a primeira aba é selecionada. Após salvar um cursilho, a navegação permanece na seção que estava aberta.
+- Foram removidas mensagens de depuração rotineiras, preservando o registro de falhas para diagnóstico.
 
 ## Validação
 
-O projeto pode ser compilado com `dotnet build MCC_CUR_NET9/MCC_CUR_NET9.csproj --no-restore`. Além da compilação, a validação funcional deve cobrir a abertura e o fechamento dos formulários, a edição e a exclusão nas listas e os diálogos para registros com vínculos.
+O projeto pode ser compilado com `dotnet build MCC_CUR_NET9/MCC_CUR_NET9.csproj --no-restore`. As verificações automatizadas são executadas conforme o [guia atual](GUIA_ATUAL.md) e usam um banco temporário. O retorno dos formulários ao início foi confirmado em uso; outros fluxos e os PDFs ainda precisam de conferência visual.
 
 ## Próximos passos
 
-1. Levantar as regras de validação dos cadastros e tratar campos obrigatórios, datas e valores de forma consistente.
-2. Adicionar testes automatizados aos fluxos de criação, edição e exclusão, incluindo registros vinculados.
-3. Revisar a detecção de responsáveis associados antes da exclusão de mensagens, verificando os vínculos persistidos no banco.
-4. Avaliar as melhorias de relatórios documentadas em [RELATORIO_CURSILHISTAS.md](RELATORIO_CURSILHISTAS.md), conforme as necessidades de uso.
-5. Consolidar gradualmente os documentos históricos e atualizar informações de instalação e uso.
+1. Validar os formulários em execução, inclusive entradas nas taxas e exclusões com e sem vínculos.
+2. Ampliar as verificações automatizadas para criação e edição dos demais cadastros.
+3. Definir conforme a necessidade de uso se os relatórios precisam de filtro para um grupo específico, logo configurável ou novos formatos. Já existe um relatório organizado por grupos.

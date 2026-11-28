@@ -469,6 +469,7 @@
         <Border
             Grid.ColumnSpan="3"
             Background="#60000000"
+            controls:PopupInicio.Ativo="True"
             IsVisible="{Binding IsPopupCidadeVisible}"
             ZIndex="1000">
             <Border
@@ -588,6 +589,7 @@
         <Border
             Grid.ColumnSpan="3"
             Background="#60000000"
+            controls:PopupInicio.Ativo="True"
             IsVisible="{Binding IsPopupCursilhistaVisible}"
             ZIndex="1000">
             <Border

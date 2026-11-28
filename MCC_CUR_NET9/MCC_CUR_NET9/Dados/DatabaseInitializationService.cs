@@ -7,14 +7,11 @@ public class DatabaseInitializationService
 {
     public static async Task InitializeDatabaseAsync(IDbContextFactory<CursilhoDbContext> contextFactory)
     {
-        System.Diagnostics.Debug.WriteLine("DatabaseInitializationService: Iniciando inicialização do banco");
         using var context = await contextFactory.CreateDbContextAsync();
 
         await context.Database.MigrateAsync();
-        System.Diagnostics.Debug.WriteLine("DatabaseInitializationService: Migrations aplicadas");
 
         await SeedDataAsync(context);
-        System.Diagnostics.Debug.WriteLine("DatabaseInitializationService: Inicialização concluída");
     }
 
     private static async Task SeedDataAsync(CursilhoDbContext context)
@@ -100,7 +97,6 @@ public class DatabaseInitializationService
 
                 await context.Grupos.AddRangeAsync(grupos);
                 await context.SaveChangesAsync();
-                System.Diagnostics.Debug.WriteLine($"DatabaseInitializationService: Criados {grupos.Length} grupos de exemplo");
             }
         }
     }

@@ -37,12 +37,11 @@ public class CandidatoService : ICandidatoService
                 .ToList();
 
             var collection = new ObservableCollection<Candidato>(candidatos);
-            Debug.WriteLine($"✓ Carregados {collection.Count} candidatos do banco de dados");
             return collection;
         }
         catch (Exception ex)
         {
-            Debug.WriteLine($"✗ Erro ao carregar candidatos: {ex.Message}");
+            System.Diagnostics.Trace.TraceError($"✗ Erro ao carregar candidatos: {ex.Message}");
             return new ObservableCollection<Candidato>();
         }
     }
@@ -62,12 +61,11 @@ public class CandidatoService : ICandidatoService
                 .ToList();
 
             var collection = new ObservableCollection<Candidato>(candidatos);
-            Debug.WriteLine($"✓ Carregados {collection.Count} candidatos do cursilho {cursilhoId}");
             return collection;
         }
         catch (Exception ex)
         {
-            Debug.WriteLine($"✗ Erro ao carregar candidatos do cursilho {cursilhoId}: {ex.Message}");
+            System.Diagnostics.Trace.TraceError($"✗ Erro ao carregar candidatos do cursilho {cursilhoId}: {ex.Message}");
             return new ObservableCollection<Candidato>();
         }
     }
@@ -76,29 +74,21 @@ public class CandidatoService : ICandidatoService
     {
         try
         {
-            Debug.WriteLine($"🔍 Iniciando AdicionarCandidatoAsync para: {candidato.Nome}");
-            Debug.WriteLine($"🔍 CandidatoCidadeId: {candidato.CandidatoCidadeId}");
-            Debug.WriteLine($"🔍 PadrinhoCidadeId: {candidato.PadrinhoCidadeId}");
-            Debug.WriteLine($"🔍 CursilhoId: {candidato.CursilhoId}");
-            Debug.WriteLine($"🔍 GrupoId: {candidato.GrupoId}");
             
             using var context = await _contextFactory.CreateDbContextAsync();
             
             if (candidato.CandidatoCidadeId <= 0)
             {
-                Debug.WriteLine("✗ CandidatoCidadeId é obrigatório");
                 return false;
             }
             
             if (candidato.PadrinhoCidadeId <= 0)
             {
-                Debug.WriteLine("✗ PadrinhoCidadeId é obrigatório");
                 return false;
             }
             
             if (candidato.CursilhoId <= 0)
             {
-                Debug.WriteLine("✗ CursilhoId é obrigatório");
                 return false;
             }
             
@@ -107,7 +97,6 @@ public class CandidatoService : ICandidatoService
                 var cidadeExiste = await context.Cidades.AnyAsync(c => c.CidadeId == candidato.CandidatoCidadeId);
                 if (!cidadeExiste)
                 {
-                    Debug.WriteLine($"✗ Cidade do candidato com ID {candidato.CandidatoCidadeId} não encontrada");
                     return false;
                 }
             }
@@ -117,7 +106,6 @@ public class CandidatoService : ICandidatoService
                 var cidadeExiste = await context.Cidades.AnyAsync(c => c.CidadeId == candidato.PadrinhoCidadeId);
                 if (!cidadeExiste)
                 {
-                    Debug.WriteLine($"✗ Cidade do padrinho com ID {candidato.PadrinhoCidadeId} não encontrada");
                     return false;
                 }
             }
@@ -127,7 +115,6 @@ public class CandidatoService : ICandidatoService
                 var cursilhoExiste = await context.Cursilhos.AnyAsync(c => c.CursilhoId == candidato.CursilhoId);
                 if (!cursilhoExiste)
                 {
-                    Debug.WriteLine($"✗ Cursilho com ID {candidato.CursilhoId} não encontrado");
                     return false;
                 }
             }
@@ -138,7 +125,6 @@ public class CandidatoService : ICandidatoService
                 grupoSelecionado = await context.Grupos.FirstOrDefaultAsync(g => g.GrupoId == candidato.GrupoId);
                 if (grupoSelecionado == null)
                 {
-                    Debug.WriteLine($"✗ Grupo com ID {candidato.GrupoId} não encontrado");
                     return false;
                 }
 
@@ -152,13 +138,11 @@ public class CandidatoService : ICandidatoService
                     .Where(g => g.CursilhoId == candidato.CursilhoId)
                     .FirstOrDefaultAsync();
                 grupoId = primeiroGrupo?.GrupoId ?? 1;
-                Debug.WriteLine($"⚠️ GrupoId não especificado, usando grupo {grupoId} do cursilho {candidato.CursilhoId}");
             }
             else if (grupoId <= 0)
             {
                 var primeiroGrupo = await context.Grupos.FirstOrDefaultAsync();
                 grupoId = primeiroGrupo?.GrupoId ?? 1;
-                Debug.WriteLine($"⚠️ GrupoId e CursilhoId não especificados, usando grupo padrão {grupoId}");
             }
             
             var novoCandidato = new Candidato
@@ -194,22 +178,21 @@ public class CandidatoService : ICandidatoService
             context.Candidatos.Add(novoCandidato);
             await context.SaveChangesAsync();
             
-            Debug.WriteLine($"✓ Candidato adicionado: {novoCandidato.Nome} (ID: {novoCandidato.Id})");
             CandidatoChanged?.Invoke(this, new CandidatoChangedEventArgs { Candidato = novoCandidato, Action = "Added" });
             return true;
         }
         catch (Exception ex)
         {
-            Debug.WriteLine($"✗ Erro ao adicionar candidato: {ex.Message}");
+            System.Diagnostics.Trace.TraceError($"✗ Erro ao adicionar candidato: {ex.Message}");
             if (ex.InnerException != null)
             {
-                Debug.WriteLine($"✗ Inner exception: {ex.InnerException.Message}");
+                System.Diagnostics.Trace.TraceError($"✗ Inner exception: {ex.InnerException.Message}");
                 if (ex.InnerException.InnerException != null)
                 {
-                    Debug.WriteLine($"✗ Inner inner exception: {ex.InnerException.InnerException.Message}");
+                    System.Diagnostics.Trace.TraceError($"✗ Inner inner exception: {ex.InnerException.InnerException.Message}");
                 }
             }
-            Debug.WriteLine($"✗ Stack trace: {ex.StackTrace}");
+            System.Diagnostics.Trace.TraceError($"✗ Stack trace: {ex.StackTrace}");
             return false;
         }
     }
@@ -223,20 +206,17 @@ public class CandidatoService : ICandidatoService
             var candidatoExistente = await context.Candidatos.FindAsync(candidato.Id);
             if (candidatoExistente == null)
             {
-                Debug.WriteLine($"✗ Candidato com ID {candidato.Id} não encontrado");
                 return false;
             }
 
             if (candidato.GrupoId <= 0)
             {
-                Debug.WriteLine("✗ GrupoId é obrigatório para atualizar o candidato");
                 return false;
             }
 
             var grupoSelecionado = await context.Grupos.FirstOrDefaultAsync(g => g.GrupoId == candidato.GrupoId);
             if (grupoSelecionado == null)
             {
-                Debug.WriteLine($"✗ Grupo com ID {candidato.GrupoId} não encontrado");
                 return false;
             }
             
@@ -269,13 +249,12 @@ public class CandidatoService : ICandidatoService
             
             await context.SaveChangesAsync();
             
-            Debug.WriteLine($"✓ Candidato atualizado: {candidato.Nome} (ID: {candidato.Id})");
             CandidatoChanged?.Invoke(this, new CandidatoChangedEventArgs { Candidato = candidato, Action = "Updated" });
             return true;
         }
         catch (Exception ex)
         {
-            Debug.WriteLine($"✗ Erro ao atualizar candidato: {ex.Message}");
+            System.Diagnostics.Trace.TraceError($"✗ Erro ao atualizar candidato: {ex.Message}");
             return false;
         }
     }
@@ -289,20 +268,18 @@ public class CandidatoService : ICandidatoService
             var candidato = await context.Candidatos.FindAsync(candidatoId);
             if (candidato == null)
             {
-                Debug.WriteLine($"✗ Candidato com ID {candidatoId} não encontrado");
                 return false;
             }
             
             context.Candidatos.Remove(candidato);
             await context.SaveChangesAsync();
             
-            Debug.WriteLine($"✓ Candidato removido: {candidato.Nome} (ID: {candidatoId})");
             CandidatoChanged?.Invoke(this, new CandidatoChangedEventArgs { Candidato = candidato, Action = "Deleted" });
             return true;
         }
         catch (Exception ex)
         {
-            Debug.WriteLine($"✗ Erro ao remover candidato: {ex.Message}");
+            System.Diagnostics.Trace.TraceError($"✗ Erro ao remover candidato: {ex.Message}");
             return false;
         }
     }
@@ -321,18 +298,16 @@ public class CandidatoService : ICandidatoService
             
             if (candidato != null)
             {
-                Debug.WriteLine($"✓ Candidato encontrado: {candidato.Nome} (ID: {candidatoId})");
             }
             else
             {
-                Debug.WriteLine($"✗ Candidato com ID {candidatoId} não encontrado");
             }
             
             return candidato;
         }
         catch (Exception ex)
         {
-            Debug.WriteLine($"✗ Erro ao buscar candidato: {ex.Message}");
+            System.Diagnostics.Trace.TraceError($"✗ Erro ao buscar candidato: {ex.Message}");
             return null;
         }
     }

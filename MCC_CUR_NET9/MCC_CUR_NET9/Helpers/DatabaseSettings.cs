@@ -103,7 +103,7 @@ public class DatabaseSettings
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"DatabaseSettings: Erro ao salvar configurações: {ex.Message}");
+            System.Diagnostics.Trace.TraceError($"DatabaseSettings: Erro ao salvar configurações: {ex.Message}");
         }
     }
 

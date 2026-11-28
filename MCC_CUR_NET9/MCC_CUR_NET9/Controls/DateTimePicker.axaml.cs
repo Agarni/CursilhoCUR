@@ -34,6 +34,15 @@ public class DateTimePicker : TemplatedControl
             defaultValue: null,
             defaultBindingMode: Avalonia.Data.BindingMode.TwoWay);
 
+    public static readonly StyledProperty<bool> AllowEmptyProperty =
+        AvaloniaProperty.Register<DateTimePicker, bool>(nameof(AllowEmpty));
+
+    public bool AllowEmpty
+    {
+        get => GetValue(AllowEmptyProperty);
+        set => SetValue(AllowEmptyProperty, value);
+    }
+
     /// <summary>
     /// Propriedade interna para o texto do TextBox
     /// </summary>
@@ -231,21 +240,17 @@ public class DateTimePicker : TemplatedControl
 
     private void OnPopupOpened(object? sender, EventArgs e)
     {
-        Console.WriteLine("[DateTimePicker] Popup ABERTO");
         // Armazena a data atual como temporária
         _tempSelectedDate = SelectedDate;
-        Console.WriteLine($"  Data temporária: {_tempSelectedDate?.ToString("dd/MM/yyyy") ?? "null"}");
     }
 
     private void OnConfirmButtonClick(object? sender, RoutedEventArgs e)
     {
-        Console.WriteLine("[DateTimePicker] Botão CONFIRMAR clicado");
         
         // Atualiza a data selecionada com a data do calendário
         if (_calendar != null && _calendar.SelectedDates.Count > 0)
         {
             var selectedDate = _calendar.SelectedDates[0];
-            Console.WriteLine($"  ✅ Confirmando data: {selectedDate:dd/MM/yyyy}");
             SelectedDate = selectedDate;
         }
         
@@ -258,12 +263,10 @@ public class DateTimePicker : TemplatedControl
 
     private void OnCancelButtonClick(object? sender, RoutedEventArgs e)
     {
-        Console.WriteLine("[DateTimePicker] Botão CANCELAR clicado");
         
         // Restaura a data original no calendário
         if (_calendar != null && _tempSelectedDate.HasValue)
         {
-            Console.WriteLine($"  ↩️ Restaurando data original: {_tempSelectedDate.Value:dd/MM/yyyy}");
             _isUpdatingDate = true;
             _calendar.DisplayDate = _tempSelectedDate.Value;
             _calendar.SelectedDates.Clear();
@@ -285,19 +288,16 @@ public class DateTimePicker : TemplatedControl
         if (!_isUpdatingDate && _calendar != null && _calendar.SelectedDates.Count > 0)
         {
             var date = _calendar.SelectedDates[0];
-            Console.WriteLine($"[DateTimePicker] Calendário - Data selecionada: {date:dd/MM/yyyy} (Action: {e.Action})");
         }
     }
 
     private void OnPopupClosed(object? sender, EventArgs e)
     {
-        Console.WriteLine($"[DateTimePicker] Popup FECHADO");
         
         // Quando o popup fecha (por IsLightDismiss ou qualquer outro motivo),
         // restaura a data original no calendário (não confirma automaticamente)
         if (_calendar != null && _tempSelectedDate.HasValue)
         {
-            Console.WriteLine($"  ↩️ Restaurando data ao fechar: {_tempSelectedDate.Value:dd/MM/yyyy}");
             _isUpdatingDate = true;
             _calendar.DisplayDate = _tempSelectedDate.Value;
             _calendar.SelectedDates.Clear();
@@ -311,6 +311,11 @@ public class DateTimePicker : TemplatedControl
 
     private void OnTextBoxLostFocus(object? sender, RoutedEventArgs e)
     {
+        if (AllowEmpty && _textBox != null && string.IsNullOrWhiteSpace(_textBox.Text))
+        {
+            SelectedDate = null;
+            return;
+        }
         // Tenta fazer o parse do texto quando o usuário sai do campo
         if (_textBox != null && !string.IsNullOrWhiteSpace(_textBox.Text))
         {
@@ -338,9 +343,14 @@ public class DateTimePicker : TemplatedControl
 
         var newDate = e.NewValue as DateTime?;
 
-        // Se a data for null, usa a data atual
+        // Preserva datas ausentes quando o formulário permite valores vazios.
         if (!newDate.HasValue)
         {
+            if (AllowEmpty)
+            {
+                UpdateTextFromDate();
+                return;
+            }
             newDate = DateTime.Now;
             SetValue(SelectedDateProperty, newDate);
             return;

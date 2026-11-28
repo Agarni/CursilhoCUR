@@ -101,6 +101,7 @@ public partial class MainWindowViewModel : ObservableObject
     /// <summary>Força o recarregamento completo de todos os dados do banco.</summary>
     public async Task ReloadAsync()
     {
+        var secaoSelecionada = SelectedGedNavigationItem;
         // Descarta views cacheadas do GED para forçar recriação com novo contexto
         _responsaveisView = null;
         _gruposView = null;
@@ -108,17 +109,14 @@ public partial class MainWindowViewModel : ObservableObject
         _cursilhosView = null;
         GedContent = null;
 
-        CursilhoPadrao = null;
-        Cursilhos.Clear();
-
         await LoadCursilhosFromDatabase();
 
         if (CursilhoPadrao == null && Cursilhos.Count > 0)
             CursilhoPadrao = Cursilhos.FirstOrDefault();
 
-        // Reseleciona primeiro item do GED
+        // Recria a seção aberta após atualizar os dados.
         SelectedGedNavigationItem = null;
-        SelectedGedNavigationItem = GedNavigationItems.FirstOrDefault();
+        SelectedGedNavigationItem = secaoSelecionada ?? GedNavigationItems.FirstOrDefault();
     }
 
     private async Task InitializeAsync()
@@ -130,7 +128,6 @@ public partial class MainWindowViewModel : ObservableObject
         if (CursilhoPadrao == null && Cursilhos.Count > 0)
         {
             CursilhoPadrao = Cursilhos.FirstOrDefault();
-            System.Diagnostics.Debug.WriteLine($"MainWindowViewModel: CursilhoPadrao definido como: {CursilhoPadrao?.DescricaoCursilho}");
         }
         else if (Cursilhos.Count == 0)
         {
@@ -166,11 +163,10 @@ public partial class MainWindowViewModel : ObservableObject
             Cursilhos.Add(cursilhoPadrao);
             CursilhoPadrao = cursilhoPadrao;
             
-            System.Diagnostics.Debug.WriteLine($"MainWindowViewModel: Cursilho padrão criado: {cursilhoPadrao.DescricaoCursilho}");
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"MainWindowViewModel: Erro ao criar cursilho padrão: {ex.Message}");
+            System.Diagnostics.Trace.TraceError($"MainWindowViewModel: Erro ao criar cursilho padrão: {ex.Message}");
         }
     }
 
@@ -216,11 +212,10 @@ public partial class MainWindowViewModel : ObservableObject
                 CursilhoPadrao = null;
             }
             
-            System.Diagnostics.Debug.WriteLine($"MainWindowViewModel: Carregados {cursilhos.Count} cursilhos do banco");
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"Erro ao carregar cursilhos: {ex.Message}");
+            System.Diagnostics.Trace.TraceError($"Erro ao carregar cursilhos: {ex.Message}");
         }
     }
 

@@ -28,7 +28,8 @@
                 </DataGrid.Columns>
             </DataGrid>
             <!-- Popup de edição -->
-            <Border IsVisible="{Binding CursilhoSelecionado, Converter={StaticResource NotNullConverter}}"
+            <Border controls:PopupInicio.Ativo="True"
+            IsVisible="{Binding CursilhoSelecionado, Converter={StaticResource NotNullConverter}}"
                     Background="#80000000" ZIndex="100" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
                 <Border Background="White" CornerRadius="12" Padding="32" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="400">
                     <StackPanel Spacing="16">

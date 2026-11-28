@@ -155,7 +155,13 @@ namespace MCC_CUR_NET9.Migrations
                     b.Property<DateTime>("DataFimCUR")
                         .HasColumnType("datetime");
 
+                    b.Property<DateTime?>("DataFimInscricoes")
+                        .HasColumnType("datetime");
+
                     b.Property<DateTime>("DataInicioCUR")
+                        .HasColumnType("datetime");
+
+                    b.Property<DateTime?>("DataInicioInscricoes")
                         .HasColumnType("datetime");
 
                     b.Property<string>("DescricaoCursilho")

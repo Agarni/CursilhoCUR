@@ -35,19 +35,16 @@ public partial class App : Application
     {
         try
         {
-            System.Diagnostics.Debug.WriteLine("App: Iniciando inicialização do banco de dados");
             await DatabaseInitializationService.InitializeDatabaseAsync(Services.GetRequiredService<IDbContextFactory<CursilhoDbContext>>());
-            System.Diagnostics.Debug.WriteLine("App: Inicialização do banco concluída");
 
             desktop.MainWindow = new MainWindow
             {
                 DataContext = Services.GetRequiredService<ViewModels.MainWindowViewModel>()
             };
-            System.Diagnostics.Debug.WriteLine("App: MainWindow criada");
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"App: Erro na inicialização: {ex.Message}");
+            System.Diagnostics.Trace.TraceError($"App: Erro na inicialização: {ex.Message}");
             desktop.MainWindow = new MainWindow
             {
                 DataContext = Services.GetRequiredService<ViewModels.MainWindowViewModel>()

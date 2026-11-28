@@ -8,6 +8,7 @@ public interface IMensagemService
 {
     Task<List<Mensagem>> GetAllMensagensAsync();
     Task SaveMensagemAsync(Mensagem mensagem);
+    Task<bool> PossuiResponsaveisAsync(int mensagemId);
     Task DeleteMensagemAsync(int mensagemId);
 }
 
@@ -40,14 +41,24 @@ public class MensagemService : IMensagemService
         await context.SaveChangesAsync();
     }
 
+    public async Task<bool> PossuiResponsaveisAsync(int mensagemId)
+    {
+        using var context = await _contextFactory.CreateDbContextAsync();
+        return await context.Responsaveis.AnyAsync(r => r.MensagemId == mensagemId);
+    }
+
     public async Task DeleteMensagemAsync(int mensagemId)
     {
         using var context = await _contextFactory.CreateDbContextAsync();
+        await using var transaction = await context.Database.BeginTransactionAsync();
+        if (await context.Responsaveis.AnyAsync(r => r.MensagemId == mensagemId))
+            throw new InvalidOperationException("Não é possível excluir: existem responsáveis associados.");
         var mensagem = await context.Mensagens.FindAsync(mensagemId);
         if (mensagem != null)
         {
             context.Mensagens.Remove(mensagem);
             await context.SaveChangesAsync();
         }
+        await transaction.CommitAsync();
     }
 }
