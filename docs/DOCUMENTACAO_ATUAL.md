@@ -1,6 +1,6 @@
-# Estado atual dos cadastros e próximos passos
+# Estado atual do sistema e próximos passos
 
-Este documento reúne os ajustes recentes nas telas de cadastro e GED. Para instalação e uso, consulte o [guia atual](GUIA_ATUAL.md). Os documentos de etapas anteriores estão em `historico/` e podem conter informações ou pendências já superadas.
+Este documento reúne os ajustes recentes nos cadastros, em GED e nas impressões. Para instalação e uso, consulte o [guia atual](GUIA_ATUAL.md). Os documentos de etapas anteriores estão em `historico/` e podem conter informações ou pendências já superadas.
 
 ## Ajustes nas telas
 
@@ -20,11 +20,17 @@ Este documento reúne os ajustes recentes nas telas de cadastro e GED. Para inst
 
 ## Validação
 
-O projeto pode ser compilado com `dotnet build src/CursilhoCUR/CursilhoCUR.csproj --no-restore`. As verificações automatizadas são executadas conforme o [guia atual](GUIA_ATUAL.md) e usam um banco temporário. A aplicação reorganizada e o retorno dos formulários ao início foram confirmados em uso. Os instaladores macOS arm64 e Windows x64 foram gerados em diretórios temporários; a instalação sobre versões existentes e a aparência dos PDFs ainda precisam de conferência.
+O projeto pode ser compilado com `dotnet build src/CursilhoCUR/CursilhoCUR.csproj --no-restore`. As verificações automatizadas são executadas conforme o [guia atual](GUIA_ATUAL.md) e usam um banco temporário. A aplicação reorganizada e o retorno dos formulários ao início foram confirmados em uso. Os instaladores macOS arm64 e Windows x64 foram gerados em diretórios temporários; a instalação sobre versões existentes e a aparência dos demais PDFs ainda precisam de conferência.
 
 ## Próximos passos
 
 1. Validar os formulários em execução, inclusive entradas nas taxas e exclusões com e sem vínculos.
 2. Ampliar as verificações automatizadas para criação e edição dos demais cadastros.
-3. Definir conforme a necessidade de uso se os relatórios precisam de filtro para um grupo específico, logo configurável ou novos formatos. Já existe um relatório organizado por grupos.
+3. Avaliar filtros por grupo ou cidade e novos formatos de relatório conforme a necessidade. Já existe um relatório organizado por grupos e imagens configuráveis para crachás e capas.
 4. Validar os instaladores finais e sua atualização sobre uma instalação existente. O modo `universal` do script macOS gera dois instaladores separados, identificados como arm64 e x64.
+
+## Personalização de impressão
+
+As configurações de crachás e capas ficam na tabela `ConfiguracoesImpressao`, vinculadas ao cursilho e incluídas na migração do banco. As imagens são armazenadas no próprio banco, respeitando o limite escolhido pelo usuário (1 a 25 MB por imagem). A tela valida as medidas para caberem em uma folha A4. As capas individuais usam os responsáveis classificados na equipe Vanguarda, com seus nomes, cidades, equipes funcionais e funções; o nome do cursilho, o período e o tema/lema são opcionais na capa dos responsáveis e a capa do quadrante é opcional na tela de impressão. A aparência e as medidas efetivas devem ser conferidas no visualizador e na impressora.
+
+Os crachás permitem ajustar medidas, espaçamento, cores, posição da imagem e opacidade da marca d’água. A capa dos responsáveis utiliza a imagem como fundo e apresenta equipe funcional, função, nome e cidade. As oito combinações das informações opcionais foram conferidas em PDFs com textos longos e dois responsáveis, com uma página por capa. Um designer visual de capas e crachás é uma possível evolução futura.

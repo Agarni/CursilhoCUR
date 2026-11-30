@@ -18,8 +18,12 @@ public abstract partial class BaseImpressaoViewModel : ObservableObject
         ExportService = ServiceLocator.GetService<IPdfExportService>();
     }
 
+    [ObservableProperty]
+    private string statusImpressao = string.Empty;
+
     protected void ShowNotification(string title, string message)
     {
+        StatusImpressao = $"{title}: {message}";
     }
 
     protected async Task<List<Candidato>> LoadCandidatosDoBancoAsync()
@@ -62,7 +66,8 @@ public abstract partial class BaseImpressaoViewModel : ObservableObject
         IQueryable<Responsavel> query = context.Responsaveis
             .AsNoTrackingWithIdentityResolution()
             .Include(r => r.Cursilho)
-            .Include(r => r.Cidade);
+            .Include(r => r.Cidade)
+            .Include(r => r.Grupo);
 
         if (cursilhoPadraoId.HasValue)
         {

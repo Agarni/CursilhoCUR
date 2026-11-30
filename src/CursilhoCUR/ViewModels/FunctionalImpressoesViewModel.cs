@@ -2,11 +2,17 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using CursilhoCUR.Models;
 using System.Diagnostics;
+using CursilhoCUR.Dados;
+using Microsoft.EntityFrameworkCore;
+using QuestPDF.Fluent;
 
 namespace CursilhoCUR.ViewModels;
 
 public partial class FunctionalImpressoesViewModel : BaseImpressaoViewModel
 {
+    [ObservableProperty]
+    private bool incluirCapaQuadrante;
+
     [ObservableProperty]
     private bool quadranteNormal = true;
 
@@ -42,6 +48,7 @@ public partial class FunctionalImpressoesViewModel : BaseImpressaoViewModel
 
     public string CurrentDescription => GetCurrentDescription();
     public bool IsAnyCursilhistasSelected => CursilhistasNormal || CursilhistasCracha || CursilhistasListaSimples || CursilhistasQuartos || CursilhistasQuartosPorPagina || FinanceiroCidade;
+    public bool PodeIncluirCapaQuadrante => !IsAnyCursilhistasSelected && !QuadranteCapas;
     public bool IsOrdenacaoPorCidadeDisponivel => CursilhistasListaSimples;
 
     partial void OnQuadranteNormalChanged(bool value) { if (value) ClearOtherSelections(nameof(QuadranteNormal)); UpdateProperties(); }
@@ -71,6 +78,7 @@ public partial class FunctionalImpressoesViewModel : BaseImpressaoViewModel
         OnPropertyChanged(nameof(CurrentDescription));
         OnPropertyChanged(nameof(IsAnyCursilhistasSelected));
         OnPropertyChanged(nameof(IsOrdenacaoPorCidadeDisponivel));
+        OnPropertyChanged(nameof(PodeIncluirCapaQuadrante));
     }
 
     private void ClearOtherSelections(string except)
@@ -96,7 +104,7 @@ public partial class FunctionalImpressoesViewModel : BaseImpressaoViewModel
         if (QuadranteGrupos)
             return "Gera um relatório organizado por grupos, mostrando para cada grupo seus responsáveis, auxiliares e candidatos com todas as informações detalhadas.";
         if (QuadranteCapas)
-            return "Gera capas personalizadas para pastas dos responsáveis, ideal para organização de documentos do cursilho com design profissional.";
+            return "Gera uma capa para cada grupo de cursilhistas. Para capas individuais dos responsáveis, utilize a tela Crachás e capas.";
         if (CursilhistasNormal)
             return "Gera lista completa de candidatos agrupados por grupos, com informações de nome, cidade, telefone, aniversário e email. Formato compacto para consulta.";
         if (CursilhistasCracha)
@@ -139,6 +147,15 @@ public partial class FunctionalImpressoesViewModel : BaseImpressaoViewModel
                 _ => PdfService.GerarListaCursilhistas(candidatos)
             };
 
+            if (IncluirCapaQuadrante && !QuadranteCapas)
+            {
+                var cursilho = MainWindowViewModel.Config.CursilhoPadrao ?? throw new InvalidOperationException("Selecione um cursilho para gerar a capa.");
+                using var db = new CursilhoDbContext();
+                var configuracao = await db.ConfiguracoesImpressao.AsNoTracking().SingleOrDefaultAsync(c => c.CursilhoId == cursilho.CursilhoId);
+                var capa = PdfService.GerarCapaQuadrante(cursilho, configuracao ?? new ConfiguracaoImpressao());
+                pdfBytes = CombinarPdf(capa, pdfBytes);
+            }
+
             var fileName = $"Quadrante_{tipo}_{DateTime.Now:yyyyMMdd_HHmmss}.pdf";
             await ExportService.ExportAndOpenAsync(pdfBytes, fileName);
 
@@ -149,6 +166,23 @@ public partial class FunctionalImpressoesViewModel : BaseImpressaoViewModel
             System.Diagnostics.Trace.TraceError($"ERRO ao gerar relatório: {ex.Message}");
             ShowNotification("Erro", $"Falha ao gerar relatório: {ex.Message}");
         }
+    }
+
+    private static byte[] CombinarPdf(byte[] capa, byte[] quadrante)
+    {
+        var diretorio = Path.Combine(Path.GetTempPath(), $"cursilhocur-pdf-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(diretorio);
+        try
+        {
+            var arquivoCapa = Path.Combine(diretorio, "capa.pdf");
+            var arquivoQuadrante = Path.Combine(diretorio, "quadrante.pdf");
+            var resultado = Path.Combine(diretorio, "resultado.pdf");
+            File.WriteAllBytes(arquivoCapa, capa);
+            File.WriteAllBytes(arquivoQuadrante, quadrante);
+            DocumentOperation.LoadFile(arquivoCapa).MergeFile(arquivoQuadrante).Save(resultado);
+            return File.ReadAllBytes(resultado);
+        }
+        finally { Directory.Delete(diretorio, true); }
     }
 
     [RelayCommand]

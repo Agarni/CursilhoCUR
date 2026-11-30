@@ -11,6 +11,7 @@ public class CursilhoDbContext : DbContext
     public DbSet<Mensagem> Mensagens { get; set; }
     public DbSet<Responsavel> Responsaveis { get; set; }
     public DbSet<Candidato> Candidatos { get; set; }
+    public DbSet<ConfiguracaoImpressao> ConfiguracoesImpressao { get; set; }
     public DbSet<Grupo> Grupos { get; set; }
 
     public CursilhoDbContext() { }
@@ -46,6 +47,13 @@ public class CursilhoDbContext : DbContext
 
     private void ConfigureRelationships(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<ConfiguracaoImpressao>().HasKey(c => c.CursilhoId);
+        modelBuilder.Entity<ConfiguracaoImpressao>().Property(c => c.ImprimirCursilhoCapa).HasDefaultValue(true);
+        modelBuilder.Entity<ConfiguracaoImpressao>().Property(c => c.ImprimirPeriodoCapa).HasDefaultValue(true);
+        modelBuilder.Entity<ConfiguracaoImpressao>().Property(c => c.ImprimirTemaLemaCapa).HasDefaultValue(true);
+        modelBuilder.Entity<ConfiguracaoImpressao>().HasOne(c => c.Cursilho).WithOne()
+            .HasForeignKey<ConfiguracaoImpressao>(c => c.CursilhoId).OnDelete(DeleteBehavior.Cascade);
+
         // Cursilho -> Cidade (optional)
         modelBuilder.Entity<Cursilho>()
             .HasOne(c => c.Cidade)

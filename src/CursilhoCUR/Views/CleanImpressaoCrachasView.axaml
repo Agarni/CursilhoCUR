@@ -86,7 +86,7 @@
                                            FontWeight="SemiBold" 
                                            FontSize="16"
                                            FontFamily="Segoe UI"/>
-                                <Border Background="{Binding CorNome}" 
+                                <Border Background="{Binding Configuracao.CorNome}"
                                        Height="48" 
                                        CornerRadius="8"
                                        BorderBrush="#1976D2" 
@@ -99,7 +99,7 @@
                                               FontSize="14"
                                               FontFamily="Segoe UI"/>
                                 </Border>
-                                <TextBlock Text="{Binding CorNome}" 
+                                <TextBlock Text="{Binding Configuracao.CorNome}"
                                           HorizontalAlignment="Center"
                                           FontSize="12"
                                           FontFamily="Consolas"/>
@@ -112,7 +112,7 @@
                                            FontWeight="SemiBold" 
                                            FontSize="16"
                                            FontFamily="Segoe UI"/>
-                                <Border Background="{Binding CorCidade}" 
+                                <Border Background="{Binding Configuracao.CorCidade}"
                                        Height="48" 
                                        CornerRadius="8"
                                        BorderBrush="#388E3C" 
@@ -125,7 +125,7 @@
                                               FontSize="14"
                                               FontFamily="Segoe UI"/>
                                 </Border>
-                                <TextBlock Text="{Binding CorCidade}" 
+                                <TextBlock Text="{Binding Configuracao.CorCidade}"
                                           HorizontalAlignment="Center"
                                           FontSize="12"
                                           FontFamily="Consolas"/>
@@ -157,7 +157,7 @@
                             </Grid.ColumnDefinitions>
                             
                             <TextBox Grid.Column="0"
-                                    Text="{Binding ArquivoImagem}"
+                                    Text=""
                                     Margin="0,0,16,0"
                                     PlaceholderText="?? Clique em 'Procurar' para selecionar um arquivo..."
                                     Height="40"
@@ -166,7 +166,7 @@
                                     Padding="12"/>
                             
                             <Button Grid.Column="1"
-                                   Command="{Binding LocalizarArquivoCommand}"
+                                   Command="{Binding SelecionarImagemCapaCommand}"
                                    Content="?? Procurar Arquivo"
                                    Padding="20,12"
                                    Background="#9C27B0"

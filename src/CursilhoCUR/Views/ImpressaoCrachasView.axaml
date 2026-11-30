@@ -2,226 +2,60 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:CursilhoCUR.ViewModels"
              x:Class="CursilhoCUR.Views.ImpressaoCrachasView"
-             x:Name="ImpressaoCrachasViewControl"
              x:DataType="vm:FunctionalImpressaoCrachasViewModel"
-             x:CompileBindings="True"
-             Background="#F8F9FA">
-    
+             x:CompileBindings="True" Background="#F8F9FA">
     <ScrollViewer>
-        <StackPanel Margin="24" Spacing="20">
-            <!-- Título da Seção -->
-            <Border Background="#E8F5E8" 
-                    Padding="24" 
-                    CornerRadius="8"
-                    BorderBrush="#4CAF50"
-                    BorderThickness="2">
-                <StackPanel>
-                    <TextBlock Text="Impressão de Crachás" 
-                               FontSize="24" 
-                               FontWeight="Bold"
-                               HorizontalAlignment="Center"
-                               Foreground="#2E7D32"
-                               FontFamily="Arial"
-                               Margin="0,0,0,8"/>
-                    <TextBlock Text="Configure as opções de impressão dos crachás" 
-                               FontSize="16" 
-                               HorizontalAlignment="Center"
-                               Foreground="#37474F"
-                               FontFamily="Arial"/>
-                </StackPanel>
-            </Border>
-
-            <!-- Opções de Impressão -->
-            <Border Background="White" 
-                    Padding="20" 
-                    CornerRadius="8"
-                    BorderBrush="#DEE2E6"
-                    BorderThickness="1">
+        <StackPanel Margin="24" Spacing="16">
+            <TextBlock Text="Crachás e capas" FontSize="24" FontWeight="Bold" Foreground="#1E3A5F" />
+            <TextBlock Text="As configurações e imagens são salvas para o cursilho selecionado." TextWrapping="Wrap" />
+            <TextBlock Text="{Binding StatusImpressao}" TextWrapping="Wrap" Foreground="#334155" />
+            <StackPanel Width="200" HorizontalAlignment="Left" Spacing="4"><TextBlock Text="Limite de cada imagem (MB)" /><NumericUpDown Value="{Binding Configuracao.LimiteImagemMb}" Minimum="1" Maximum="25" Increment="1" /></StackPanel>
+            <Border Background="White" Padding="18" CornerRadius="8" BorderBrush="#DEE2E6" BorderThickness="1">
                 <StackPanel Spacing="12">
-                    <TextBlock Text="Imprimir crachás de:" 
-                               FontWeight="Bold" 
-                               FontSize="18"
-                               Foreground="#212529"
-                               FontFamily="Arial"/>
-                    
-                    <Border Background="#F8F9FA" Padding="16" CornerRadius="4">
-                        <StackPanel Orientation="Horizontal" Spacing="40" HorizontalAlignment="Center">
-                            <RadioButton Content="Candidatos (Cursilhistas)" 
-                                        IsChecked="{Binding ImprimeCandidatos}" 
-                                        FontSize="16"
-                                        FontWeight="SemiBold"
-                                        Foreground="#212529"
-                                        FontFamily="Arial"/>
-                            <RadioButton Content="Responsáveis (Equipe)" 
-                                        IsChecked="{Binding ImprimeResponsaveis}" 
-                                        FontSize="16"
-                                        FontWeight="SemiBold"
-                                        Foreground="#212529"
-                                        FontFamily="Arial"/>
-                        </StackPanel>
-                    </Border>
-                </StackPanel>
-            </Border>
-
-            <!-- Configurações de Cores -->
-            <Border Background="White" 
-                    Padding="20" 
-                    CornerRadius="8"
-                    BorderBrush="#FF9800"
-                    BorderThickness="1">
-                <StackPanel>
-                    <TextBlock Text="Configurações de Cores:" 
-                               FontWeight="Bold" 
-                               FontSize="18"
-                               Foreground="#E65100"
-                               FontFamily="Arial"
-                               Margin="0,0,0,16"/>
-                    
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="20"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                        
-                        <Border Grid.Column="0" Background="#F3E5F5" Padding="16" CornerRadius="8">
-                            <StackPanel Spacing="12">
-                                <TextBlock Text="Cor do Nome:" 
-                                           FontWeight="SemiBold" 
-                                           FontSize="16"
-                                           Foreground="#212529"
-                                           FontFamily="Arial"/>
-                                <Border Background="{Binding CorNome}" 
-                                       Height="48" 
-                                       CornerRadius="8"
-                                       BorderBrush="#616161" 
-                                       BorderThickness="2">
-                                    <TextBlock Text="EXEMPLO NOME" 
-                                              HorizontalAlignment="Center" 
-                                              VerticalAlignment="Center"
-                                              Foreground="White"
-                                              FontWeight="Bold"
-                                              FontSize="14"
-                                              FontFamily="Arial"/>
-                                </Border>
-                                <TextBlock Text="{Binding CorNome}" 
-                                          HorizontalAlignment="Center"
-                                          FontSize="12"
-                                          Foreground="#424242"
-                                          FontFamily="Consolas"/>
-                            </StackPanel>
-                        </Border>
-                        
-                        <Border Grid.Column="2" Background="#E8F5E8" Padding="16" CornerRadius="8">
-                            <StackPanel Spacing="12">
-                                <TextBlock Text="Cor da Cidade:" 
-                                           FontWeight="SemiBold" 
-                                           FontSize="16"
-                                           Foreground="#212529"
-                                           FontFamily="Arial"/>
-                                <Border Background="{Binding CorCidade}" 
-                                       Height="48" 
-                                       CornerRadius="8"
-                                       BorderBrush="#616161" 
-                                       BorderThickness="2">
-                                    <TextBlock Text="EXEMPLO CIDADE" 
-                                              HorizontalAlignment="Center" 
-                                              VerticalAlignment="Center"
-                                              Foreground="White"
-                                              FontWeight="Bold"
-                                              FontSize="14"
-                                              FontFamily="Arial"/>
-                                </Border>
-                                <TextBlock Text="{Binding CorCidade}" 
-                                          HorizontalAlignment="Center"
-                                          FontSize="12"
-                                          Foreground="#424242"
-                                          FontFamily="Consolas"/>
-                            </StackPanel>
-                        </Border>
-                    </Grid>
-                </StackPanel>
-            </Border>
-
-            <!-- Seleção de Arquivo -->
-            <Border Background="White" 
-                    Padding="20" 
-                    CornerRadius="8"
-                    BorderBrush="#9C27B0"
-                    BorderThickness="1">
-                <StackPanel>
-                    <TextBlock Text="Arquivo de imagem para capas:" 
-                               FontWeight="Bold" 
-                               FontSize="18"
-                               Foreground="#7B1FA2"
-                               FontFamily="Arial"
-                               Margin="0,0,0,12"/>
-                    
-                    <Border Background="#F3E5F5" Padding="12" CornerRadius="4">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-                            
-                            <TextBox Grid.Column="0"
-                                    Text="{Binding ArquivoImagem}"
-                                    Margin="0,0,12,0"
-                                    PlaceholderText="Clique em 'Procurar' para selecionar um arquivo..."
-                                    Height="36"
-                                    FontSize="14"
-                                    FontFamily="Arial"
-                                    Foreground="#212529"
-                                    Background="White"
-                                    Padding="12,8"/>
-                            
-                            <Button Grid.Column="1"
-                                   Command="{Binding LocalizarArquivoCommand}"
-                                   Content="Procurar Arquivo"
-                                   Padding="16,8"
-                                   Background="#9C27B0"
-                                   Foreground="White"
-                                   CornerRadius="6"
-                                   FontSize="14"
-                                   FontFamily="Arial"/>
-                        </Grid>
-                    </Border>
-                </StackPanel>
-            </Border>
-
-            <!-- Botões de Ação -->
-            <Border Background="White" 
-                    Padding="20" 
-                    CornerRadius="8"
-                    BorderBrush="#DEE2E6"
-                    BorderThickness="1">
-                <StackPanel Spacing="16">
-                    <TextBlock Text="Ações Disponíveis:" 
-                               FontWeight="Bold" 
-                               FontSize="18"
-                               Foreground="#212529"
-                               FontFamily="Arial"
-                               HorizontalAlignment="Center"/>
-                    
-                    <StackPanel Orientation="Horizontal" 
-                                HorizontalAlignment="Center" 
-                                Spacing="24">
-                        <Button Command="{Binding ImprimeCrachasCommand}"
-                               Content="Imprimir Crachás"
-                               Classes="Primary"
-                               Padding="32,16"
-                               FontSize="16"
-                               FontFamily="Arial"/>
-                        
-                        <Button Command="{Binding ImprimeCapasCommand}"
-                               Content="Imprimir Capas"
-                               Classes="Success"
-                               Padding="32,16"
-                               FontSize="16"
-                               FontFamily="Arial"/>
+                    <TextBlock Text="Personalização do crachá" FontSize="18" FontWeight="SemiBold" />
+                    <StackPanel Orientation="Horizontal" Spacing="20">
+                        <RadioButton Content="Cursilhistas" IsChecked="{Binding ImprimeCandidatos}" />
+                        <RadioButton Content="Responsáveis" IsChecked="{Binding ImprimeResponsaveis}" />
                     </StackPanel>
+                    <WrapPanel>
+                        <StackPanel Width="145" Margin="0,0,12,8" Spacing="4"><TextBlock Text="Largura (mm)" /><NumericUpDown Value="{Binding Configuracao.CrachaLarguraMm}" Minimum="40" Maximum="190" Increment="1" /></StackPanel>
+                        <StackPanel Width="145" Margin="0,0,12,8" Spacing="4"><TextBlock Text="Altura (mm)" /><NumericUpDown Value="{Binding Configuracao.CrachaAlturaMm}" Minimum="30" Maximum="277" Increment="1" /></StackPanel>
+                        <StackPanel Width="145" Margin="0,0,12,8" Spacing="4"><TextBlock Text="Margem (mm)" /><NumericUpDown Value="{Binding Configuracao.MargemMm}" Minimum="0" Maximum="30" Increment="1" /></StackPanel>
+                        <StackPanel Width="145" Margin="0,0,12,8" Spacing="4"><TextBlock Text="Espaçamento (mm)" /><NumericUpDown Value="{Binding Configuracao.EspacamentoMm}" Minimum="0" Maximum="20" Increment="1" /></StackPanel>
+                    </WrapPanel>
+                    <WrapPanel>
+                        <StackPanel Width="185" Margin="0,0,12,8" Spacing="4"><TextBlock Text="Posição da imagem" /><ComboBox ItemsSource="{Binding PosicoesImagem}" SelectedItem="{Binding Configuracao.PosicaoImagemCracha}" HorizontalAlignment="Stretch" /></StackPanel>
+                        <StackPanel Width="185" Margin="0,0,12,8" Spacing="4"><TextBlock Text="Opacidade da marca (0 a 1)" /><NumericUpDown Value="{Binding Configuracao.OpacidadeMarcaDagua}" Minimum="0" Maximum="1" Increment="0.05" FormatString="0.00" /></StackPanel>
+                        <StackPanel Width="145" Margin="0,0,12,8" Spacing="4"><TextBlock Text="Cor do nome (hex)" /><TextBox Text="{Binding Configuracao.CorNome}" /></StackPanel>
+                        <StackPanel Width="145" Margin="0,0,12,8" Spacing="4"><TextBlock Text="Cor da cidade (hex)" /><TextBox Text="{Binding Configuracao.CorCidade}" /></StackPanel>
+                    </WrapPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="12"><Button Content="Escolher imagem do crachá" Command="{Binding SelecionarImagemCrachaCommand}" /><Button Content="Remover imagem" Command="{Binding RemoverImagemCrachaCommand}" /></StackPanel>
+                    <Image Source="{Binding PreviaCracha}" MaxWidth="240" MaxHeight="100" Stretch="Uniform" HorizontalAlignment="Left" />
+                    <Button Content="Gerar crachás" Command="{Binding ImprimeCrachasCommand}" Classes="Primary" HorizontalAlignment="Left" />
                 </StackPanel>
             </Border>
+            <Border Background="White" Padding="18" CornerRadius="8" BorderBrush="#DEE2E6" BorderThickness="1">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Capas" FontSize="18" FontWeight="SemiBold" />
+                    <TextBlock Text="As capas dos responsáveis usam a imagem como fundo e mostram equipe funcional, função, nome e cidade. A capa do quadrante pode ser incluída ao gerar o quadrante." TextWrapping="Wrap" />
+                    <TextBlock Text="Informações na capa dos responsáveis" FontWeight="SemiBold" />
+                    <WrapPanel>
+                        <CheckBox Content="Cursilho" IsChecked="{Binding Configuracao.ImprimirCursilhoCapa}" Margin="0,0,20,8" />
+                        <CheckBox Content="Período" IsChecked="{Binding Configuracao.ImprimirPeriodoCapa}" Margin="0,0,20,8" />
+                        <CheckBox Content="Tema e lema" IsChecked="{Binding Configuracao.ImprimirTemaLemaCapa}" Margin="0,0,20,8" />
+                    </WrapPanel>
+                    <TextBlock Text="Texto do cabeçalho da capa do quadrante" />
+                    <TextBox Text="{Binding Configuracao.TextoCapa}" />
+                    <WrapPanel>
+                        <StackPanel Width="220" Margin="0,0,12,8" Spacing="4"><TextBlock Text="Título: quadrante" /><TextBox Text="{Binding Configuracao.TituloCapaQuadrante}" /></StackPanel>
+                        <StackPanel Width="180" Margin="0,0,12,8" Spacing="4"><TextBlock Text="Altura da imagem do quadrante (mm)" /><NumericUpDown Value="{Binding Configuracao.AlturaImagemCapaMm}" Minimum="10" Maximum="80" Increment="1" /></StackPanel>
+                    </WrapPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="12"><Button Content="Escolher imagem da capa" Command="{Binding SelecionarImagemCapaCommand}" /><Button Content="Remover imagem" Command="{Binding RemoverImagemCapaCommand}" /></StackPanel>
+                    <Image Source="{Binding PreviaCapa}" MaxWidth="240" MaxHeight="120" Stretch="Uniform" HorizontalAlignment="Left" />
+                    <Button Content="Gerar capas dos responsáveis" Command="{Binding ImprimeCapasCommand}" Classes="Success" HorizontalAlignment="Left" />
+                </StackPanel>
+            </Border>
+            <Button Content="Salvar configurações do cursilho" Command="{Binding SalvarConfiguracaoCommand}" HorizontalAlignment="Left" />
         </StackPanel>
     </ScrollViewer>
 </UserControl>

@@ -7,7 +7,13 @@ public partial class ImpressaoCrachasView : UserControl
 {
     public ImpressaoCrachasView()
     {
-        DataContext = new FunctionalImpressaoCrachasViewModel();
+        var vm = new FunctionalImpressaoCrachasViewModel();
+        DataContext = vm;
+        Loaded += (_, _) =>
+        {
+            var storage = TopLevel.GetTopLevel(this)?.StorageProvider;
+            if (storage != null) vm.SetStorageProvider(storage);
+        };
         InitializeComponent();
     }
 }

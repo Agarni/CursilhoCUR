@@ -10,6 +10,7 @@
     <Grid RowDefinitions="*,Auto">
         <ScrollViewer Grid.Row="0">
             <StackPanel Margin="24" Spacing="20">
+            <TextBlock Text="{Binding StatusImpressao}" TextWrapping="Wrap" Foreground="#334155" />
                 <!-- Título da Seção -->
                 <Border Background="#E3F2FD" 
                         Padding="24" 
@@ -73,7 +74,7 @@
                                                 FontSize="14"
                                                 Foreground="#212529"
                                                 FontFamily="Arial"/>
-                                    <RadioButton Content="Capas de Pastas" 
+                                    <RadioButton Content="Capas por grupo"
                                                 IsChecked="{Binding QuadranteCapas}" 
                                                 Margin="16,0,0,0"
                                                 FontSize="14"
@@ -140,6 +141,7 @@
                     </StackPanel>
                 </Border>
 
+                <CheckBox Content="Incluir capa no quadrante (usa a imagem e o título salvos em Crachás e capas)" IsChecked="{Binding IncluirCapaQuadrante}" IsVisible="{Binding PodeIncluirCapaQuadrante}" />
                 <!-- Descrição do Relatório -->
                 <Border Background="#FFF8E1" 
                         Padding="20" 

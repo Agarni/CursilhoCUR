@@ -31,30 +31,21 @@ public abstract class BaseQuestPDFReport
 
     protected void ComposeHeader(ColumnDescriptor column, Cursilho cursilho, string? reportTitle = null)
     {
-        column.Item().Border(1).Background(Colors.Grey.Lighten4).Padding(6).Column(headerColumn =>
+        var logo = Helpers.Helpers.LoadLogoBytes();
+        column.Item().PaddingBottom(12).BorderBottom(1).BorderColor(Colors.Blue.Darken2).PaddingBottom(8).Row(row =>
         {
-            // Logo placeholder
-            headerColumn.Item().AlignCenter().Text("?").FontSize(32).FontColor(Colors.Blue.Darken2);
-
-            // Título principal
-            headerColumn.Item().PaddingTop(5).AlignCenter().Text(cursilho.DescricaoCursilho)
-                .FontSize(16).FontColor(Colors.Blue.Darken2).Bold();
-
-            headerColumn.Item().AlignCenter().Text(FormatPeriod(cursilho))
-                .FontSize(14).FontColor(Colors.Blue.Darken1);
-
-            // Título do relatório
-            if (!string.IsNullOrEmpty(reportTitle))
+            row.ConstantItem(40).Height(40).Element(container =>
             {
-                headerColumn.Item().PaddingTop(15).AlignCenter().Text(reportTitle)
-                    .FontSize(18).FontColor(Colors.Black).Bold();
-            }
-
-            if (!string.IsNullOrEmpty(cursilho.TemaCursilho))
+                if (logo is { Length: > 0 }) container.Image(logo).FitArea();
+                else container.AlignMiddle().Text("MCC").Bold().FontColor(Colors.Blue.Darken2);
+            });
+            row.RelativeItem().PaddingLeft(12).Column(header =>
             {
-                headerColumn.Item().PaddingTop(5).AlignCenter().Text(cursilho.TemaCursilho)
-                    .FontSize(12).Italic().FontColor(Colors.Blue.Darken1);
-            }
+                header.Item().Text(cursilho.DescricaoCursilho).FontSize(16).Bold().FontColor(Colors.Blue.Darken3);
+                header.Item().Text(FormatPeriod(cursilho)).FontSize(9).FontColor(Colors.Grey.Darken1);
+                if (!string.IsNullOrWhiteSpace(reportTitle))
+                    header.Item().PaddingTop(4).Text(reportTitle).FontSize(12).Bold();
+            });
         });
     }
     

@@ -1,144 +1,87 @@
-﻿using QuestPDF.Fluent;
+using CursilhoCUR.Models;
+using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
-using CursilhoCUR.Models;
+using SkiaSharp;
 
 namespace CursilhoCUR.Reports;
 
 public class CrachasReport : BaseQuestPDFReport
 {
-    private readonly string _corNome;
-    private readonly string _corCidade;
-    private readonly bool _imprimeCandidatos;
-    
-    public CrachasReport(List<Candidato> candidatos, string corNome = "#2196F3", string corCidade = "#4CAF50", bool imprimeCandidatos = true) 
-        : base(candidatos)
-    {
-        _corNome = corNome;
-        _corCidade = corCidade;
-        _imprimeCandidatos = imprimeCandidatos;
-    }
-    
+    private readonly ConfiguracaoImpressao _config;
+
+    public CrachasReport(List<Candidato> candidatos, string corNome = "#2196F3", string corCidade = "#4CAF50", bool imprimeCandidatos = true, ConfiguracaoImpressao? configuracao = null) : base(candidatos)
+        => _config = configuracao ?? new ConfiguracaoImpressao { CorNome = corNome, CorCidade = corCidade };
+
     public override byte[] GeneratePDF()
     {
-        var document = Document.Create(container =>
+        var erro = _config.Validar();
+        if (erro != null) throw new ArgumentException(erro);
+        var largura = (float)_config.CrachaLarguraMm;
+        var altura = (float)_config.CrachaAlturaMm;
+        var margem = (float)_config.MargemMm;
+        var espaco = (float)_config.EspacamentoMm;
+        var colunas = Math.Max(1, (int)Math.Floor((210 - 2 * margem + espaco) / (largura + espaco)));
+        var imagem = _config.ImagemCracha ?? Helpers.Helpers.LoadLogoBytes();
+        if (imagem != null && _config.PosicaoImagemCracha == "Marca d'água")
+            imagem = AplicarOpacidade(imagem, _config.OpacidadeMarcaDagua);
+
+        return Document.Create(document => document.Page(page =>
         {
-            container.Page(page =>
+            page.Size(PageSizes.A4);
+            page.Margin(margem, Unit.Millimetre);
+            page.Content().Table(table =>
             {
-                page.Size(PageSizes.A4);
-                page.Margin(20);
-                
-                page.Content().Column(column =>
+                table.ColumnsDefinition(columns =>
                 {
-                    // Header
-                    if (_candidatos.Any())
+                    for (var i = 0; i < colunas; i++)
                     {
-                        var cursilho = _candidatos.First().Cursilho;
-                        var titulo = _imprimeCandidatos ? "CRACHÁS DOS CANDIDATOS" : "CRACHÁS DOS RESPONSÁVEIS";
-                        ComposeHeader(column, cursilho, titulo);
+                        columns.ConstantColumn(largura, Unit.Millimetre);
+                        if (i < colunas - 1) columns.ConstantColumn(espaco, Unit.Millimetre);
                     }
-                    
-                    // Espa�amento
-                    column.Item().PaddingVertical(15);
-                    
-                    // Instru��es de impress�o
-                    column.Item().Background(Colors.Yellow.Lighten4).Border(1).BorderColor(Colors.Orange.Medium)
-                        .Padding(10).Text("INSTRUÇÕES: Imprima em papel cartão ou papel fotográfico. Recorte nas linhas e plastifique se necessário.")
-                        .FontSize(10).Italic();
-                    
-                    column.Item().PaddingVertical(10);
-                    
-                    // Grid de crach�s (3 colunas x v�rias linhas)
-                    column.Item().Table(table =>
+                });
+                for (var i = 0; i < _candidatos.Count; i++)
+                {
+                    if (i > 0 && i % colunas == 0)
+                        table.Cell().ColumnSpan((uint)(colunas * 2 - 1)).Height(espaco, Unit.Millimetre);
+                    if (i % colunas != 0) table.Cell();
+                    var pessoa = _candidatos[i];
+                    table.Cell().Height(altura, Unit.Millimetre).Border(0.5f).BorderColor(Colors.Grey.Lighten1).Padding(5).Layers(layers =>
                     {
-                        table.ColumnsDefinition(columns =>
+                        if (imagem != null && _config.PosicaoImagemCracha != "Sem imagem")
                         {
-                            columns.RelativeColumn(); // Coluna 1
-                            columns.RelativeColumn(); // Coluna 2  
-                            columns.RelativeColumn(); // Coluna 3
-                        });
-                        
-                        int contador = 0;
-                        foreach (var candidato in _candidatos)
-                        {
-                            table.Cell().Border(2).BorderColor(Colors.Grey.Medium).Padding(12).Height(120).Column(crachaColumn =>
+                            var layer = layers.Layer();
+                            if (_config.PosicaoImagemCracha == "Marca d'água")
+                                layer.AlignCenter().AlignMiddle().Width(largura * 0.60f, Unit.Millimetre).Height(altura * 0.60f, Unit.Millimetre).Image(imagem).FitArea();
+                            else
                             {
-                                // Logo/S�mbolo no topo
-                                crachaColumn.Item().AlignCenter().Text("?")
-                                    .FontSize(20).FontColor(Colors.Blue.Darken2);
-                                
-                                // Nome (com cor personalizada)
-                                crachaColumn.Item().PaddingTop(8).AlignCenter()
-                                    .Text(candidato.NomeCracha ?? candidato.Nome)
-                                    .FontSize(16).Bold()
-                                    .FontColor(GetColorFromHex(_corNome));
-                                
-                                // Linha separadora
-                                crachaColumn.Item().PaddingVertical(5)
-                                    .LineHorizontal(1).LineColor(Colors.Grey.Medium);
-                                
-                                // Cidade (com cor personalizada)
-                                crachaColumn.Item().AlignCenter()
-                                    .Text(candidato.CandidatoCidade?.NomeCidade ?? "")
-                                    .FontSize(12).Bold()
-                                    .FontColor(GetColorFromHex(_corCidade));
-                                
-                                // Grupo (se n�o for #Sem Grupo#)
-                                if (candidato.Grupo != null && !candidato.Grupo.Nome.Contains("#"))
-                                {
-                                    crachaColumn.Item().PaddingTop(8).AlignCenter()
-                                        .Text(candidato.Grupo.Nome)
-                                        .FontSize(10).FontColor(Colors.Grey.Darken1);
-                                }
-                                
-                                // Rodap� do crach�
-                                crachaColumn.Item().AlignBottom().AlignCenter()
-                                    .Text("MCC")
-                                    .FontSize(8).FontColor(Colors.Blue.Darken1).Bold();
-                            });
-                            
-                            contador++;
-                            
-                            // Nova linha a cada 3 crach�s
-                            if (contador % 3 == 0 && contador < _candidatos.Count)
-                            {
-                                // As pr�ximas c�lulas ser�o automaticamente na pr�xima linha
+                                var alinhado = _config.PosicaoImagemCracha == "Esquerda" ? layer.AlignLeft() : _config.PosicaoImagemCracha == "Direita" ? layer.AlignRight() : layer.AlignCenter();
+                                alinhado.AlignTop().Width(largura * 0.23f, Unit.Millimetre).Height(altura * 0.23f, Unit.Millimetre).Image(imagem).FitArea();
                             }
                         }
-                        
-                        // Completar linha se necess�rio
-                        while (contador % 3 != 0)
+                        layers.PrimaryLayer().AlignMiddle().PaddingTop(_config.PosicaoImagemCracha == "Superior" ? altura * 0.2f : 0, Unit.Millimetre).PaddingHorizontal(4).ScaleToFit().Column(c =>
                         {
-                            table.Cell().Border(1).BorderColor(Colors.Grey.Lighten2); // C�lula vazia
-                            contador++;
-                        }
+                            c.Item().AlignCenter().Text(string.IsNullOrWhiteSpace(pessoa.NomeCracha) ? pessoa.Nome : pessoa.NomeCracha).FontSize(16).Bold().FontColor(_config.CorNome);
+                            c.Item().PaddingTop(4).AlignCenter().Text(pessoa.CandidatoCidade?.NomeCidade ?? "").FontSize(11).FontColor(_config.CorCidade);
+                            if (pessoa.Grupo != null && !pessoa.Grupo.Nome.Contains('#'))
+                                c.Item().PaddingTop(3).AlignCenter().Text(pessoa.Grupo.Nome).FontSize(9).FontColor(Colors.Grey.Darken2);
+                        });
                     });
-                });
-                
-                page.Footer().Column(footer =>
-                {
-                    ComposeFooter(footer);
-                });
+                }
             });
-        });
-        
-        return document.GeneratePdf();
+        })).GeneratePdf();
     }
-    
-    private string GetColorFromHex(string hexColor)
+
+    private static byte[] AplicarOpacidade(byte[] imagem, double opacidade)
     {
-        // Mapear cores hex para cores QuestPDF
-        return hexColor.ToLower() switch
-        {
-            "#2196f3" or "#1976d2" or "#0d6efd" => Colors.Blue.Medium,
-            "#4caf50" or "#388e3c" or "#198754" => Colors.Green.Medium,
-            "#ff9800" or "#f57c00" or "#fd7e14" => Colors.Orange.Medium,
-            "#e91e63" or "#c2185b" => Colors.Pink.Medium,
-            "#9c27b0" or "#7b1fa2" => Colors.Purple.Medium,
-            "#f44336" or "#d32f2f" or "#dc3545" => Colors.Red.Medium,
-            "#795548" or "#5d4037" => Colors.Brown.Medium,
-            "#607d8b" or "#455a64" => Colors.BlueGrey.Medium,
-            _ => Colors.Black
-        };
+        using var origem = SKBitmap.Decode(imagem) ?? throw new ArgumentException("Imagem de crachá inválida.");
+        using var bitmap = new SKBitmap(origem.Width, origem.Height, SKColorType.Rgba8888, SKAlphaType.Premul);
+        using var canvas = new SKCanvas(bitmap);
+        canvas.Clear(SKColors.Transparent);
+        using var paint = new SKPaint { Color = SKColors.White.WithAlpha((byte)Math.Round(255 * opacidade)) };
+        canvas.DrawBitmap(origem, 0, 0, paint);
+        using var img = SKImage.FromBitmap(bitmap);
+        using var data = img.Encode(SKEncodedImageFormat.Png, 100);
+        return data.ToArray();
     }
 }
